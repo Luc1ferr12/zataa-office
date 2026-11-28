@@ -85,7 +85,7 @@ music = S.room(music, size=.32, mix=.15)
 
 # ---------------- narasi ----------------
 vox = np.zeros((N, 2), np.float32); spk = np.zeros(N, np.float32)
-for i in range(1, 11):
+for i in range(1, len(vo_t) + 1):
     x, sr = sf.read(os.path.join(HERE, 'out', 'vo', f'l{i}.wav'), dtype='float32')
     if x.ndim > 1: x = x.mean(1)
     if sr != SR:

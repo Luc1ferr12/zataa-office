@@ -95,6 +95,10 @@ export function check(dir) {
   const js = existsSync(join(D, 'film.js')) ? readFileSync(join(D, 'film.js'), 'utf8') : '';
   if (js && !/dur\.json/.test(js)) err.push('film.js harus baca out/vo/dur.json (timeline ikut durasi suara)');
   if (js && !/words\.json/.test(js)) warn.push('film.js belum baca out/vo/words.json (caption per kata wajib, contoh: films/_contoh/cowo-brick-toy/film.js karaoke())');
+  // jumlah baris narasi ditulis mati di mix.py (salinan film lama) → file suara nggak ada / baris terakhir bisu (kasus #250)
+  const mix = existsSync(join(D, 'mix.py')) ? readFileSync(join(D, 'mix.py'), 'utf8') : '';
+  const fixed = mix.match(/for \w+ in range\(1,\s*(\d+)\):\s*\n[^\n]*['"]vo['"]/);
+  if (fixed && lines.length && +fixed[1] - 1 !== lines.length) err.push(`mix.py baca ${+fixed[1] - 1} baris suara, lines.json ${lines.length} baris → pakai range(1, len(vo_t) + 1)`);
   const meta = readJson(join(D, 'film.json'), null);
   if (!meta) err.push('film.json tidak ada'); else if (meta.style && meta.brand && STYLES[meta.brand] && !STYLES[meta.brand].includes(meta.style)) warn.push(`gaya ${meta.style} di luar 3 gaya ${meta.brand} (${STYLES[meta.brand].join(', ')}); boleh kalau Owner minta`);
   return { ok: !err.length, dir, lines: lines.length, chars, errors: err, warnings: warn };
