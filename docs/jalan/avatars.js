@@ -49,6 +49,11 @@ function target(pose, t, phase, hip) {
       return { y: 0.3, lean: bow ? 1.45 : 0.05, a: [-1.5 - (bow ? 1.45 : 0.05), 3.0, -1.5 - (bow ? 1.45 : 0.05), 3.0,
         bow ? -2.7 : -0.5, bow ? -0.2 : -0.8, bow ? -2.7 : -0.5, bow ? -0.2 : -0.8] };
     }
+    case 'duduk': return { y: 0.3, lean: 0.05, a: [-1.55, 3.0, -1.55, 3.0, -0.5, -0.8, -0.5, -0.8] };   // duduk di lantai
+    case 'swim': {                       // telungkup di air, kaki nendang, lengan gantian mengayuh
+      const kick = sin(t * 7) * 0.3, arm = (t * 3) % (Math.PI * 2);
+      return { y: 0.02, lean: 1.45, a: [0.1 + kick, 0.15, 0.1 - kick, 0.15, -arm - 1, -0.15, -arm - 1 - Math.PI, -0.15] };
+    }
     default: return stand([-0.03 + sin(t * 1.4) * 0.03, -0.12, -0.03 - sin(t * 1.4) * 0.03, -0.12]);
   }
 }
@@ -96,20 +101,23 @@ export function createAvatars(scene, data, buf, lut) {
   const dummy = new THREE.Object3D(), frustum = new THREE.Frustum(), m4 = new THREE.Matrix4(), ball = new THREE.Sphere(new THREE.Vector3(), 1.4);
 
   // agents = crowd.agents (urutan sama dengan data.people); visible(L) = lantai itu sedang ditampilkan
-  function update(agents, t, dt, camera, visible) {
-    frustum.setFromProjectionMatrix(m4.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+  // camera null = tampak atas (tanpa saringan pandangan); size = perbesaran badan
+  function update(agents, t, dt, camera, visible, size = 1) {
+    if (camera) frustum.setFromProjectionMatrix(m4.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
     agents.forEach((g, i) => {
       const v = people[i], goal = target(g.pose, t + v.offset, g.phase, g.hip);
-      const k = v.ready ? Math.min(1, dt * (g.pose === 'walk' ? 18 : 7)) : 1;
+      // lengan renang muter terus: ikuti langsung, jangan dihaluskan
+      const k = v.ready && g.pose !== 'swim' ? Math.min(1, dt * (g.pose === 'walk' ? 18 : 7)) : 1;
       v.ready = true;
       v.y += (goal.y - v.y) * k;
       v.lean += (goal.lean - v.lean) * k;
       for (let j = 0; j < 8; j++) v.a[j] += (goal.a[j] - v.a[j]) * k;
       ball.center.set(g.x, g.y + 0.9, g.z);
-      const show = visible(g.L) && frustum.intersectsSphere(ball);
+      const show = visible(g.L) && (!camera || frustum.intersectsSphere(ball));
       v.mesh.visible = show;
+      v.mesh.scale.setScalar(size);
       dummy.position.set(g.x, g.y + 0.025, g.z);
-      dummy.scale.setScalar(visible(g.L) && g.mode !== 'home' ? 1 : 0.001);
+      dummy.scale.setScalar(visible(g.L) && g.mode !== 'home' && g.pose !== 'swim' ? size : 0.001);
       dummy.updateMatrix();
       blob.setMatrixAt(i, dummy.matrix);
       if (!show) return;

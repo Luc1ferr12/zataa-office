@@ -23,8 +23,8 @@ let socials = null;
 let trend = null; // docs/data/trend.json
 let kpi = null; // docs/data/kpi.json (target per divisi)
 let health = null; // docs/data/health.json
-let office = null;
 let selected = null;
+let synced = false;   // posisi pegawai di kantor sudah disamakan dengan data asli?
 let lastSim = null;
 
 // ---------- waktu: live atau simulasi ----------
@@ -315,7 +315,6 @@ function renderDashboard() {
 
   renderTrading(s?.trading);
 
-  office?.setCampaign(s?.campaign?.theme, st.pending ?? 0);
   lastChatKey = null;
   tick(true);
 }
@@ -387,8 +386,6 @@ function tick(force = false) {
   const mode = force === 'init' ? 'init' : lastSim !== null && Math.abs(key - lastSim) > 3 ? 'rush' : 'walk';
   lastSim = key;
 
-  office?.setTime(t.minutes, t.dow);
-  if (office?.chars.size) office.setOutfitForDay(t.dow);
   const visits = visitsNow();
   // divisi yang nunggu ✅ Owner di Telegram → manajernya nunggu di depan ruang Bos
   const waits = approvalWaits({ campaign: state?.campaign, contents: state?.week_contents, agents: state?.agents, proposals: state?.trading?.proposals, today: state?.today });
@@ -396,10 +393,13 @@ function tick(force = false) {
     const real = realOf(a.id);
     return describe(a, activityAt(idx, a, t, real, { visit: visits[a.id], waitApproval: waits[a.id] }), real);
   }), t);   // billiard: pasangin 2 orang per meja
-  const list = AGENTS.map((a, idx) => {
-    office?.setActivity(a.id, infos[idx], mode);
-    return { a, info: infos[idx] };
-  });
+  const list = AGENTS.map((a, idx) => ({ a, info: infos[idx] }));
+  // posisi di kantor (3D & 2D) ikut status ini; sebelum data asli masuk, semua langsung ditaruh di tempat
+  const zaa = office3d();
+  if (zaa) {
+    zaa.apply(list.map(({ a, info }) => ({ ...info, id: a.id })), synced ? mode : 'init');
+    synced = !!state;
+  }
 
   const os = officeStatus(t, list.some((l) => l.info.overtime));
   const pill = $('office-status');
@@ -574,8 +574,10 @@ function renderInspector(id, info) {
     : '<div class="muted">Belum ada tugas dari database hari ini.</div>';
 }
 
+const office3d = () => frame3d?.contentWindow?.zaa ?? null;   // kantor (jalan/walk.js) kalau sudah siap
 function select(id) {
   selected = id;
+  office3d()?.highlight(id);
   if (!id) $('inspector').hidden = true;
   tick();
 }
@@ -604,47 +606,45 @@ function openTab(name) {
 for (const b of TABS) b.addEventListener('click', () => openTab(b.getAttribute('aria-selected') === 'true' ? null : b.dataset.tab));
 $('sheet-close').addEventListener('click', () => openTab(null));
 addEventListener('hashchange', () => showTab(location.hash.slice(1)));
-const closeTop = () => { if (!$('sheet').hidden) openTab(null); else if (selected) { office?.select(null); select(null); } };
+const closeTop = () => { if (!$('sheet').hidden) openTab(null); else if (selected) select(null); };
 addEventListener('keydown', (e) => { if (e.key === 'Escape') closeTop(); });
 
-// ---------- tampilan kantor: 3D yang bisa dijalani (jalan/ di iframe) atau peta pixel 2D. Pilihan diingat per browser
+// ---------- tampilan kantor: satu gedung (jalan/ di iframe), dilihat 3D (bisa dijalani) atau tampak atas ("2D").
+// Pilihan diingat per browser
 const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { /* storage diblokir */ } return null; };
-const HAS_3D = !!document.createElement('canvas').getContext('webgl2');
 let frame3d = null;
-function setView(view, remember = true) {
-  const three = view === '3d' && HAS_3D;
-  if (remember) store('officeView', three ? '3d' : '2d');
-  document.body.dataset.view = three ? '3d' : '2d';
+function setView(view) {
+  document.body.dataset.view = view === '2d' ? '2d' : '3d';
   for (const b of document.querySelectorAll('button[data-view]')) b.setAttribute('aria-pressed', String(b.dataset.view === document.body.dataset.view));
-  $('office').hidden = three;
-  if (three) {
-    if ($('sim-toggle').checked) { $('sim-toggle').checked = false; $('sim-toggle').dispatchEvent(new Event('change')); }   // simulasi cuma ada di 2D
-    if (frame3d) return;
-    $('btn-rooms').disabled = true;
-    frame3d = document.createElement('iframe');
-    frame3d.className = 'office3d';
-    frame3d.title = 'Kantor Zaa 3D';
-    frame3d.src = 'jalan/?embed=1';
-    $('stage').append(frame3d);
-  } else {
-    frame3d?.remove();   // dibuang supaya GPU nggak render dua kantor
-    frame3d = null;
-    start2d();
-  }
+  office3d()?.view(document.body.dataset.view);
 }
-for (const b of document.querySelectorAll('button[data-view]')) b.addEventListener('click', () => setView(b.dataset.view));
-if (!HAS_3D) { const b = document.querySelector('button[data-view="3d"]'); b.disabled = true; b.title = 'Browser ini nggak mendukung 3D (WebGL2)'; }
-$('btn-rooms').addEventListener('click', () => { openTab(null); frame3d?.contentWindow?.zaa?.menu(); });
+for (const b of document.querySelectorAll('button[data-view]')) b.addEventListener('click', () => { setView(b.dataset.view); store('officeView', b.dataset.view); });
+function loadOffice() {
+  if (!document.createElement('canvas').getContext('webgl2')) {
+    $('stage').innerHTML = '<p class="no3d">Browser ini nggak mendukung 3D (WebGL2), jadi kantornya nggak bisa digambar. Menu tetap bisa dipakai.</p>';
+    return;
+  }
+  frame3d = document.createElement('iframe');
+  frame3d.className = 'office3d';
+  frame3d.title = 'Kantor Zaa';
+  frame3d.src = `jalan/?embed=1&view=${document.body.dataset.view}`;
+  $('stage').append(frame3d);
+}
+$('btn-rooms').addEventListener('click', () => { openTab(null); office3d()?.menu(); });
 $('btn-full').hidden = !document.fullscreenEnabled;
 $('btn-full').addEventListener('click', () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()));
-// kabar dari kantor 3D (jalan/walk.js)
+// kabar dari kantor (jalan/walk.js)
 addEventListener('message', (e) => {
   if (e.origin !== location.origin || !frame3d || e.source !== frame3d.contentWindow) return;
   const { zaa, id } = e.data ?? {};
-  if (zaa === 'ready') { $('btn-rooms').disabled = false; if ($('sheet').hidden) frame3d.contentWindow.focus(); }
-  else if (zaa === 'select') select(id);
+  if (zaa === 'ready') {
+    $('btn-rooms').disabled = false;
+    office3d().view(document.body.dataset.view);
+    synced = false;
+    tick();
+    if ($('sheet').hidden) frame3d.contentWindow.focus();
+  } else if (zaa === 'select') select(id);
   else if (zaa === 'esc') closeTop();
-  else if (zaa === 'error') setView('2d', false);   // 3D gagal dimuat → pakai 2D, pilihan tersimpan nggak diubah
 });
 
 // ---------- event ----------
@@ -653,12 +653,12 @@ $('team-list').addEventListener('click', (e) => {
   if (!li) return;
   const { id } = li.dataset;
   openTab(null);
-  if (frame3d) frame3d.contentWindow?.zaa?.visit(id);
-  else { office?.select(id); office?.focus(id); }
+  office3d()?.visit(id);
   select(id);
 });
-$('insp-close').addEventListener('click', () => { office?.select(null); select(null); });
+$('insp-close').addEventListener('click', () => select(null));
 $('sim-toggle').addEventListener('change', (e) => {
+  document.body.classList.toggle('simming', e.target.checked);
   $('sim-day').disabled = $('sim-time').disabled = !e.target.checked;
   $('sim-play').disabled = !e.target.checked;
   if (e.target.checked) { const t = wita(new Date()); $('sim-day').value = String(t.dow); $('sim-time').value = Math.floor(t.minutes); }
@@ -689,41 +689,7 @@ setInterval(tick, 1000);
 setInterval(loadState, 60_000);
 loadState();
 
-// kantor pixel art top-down (2D ringan), baru dimuat kalau tampilan 2D dipakai. Tema = palet, diingat per browser
-let started2d = false;
-async function start2d() {
-  if (started2d) return;
-  started2d = true;
-  try {
-    const { Office, TD_THEME_LIST } = await import('./topdown.js');
-    const sel = $('office-theme');
-    const saved = store('officeThemeTd');
-    const theme = TD_THEME_LIST.some((x) => x.id === saved) ? saved : 'hangat';
-    sel.innerHTML = TD_THEME_LIST.map((x) => `<option value="${esc(x.id)}">${esc(x.label)}</option>`).join('');
-    sel.value = theme;
-    sel.disabled = false;
-    sel.addEventListener('change', async () => {
-      const t = sel.value;
-      store('officeThemeTd', t);
-      sel.disabled = true;
-      const ok = await office.setTheme(t);
-      sel.disabled = false;
-      if (!ok) sel.value = office.theme;
-    });
-    office = new Office($('office-canvas'), $('office'), now().dow === 1 ? 'formal' : 'kerja', theme);
-    office.onSelect = (id) => select(id);
-    window.office = office; // memudahkan debug dari console
-    $('loading').textContent = 'Lagi ngegambar kantor…';
-    await office.ready;
-    $('loading').remove();
-    office.setCampaign(state?.campaign?.theme, state?.stats?.this_week?.pending ?? 0);
-    tick('init');
-  } catch (err) {
-    console.error(err);
-    $('loading').textContent = 'Kantor gagal dimuat.';
-  }
-}
-
 showTab(location.hash.slice(1));
-setView(store('officeView') ?? '3d', false);
+setView(store('officeView') ?? '3d');
+loadOffice();
 tick();

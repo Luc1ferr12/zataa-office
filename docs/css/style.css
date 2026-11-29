@@ -73,7 +73,7 @@ h2 { font-size: 15px; font-weight: 600; }
 .hud button:focus-visible, .sheet-head button:focus-visible { outline: 2px solid var(--warn); outline-offset: 2px; }
 .vb-hint { font-size: 12px; color: var(--muted); padding-right: 4px; }
 .vb-hint kbd { font: 11px ui-monospace, Consolas, monospace; background: #2f2a47; color: var(--text); border-radius: 4px; padding: 1px 5px; margin-right: 2px; }
-body[data-view="2d"] .only-3d, body[data-view="3d"] .only-2d { display: none; }
+body[data-view="2d"] .only-3d { display: none; }
 
 .sheet {
   position: fixed; z-index: 18; left: 108px; top: calc(96px + env(safe-area-inset-top)); bottom: calc(76px + env(safe-area-inset-bottom));
@@ -304,43 +304,15 @@ body[data-view="2d"] .only-3d, body[data-view="3d"] .only-2d { display: none; }
 .sim select, .sim input[type=range] { accent-color: var(--brand); }
 .sim select { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 3px 6px; font: inherit; }
 .sim output { font: 600 13px Sora, sans-serif; min-width: 44px; font-variant-numeric: tabular-nums; }
-.sim .sep { width: 1px; height: 18px; background: var(--line); }
-.theme-pick { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+/* detail waktu cuma muncul pas simulasi dinyalain */
+body:not(.simming) .sim > :not(.switch) { display: none; }
+body.simming .vb-hint { display: none; }
 .play { background: var(--brand); color: #fff; border: 0; border-radius: 999px; width: 28px; height: 28px; cursor: pointer; font-size: 12px; }
 .play:disabled { opacity: .4; cursor: default; }
 .insp-mood { margin: -4px 0 10px; }
-.bubble .b-mood { font-size: 13px; }
 .switch { display: flex; gap: 6px; align-items: center; font-size: 12.5px; cursor: pointer; }
 
-.office { position: absolute; inset: 0; overflow: hidden; background: #2c5a2a; touch-action: none; cursor: grab; user-select: none; }
-.office.dragging { cursor: grabbing; }
-.office-canvas { position: absolute; inset: 0; overflow: hidden; }
-.px-canvas { position: absolute; left: 0; top: 0; display: block; }
-.px-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.px-labels > * { position: absolute; left: 0; top: 0; will-change: transform; }
-.px-labels > [hidden] { display: none; }
-.zoom-ctl { position: absolute; right: 14px; bottom: 14px; z-index: 4; display: grid; gap: 6px; }
-.zoom-ctl button {
-  width: 34px; height: 34px; border-radius: 6px; border: 2px solid #7c3aed; background: #160b34e6; color: #fff;
-  font: 700 18px/1 'Pixelify Sans', Sora, sans-serif; cursor: pointer; box-shadow: 0 2px 0 #0009;
-}
-.zoom-ctl button:hover { background: #2a1366; }
-.bubble {
-  display: flex; align-items: center; gap: 5px; padding: 3px 8px 3px 5px; border-radius: 999px;
-  background: #120a26d9; border: 1px solid #ffffff22; font-size: 11px; white-space: nowrap; cursor: pointer;
-  pointer-events: auto;
-}
-.bubble .b-name { font-weight: 600; }
-.bubble .b-act { color: var(--muted); max-width: 0; overflow: hidden; text-overflow: ellipsis; transition: max-width .25s; }
-.bubble:hover .b-act, .bubble.is-selected .b-act { max-width: 220px; }
-.bubble.is-selected { border-color: var(--brand-2); background: #2a1366ee; }
-
-.legend { position: absolute; left: 108px; top: 88px; right: 320px; display: grid; justify-items: start; gap: 6px; pointer-events: none; z-index: 3; }
-.legend-toggle { pointer-events: auto; cursor: pointer; background: #160b34e6; color: #fff; border: 2px solid #7c3aed; border-radius: 6px; padding: 3px 10px; font: 600 12px 'Pixelify Sans', Sora, sans-serif; box-shadow: 0 2px 0 #0009; }
-.legend-toggle:hover { background: #2a1366; }
-.legend-list { display: flex; flex-wrap: wrap; gap: 6px; }
-.legend.is-hidden .legend-list { display: none; }
-.legend span { background: #120a26d9; border: 1px solid #ffffff1a; border-radius: 4px; padding: 2px 8px; font: 500 11.5px 'Pixelify Sans', Sora, sans-serif; display: flex; align-items: center; gap: 6px; }
+.no3d { position: absolute; inset: 0; display: grid; place-content: center; margin: 0; padding: 24px; text-align: center; color: var(--muted); }
 
 .inspector { z-index: 21; position: fixed; right: 14px; top: 96px; max-height: calc(100% - 200px); overflow: auto; width: 270px; background: #150d2bf0; border: 1px solid var(--line); border-radius: 14px; padding: 14px; backdrop-filter: blur(8px); }
 .inspector .close { position: absolute; right: 8px; top: 6px; background: none; border: 0; color: var(--muted); font-size: 20px; cursor: pointer; }
@@ -349,13 +321,12 @@ body.sheet-open .inspector { display: none; }
 .insp-act { margin: 10px 0; padding: 8px 10px; border-radius: 10px; background: var(--panel-2); font-size: 13px; }
 .insp-tasks { display: grid; gap: 4px; font-size: 12.5px; }
 .insp-tasks div { display: flex; justify-content: space-between; gap: 8px; }
-.loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); pointer-events: none; }
-
 @container (max-width: 900px) {
   .panel.two { grid-template-columns: 1fr; }
   .week-grid { overflow-x: auto; grid-template-columns: repeat(7, minmax(120px, 1fr)); padding-bottom: 4px; }
 }
 /* layar sedang: angka ringkas turun ke bawah judul */
+@media (max-width: 1500px) { .vb-hint { display: none; } }
 @media (max-width: 1100px) {
   .kpis.hud-stats { grid-template-columns: repeat(4, 118px); }
   .hud-stats .kpi small { display: none; }
@@ -380,13 +351,11 @@ body.sheet-open .inspector { display: none; }
   .sheet, .sheet[data-tab="tim"], .sheet[data-tab="approval"] { left: 8px; right: 8px; width: auto; top: calc(74px + env(safe-area-inset-top)); bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 22; }
   .sheet-body { padding: 10px; }
   .sim { flex-wrap: wrap; white-space: normal; gap: 6px; }
+  body.simming .viewbar { flex-wrap: wrap; justify-content: center; width: calc(100% - 16px); }
   .sim input[type=range] { flex: 1; min-width: 80px; }
-  .sim .sep, .sim output { display: none; }
   .sim select { max-width: 96px; }
-  .legend { display: none; }
-  .zoom-ctl { top: 128px; bottom: auto; right: 8px; }
   .inspector { left: 8px; right: 8px; width: auto; top: auto; bottom: calc(132px + env(safe-area-inset-bottom)); max-height: 45%; }
-  body[data-view="2d"] .inspector { bottom: calc(210px + env(safe-area-inset-bottom)); max-height: 40%; }
+  body.simming .inspector { bottom: calc(180px + env(safe-area-inset-bottom)); max-height: 40%; }
 }
 @media (max-width: 640px) {
   .kpis { grid-template-columns: repeat(2, 1fr); }

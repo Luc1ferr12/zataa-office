@@ -56,11 +56,27 @@
     .embed #bar, .embed #help, .embed #intro ul, .embed #intro p, .embed #enter, .embed #intro .back { display: none; }
     .embed #intro { background: var(--bg); }
     .embed .tag { pointer-events: auto; cursor: pointer; }
-    .embed .tag span { display: none; }   /* gerak di 3D cuma suasana: status kerja asli tampil di dashboard pas nama diklik */
+    .embed .tag span { max-width: 230px; overflow: hidden; text-overflow: ellipsis; margin: 0 auto; }
     .embed #where { top: auto; bottom: calc(14px + env(safe-area-inset-bottom)); }
     .embed #menu { inset: calc(80px + env(safe-area-inset-top)) 0 auto 0; margin: 0 auto; max-height: calc(100% - 170px); }
     .embed #mapbox { width: min(260px, 30vw); }
     @media (max-width: 900px) { .embed #where { bottom: calc(142px + env(safe-area-inset-bottom)); } .embed #mapbox { top: calc(142px + env(safe-area-inset-top)); bottom: auto; width: min(170px, 44vw); } .embed #menu { inset: calc(70px + env(safe-area-inset-top)) 0 auto 0; max-height: calc(100% - 210px); } }
+    /* tampak atas ("2D" di dashboard, top.js) */
+    body.top #where, body.top #mapbox, body.top #dot, body.top #stick, body.top #tags, body.top #menu { display: none !important; }
+    .toplayer, .topctl { display: none; }
+    body.top.playing .toplayer { display: block; position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+    body.top #view { cursor: grab; }
+    .toplayer > * { position: absolute; left: 0; top: 0; white-space: nowrap; }
+    .topfloor { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 1px 10px; font-weight: 700; font-size: 12px; }
+    .toproom { font-size: 10px; font-weight: 600; letter-spacing: .02em; color: #fff; background: #0008; border-radius: 4px; padding: 0 4px; overflow: hidden; text-overflow: ellipsis; opacity: .85; }
+    button.toptag { pointer-events: auto; padding: 0 4px; border: 1px solid; border-left-width: 3px; border-radius: 5px; background: #100e24e6; font-size: 10.5px; line-height: 13px; text-align: center; }
+    button.toptag:hover, button.toptag.on { background: #3b1d8a; }
+    .toptag b { display: block; }
+    .toptag span { display: block; max-width: 170px; margin: 0 auto; overflow: hidden; text-overflow: ellipsis; font-size: 9.5px; line-height: 12px; color: var(--dim); }
+    .toptag span:empty { display: none; }
+    body.top.playing .topctl { display: grid; gap: 6px; position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); }
+    .topctl button { width: 34px; height: 34px; padding: 0; background: var(--panel); font: 700 18px/1 system-ui, sans-serif; }
+    @media (max-width: 900px) { body.top.playing .topctl { top: calc(128px + env(safe-area-inset-top)); bottom: auto; right: 8px; } }
   </style>
   <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }</script>
 </head>
@@ -89,7 +105,7 @@
         <li class="touch">Geser sisi kiri layar untuk jalan</li>
         <li class="touch">Geser sisi kanan layar untuk melihat sekitar</li>
         <li>Naik lantai lewat tangga, atau pakai tombol Pindah ruang</li>
-        <li>Pegawai jalan dan beraktivitas sendiri (suasana, bukan status kerja asli)</li>
+        <li>Pegawai di halaman ini jalan sendiri (suasana saja); status kerja asli ada di dashboard</li>
       </ul>
       <button type="button" id="enter" disabled>Memuat…</button>
       <div id="status" role="status"></div>

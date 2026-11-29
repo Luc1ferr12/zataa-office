@@ -4,12 +4,16 @@ import { createWorld } from './world.js';
 import { createNav } from './nav.js';
 import { createCrowd } from './crowd.js';
 import { createAvatars } from './avatars.js';
+import { createPlacer } from './place.js';
+import { createTopView } from './top.js';
 
 const $ = (s) => document.querySelector(s);
 const EYE = 1.58, SPEED = 3.2, RUN = 6.2;
 
-// ?embed=1 = jadi latar dashboard (../index.html): tanpa layar pembuka, menu & status dipegang halaman induk
-const EMBED = new URLSearchParams(location.search).has('embed') && parent !== window;
+// ?embed=1 = jadi latar dashboard (../index.html): tanpa layar pembuka, menu & status dipegang halaman induk, dan
+// posisi pegawai ikut status kerja asli (dikirim induk lewat zaa.apply). ?view=2d = mulai dari tampak atas
+const QUERY = new URLSearchParams(location.search);
+const EMBED = QUERY.has('embed') && parent !== window;
 const tell = (zaa, id) => { if (EMBED) parent.postMessage({ zaa, id }, location.origin); };
 document.body.classList.toggle('embed', EMBED);
 
@@ -129,6 +133,7 @@ function build(data, buf) {
 // ---------------------------------------------------------------- kontrol
 let world, data, player, nav, crowd, avatars, yaw = 0, pitch = -0.03, started = false;
 const keys = new Set();
+let placer, top, flat = false;                 // flat = tampak atas ("2D")
 const stick = { id: null, x0: 0, y0: 0, x: 0, y: 0 };
 const look = { id: null, x: 0, y: 0 };
 const menu = $('#menu'), intro = $('#intro');
@@ -144,6 +149,7 @@ const toggleMenu = (on = menu.hidden) => {
 
 addEventListener('keydown', (e) => {
   if (!started) return;
+  if (flat) { if (e.code === 'Escape') tell('esc'); return; }
   if (e.code === 'KeyM') { toggleMenu(); return; }
   if (e.code === 'Escape') { toggleMenu(false); tell('esc'); return; }
   if (e.code === 'KeyR') { go(world.spawn); return; }
@@ -155,7 +161,7 @@ addEventListener('blur', () => keys.clear());
 document.addEventListener('mousemove', (e) => { if (document.pointerLockElement === canvas) turn(e.movementX, e.movementY, 0.0023); });
 
 canvas.addEventListener('pointerdown', (e) => {
-  if (!started) return;
+  if (!started || flat) return;
   toggleMenu(false);
   if (e.pointerType === 'touch' && e.clientX < innerWidth * 0.45 && stick.id === null) {
     Object.assign(stick, { id: e.pointerId, x0: e.clientX, y0: e.clientY, x: 0, y: 0 });
@@ -194,6 +200,7 @@ function go(spot, heading = spot.heading ?? 0) {
 
 // datang ke satu pegawai: berdiri ±1,5 m darinya (usahakan seruangan) lalu menghadap dia
 function visit(id) {
+  if (flat) return top.focus(id);
   const g = crowd.agents.find((a) => a.id === id);
   if (!g) return false;
   const y = data.meta.LY[g.L - 1];
@@ -320,8 +327,13 @@ function frame(now) {
   const v = (down('ShiftLeft', 'ShiftRight') || Math.hypot(stick.x, stick.y) > 0.96 ? RUN : SPEED) * dt;
   world.step(player, (-Math.sin(yaw) * f + Math.cos(yaw) * s) * v, (-Math.cos(yaw) * f - Math.sin(yaw) * s) * v, dt);
 
-  // pegawai hidup terus; badan Owner nggak bisa menembus mereka
   clock += dt;
+  if (flat) {                       // tampak atas: nggak ada badan Owner yang jalan
+    crowd.update(dt);
+    top.render(clock, dt);
+    return;
+  }
+  // pegawai hidup terus; badan Owner nggak bisa menembus mereka
   crowd.update(dt, started ? player : null);
   if (started) {
     for (const g of crowd.agents) {
@@ -357,8 +369,29 @@ function resize() {
   camera.aspect = innerWidth / innerHeight;
   camera.fov = camera.aspect < 1 ? 82 : 70;
   camera.updateProjectionMatrix();
+  if (flat) top.fit();
 }
 addEventListener('resize', resize);
+
+const sky = { background: scene.background, fog: scene.fog };
+function setView(v) {
+  flat = v === '2d';
+  document.body.classList.toggle('top', flat);
+  keys.clear();
+  Object.assign(stick, { id: null, x: 0, y: 0 }); $('#stick').hidden = true;
+  look.id = null;
+  document.exitPointerLock?.();
+  toggleMenu(false);
+  scene.background = flat ? null : sky.background;
+  scene.fog = flat ? null : sky.fog;
+  renderer.setClearColor('#14122a');
+  renderer.setScissorTest(false);
+  resize();
+}
+// tujuan tiap pegawai dari dashboard; how: 'init' | 'walk' | 'rush'
+function apply(list, how) {
+  for (const o of placer.assign(new Map(list.map((i) => [i.id, i])))) crowd.send(o.id, o.spot, o.pose, o.label, how);
+}
 
 (async () => {
   const status = $('#status'), enter = $('#enter');
@@ -370,13 +403,17 @@ addEventListener('resize', resize);
     player = { ...world.spawn };
     status.textContent = 'Menyiapkan pegawai…';
     nav = createNav(world, data);
-    crowd = createCrowd(data, nav);
+    crowd = createCrowd(data, nav, Math.random, { driven: EMBED });
     avatars = createAvatars(scene, data, buf, LUT);
+    if (EMBED) {
+      placer = createPlacer(data, nav);
+      top = createTopView({ renderer, scene, groups, data, canvas, avatars, crowd, onSelect: (id) => { top.select(id); tell('select', id); } });
+    }
     buildMenu();
     resize();
     renderer.shadowMap.needsUpdate = true;
     renderer.render(scene, camera);             // bayangan dihitung sekali selagi semua lantai masih tampil
-    const want = new URLSearchParams(location.search).get('ruang');
+    const want = QUERY.get('ruang');
     const room = want && data.rooms.find((r) => r.id === want);
     if (room) go(world.spot(room));
     else go(world.spawn);
@@ -384,8 +421,8 @@ addEventListener('resize', resize);
     status.textContent = '';
     enter.disabled = false;
     enter.textContent = 'Masuk kantor';
-    window.zaa = { player, world, go, crowd, visit, menu: () => toggleMenu(), tick: (n, dt = 0.1) => { for (let i = 0; i < n; i++) crowd.update(dt); }, look: (y, p = pitch) => { yaw = y; pitch = p; }, info: () => renderer.info.render };
-    if (EMBED) { enterOffice(); tell('ready'); }
+    window.zaa = { player, world, go, crowd, visit, apply, view: setView, highlight: (id) => top?.select(id), menu: () => toggleMenu(), tick: (n, dt = 0.1) => { for (let i = 0; i < n; i++) crowd.update(dt); }, look: (y, p = pitch) => { yaw = y; pitch = p; }, info: () => renderer.info.render };
+    if (EMBED) { enterOffice(); setView(QUERY.get('view') ?? '3d'); tell('ready'); }
   } catch (err) {
     status.textContent = `Gagal memuat kantor: ${err.message}. Coba muat ulang halaman.`;
     tell('error');

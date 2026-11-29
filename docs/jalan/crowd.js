@@ -1,5 +1,6 @@
-// Kehidupan pegawai di mode jalan: kerja di meja → jalan ke suatu tempat → melakukan sesuatu → balik. Murni logika.
-// Suasana saja (acak), BUKAN status kerja asli dari kantor.
+// Pegawai yang bergerak di gedung. Murni logika. Dua cara:
+// - biasa (halaman /jalan/): kerja di meja → jalan ke suatu tempat → melakukan sesuatu → balik, acak (suasana saja)
+// - driven (di dashboard): tujuan tiap orang dikirim dari status kerja asli lewat send() (titiknya dari place.js)
 
 const rand = (rng, a, b) => a + (b - a) * rng();
 const DURATION = {                     // detik
@@ -16,7 +17,7 @@ const WEIGHTS = {
   ob: { sapu: 1 },
 };
 
-export function createCrowd(data, nav, rng = Math.random) {
+export function createCrowd(data, nav, rng = Math.random, { driven = false } = {}) {
   const spots = data.acts.map((a, i) => ({ ...a, i, owner: null }));
   const byKind = {};
   for (const s of spots) (byKind[s.kind] ??= []).push(s);
@@ -145,7 +146,42 @@ export function createCrowd(data, nav, rng = Math.random) {
     }
   }
 
+  // ---------- mode driven
+  function settle(g) {
+    const s = g.goal;
+    const home = s.kind === 'home';
+    g.spot = home ? null : s;
+    Object.assign(g, { mode: home ? 'home' : 'do', pose: g.goalPose, hip: s.hip ?? 0.56, ry: s.ry, x: s.p[0], y: s.p[1], z: s.p[2], L: s.L, route: [], boost: 1 });
+  }
+
+  // how: 'init' (langsung di tempat) · 'walk' · 'rush' (jalan 4×, waktu simulasi lompat)
+  function send(id, spot, pose, label, how = 'walk') {
+    const g = agents.find((a) => a.id === id);
+    if (!g) return;
+    g.label = label;
+    if (how !== 'init' && g.mode === 'walk') {          // masih di jalan: selesaikan dulu, baru ke tujuan baru
+      g.next = spot === g.goal ? null : { spot, pose, label };
+      if (spot === g.goal) g.goalPose = pose;
+      if (how === 'rush') g.boost = 4;
+      return;
+    }
+    if (how !== 'init' && spot === g.goal) { g.goalPose = pose; g.pose = pose; return; }
+    const goal = { x: spot.a[0], y: data.meta.LY[spot.L - 1], z: spot.a[1], L: spot.L };
+    const route = how === 'init' || !g.goal ? null
+      : routeTo(g, goal, [{ ...goal, kind: 'seat' }, ...spot.via.map((v) => pt(v, 'seat', spot.L)), pt(spot.p, 'seat', spot.L)]);
+    Object.assign(g, { goal: spot, goalPose: pose, next: null });
+    if (!route) { if (how !== 'init') stats.gagal++; settle(g); return; }
+    stats.jalan++;
+    Object.assign(g, { spot, route, mode: 'walk', pose: 'walk', boost: how === 'rush' ? 4 : 1 });
+  }
+
   function arrive(g) {
+    if (driven) {
+      const next = g.next;
+      settle(g);
+      if (next) send(g.id, next.spot, next.pose, next.label);
+      return;
+    }
     if (g.spot) {
       const s = g.spot;
       Object.assign(g, { mode: 'do', pose: s.pose, hip: s.hip ?? 0.56, label: s.label, ry: s.ry, x: s.p[0], y: s.p[1], z: s.p[2], L: s.L });
@@ -173,7 +209,7 @@ export function createCrowd(data, nav, rng = Math.random) {
     }
     if (!player || Math.hypot(player.x - g.x, player.z - g.z) > 1.2) g.wait = 0;
     g.pose = 'walk';
-    let left = g.speed * dt;
+    let left = g.speed * dt * (g.boost ?? 1);
     while (left > 0 && g.route.length) {
       const t = g.route[0], dx = t.x - g.x, dy = t.y - g.y, dz = t.z - g.z, d = Math.hypot(dx, dy, dz);
       g.seg = t.kind;
@@ -191,10 +227,10 @@ export function createCrowd(data, nav, rng = Math.random) {
   }
 
   function update(dt, player = null) {
-    runEvents(dt);
+    if (!driven) runEvents(dt);
     for (const g of agents) {
       if (g.mode === 'walk') { walk(g, dt, player); continue; }
-      if ((g.timer -= dt) > 0) continue;
+      if (driven || (g.timer -= dt) > 0) continue;
       if (g.mode === 'home') {
         const c = choose(g);
         if (c && go(g, c.spot)) g.queue = c.then ?? [];
@@ -214,5 +250,5 @@ export function createCrowd(data, nav, rng = Math.random) {
     }
   }
 
-  return { agents, spots, update, stats };
+  return { agents, spots, update, send, stats };
 }

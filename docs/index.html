@@ -12,20 +12,8 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!-- kantor selebar layar: 3D (jalan/, di dalam iframe) atau peta pixel 2D -->
+  <!-- kantor selebar layar (jalan/, di dalam iframe): 3D atau tampak atas -->
   <div class="stage" id="stage">
-    <div class="office" id="office" aria-label="Kantor virtual 2D" hidden>
-      <div class="office-canvas" id="office-canvas"></div>
-        <div class="legend" id="legend">
-          <button type="button" class="legend-toggle" id="legend-toggle" aria-expanded="true" title="Sembunyikan/tampilkan legend">🗺️ Legend ▴</button>
-          <div class="legend-list">
-          <span>Lt.4 🦸 Marvel Talk · 🤔 Cowo Bingung · 🎬 Zaa Clips</span><span>Lt.3 👔 Boss · 🗣️ Meeting · 🎱 Billiard · 🍿 Bioskop</span><span>Lt.2 🎬 YouTube · 👻 Story · 🎮 About Esports · 📈 Trading</span>
-          <span>Lt.1 🕌 Mushola · ☕ Cafe · 🛋️ Santai</span><span>🌿 Taman &amp; Gazebo · 🏊 Kolam</span>
-          </div>
-        </div>
-        <script>(function(){var l=document.getElementById("legend"),b=document.getElementById("legend-toggle");if(!l||!b)return;function s(h){l.classList.toggle("is-hidden",h);b.setAttribute("aria-expanded",!h);b.textContent=h?"🗺️ Legend ▾":"🗺️ Legend ▴";try{localStorage.setItem("legendHidden",h?"1":"0")}catch(e){}}var v=0;try{v=localStorage.getItem("legendHidden")==="1"}catch(e){}s(!!v);b.addEventListener("click",function(){s(!l.classList.contains("is-hidden"))})})();</script>
-      <div class="loading" id="loading">Lagi nyiapin kantor…</div>
-    </div>
   </div>
 
   <header class="hud brand">
@@ -62,9 +50,7 @@
     </div>
     <button type="button" class="vb-btn only-3d" id="btn-rooms" disabled>🚪 Pindah ruang</button>
     <span class="vb-hint only-3d"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> jalan · klik layar untuk lihat sekitar</span>
-        <div class="sim only-2d">
-          <label class="theme-pick" title="Tema kantor"><span aria-hidden="true">🎨</span><select id="office-theme" aria-label="Tema kantor" disabled><option value="klasik">Klasik</option></select></label>
-          <span class="sep" aria-hidden="true"></span>
+        <div class="sim">
           <label class="switch"><input type="checkbox" id="sim-toggle" /> <span>Simulasi</span></label>
           <select id="sim-day" disabled>
             <option value="1">Senin</option><option value="2">Selasa</option><option value="3">Rabu</option>
