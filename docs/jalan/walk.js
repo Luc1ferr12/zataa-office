@@ -1,0 +1,365 @@
+// Zaa Office mode jalan (orang pertama). Model: blender/polygon/export_web.py → data/office.{json,bin}.
+import * as THREE from 'three';
+import { createWorld } from './world.js';
+import { createNav } from './nav.js';
+import { createCrowd } from './crowd.js';
+import { createAvatars } from './avatars.js';
+
+const $ = (s) => document.querySelector(s);
+const EYE = 1.58, SPEED = 3.2, RUN = 6.2;
+
+const canvas = $('#view');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.autoUpdate = false;          // kantor nggak bergerak → bayangan dihitung sekali
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#b9d7f3');
+scene.fog = new THREE.Fog('#b9d7f3', 60, 190);
+const camera = new THREE.PerspectiveCamera(70, 1, 0.08, 300);
+camera.rotation.order = 'YXZ';
+
+scene.add(new THREE.HemisphereLight('#f2f6ff', '#b9a690', 1.75));
+const fill = new THREE.DirectionalLight('#cfe0ff', 0.45);     // pembeda sisi dinding di dalam ruangan (tanpa bayangan)
+fill.position.set(-30, 18, -14);
+scene.add(fill);
+const sun = new THREE.DirectionalLight('#fff0d6', 1.7);
+sun.position.set(26, 52, 40);
+sun.target.position.set(0, 3, -6);
+sun.castShadow = true;
+sun.shadow.mapSize.set(4096, 4096);
+Object.assign(sun.shadow.camera, { left: -58, right: 58, top: 48, bottom: -48, near: 5, far: 160 });
+sun.shadow.bias = -0.0004;
+sun.shadow.normalBias = 0.04;
+scene.add(sun, sun.target);
+
+// ---------------------------------------------------------------- muat model
+const LUT = new Float32Array(256).map((_, i) => new THREE.Color().setRGB(i / 255, 0, 0, THREE.SRGBColorSpace).r);
+const MATS = {
+  o: new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true, side: THREE.DoubleSide }),
+  e: new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }),
+  g: new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, transparent: true, opacity: 0.13, depthWrite: false }),
+  t: new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true, side: THREE.DoubleSide, transparent: true, depthWrite: false }),
+  c: new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, color: new THREE.Color(0.8, 0.8, 0.8) }),   // plafon
+};
+
+async function fetchOk(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`${url} → ${r.status}`);
+  return r;
+}
+
+async function fetchBin(url, onProgress) {
+  const r = await fetchOk(url);
+  const total = +r.headers.get('content-length') || 0;
+  if (!r.body) return r.arrayBuffer();
+  const parts = []; let n = 0;
+  for (const reader = r.body.getReader(); ;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    parts.push(value); n += value.length;
+    onProgress(n, total);
+  }
+  return new Blob(parts).arrayBuffer();
+}
+
+function geometry(buf, m) {
+  const q = new Int16Array(buf, m.pos, m.nv * 3), c = new Uint8Array(buf, m.col, m.nv * 4);
+  const pos = new Float32Array(m.nv * 3), alpha = m.cls === 't', k = alpha ? 4 : 3;
+  const col = new Float32Array(m.nv * k);
+  for (let i = 0; i < m.nv; i++) {
+    for (let a = 0; a < 3; a++) {
+      pos[i * 3 + a] = m.mid[a] + (q[i * 3 + a] / 32767) * m.half[a];
+      col[i * k + a] = LUT[c[i * 4 + a]];
+    }
+    if (alpha) col[i * 4 + 3] = c[i * 4 + 3] / 255;
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.BufferAttribute(col, k));
+  const Idx = m.wide ? Uint32Array : Uint16Array;
+  g.setIndex(new THREE.BufferAttribute(new Idx(buf, m.idx, m.ni).slice(), 1));
+  g.computeBoundingSphere();
+  return g;
+}
+
+const groups = {};                              // 'luar' | 'f1'…'f4' → Group (lantai jauh disembunyikan saat di dalam)
+const group = (name) => {
+  if (!groups[name]) { groups[name] = new THREE.Group(); scene.add(groups[name]); }
+  return groups[name];
+};
+function build(data, buf) {
+  const dummy = new THREE.Object3D(), geos = new Map();
+  for (const m of data.meshes) {
+    if (!geos.has(m.pos)) geos.set(m.pos, geometry(buf, m));
+    const g = geos.get(m.pos), ceil = m.cls === 'c';
+    let obj;
+    if (m.at) {
+      obj = new THREE.InstancedMesh(g, MATS[m.cls], m.at.length);
+      m.at.forEach(([x, y, z, ry, s], i) => {
+        dummy.position.set(x, y, z); dummy.rotation.set(0, ry, 0); dummy.scale.setScalar(s); dummy.updateMatrix();
+        obj.setMatrixAt(i, dummy.matrix);
+      });
+      obj.computeBoundingSphere();
+    } else obj = new THREE.Mesh(g, MATS[m.cls]);
+    obj.castShadow = m.cls === 'o' || ceil;
+    obj.receiveShadow = m.cls === 'o';
+    obj.matrixAutoUpdate = false;
+    group(m.group).add(obj);
+  }
+  new THREE.TextureLoader().load('../assets/logo.png', (tex) => {
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true });
+    for (const logo of data.logos) {
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(logo.p.flat(), 3));
+      g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2));
+      g.setIndex([0, 1, 2, 0, 2, 3]);
+      group(logo.group).add(new THREE.Mesh(g, mat));
+    }
+  });
+}
+
+// ---------------------------------------------------------------- kontrol
+let world, data, player, crowd, avatars, yaw = 0, pitch = -0.03, started = false;
+const keys = new Set();
+const stick = { id: null, x0: 0, y0: 0, x: 0, y: 0 };
+const look = { id: null, x: 0, y: 0 };
+const menu = $('#menu'), intro = $('#intro');
+
+const turn = (dx, dy, k) => {
+  yaw -= dx * k;
+  pitch = Math.max(-1.35, Math.min(1.35, pitch - dy * k));
+};
+const toggleMenu = (on = menu.hidden) => {
+  menu.hidden = !on;
+  if (on) { keys.clear(); document.exitPointerLock?.(); }
+};
+
+addEventListener('keydown', (e) => {
+  if (!started) return;
+  if (e.code === 'KeyM') { toggleMenu(); return; }
+  if (e.code === 'Escape') { toggleMenu(false); return; }
+  if (e.code === 'KeyR') { go(world.spawn); return; }
+  if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault();
+  keys.add(e.code);
+});
+addEventListener('keyup', (e) => keys.delete(e.code));
+addEventListener('blur', () => keys.clear());
+document.addEventListener('mousemove', (e) => { if (document.pointerLockElement === canvas) turn(e.movementX, e.movementY, 0.0023); });
+
+canvas.addEventListener('pointerdown', (e) => {
+  if (!started) return;
+  toggleMenu(false);
+  if (e.pointerType === 'touch' && e.clientX < innerWidth * 0.45 && stick.id === null) {
+    Object.assign(stick, { id: e.pointerId, x0: e.clientX, y0: e.clientY, x: 0, y: 0 });
+    const el = $('#stick');
+    el.style.left = `${e.clientX}px`; el.style.top = `${e.clientY}px`; el.hidden = false;
+  } else if (look.id === null) {
+    Object.assign(look, { id: e.pointerId, x: e.clientX, y: e.clientY });
+    if (e.pointerType === 'mouse' && document.pointerLockElement !== canvas) {
+      try { canvas.requestPointerLock()?.catch?.(() => {}); } catch { /* tanpa kunci kursor: tahan & geser */ }
+    }
+  }
+  try { canvas.setPointerCapture(e.pointerId); } catch { /* pointer sudah lepas */ }
+});
+canvas.addEventListener('pointermove', (e) => {
+  if (e.pointerId === stick.id) {
+    const dx = e.clientX - stick.x0, dy = e.clientY - stick.y0, d = Math.hypot(dx, dy), k = d > 50 ? 50 / d : 1;
+    stick.x = (dx * k) / 50; stick.y = (dy * k) / 50;
+    $('#stick i').style.transform = `translate(${dx * k}px, ${dy * k}px)`;
+  } else if (e.pointerId === look.id && document.pointerLockElement !== canvas) {
+    turn(e.clientX - look.x, e.clientY - look.y, e.pointerType === 'touch' ? 0.0055 : 0.004);
+    look.x = e.clientX; look.y = e.clientY;
+  }
+});
+const release = (e) => {
+  if (e.pointerId === stick.id) { Object.assign(stick, { id: null, x: 0, y: 0 }); $('#stick').hidden = true; $('#stick i').style.transform = ''; }
+  if (e.pointerId === look.id) look.id = null;
+};
+canvas.addEventListener('pointerup', release);
+canvas.addEventListener('pointercancel', release);
+
+function go(spot, heading = spot.heading ?? 0) {
+  Object.assign(player, { x: spot.x, y: spot.y, z: spot.z, vy: 0 });
+  yaw = heading; pitch = -0.03;
+  world.step(player, 0, 0, 0.016);
+}
+
+function buildMenu() {
+  const box = $('#rooms');
+  const btn = (label, fn) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = label;
+    b.addEventListener('click', () => { fn(); toggleMenu(false); });
+    return b;
+  };
+  for (let L = 4; L >= 1; L--) {
+    const h = document.createElement('h3'); h.textContent = `Lantai ${L}`; box.append(h);
+    const row = document.createElement('div'); row.className = 'row';
+    for (const r of data.rooms.filter((r) => r.L === L)) row.append(btn(r.name, () => go(world.spot(r))));
+    if (L === 1) {
+      row.append(btn('Gerbang depan', () => go(world.spawn)), btn('Gazebo', () => go({ x: -8, y: 0, z: 13 }, Math.PI / 2)),
+        btn('Kolam renang', () => go({ x: 5, y: 0, z: 17 }, -Math.PI / 2.6)));
+    }
+    box.append(row);
+  }
+}
+
+// ---------------------------------------------------------------- HUD: nama ruang, peta kecil, papan nama pegawai
+const map = $('#map'), mx = map.getContext('2d');
+function drawMap(w) {
+  const dpr = Math.min(devicePixelRatio, 2), cw = map.clientWidth, ch = map.clientHeight;
+  if (!cw) return;
+  if (map.width !== cw * dpr) { map.width = cw * dpr; map.height = ch * dpr; }
+  const m = data.meta, outdoor = !w.inside && w.L === 1;
+  const x0 = outdoor ? -34 : m.x0 - 1, x1 = outdoor ? 34 : m.x1 + 1, z0 = outdoor ? m.zb - 1 : m.zb - 1, z1 = outdoor ? 32 : m.zf + 1;
+  const s = Math.min(map.width / (x1 - x0), map.height / (z1 - z0));
+  const X = (x) => (map.width - (x1 - x0) * s) / 2 + (x - x0) * s, Z = (z) => (map.height - (z1 - z0) * s) / 2 + (z - z0) * s;
+  mx.clearRect(0, 0, map.width, map.height);
+  const rect = (a, b, c, d, fill, line) => {
+    mx.fillStyle = fill; mx.fillRect(X(a), Z(c), (b - a) * s, (d - c) * s);
+    if (line) { mx.strokeStyle = line; mx.lineWidth = dpr; mx.strokeRect(X(a), Z(c), (b - a) * s, (d - c) * s); }
+  };
+  if (outdoor) {
+    const [px0, px1, pz0, pz1] = m.pool, [gx, gz, gs] = m.gazebo;
+    rect(-33, 33, m.zf, 31, '#2f4a2c');
+    rect(-1.7, 1.7, m.zf, 31, '#8d877a');
+    rect(px0, px1, pz0, pz1, '#2b9fc0');
+    rect(gx - gs / 2, gx + gs / 2, gz - gs / 2, gz + gs / 2, '#8a5a3a');
+  }
+  rect(m.x0, m.x1, m.zb, m.zf, '#4a4658', '#8f86b8');
+  rect(-m.sx, m.sx, m.zb, m.cb, '#6b4a37', '#8f86b8');
+  for (const r of data.rooms.filter((r) => r.L === (outdoor ? 1 : w.L))) rect(r.x0, r.x1, r.z0, r.z1, w.room?.id === r.id ? '#7c3aed' : '#2a2638', '#8f86b8');
+  for (const g of crowd.agents) {
+    if (g.L !== (outdoor ? 1 : w.L)) continue;
+    mx.fillStyle = g.def.color; mx.strokeStyle = '#fff'; mx.lineWidth = dpr * 0.6;
+    mx.beginPath(); mx.arc(X(g.x), Z(g.z), 2.4 * dpr, 0, Math.PI * 2); mx.fill(); mx.stroke();
+  }
+  mx.save();
+  mx.translate(X(player.x), Z(player.z));
+  mx.rotate(-yaw);
+  mx.fillStyle = '#ffd24a'; mx.strokeStyle = '#1a1622'; mx.lineWidth = dpr;
+  mx.beginPath(); mx.moveTo(0, -7 * dpr); mx.lineTo(5 * dpr, 5 * dpr); mx.lineTo(0, 2 * dpr); mx.lineTo(-5 * dpr, 5 * dpr); mx.closePath(); mx.fill(); mx.stroke();
+  mx.restore();
+}
+
+const tags = [], v3 = new THREE.Vector3();
+function drawTags(w) {
+  const list = [];
+  crowd.agents.forEach((g, i) => {
+    const d = Math.hypot(g.x - player.x, g.z - player.z);
+    if (d > 8 || Math.abs(g.y - player.y) > 1.4) return;
+    const r = w.room, sameRoom = r && g.L === r.L && g.x >= r.x0 && g.x <= r.x1 && g.z >= r.z0 && g.z <= r.z1;
+    if (!sameRoom && d > 3.5) return;
+    v3.set(g.x, g.y + avatars.headY(i) + 0.22, g.z).project(camera);
+    if (v3.z > 1 || Math.abs(v3.x) > 1.05 || Math.abs(v3.y) > 1.05) return;
+    list.push({ p: { name: g.def.name, title: g.label, color: g.def.color }, d, sx: (v3.x + 1) * innerWidth / 2, sy: (1 - v3.y) * innerHeight / 2 });
+  });
+  list.sort((a, b) => a.d - b.d);
+  const shown = list.slice(0, 6);
+  while (tags.length < shown.length) {
+    const el = document.createElement('div'); el.className = 'tag';
+    el.append(document.createElement('b'), document.createElement('span'));
+    $('#tags').append(el); tags.push(el);
+  }
+  tags.forEach((el, i) => {
+    const t = shown[i];
+    el.hidden = !t;
+    if (!t) return;
+    el.firstChild.textContent = t.p.name;
+    el.lastChild.textContent = t.d < 5 ? t.p.title ?? '' : '';
+    el.style.transform = `translate(-50%, -100%) translate(${t.sx}px, ${t.sy}px)`;
+    el.style.borderColor = t.p.color;
+    el.style.zIndex = String(100 - i);
+  });
+}
+
+// ---------------------------------------------------------------- loop
+let prev = performance.now(), hud = 0, lastPlace = '', clock = 0;
+function frame(now) {
+  const dt = Math.min(0.05, (now - prev) / 1000);
+  prev = now;
+  const down = (...c) => c.some((k) => keys.has(k));
+  if (down('ArrowLeft', 'KeyQ')) yaw += 1.9 * dt;
+  if (down('ArrowRight', 'KeyE')) yaw -= 1.9 * dt;
+  let f = (down('KeyW', 'ArrowUp') ? 1 : 0) - (down('KeyS', 'ArrowDown') ? 1 : 0) - stick.y;
+  let s = (down('KeyD') ? 1 : 0) - (down('KeyA') ? 1 : 0) + stick.x;
+  const len = Math.hypot(f, s);
+  if (len > 1) { f /= len; s /= len; }
+  const v = (down('ShiftLeft', 'ShiftRight') || Math.hypot(stick.x, stick.y) > 0.96 ? RUN : SPEED) * dt;
+  world.step(player, (-Math.sin(yaw) * f + Math.cos(yaw) * s) * v, (-Math.cos(yaw) * f - Math.sin(yaw) * s) * v, dt);
+
+  // pegawai hidup terus; badan Owner nggak bisa menembus mereka
+  clock += dt;
+  crowd.update(dt, started ? player : null);
+  if (started) {
+    for (const g of crowd.agents) {
+      const dx = player.x - g.x, dz = player.z - g.z, d = Math.hypot(dx, dz);
+      if (d < 0.48 && d > 1e-3 && Math.abs(g.y - player.y) < 1) world.step(player, (dx / d) * (0.48 - d), (dz / d) * (0.48 - d), 0);
+    }
+  }
+
+  // naik tangga terasa halus: tinggi kamera mengejar tinggi kaki
+  const eye = player.y + EYE;
+  camera.position.set(player.x, Math.abs(camera.position.y - eye) > 2 ? eye : camera.position.y + (eye - camera.position.y) * Math.min(1, dt * 14), player.z);
+  camera.rotation.set(pitch, yaw, 0);
+
+  const w = world.where(player);
+  // di dalam gedung cukup tampilkan lantai sendiri + tetangganya (yang lain tertutup pelat lantai)
+  for (const [name, g] of Object.entries(groups)) g.visible = name === 'luar' || !w.inside || Math.abs(+name.slice(1) - w.L) <= 1;
+  const shown = (L) => !w.inside || Math.abs(L - w.L) <= 1;
+  camera.updateMatrixWorld();
+  avatars.update(crowd.agents, clock, dt, camera, shown);
+  if (started) drawTags(w);
+  if ((hud += dt) > 0.08) {
+    hud = 0;
+    const place = w.room ? w.room.name : w.stairs ? 'Tangga' : w.corridor ? `Koridor Lt.${w.L}` : w.inside ? `Lantai ${w.L}` : 'Halaman';
+    if (place !== lastPlace) { lastPlace = place; $('#room').textContent = place; }
+    $('#floor').textContent = `Lantai ${w.L}`;
+    drawMap(w);
+  }
+  renderer.render(scene, camera);
+}
+
+function resize() {
+  renderer.setSize(innerWidth, innerHeight, false);
+  camera.aspect = innerWidth / innerHeight;
+  camera.fov = camera.aspect < 1 ? 82 : 70;
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize);
+
+(async () => {
+  const status = $('#status'), enter = $('#enter');
+  try {
+    data = await (await fetchOk('data/office.json')).json();
+    const buf = await fetchBin('data/office.bin', (n, total) => { status.textContent = total ? `Memuat kantor… ${Math.min(100, Math.round((n / total) * 100))}%` : `Memuat kantor… ${(n / 1e6).toFixed(1)} MB`; });
+    build(data, buf);
+    world = createWorld(data);
+    player = { ...world.spawn };
+    status.textContent = 'Menyiapkan pegawai…';
+    crowd = createCrowd(data, createNav(world, data));
+    avatars = createAvatars(scene, data, buf, LUT);
+    buildMenu();
+    resize();
+    renderer.shadowMap.needsUpdate = true;
+    renderer.render(scene, camera);             // bayangan dihitung sekali selagi semua lantai masih tampil
+    const want = new URLSearchParams(location.search).get('ruang');
+    const room = want && data.rooms.find((r) => r.id === want);
+    if (room) go(world.spot(room));
+    else go(world.spawn);
+    renderer.setAnimationLoop(frame);
+    status.textContent = '';
+    enter.disabled = false;
+    enter.textContent = 'Masuk kantor';
+    window.zaa = { player, world, go, crowd, tick: (n, dt = 0.1) => { for (let i = 0; i < n; i++) crowd.update(dt); }, look: (y, p = pitch) => { yaw = y; pitch = p; }, info: () => renderer.info.render };
+  } catch (err) {
+    status.textContent = `Gagal memuat kantor: ${err.message}. Coba muat ulang halaman.`;
+  }
+})();
+
+$('#enter').addEventListener('click', () => { started = true; intro.hidden = true; document.body.classList.add('playing'); });
+$('#btnMenu').addEventListener('click', () => toggleMenu());
+$('#btnClose').addEventListener('click', () => toggleMenu(false));
