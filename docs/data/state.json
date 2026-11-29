@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T00:33:11.792Z",
+ "generated_at": "2026-11-29T00:43:11.792Z",
  "today": "2026-11-29",
  "week_start": "2026-11-23",
  "campaign": null,
@@ -25,16 +25,16 @@
    "name": "Salsa",
    "title": "Researcher",
    "status": "done",
-   "current_task": "Riset pagi: hasil GF FFWS 2026",
-   "updated_at": "2026-11-28 23:02:05"
+   "current_task": "Cek ulang hasil GF FFWS 2026 (Fluxo W7M)",
+   "updated_at": "2026-11-29 00:39:58"
   },
   {
    "id": "copywriter",
    "name": "Tiara",
    "title": "Copywriter",
    "status": "done",
-   "current_task": "Naskah + caption Finals MVP M-Series",
-   "updated_at": "2026-11-28 14:23:41"
+   "current_task": "Naskah film Fluxo W7M juara FFWS",
+   "updated_at": "2026-11-29 00:41:07"
   },
   {
    "id": "designer",
@@ -49,16 +49,16 @@
    "name": "Dimas",
    "title": "Video Production",
    "status": "done",
-   "current_task": "Film Finals MVP M-Series antre render laptop",
-   "updated_at": "2026-11-28 14:23:53"
+   "current_task": "Adegan film caption-news Fluxo W7M juara FFWS",
+   "updated_at": "2026-11-29 00:42:30"
   },
   {
    "id": "publisher",
    "name": "Fikri",
    "title": "Social Media Publisher",
-   "status": "working",
-   "current_task": "Tunggu render #251 lalu QA + kirim ke Owner",
-   "updated_at": "2026-11-28 14:23:53"
+   "status": "done",
+   "current_task": "Konten 256 diantre, QA otomatis saat render selesai",
+   "updated_at": "2026-11-29 00:42:39"
   },
   {
    "id": "ads",
@@ -881,6 +881,20 @@
    "channel": "story"
   },
   {
+   "id": 256,
+   "day": "2026-11-29",
+   "slot": "kilat",
+   "format": "video",
+   "game": "freefire",
+   "pillar": "news",
+   "title": "Poin Tertinggi Tapi Nggak Juara: Fluxo W7M Juara FFWS 2026 Lewat Champion Rush",
+   "status": "draft",
+   "asset_url": null,
+   "scheduled_at": null,
+   "posted_at": null,
+   "channel": null
+  },
+  {
    "id": 252,
    "day": "2026-11-29",
    "slot": "shorts",
@@ -940,6 +954,21 @@
  "clip_jobs": [],
  "today_tasks": [],
  "activity": [
+  {
+   "ts": "2026-11-29 00:42:35",
+   "agent_id": "publisher",
+   "message": "Konten 256 (Fluxo W7M juara FFWS) antre render laptop; QA otomatis saat laptop submit, lolos = tayang TikTok + YouTube"
+  },
+  {
+   "ts": "2026-11-29 00:38:11",
+   "agent_id": "owner",
+   "message": "Approve 1 ide konten tambahan 💡"
+  },
+  {
+   "ts": "2026-11-29 00:37:23",
+   "agent_id": "owner",
+   "message": "Keputusan dari web: 💡 1 ide di-approve, gas!"
+  },
   {
    "ts": "2026-11-28 23:16:02",
    "agent_id": "dir",
@@ -1049,24 +1078,72 @@
    "ts": "2026-11-28 11:01:23",
    "agent_id": "vpublish",
    "message": "Upload Shorts #247 ke Marvel Talk (Publik via Zernio)"
-  },
-  {
-   "ts": "2026-11-28 11:01:10",
-   "agent_id": "spublish",
-   "message": "Upload Shorts #249 ke Zaa Story (Publik via Zernio)"
-  },
-  {
-   "ts": "2026-11-28 10:01:25",
-   "agent_id": "analyst",
-   "message": "Update data 22 post IG 📈"
-  },
-  {
-   "ts": "2026-11-28 08:01:20",
-   "agent_id": "dir",
-   "message": "Sesi sore 28 Nov pilih 0: tunggu hasil GF FFWS (RRQ Kazu & Bigetron) buat sesi malam"
   }
  ],
  "chats": [
+  {
+   "ts": "2026-11-29 00:42:59",
+   "agent_id": "publisher",
+   "to_id": "owner",
+   "kind": "santai",
+   "message": "Begitu render jadi (mulai 09:45), QA aku jalan otomatis, lolos langsung tayang TikTok + YouTube, nanti Bos dikabarin."
+  },
+  {
+   "ts": "2026-11-29 00:42:59",
+   "agent_id": "video",
+   "to_id": "owner",
+   "kind": "santai",
+   "message": "Film caption-news Fluxo W7M udah antre render laptop (konten #256), tapi commit/push git ditolak izin di sesi ini, jadi minta tolong di-push dulu biar laptop bisa ambil foldernya."
+  },
+  {
+   "ts": "2026-11-29 00:42:59",
+   "agent_id": "researcher",
+   "to_id": "owner",
+   "kind": "santai",
+   "message": "Hasil GF FFWS udah aku cek ulang Bos. Angkanya dari tabel poin Sportsdunia, klaim \"gelar ke-2 Fluxo\" aku buang karena belum kebukti."
+  },
+  {
+   "ts": "2026-11-29 00:42:39",
+   "agent_id": "publisher",
+   "to_id": "owner",
+   "kind": "oper",
+   "message": "Bos, \"Konten 256 diantre, QA otomatis saat render selesai\" udah aku kirim ke Telegram. Ditunggu approve-nya 🙏"
+  },
+  {
+   "ts": "2026-11-29 00:42:35",
+   "agent_id": "video",
+   "to_id": "researcher",
+   "kind": "santai",
+   "message": "Sal, angka klasemenmu rapi banget, M1 sampai M10 tinggal aku kotak-kotakin 😂"
+  },
+  {
+   "ts": "2026-11-29 00:42:30",
+   "agent_id": "video",
+   "to_id": "publisher",
+   "kind": "oper",
+   "message": "Fikri, video \"Adegan film caption-news Fluxo W7M juara FFWS\" udah render 9:16. Musiknya aman kok"
+  },
+  {
+   "ts": "2026-11-29 00:41:07",
+   "agent_id": "copywriter",
+   "to_id": "designer",
+   "kind": "oper",
+   "message": "Teks buat \"Naskah film Fluxo W7M juara FFWS\" ready. Vania, giliranmu bikin cakep!"
+  },
+  {
+   "ts": "2026-11-29 00:39:58",
+   "agent_id": "researcher",
+   "to_id": "copywriter",
+   "kind": "oper",
+   "message": "Riset \"Cek ulang hasil GF FFWS 2026 (Fluxo W7M)\" beres, udah dicek 2 sumber. Tiara, lanjut ya~"
+  },
+  {
+   "ts": "2026-11-29 00:38:11",
+   "agent_id": "dir",
+   "to_id": null,
+   "kind": "oper",
+   "message": "Bos ACC 1 ide tambahan! \"Poin Tertinggi Tapi Nggak Juara: Fluxo W7M Juara Dunia FFWS 2026 Lewat Champion Rush\" 🎉"
+  },
   {
    "ts": "2026-11-28 23:16:02",
    "agent_id": "yscript",
@@ -1283,75 +1360,12 @@
    "to_id": null,
    "kind": "oper",
    "message": "\"Jinggg Resmi ke All Gamers: Bintang Paper Rex Pind\" udah tayang di TikTok + YouTube 🚀 Makasih semua!"
-  },
-  {
-   "ts": "2026-11-27 08:08:45",
-   "agent_id": "publisher",
-   "to_id": "owner",
-   "kind": "santai",
-   "message": "Nanti aku kabarin Bos pas videonya udah live 👍"
-  },
-  {
-   "ts": "2026-11-27 08:08:45",
-   "agent_id": "video",
-   "to_id": "owner",
-   "kind": "santai",
-   "message": "Film caption-news #244 udah masuk antrean render laptop. Begitu jadi dan lolos QA, langsung tayang di TikTok + YouTube."
-  },
-  {
-   "ts": "2026-11-27 08:08:45",
-   "agent_id": "researcher",
-   "to_id": "owner",
-   "kind": "santai",
-   "message": "Udah aku cek Bos, Jinggg RESMI ke All Gamers (diumumin 26 Nov, ada di The Spike & Dot Esports). Spring tetap kita tulis rumor ya."
-  },
-  {
-   "ts": "2026-11-27 08:08:22",
-   "agent_id": "researcher",
-   "to_id": "copywriter",
-   "kind": "santai",
-   "message": "Tir, akhirnya Jinggg resmi juga. Dari tanggal 5 aku pantengin Sheep terus wkwk"
-  },
-  {
-   "ts": "2026-11-27 08:08:22",
-   "agent_id": "video",
-   "to_id": "publisher",
-   "kind": "oper",
-   "message": "Fikri, video \"Film Jinggg ke All Gamers antre render laptop\" udah render 9:16. Musiknya aman kok"
-  },
-  {
-   "ts": "2026-11-27 08:08:09",
-   "agent_id": "copywriter",
-   "to_id": "designer",
-   "kind": "oper",
-   "message": "Teks buat \"Naskah + caption film Jinggg ke All Gamers\" ready. Vania, giliranmu bikin cakep!"
-  },
-  {
-   "ts": "2026-11-27 08:06:57",
-   "agent_id": "researcher",
-   "to_id": "copywriter",
-   "kind": "oper",
-   "message": "Tiara, bahan buat \"Cek fakta Jinggg resmi ke All Gamers (The Spike, Dot Esports\" udah aku rangkum + sumbernya. Tinggal kamu racik captionnya ✍️"
-  },
-  {
-   "ts": "2026-11-27 08:05:39",
-   "agent_id": "dir",
-   "to_id": null,
-   "kind": "oper",
-   "message": "Bos ACC 1 ide tambahan! \"Jinggg Resmi ke All Gamers: Bintang Paper Rex Pindah ke VCT China 2027\" 🎉"
-  },
-  {
-   "ts": "2026-11-27 08:02:24",
-   "agent_id": "researcher",
-   "to_id": "copywriter",
-   "kind": "oper",
-   "message": "Riset \"Riset sore: Jinggg ke All Gamers, LCQ FFWS belum ada hasil\" beres, udah dicek 2 sumber. Tiara, lanjut ya~"
   }
  ],
  "stats": {
   "this_week": {
    "week": "2026-11-23",
-   "total": 36,
+   "total": 37,
    "posted": 31,
    "pending": 0,
    "scheduled": 0,
@@ -1359,7 +1373,7 @@
    "yt_posted": 23,
    "yt_pending": 0,
    "yt_scheduled": 0,
-   "views": 20056,
+   "views": 20079,
    "likes": 324,
    "comments": 6,
    "shares": 0,
@@ -1370,7 +1384,7 @@
      "title": "Jemkin & something resmi bukan pemain impor lagi di VCT 2027",
      "format": "video",
      "pillar": "news",
-     "views": 1764
+     "views": 1765
     },
     {
      "title": "Komputer 2.000 Tahun dari Dasar Laut Yunani",
@@ -1454,12 +1468,12 @@
    "n": 11
   },
   "marvel": {
-   "apv": 43.6,
-   "n": 8
+   "apv": 44.9,
+   "n": 9
   },
   "story": {
-   "apv": 31.2,
-   "n": 8
+   "apv": 34.2,
+   "n": 9
   }
  },
  "trading": {
