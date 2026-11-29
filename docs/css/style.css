@@ -53,6 +53,13 @@ h2 { font-size: 15px; font-weight: 600; }
 .brand h1 { background: linear-gradient(90deg, #fff, #d8c8ff 60%, #f9a8d4); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .brand p { margin: 0; color: var(--muted); font-size: 12px; }
 .clock { display: flex; align-items: center; gap: 14px; }
+.walk-btn {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; text-decoration: none;
+  padding: 7px 14px; border-radius: 999px; background: var(--brand); color: #fff; font: 600 13px Sora, sans-serif;
+}
+.walk-btn:hover { filter: brightness(1.15); }
+.walk-btn:focus-visible { outline: 2px solid var(--warn); outline-offset: 2px; }
+.walk-btn b { font-size: 11px; padding: 0 6px; border-radius: 99px; background: #ffffff2e; }
 .clock-time { font-family: Sora, sans-serif; color: var(--muted); }
 .clock-time strong { color: var(--text); font-size: 18px; font-variant-numeric: tabular-nums; }
 .pill {
@@ -350,7 +357,9 @@ main { padding: 20px 24px 40px; max-width: 1440px; margin: 0 auto; display: grid
   .week-grid { overflow-x: auto; grid-template-columns: repeat(7, minmax(120px, 1fr)); padding-bottom: 4px; }
 }
 @media (max-width: 640px) {
-  .topbar { padding: 10px 16px; }
+  .topbar { padding: 10px 16px; gap: 8px; }
+  .walk-btn { padding: 6px 9px; }
+  .walk-btn span { display: none; }
   .brand p { display: none; }
   .brand h1 { font-size: 16px; white-space: nowrap; }
   /* status di atas jam (sebelahan nggak muat); tinggi tetap ≤40px supaya .tabs top: 60px pas */
