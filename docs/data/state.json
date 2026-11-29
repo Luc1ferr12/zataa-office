@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T23:05:43.787Z",
+ "generated_at": "2026-11-29T23:15:43.786Z",
  "today": "2026-11-30",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -344,9 +344,9 @@
    "id": "bdir",
    "name": "Aurel",
    "title": "Manajer Cowo Bingung",
-   "status": "working",
-   "current_task": "Pilih topik & briefing Cowo Bingung",
-   "updated_at": "2026-11-29 23:05:15"
+   "status": "done",
+   "current_task": "Briefing Cowo: TA-001 jari keriput",
+   "updated_at": "2026-11-29 23:09:08"
   },
   {
    "id": "bresearch",
@@ -361,16 +361,16 @@
    "name": "Naura",
    "title": "Scriptwriter & Fact Checker",
    "status": "done",
-   "current_task": "Naskah tutup botol 21",
-   "updated_at": "2026-11-28 23:16:01"
+   "current_task": "Naskah jari keriput (pendek, 107 kata)",
+   "updated_at": "2026-11-29 23:09:08"
   },
   {
    "id": "bvisual",
    "name": "Zahra",
    "title": "Visual & Film Lemo-Opuscar",
    "status": "done",
-   "current_task": "Film brick-toy tutup botol",
-   "updated_at": "2026-11-28 23:16:02"
+   "current_task": "Film brick-toy cowo-jari-keriput",
+   "updated_at": "2026-11-29 23:09:08"
   },
   {
    "id": "bvideo",
@@ -389,10 +389,59 @@
    "updated_at": "2026-11-23 07:38:50"
   }
  ],
- "week_contents": [],
+ "week_contents": [
+  {
+   "id": 257,
+   "day": "2026-11-30",
+   "slot": "shorts",
+   "format": "shorts",
+   "game": "sejarah",
+   "pillar": "tubuh_alam",
+   "title": "Kenapa Jari Keriput Kalau Lama di Air?",
+   "status": "draft",
+   "asset_url": null,
+   "scheduled_at": null,
+   "posted_at": null,
+   "channel": "cowo"
+  },
+  {
+   "id": 258,
+   "day": "2026-11-30",
+   "slot": "shorts",
+   "format": "shorts",
+   "game": "sejarah",
+   "pillar": "legenda_mitos",
+   "title": "Tiga Danau di Puncak Kelimutu Ini Warnanya Bisa Berubah Sendiri",
+   "status": "draft",
+   "asset_url": null,
+   "scheduled_at": null,
+   "posted_at": null,
+   "channel": "story"
+  }
+ ],
  "clip_jobs": [],
  "today_tasks": [],
  "activity": [
+  {
+   "ts": "2026-11-29 23:13:05",
+   "agent_id": "sdir",
+   "message": "#258 Kelimutu (LM-006, shadow-puppet, hook pertanyaan) antre render"
+  },
+  {
+   "ts": "2026-11-29 23:13:00",
+   "agent_id": "svideo",
+   "message": "Shorts #258 \"Tiga Danau di Puncak Kelimutu Ini Warnanya Bisa Berubah Sendiri\" masuk antrean render laptop (film lemo-opuscar films/story-kelimutu)"
+  },
+  {
+   "ts": "2026-11-29 23:09:08",
+   "agent_id": "bpublish",
+   "message": "#257 Kenapa Jari Keriput antre render laptop"
+  },
+  {
+   "ts": "2026-11-29 23:09:02",
+   "agent_id": "bvideo",
+   "message": "Shorts #257 \"Kenapa Jari Keriput Kalau Lama di Air?\" masuk antrean render laptop (film lemo-opuscar films/cowo-jari-keriput)"
+  },
   {
    "ts": "2026-11-29 23:03:42",
    "agent_id": "ydir",
@@ -497,29 +546,16 @@
    "ts": "2026-11-29 10:00:27",
    "agent_id": "analyst",
    "message": "Update data 18 post IG 📈"
-  },
-  {
-   "ts": "2026-11-29 08:01:18",
-   "agent_id": "dir",
-   "message": "Kirim 1 ide briefing ke Owner"
-  },
-  {
-   "ts": "2026-11-29 08:01:14",
-   "agent_id": "dir",
-   "message": "Sesi sore: pilih #295 Joshuaa NAVI rookie 16 th ke M8, nunggu ✅ Owner"
-  },
-  {
-   "ts": "2026-11-29 08:01:13",
-   "agent_id": "dir",
-   "message": "Pilih 1 berita hangat dari sesi riset sore"
-  },
-  {
-   "ts": "2026-11-29 08:01:08",
-   "agent_id": "researcher",
-   "message": "Nemu 1 topik baru"
   }
  ],
  "chats": [
+  {
+   "ts": "2026-11-29 23:09:08",
+   "agent_id": "bdir",
+   "to_id": "bresearch",
+   "kind": "oper",
+   "message": "Brief \"Briefing Cowo: TA-001 jari keriput\" beres. Keisha, gas riset!"
+  },
   {
    "ts": "2026-11-29 23:01:36",
    "agent_id": "researcher",
@@ -792,23 +828,16 @@
    "to_id": "vvisual",
    "kind": "santai",
    "message": "Hari ini aku bikin keyboard dari bata, kamu bikin Nick Fury pop-art. Nanti tukeran review ya!"
-  },
-  {
-   "ts": "2026-11-27 23:16:27",
-   "agent_id": "ydir",
-   "to_id": "yresearch",
-   "kind": "oper",
-   "message": "Brief Shorts \"Zaa History #248 wabah menari 1518 antre render\" udah jadi. Nadhira, gas riset!"
   }
  ],
  "stats": {
   "this_week": {
    "week": "2026-11-30",
-   "total": 0,
+   "total": 2,
    "posted": 0,
    "pending": 0,
    "scheduled": 0,
-   "yt_total": 0,
+   "yt_total": 2,
    "yt_posted": 0,
    "yt_pending": 0,
    "yt_scheduled": 0,
@@ -901,7 +930,7 @@
   "paused": false,
   "balance": 1757.48,
   "today_pnl": 0,
-  "price": 3668.5,
+  "price": 3696.620117,
   "open": [],
   "signals": [
    {
@@ -1118,13 +1147,13 @@
    "M10": {
     "bias": "bullish",
     "score": 2,
-    "price": 3668.5,
-    "ema20": 3668.48,
-    "ema50": 3667.23,
+    "price": 3682.6,
+    "ema20": 3669.82,
+    "ema50": 3667.83,
     "rsi": 100,
     "n": 299,
-    "slot": 2993322,
-    "at": 1795993244689
+    "slot": 2993323,
+    "at": 1795993844515
    },
    "M15": {
     "bias": "bullish",
