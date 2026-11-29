@@ -357,7 +357,7 @@ export class Office {
     this.last = now;
     this.t += dt;
     this.chars.forEach((c) => c.present && this.move(c, dt));
-    if (!this.map || now - this.lastDraw < 40) return;
+    if (!this.map || this.host.hidden || now - this.lastDraw < 40) return;   // hidden = lagi tampilan 3D
     this.lastDraw = now;
     const here = (k) => [...this.chars.values()].some((c) => c.present && c.locKey.startsWith(k) && !c.path.length);
     this.tv.game = here('game');

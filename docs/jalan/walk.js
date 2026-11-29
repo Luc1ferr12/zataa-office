@@ -8,6 +8,11 @@ import { createAvatars } from './avatars.js';
 const $ = (s) => document.querySelector(s);
 const EYE = 1.58, SPEED = 3.2, RUN = 6.2;
 
+// ?embed=1 = jadi latar dashboard (../index.html): tanpa layar pembuka, menu & status dipegang halaman induk
+const EMBED = new URLSearchParams(location.search).has('embed') && parent !== window;
+const tell = (zaa, id) => { if (EMBED) parent.postMessage({ zaa, id }, location.origin); };
+document.body.classList.toggle('embed', EMBED);
+
 const canvas = $('#view');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
@@ -122,7 +127,7 @@ function build(data, buf) {
 }
 
 // ---------------------------------------------------------------- kontrol
-let world, data, player, crowd, avatars, yaw = 0, pitch = -0.03, started = false;
+let world, data, player, nav, crowd, avatars, yaw = 0, pitch = -0.03, started = false;
 const keys = new Set();
 const stick = { id: null, x0: 0, y0: 0, x: 0, y: 0 };
 const look = { id: null, x: 0, y: 0 };
@@ -140,7 +145,7 @@ const toggleMenu = (on = menu.hidden) => {
 addEventListener('keydown', (e) => {
   if (!started) return;
   if (e.code === 'KeyM') { toggleMenu(); return; }
-  if (e.code === 'Escape') { toggleMenu(false); return; }
+  if (e.code === 'Escape') { toggleMenu(false); tell('esc'); return; }
   if (e.code === 'KeyR') { go(world.spawn); return; }
   if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault();
   keys.add(e.code);
@@ -185,6 +190,28 @@ function go(spot, heading = spot.heading ?? 0) {
   Object.assign(player, { x: spot.x, y: spot.y, z: spot.z, vy: 0 });
   yaw = heading; pitch = -0.03;
   world.step(player, 0, 0, 0.016);
+}
+
+// datang ke satu pegawai: berdiri ±1,5 m darinya (usahakan seruangan) lalu menghadap dia
+function visit(id) {
+  const g = crowd.agents.find((a) => a.id === id);
+  if (!g) return false;
+  const y = data.meta.LY[g.L - 1];
+  const roomOf = (p) => world.where({ x: p.x, y, z: p.z }).room?.id;
+  const room = roomOf(g);
+  let spot = null;
+  // yang duduk di meja didatangi dari samping (dari depan ketutup monitor), yang lain dari depan
+  const angles = g.pose === 'type' ? [1.4, -1.4, 2, -2, 2.6, -2.6, Math.PI, 0.8, -0.8, 0] : [0, 0.8, -0.8, 1.6, -1.6, 2.4, -2.4, Math.PI];
+  for (const turnBy of angles) {
+    const p = nav.near(g.L, g.x + Math.sin(g.ry + turnBy) * 1.6, g.z + Math.cos(g.ry + turnBy) * 1.6, 0.5);
+    if (p && Math.hypot(p.x - g.x, p.z - g.z) > 0.8 && roomOf(p) === room) { spot = p; break; }
+  }
+  spot ??= nav.near(g.L, g.x, g.z, 2.5);
+  if (!spot) return false;
+  toggleMenu(false);
+  go({ x: spot.x, y, z: spot.z }, Math.atan2(spot.x - g.x, spot.z - g.z));
+  pitch = -0.22;
+  return true;
 }
 
 function buildMenu() {
@@ -255,19 +282,21 @@ function drawTags(w) {
     if (!sameRoom && d > 3.5) return;
     v3.set(g.x, g.y + avatars.headY(i) + 0.22, g.z).project(camera);
     if (v3.z > 1 || Math.abs(v3.x) > 1.05 || Math.abs(v3.y) > 1.05) return;
-    list.push({ p: { name: g.def.name, title: g.label, color: g.def.color }, d, sx: (v3.x + 1) * innerWidth / 2, sy: (1 - v3.y) * innerHeight / 2 });
+    list.push({ p: { id: g.id, name: g.def.name, title: g.label, color: g.def.color }, d,sx: (v3.x + 1) * innerWidth / 2, sy: (1 - v3.y) * innerHeight / 2 });
   });
   list.sort((a, b) => a.d - b.d);
   const shown = list.slice(0, 6);
   while (tags.length < shown.length) {
     const el = document.createElement('div'); el.className = 'tag';
     el.append(document.createElement('b'), document.createElement('span'));
+    el.addEventListener('click', () => tell('select', el.dataset.id));
     $('#tags').append(el); tags.push(el);
   }
   tags.forEach((el, i) => {
     const t = shown[i];
     el.hidden = !t;
     if (!t) return;
+    el.dataset.id = t.p.id;
     el.firstChild.textContent = t.p.name;
     el.lastChild.textContent = t.d < 5 ? t.p.title ?? '' : '';
     el.style.transform = `translate(-50%, -100%) translate(${t.sx}px, ${t.sy}px)`;
@@ -340,7 +369,8 @@ addEventListener('resize', resize);
     world = createWorld(data);
     player = { ...world.spawn };
     status.textContent = 'Menyiapkan pegawai…';
-    crowd = createCrowd(data, createNav(world, data));
+    nav = createNav(world, data);
+    crowd = createCrowd(data, nav);
     avatars = createAvatars(scene, data, buf, LUT);
     buildMenu();
     resize();
@@ -354,12 +384,15 @@ addEventListener('resize', resize);
     status.textContent = '';
     enter.disabled = false;
     enter.textContent = 'Masuk kantor';
-    window.zaa = { player, world, go, crowd, tick: (n, dt = 0.1) => { for (let i = 0; i < n; i++) crowd.update(dt); }, look: (y, p = pitch) => { yaw = y; pitch = p; }, info: () => renderer.info.render };
+    window.zaa = { player, world, go, crowd, visit, menu: () => toggleMenu(), tick: (n, dt = 0.1) => { for (let i = 0; i < n; i++) crowd.update(dt); }, look: (y, p = pitch) => { yaw = y; pitch = p; }, info: () => renderer.info.render };
+    if (EMBED) { enterOffice(); tell('ready'); }
   } catch (err) {
     status.textContent = `Gagal memuat kantor: ${err.message}. Coba muat ulang halaman.`;
+    tell('error');
   }
 })();
 
-$('#enter').addEventListener('click', () => { started = true; intro.hidden = true; document.body.classList.add('playing'); });
+function enterOffice() { started = true; intro.hidden = true; document.body.classList.add('playing'); }
+$('#enter').addEventListener('click', enterOffice);
 $('#btnMenu').addEventListener('click', () => toggleMenu());
 $('#btnClose').addEventListener('click', () => toggleMenu(false));

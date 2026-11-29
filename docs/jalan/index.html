@@ -52,6 +52,15 @@
     .touch { display: none; }
     @media (max-width: 760px) { #help { display: none; } }
     @media (pointer: coarse) { .mouse, #help, #dot { display: none; } .touch { display: list-item; } #where { max-width: calc(100% - 220px); padding: 8px 12px; } #where strong { font-size: 15px; } #bar button, #bar a { padding: 7px 9px; font-size: 13px; } #mapbox { bottom: auto; top: calc(80px + env(safe-area-inset-top)); width: min(230px, 56vw); } }
+    /* ?embed=1: latar dashboard — tombol & petunjuk ada di halaman induk, HUD di sini geser supaya nggak ketimpa */
+    .embed #bar, .embed #help, .embed #intro ul, .embed #intro p, .embed #enter, .embed #intro .back { display: none; }
+    .embed #intro { background: var(--bg); }
+    .embed .tag { pointer-events: auto; cursor: pointer; }
+    .embed .tag span { display: none; }   /* gerak di 3D cuma suasana: status kerja asli tampil di dashboard pas nama diklik */
+    .embed #where { top: auto; bottom: calc(14px + env(safe-area-inset-bottom)); }
+    .embed #menu { inset: calc(80px + env(safe-area-inset-top)) 0 auto 0; margin: 0 auto; max-height: calc(100% - 170px); }
+    .embed #mapbox { width: min(260px, 30vw); }
+    @media (max-width: 900px) { .embed #where { bottom: calc(142px + env(safe-area-inset-bottom)); } .embed #mapbox { top: calc(142px + env(safe-area-inset-top)); bottom: auto; width: min(170px, 44vw); } .embed #menu { inset: calc(70px + env(safe-area-inset-top)) 0 auto 0; max-height: calc(100% - 210px); } }
   </style>
   <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }</script>
 </head>

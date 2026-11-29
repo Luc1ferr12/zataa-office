@@ -580,27 +580,82 @@ function select(id) {
   tick();
 }
 
-// ---------- tab navigasi (diingat di localStorage, bisa dibuka langsung lewat #hash) ----------
+// ---------- menu melayang + panel (tertutup = kantor kelihatan penuh; bisa dibuka langsung lewat #hash) ----------
 const TABS = [...document.querySelectorAll('.tabs [data-tab]')];
 function showTab(name) {
-  if (!TABS.some((b) => b.dataset.tab === name)) name = 'ringkasan';
-  for (const b of TABS) b.setAttribute('aria-selected', String(b.dataset.tab === name));
-  const on = TABS.find((b) => b.dataset.tab === name), bar = on.parentElement;   // HP: tab aktif digeser kelihatan
+  const on = TABS.find((b) => b.dataset.tab === name);
+  for (const b of TABS) b.setAttribute('aria-selected', String(b === on));
+  for (const p of document.querySelectorAll('[data-panel]')) p.hidden = p.dataset.panel !== on?.dataset.tab;
+  $('sheet').hidden = !on;
+  document.body.classList.toggle('sheet-open', !!on);
+  if (!on) return;
+  $('sheet').dataset.tab = name;
+  $('sheet-title').textContent = on.querySelector('span').textContent;
+  $('sheet-body').scrollTop = 0;
+  const bar = on.parentElement;   // HP: tab aktif digeser kelihatan
   bar.scrollLeft = on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2;
-  for (const p of document.querySelectorAll('[data-panel]')) p.hidden = p.dataset.panel !== name;
   if (name === 'ringkasan') for (const box of [$('chat'), $('chat-work')]) box.scrollTop = box.scrollHeight;
-  try { localStorage.setItem('tab', name); } catch { /* storage diblokir */ }
 }
-for (const b of TABS) b.addEventListener('click', () => { showTab(b.dataset.tab); history.replaceState(null, '', `#${b.dataset.tab}`); });
+function openTab(name) {
+  showTab(name);
+  history.replaceState(null, '', name ? `#${name}` : location.pathname + location.search);
+  if (!name) frame3d?.contentWindow?.focus();   // panel ditutup → WASD langsung jalan lagi
+}
+for (const b of TABS) b.addEventListener('click', () => openTab(b.getAttribute('aria-selected') === 'true' ? null : b.dataset.tab));
+$('sheet-close').addEventListener('click', () => openTab(null));
 addEventListener('hashchange', () => showTab(location.hash.slice(1)));
-let savedTab = null;
-try { savedTab = localStorage.getItem('tab'); } catch { /* storage diblokir */ }
-showTab(location.hash.slice(1) || savedTab);
+const closeTop = () => { if (!$('sheet').hidden) openTab(null); else if (selected) { office?.select(null); select(null); } };
+addEventListener('keydown', (e) => { if (e.key === 'Escape') closeTop(); });
+
+// ---------- tampilan kantor: 3D yang bisa dijalani (jalan/ di iframe) atau peta pixel 2D. Pilihan diingat per browser
+const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { /* storage diblokir */ } return null; };
+const HAS_3D = !!document.createElement('canvas').getContext('webgl2');
+let frame3d = null;
+function setView(view, remember = true) {
+  const three = view === '3d' && HAS_3D;
+  if (remember) store('officeView', three ? '3d' : '2d');
+  document.body.dataset.view = three ? '3d' : '2d';
+  for (const b of document.querySelectorAll('button[data-view]')) b.setAttribute('aria-pressed', String(b.dataset.view === document.body.dataset.view));
+  $('office').hidden = three;
+  if (three) {
+    if ($('sim-toggle').checked) { $('sim-toggle').checked = false; $('sim-toggle').dispatchEvent(new Event('change')); }   // simulasi cuma ada di 2D
+    if (frame3d) return;
+    $('btn-rooms').disabled = true;
+    frame3d = document.createElement('iframe');
+    frame3d.className = 'office3d';
+    frame3d.title = 'Kantor Zaa 3D';
+    frame3d.src = 'jalan/?embed=1';
+    $('stage').append(frame3d);
+  } else {
+    frame3d?.remove();   // dibuang supaya GPU nggak render dua kantor
+    frame3d = null;
+    start2d();
+  }
+}
+for (const b of document.querySelectorAll('button[data-view]')) b.addEventListener('click', () => setView(b.dataset.view));
+if (!HAS_3D) { const b = document.querySelector('button[data-view="3d"]'); b.disabled = true; b.title = 'Browser ini nggak mendukung 3D (WebGL2)'; }
+$('btn-rooms').addEventListener('click', () => { openTab(null); frame3d?.contentWindow?.zaa?.menu(); });
+$('btn-full').hidden = !document.fullscreenEnabled;
+$('btn-full').addEventListener('click', () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()));
+// kabar dari kantor 3D (jalan/walk.js)
+addEventListener('message', (e) => {
+  if (e.origin !== location.origin || !frame3d || e.source !== frame3d.contentWindow) return;
+  const { zaa, id } = e.data ?? {};
+  if (zaa === 'ready') { $('btn-rooms').disabled = false; if ($('sheet').hidden) frame3d.contentWindow.focus(); }
+  else if (zaa === 'select') select(id);
+  else if (zaa === 'esc') closeTop();
+  else if (zaa === 'error') setView('2d', false);   // 3D gagal dimuat → pakai 2D, pilihan tersimpan nggak diubah
+});
 
 // ---------- event ----------
 $('team-list').addEventListener('click', (e) => {
   const li = e.target.closest('.member');
-  if (li) { office?.select(li.dataset.id); office?.focus(li.dataset.id); select(li.dataset.id); $('office').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  if (!li) return;
+  const { id } = li.dataset;
+  openTab(null);
+  if (frame3d) frame3d.contentWindow?.zaa?.visit(id);
+  else { office?.select(id); office?.focus(id); }
+  select(id);
 });
 $('insp-close').addEventListener('click', () => { office?.select(null); select(null); });
 $('sim-toggle').addEventListener('change', (e) => {
@@ -634,33 +689,41 @@ setInterval(tick, 1000);
 setInterval(loadState, 60_000);
 loadState();
 
-try {
-  // kantor pixel art top-down (2D ringan; mode 3D Blender dipensiunkan 14 Nov 2026). Tema = palet, diingat per browser
-  const { Office, TD_THEME_LIST } = await import('./topdown.js');
-  const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { /* storage diblokir */ } return null; };
-  const sel = $('office-theme');
-  const saved = store('officeThemeTd');
-  const theme = TD_THEME_LIST.some((x) => x.id === saved) ? saved : 'hangat';
-  sel.innerHTML = TD_THEME_LIST.map((x) => `<option value="${esc(x.id)}">${esc(x.label)}</option>`).join('');
-  sel.value = theme;
-  sel.disabled = false;
-  sel.addEventListener('change', async () => {
-    const t = sel.value;
-    store('officeThemeTd', t);
-    sel.disabled = true;
-    const ok = await office.setTheme(t);
+// kantor pixel art top-down (2D ringan), baru dimuat kalau tampilan 2D dipakai. Tema = palet, diingat per browser
+let started2d = false;
+async function start2d() {
+  if (started2d) return;
+  started2d = true;
+  try {
+    const { Office, TD_THEME_LIST } = await import('./topdown.js');
+    const sel = $('office-theme');
+    const saved = store('officeThemeTd');
+    const theme = TD_THEME_LIST.some((x) => x.id === saved) ? saved : 'hangat';
+    sel.innerHTML = TD_THEME_LIST.map((x) => `<option value="${esc(x.id)}">${esc(x.label)}</option>`).join('');
+    sel.value = theme;
     sel.disabled = false;
-    if (!ok) sel.value = office.theme;
-  });
-  office = new Office($('office-canvas'), $('office'), now().dow === 1 ? 'formal' : 'kerja', theme);
-  office.onSelect = (id) => select(id);
-  window.office = office; // memudahkan debug dari console
-  $('loading').textContent = 'Lagi ngegambar kantor…';
-  await office.ready;
-  $('loading').remove();
-  office.setCampaign(state?.campaign?.theme, state?.stats?.this_week?.pending ?? 0);
-  tick('init');
-} catch (err) {
-  console.error(err);
-  $('loading').textContent = 'Kantor gagal dimuat.';
+    sel.addEventListener('change', async () => {
+      const t = sel.value;
+      store('officeThemeTd', t);
+      sel.disabled = true;
+      const ok = await office.setTheme(t);
+      sel.disabled = false;
+      if (!ok) sel.value = office.theme;
+    });
+    office = new Office($('office-canvas'), $('office'), now().dow === 1 ? 'formal' : 'kerja', theme);
+    office.onSelect = (id) => select(id);
+    window.office = office; // memudahkan debug dari console
+    $('loading').textContent = 'Lagi ngegambar kantor…';
+    await office.ready;
+    $('loading').remove();
+    office.setCampaign(state?.campaign?.theme, state?.stats?.this_week?.pending ?? 0);
+    tick('init');
+  } catch (err) {
+    console.error(err);
+    $('loading').textContent = 'Kantor gagal dimuat.';
+  }
 }
+
+showTab(location.hash.slice(1));
+setView(store('officeView') ?? '3d', false);
+tick();

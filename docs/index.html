@@ -12,29 +12,57 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <img src="assets/logo.png" alt="" width="40" height="40" />
-      <div>
-        <h1>Zaa Office</h1>
-        <p>About Esports · Zaa History · Zaa Story · Trading</p>
-      </div>
+  <!-- kantor selebar layar: 3D (jalan/, di dalam iframe) atau peta pixel 2D -->
+  <div class="stage" id="stage">
+    <div class="office" id="office" aria-label="Kantor virtual 2D" hidden>
+      <div class="office-canvas" id="office-canvas"></div>
+        <div class="legend" id="legend">
+          <button type="button" class="legend-toggle" id="legend-toggle" aria-expanded="true" title="Sembunyikan/tampilkan legend">🗺️ Legend ▴</button>
+          <div class="legend-list">
+          <span>Lt.4 🦸 Marvel Talk · 🤔 Cowo Bingung · 🎬 Zaa Clips</span><span>Lt.3 👔 Boss · 🗣️ Meeting · 🎱 Billiard · 🍿 Bioskop</span><span>Lt.2 🎬 YouTube · 👻 Story · 🎮 About Esports · 📈 Trading</span>
+          <span>Lt.1 🕌 Mushola · ☕ Cafe · 🛋️ Santai</span><span>🌿 Taman &amp; Gazebo · 🏊 Kolam</span>
+          </div>
+        </div>
+        <script>(function(){var l=document.getElementById("legend"),b=document.getElementById("legend-toggle");if(!l||!b)return;function s(h){l.classList.toggle("is-hidden",h);b.setAttribute("aria-expanded",!h);b.textContent=h?"🗺️ Legend ▾":"🗺️ Legend ▴";try{localStorage.setItem("legendHidden",h?"1":"0")}catch(e){}}var v=0;try{v=localStorage.getItem("legendHidden")==="1"}catch(e){}s(!!v);b.addEventListener("click",function(){s(!l.classList.contains("is-hidden"))})})();</script>
+      <div class="loading" id="loading">Lagi nyiapin kantor…</div>
     </div>
-    <a class="walk-btn" href="jalan/" aria-label="Jalan-jalan di kantor 3D">🚶 <span>Jalan di kantor</span> <b>3D</b></a>
-    <div class="clock">
-      <span id="office-status" class="pill">—</span>
+  </div>
+
+  <header class="hud brand">
+    <img src="assets/logo.png" alt="" width="40" height="40" />
+    <div>
+      <h1>Zaa Office</h1>
       <div class="clock-time"><span id="clock-day">—</span> <strong id="clock-time">--:--</strong> <small>WITA</small></div>
     </div>
+    <span id="office-status" class="pill">—</span>
   </header>
 
-  <main>
-    <section class="office-wrap" aria-label="Kantor virtual">
-      <div class="office-head">
-        <div>
-          <h2>Kantor Virtual</h2>
-          <p class="muted">Drag buat geser, scroll / pinch buat zoom. Klik pegawai buat lihat detail.</p>
-        </div>
-        <div class="sim">
+  <section class="kpis hud-stats" aria-label="Ringkasan minggu ini">
+      <article class="kpi"><span>Konten minggu ini</span><strong id="k-total">0</strong><small id="k-total-sub">dari plan</small></article>
+      <article class="kpi"><span>Nunggu approval</span><strong id="k-pending">0</strong><small id="k-pending-sub">—</small></article>
+      <article class="kpi"><span>Terposting</span><strong id="k-posted">0</strong><small id="k-sched">0 terjadwal</small></article>
+      <article class="kpi pie"><span>Total views semua akun</span><strong id="k-views">—</strong><small class="kpi-delta" id="k-views-delta"></small><div class="kpi-pie" id="k-views-pie" role="img"></div><ul class="kpi-leg" id="k-views-leg"></ul></article>
+  </section>
+
+  <nav class="hud tabs" role="tablist" aria-label="Menu dashboard">
+    <button type="button" role="tab" aria-selected="false" data-tab="ringkasan" style="--acc:var(--c-teal)"><i aria-hidden="true">⚡</i><span>Ringkasan</span></button>
+    <button type="button" role="tab" aria-selected="false" data-tab="jadwal" style="--acc:var(--c-mkt)"><i aria-hidden="true">🗓️</i><span>Jadwal</span></button>
+    <button type="button" role="tab" aria-selected="false" data-tab="progress" style="--acc:var(--c-clip)"><i aria-hidden="true">📶</i><span>Progress</span></button>
+    <button type="button" role="tab" aria-selected="false" data-tab="analytics" style="--acc:var(--c-pink)"><i aria-hidden="true">📊</i><span>Analytics</span></button>
+    <button type="button" role="tab" aria-selected="false" data-tab="kpi" style="--acc:var(--c-boss)"><i aria-hidden="true">🎯</i><span>KPI</span></button>
+    <button type="button" role="tab" aria-selected="false" data-tab="tim" style="--acc:var(--c-boss)"><i aria-hidden="true">👥</i><span>Tim</span></button>
+    <button type="button" role="tab" aria-selected="false" data-tab="trading" style="--acc:var(--c-trd)"><i aria-hidden="true">📈</i><span>Trading</span></button>
+    <button type="button" role="tab" aria-selected="false" data-tab="approval" style="--acc:var(--ok)"><i aria-hidden="true">✅</i><span>Approval</span><span class="ap-badge" id="ap-badge" hidden></span></button>
+  </nav>
+
+  <div class="hud viewbar">
+    <div class="seg" role="group" aria-label="Tampilan kantor">
+      <button type="button" data-view="3d" aria-pressed="false">3D</button>
+      <button type="button" data-view="2d" aria-pressed="false">2D</button>
+    </div>
+    <button type="button" class="vb-btn only-3d" id="btn-rooms" disabled>🚪 Pindah ruang</button>
+    <span class="vb-hint only-3d"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> jalan · klik layar untuk lihat sekitar</span>
+        <div class="sim only-2d">
           <label class="theme-pick" title="Tema kantor"><span aria-hidden="true">🎨</span><select id="office-theme" aria-label="Tema kantor" disabled><option value="klasik">Klasik</option></select></label>
           <span class="sep" aria-hidden="true"></span>
           <label class="switch"><input type="checkbox" id="sim-toggle" /> <span>Simulasi</span></label>
@@ -46,57 +74,21 @@
           <input type="range" id="sim-time" min="0" max="1439" step="1" value="600" disabled />
           <output id="sim-out">10:00</output>
         </div>
-      </div>
-      <div class="office" id="office">
-        <div class="office-canvas" id="office-canvas"></div>
-        <div class="office-title" aria-hidden="true">
-          <strong>ZAA OFFICE</strong>
-          <span>ESPORTS · SEJARAH · HOROR · MARVEL · FAKTA UNIK · CLIPS · TRADING</span>
-        </div>
-        <div class="legend" id="legend">
-          <button type="button" class="legend-toggle" id="legend-toggle" aria-expanded="true" title="Sembunyikan/tampilkan legend">🗺️ Legend ▴</button>
-          <div class="legend-list">
-          <span>Lt.4 🦸 Marvel Talk · 🤔 Cowo Bingung · 🎬 Zaa Clips</span><span>Lt.3 👔 Boss · 🗣️ Meeting · 🎱 Billiard · 🍿 Bioskop</span><span>Lt.2 🎬 YouTube · 👻 Story · 🎮 About Esports · 📈 Trading</span>
-          <span>Lt.1 🕌 Mushola · ☕ Cafe · 🛋️ Santai</span><span>🌿 Taman &amp; Gazebo · 🏊 Kolam</span>
-          </div>
-        </div>
-        <script>(function(){var l=document.getElementById("legend"),b=document.getElementById("legend-toggle");if(!l||!b)return;function s(h){l.classList.toggle("is-hidden",h);b.setAttribute("aria-expanded",!h);b.textContent=h?"🗺️ Legend ▾":"🗺️ Legend ▴";try{localStorage.setItem("legendHidden",h?"1":"0")}catch(e){}}var v=0;try{v=localStorage.getItem("legendHidden")==="1"}catch(e){}s(!!v);b.addEventListener("click",function(){s(!l.classList.contains("is-hidden"))})})();</script>
-        <aside class="inspector" id="inspector" hidden>
-          <button class="close" id="insp-close" aria-label="Tutup">×</button>
-          <div class="insp-name" id="insp-name"></div>
-          <div class="insp-title muted" id="insp-title"></div>
-          <div class="insp-act" id="insp-act"></div>
-          <div class="insp-mood muted" id="insp-mood"></div>
-          <div class="insp-tasks" id="insp-tasks"></div>
-        </aside>
-        <div class="loading" id="loading">Lagi nyiapin kantor…</div>
-      </div>
-    </section>
+    <button type="button" class="vb-btn" id="btn-full" aria-label="Layar penuh" title="Layar penuh">⛶</button>
+  </div>
 
-    <section class="kpis" aria-label="Ringkasan minggu ini">
-      <article class="kpi"><span>Konten minggu ini</span><strong id="k-total">0</strong><small id="k-total-sub">dari plan</small></article>
-      <article class="kpi"><span>Nunggu approval</span><strong id="k-pending">0</strong><small id="k-pending-sub">—</small></article>
-      <article class="kpi"><span>Terposting</span><strong id="k-posted">0</strong><small id="k-sched">0 terjadwal</small></article>
-      <article class="kpi pie"><span>Total views semua akun</span><strong id="k-views">—</strong><small class="kpi-delta" id="k-views-delta"></small><div class="kpi-pie" id="k-views-pie" role="img"></div><ul class="kpi-leg" id="k-views-leg"></ul></article>
-      <!-- baris 2: rincian per divisi (semua akun) -->
-      <article class="kpi pie detail"><span>Views TikTok</span><strong id="k-tt-views">—</strong><small class="kpi-delta" id="k-tt-views-delta"></small><div class="kpi-pie" id="k-tt-views-pie" role="img"></div><ul class="kpi-leg" id="k-tt-views-leg"></ul></article>
-      <article class="kpi pie detail"><span>Views YouTube</span><strong id="k-yt-views">—</strong><small class="kpi-delta" id="k-yt-views-delta"></small><div class="kpi-pie" id="k-yt-views-pie" role="img"></div><ul class="kpi-leg" id="k-yt-views-leg"></ul></article>
-      <article class="kpi goals detail"><span>Subscribers YouTube</span><strong id="k-yt-subs">—</strong><small class="kpi-delta" id="k-yt-subs-delta"></small><ul class="kpi-leg" id="k-yt-subs-leg"></ul><small class="goal-note">Target 500 per channel Shorts → mulai video panjang</small></article>
-      <article class="kpi pie detail"><span>Followers TikTok</span><strong id="k-tt-fol">—</strong><small class="kpi-delta" id="k-tt-fol-delta"></small><div class="kpi-pie" id="k-tt-fol-pie" role="img"></div><ul class="kpi-leg" id="k-tt-fol-leg"></ul></article>
-      <!-- toko zataa.my.id dimatiin 15 Nov 2026: kartu disembunyikan, hapus hidden kalau nyala lagi --><article class="kpi" hidden><span>Kunjungan zataa.my.id</span><strong id="k-clicks">0</strong><small id="k-clicks-sub">lewat link pelacak</small></article>
-    </section>
+  <aside class="inspector" id="inspector" hidden>
+    <button class="close" id="insp-close" aria-label="Tutup">×</button>
+    <div class="insp-name" id="insp-name"></div>
+    <div class="insp-title muted" id="insp-title"></div>
+    <div class="insp-act" id="insp-act"></div>
+    <div class="insp-mood muted" id="insp-mood"></div>
+    <div class="insp-tasks" id="insp-tasks"></div>
+  </aside>
 
-    <nav class="tabs" role="tablist" aria-label="Bagian dashboard">
-      <button role="tab" data-tab="ringkasan" style="--acc:var(--c-teal)">⚡ Ringkasan</button>
-      <button role="tab" data-tab="jadwal" style="--acc:var(--c-mkt)">🗓️ Jadwal</button>
-      <button role="tab" data-tab="progress" style="--acc:var(--c-clip)">📶 Progress</button>
-      <button role="tab" data-tab="analytics" style="--acc:var(--c-pink)">📊 Analytics</button>
-      <button role="tab" data-tab="kpi" style="--acc:var(--c-boss)">🎯 KPI</button>
-      <button role="tab" data-tab="tim" style="--acc:var(--c-boss)">👥 Tim</button>
-      <button role="tab" data-tab="trading" style="--acc:var(--c-trd)">📈 Trading</button>
-      <button role="tab" data-tab="approval" style="--acc:var(--ok)">✅ Approval <span class="ap-badge" id="ap-badge" hidden></span></button>
-    </nav>
-
+  <main class="sheet" id="sheet" aria-labelledby="sheet-title" hidden>
+    <header class="sheet-head"><h2 id="sheet-title"></h2><button type="button" id="sheet-close" aria-label="Tutup panel">×</button></header>
+    <div class="sheet-body" id="sheet-body">
     <section class="panel" data-panel="approval" hidden>
       <div class="card approval">
         <div class="card-head"><h2>Approval Owner</h2><span class="muted" id="ap-status"></span></div>
@@ -109,13 +101,23 @@
       </div>
     </section>
 
-    <section class="panel" data-panel="ringkasan">
+    <section class="panel" data-panel="ringkasan" hidden>
+      <div class="kpis" aria-label="Rincian audiens">
+      <!-- baris 2: rincian per divisi (semua akun) -->
+      <article class="kpi pie detail"><span>Views TikTok</span><strong id="k-tt-views">—</strong><small class="kpi-delta" id="k-tt-views-delta"></small><div class="kpi-pie" id="k-tt-views-pie" role="img"></div><ul class="kpi-leg" id="k-tt-views-leg"></ul></article>
+      <article class="kpi pie detail"><span>Views YouTube</span><strong id="k-yt-views">—</strong><small class="kpi-delta" id="k-yt-views-delta"></small><div class="kpi-pie" id="k-yt-views-pie" role="img"></div><ul class="kpi-leg" id="k-yt-views-leg"></ul></article>
+      <article class="kpi goals detail"><span>Subscribers YouTube</span><strong id="k-yt-subs">—</strong><small class="kpi-delta" id="k-yt-subs-delta"></small><ul class="kpi-leg" id="k-yt-subs-leg"></ul><small class="goal-note">Target 500 per channel Shorts → mulai video panjang</small></article>
+      <article class="kpi pie detail"><span>Followers TikTok</span><strong id="k-tt-fol">—</strong><small class="kpi-delta" id="k-tt-fol-delta"></small><div class="kpi-pie" id="k-tt-fol-pie" role="img"></div><ul class="kpi-leg" id="k-tt-fol-leg"></ul></article>
+      <!-- toko zataa.my.id dimatiin 15 Nov 2026: kartu disembunyikan, hapus hidden kalau nyala lagi --><article class="kpi" hidden><span>Kunjungan zataa.my.id</span><strong id="k-clicks">0</strong><small id="k-clicks-sub">lewat link pelacak</small></article>
+      </div>
+    </section>
+    <section class="panel" data-panel="ringkasan" hidden>
       <div class="card health">
         <div class="card-head"><h2>Kesehatan kantor</h2><span class="muted" id="health-updated"></span></div>
         <ul class="health-grid" id="health-grid"><li class="muted">Memuat…</li></ul>
       </div>
     </section>
-    <section class="panel three" data-panel="ringkasan">
+    <section class="panel three" data-panel="ringkasan" hidden>
       <div class="card activity">
         <div class="card-head"><h2>Aktivitas</h2><span class="muted" id="updated-at"></span></div>
         <ol id="activity" class="activity-list"></ol>
@@ -129,7 +131,7 @@
         <ol id="chat" class="chat-list" aria-live="polite"></ol>
       </div>
     </section>
-    <section class="panel" data-panel="jadwal">
+    <section class="panel" data-panel="jadwal" hidden>
       <div class="card week">
         <div class="card-head">
           <h2>Jadwal konten minggu ini</h2>
@@ -156,7 +158,7 @@
       <div class="pg-divs" id="pg-divs"></div>
     </section>
     <section class="panel" data-panel="kpi" id="kpi-panel" hidden><p class="muted">Memuat KPI…</p></section>
-    <section class="panel" data-panel="analytics">
+    <section class="panel" data-panel="analytics" hidden>
       <div class="card compare">
         <div class="card-head"><h2>Perbandingan divisi</h2><span class="muted">YouTube + TikTok</span></div>
         <div class="compare-scroll">
@@ -172,7 +174,7 @@
         <div class="social-grid" id="social-grid"><p class="muted">Memuat data…</p></div>
       </div>
     </section>
-    <section class="panel" data-panel="tim">
+    <section class="panel" data-panel="tim" hidden>
       <div class="card team">
         <div class="card-head"><h2>Tim</h2><span class="muted">klik untuk lihat di kantor</span></div>
         <ul id="team-list" class="team-list"></ul>
@@ -182,7 +184,7 @@
         </details>
       </div>
     </section>
-    <section class="panel" data-panel="trading">
+    <section class="panel" data-panel="trading" hidden>
       <div class="card trading">
         <div class="card-head"><h2>Trading XAU</h2><span class="muted" id="trd-mode"></span></div>
         <div class="trd-kpi" id="trd-kpi"></div>
@@ -198,6 +200,7 @@
         </div>
       </div>
     </section>
+    </div>
   </main>
 
   <script type="module" src="js/main.js"></script>
