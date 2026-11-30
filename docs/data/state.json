@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T19:55:44.237Z",
+ "generated_at": "2026-11-30T20:05:44.263Z",
  "today": "2026-12-01",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-11-30 19:45:46"
+   "updated_at": "2026-11-30 20:00:46"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Data NFP Okt 165rb (vs 65rb), DXY ~102,3, pasar hitung peluang Fed naik. Risiko geopolitik Iran jadi penahan. Berita 24 jam tak ketemu.",
-   "updated_at": "2026-11-30 19:45:46"
+   "updated_at": "2026-11-30 20:00:46"
   },
   {
    "id": "ttech",
@@ -114,15 +114,15 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-11-30 19:45:46"
+   "updated_at": "2026-11-30 20:00:46"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-11-30 19:45:46"
+   "current_task": "NO TRADE: jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu",
+   "updated_at": "2026-11-30 20:00:46"
   },
   {
    "id": "texec",
@@ -991,9 +991,14 @@
   "paused": false,
   "balance": 1757.48,
   "today_pnl": 0,
-  "price": 3658.75,
+  "price": 3655.550049,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-11-30 20:00:46",
+    "decision": "NO TRADE",
+    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
+   },
    {
     "ts": "2026-11-30 19:45:46",
     "decision": "NO TRADE",
@@ -1016,11 +1021,6 @@
    },
    {
     "ts": "2026-11-30 18:45:46",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-11-30 18:30:46",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1100,7 +1100,7 @@
    1757.48
   ],
   "last": {
-   "ts": "2026-11-30 19:45:46",
+   "ts": "2026-11-30 20:00:46",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1109,7 +1109,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
+   "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu",
    "fund": {
     "bias": -0.3,
     "note": "Data NFP Okt 165rb (vs 65rb), DXY ~102,3, pasar hitung peluang Fed naik. Risiko geopolitik Iran jadi penahan. Berita 24 jam tak ketemu.",
@@ -1121,7 +1121,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3658.12 di bawah tengah band (3651.5–3670.6) · RSI 45 · Stoch 32 · MACD +0.40 · H1 sideways"
+    "note": "M15 3658.55 di bawah tengah band (3651.6–3669.5) · RSI 46 · Stoch 35 · MACD +0.39 · H1 sideways"
    }
   },
   "fund": {
@@ -1209,45 +1209,45 @@
     "bias": "bearish",
     "score": -2,
     "price": 3658.55,
-    "ema20": 3660.37,
-    "ema50": 3664.35,
+    "ema20": 3660.2,
+    "ema50": 3664.13,
     "rsi": 46.6,
     "n": 299,
-    "slot": 2993447,
-    "at": 1796068246390
+    "slot": 2993448,
+    "at": 1796068846393
    },
    "M15": {
     "bias": "bearish",
     "score": -2,
-    "price": 3657.62,
-    "ema20": 3661.58,
-    "ema50": 3667.95,
-    "rsi": 44.5,
+    "price": 3658.55,
+    "ema20": 3661.3,
+    "ema50": 3667.59,
+    "rsi": 45.5,
     "n": 299,
-    "slot": 1995631,
-    "at": 1796067946387
+    "slot": 1995632,
+    "at": 1796068846399
    },
    "M30": {
     "bias": "bearish",
     "score": -2,
-    "price": 3657.97,
-    "ema20": 3666.74,
-    "ema50": 3671.46,
-    "rsi": 42.7,
+    "price": 3658.55,
+    "ema20": 3665.96,
+    "ema50": 3670.96,
+    "rsi": 43.1,
     "n": 299,
-    "slot": 997815,
-    "at": 1796067046379
+    "slot": 997816,
+    "at": 1796068846400
    },
    "H1": {
     "bias": "sideways",
     "score": -1,
-    "price": 3661.05,
-    "ema20": 3671.96,
-    "ema50": 3666.19,
-    "rsi": 44.6,
+    "price": 3658.55,
+    "ema20": 3670.68,
+    "ema50": 3665.89,
+    "rsi": 43.5,
     "n": 299,
-    "slot": 498907,
-    "at": 1796065246364
+    "slot": 498908,
+    "at": 1796068846405
    }
   },
   "currency": "USC",
