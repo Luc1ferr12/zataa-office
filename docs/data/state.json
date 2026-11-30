@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T12:45:44.066Z",
+ "generated_at": "2026-11-30T12:55:44.063Z",
  "today": "2026-11-30",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-11-30 12:30:46"
+   "updated_at": "2026-11-30 12:45:46"
   },
   {
    "id": "tresearch",
@@ -106,23 +106,23 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Data NFP Okt 165rb (vs 65rb), DXY ~102,3, pasar hitung peluang Fed naik. Risiko geopolitik Iran jadi penahan. Berita 24 jam tak ketemu.",
-   "updated_at": "2026-11-30 12:30:46"
+   "updated_at": "2026-11-30 12:45:46"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Belum ada pantulan band · H1 bullish",
-   "updated_at": "2026-11-30 12:30:46"
+   "current_task": "Setup BUY di band (MACD+divergensi)",
+   "updated_at": "2026-11-30 12:45:46"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-11-30 12:30:46"
+   "current_task": "NO TRADE: setup BUY di band, konfirmasi baru 2/3 (MACD+divergensi) · London–NY (mode aman)",
+   "updated_at": "2026-11-30 12:45:46"
   },
   {
    "id": "texec",
@@ -465,6 +465,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-11-30 12:45:46",
+   "agent_id": "ttech",
+   "message": "M15 berubah arah: sideways → bearish"
+  },
+  {
    "ts": "2026-11-30 12:40:47",
    "agent_id": "ttech",
    "message": "M10 berubah arah: sideways → bearish"
@@ -583,11 +588,6 @@
    "ts": "2026-11-30 08:01:35",
    "agent_id": "dir",
    "message": "Sesi sore: pilih #297 FF x Ben 10, nunggu ✅ Owner"
-  },
-  {
-   "ts": "2026-11-30 08:01:35",
-   "agent_id": "dir",
-   "message": "Kirim 1 ide briefing ke Owner"
   }
  ],
  "chats": [
@@ -991,9 +991,14 @@
   "paused": false,
   "balance": 1757.48,
   "today_pnl": 0,
-  "price": 3676.419922,
+  "price": 3679.449951,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-11-30 12:45:46",
+    "decision": "NO TRADE",
+    "reason": "setup BUY di band, konfirmasi baru 2/3 (MACD+divergensi) · London–NY (mode aman)"
+   },
    {
     "ts": "2026-11-30 12:30:46",
     "decision": "NO TRADE",
@@ -1018,11 +1023,6 @@
     "ts": "2026-11-30 11:30:45",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-11-30 11:15:45",
-    "decision": "NO TRADE",
-    "reason": "setup SELL di band, konfirmasi baru 0/3 (-) · London–NY (mode aman)"
    }
   ],
   "trades": [
@@ -1100,7 +1100,7 @@
    1757.48
   ],
   "last": {
-   "ts": "2026-11-30 12:30:46",
+   "ts": "2026-11-30 12:45:46",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1109,7 +1109,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
+   "reason": "setup BUY di band, konfirmasi baru 2/3 (MACD+divergensi) · London–NY (mode aman)",
    "fund": {
     "bias": -0.3,
     "note": "Data NFP Okt 165rb (vs 65rb), DXY ~102,3, pasar hitung peluang Fed naik. Risiko geopolitik Iran jadi penahan. Berita 24 jam tak ketemu.",
@@ -1118,10 +1118,13 @@
    },
    "tech": {
     "bias": "bullish",
-    "score": 0,
-    "trigger": null,
-    "confirm": [],
-    "note": "M15 3670.35 di bawah tengah band (3670.0–3693.3) · RSI 40 · Stoch 19 · MACD -1.05 · H1 bullish"
+    "score": 2,
+    "trigger": "buy",
+    "confirm": [
+     "MACD",
+     "divergensi"
+    ],
+    "note": "M15 3677.77 di bawah tengah band (3671.4–3692.3) · RSI 45 · Stoch 43 · MACD -0.46 · H1 bullish · setup BUY (MACD+divergensi)"
    }
   },
   "fund": {
@@ -1208,24 +1211,24 @@
    "M10": {
     "bias": "bearish",
     "score": -2,
-    "price": 3677.45,
-    "ema20": 3681.29,
-    "ema50": 3684.18,
-    "rsi": 43.8,
+    "price": 3680.1,
+    "ema20": 3681.18,
+    "ema50": 3684.02,
+    "rsi": 47.4,
     "n": 299,
-    "slot": 2993404,
-    "at": 1796042447345
+    "slot": 2993405,
+    "at": 1796043046020
    },
    "M15": {
-    "bias": "sideways",
-    "score": -1,
-    "price": 3678.95,
-    "ema20": 3682.96,
-    "ema50": 3684.32,
-    "rsi": 45.8,
+    "bias": "bearish",
+    "score": -2,
+    "price": 3679.27,
+    "ema20": 3682.61,
+    "ema50": 3684.12,
+    "rsi": 46.1,
     "n": 299,
-    "slot": 1995602,
-    "at": 1796041846290
+    "slot": 1995603,
+    "at": 1796042746601
    },
    "M30": {
     "bias": "sideways",
