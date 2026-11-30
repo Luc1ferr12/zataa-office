@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T12:15:44.064Z",
+ "generated_at": "2026-11-30T12:25:44.067Z",
  "today": "2026-11-30",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-11-30 12:00:46"
+   "updated_at": "2026-11-30 12:15:46"
   },
   {
    "id": "tresearch",
@@ -106,23 +106,23 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Data NFP Okt 165rb (vs 65rb), DXY ~102,3, pasar hitung peluang Fed naik. Risiko geopolitik Iran jadi penahan. Berita 24 jam tak ketemu.",
-   "updated_at": "2026-11-30 12:00:46"
+   "updated_at": "2026-11-30 12:15:46"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Belum ada pantulan band · H1 bullish",
-   "updated_at": "2026-11-30 12:00:46"
+   "current_task": "Setup BUY di band (tanpa konfirmasi)",
+   "updated_at": "2026-11-30 12:15:46"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-11-30 12:00:46"
+   "current_task": "NO TRADE: setup BUY di band, konfirmasi baru 0/3 (-) · London–NY (mode aman)",
+   "updated_at": "2026-11-30 12:15:46"
   },
   {
    "id": "texec",
@@ -991,9 +991,14 @@
   "paused": false,
   "balance": 1757.48,
   "today_pnl": 0,
-  "price": 3670.600098,
+  "price": 3669.27002,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-11-30 12:15:46",
+    "decision": "NO TRADE",
+    "reason": "setup BUY di band, konfirmasi baru 0/3 (-) · London–NY (mode aman)"
+   },
    {
     "ts": "2026-11-30 12:00:46",
     "decision": "NO TRADE",
@@ -1016,11 +1021,6 @@
    },
    {
     "ts": "2026-11-30 11:01:04",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-11-30 10:45:45",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1100,7 +1100,7 @@
    1757.48
   ],
   "last": {
-   "ts": "2026-11-30 12:00:46",
+   "ts": "2026-11-30 12:15:46",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1109,7 +1109,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
+   "reason": "setup BUY di band, konfirmasi baru 0/3 (-) · London–NY (mode aman)",
    "fund": {
     "bias": -0.3,
     "note": "Data NFP Okt 165rb (vs 65rb), DXY ~102,3, pasar hitung peluang Fed naik. Risiko geopolitik Iran jadi penahan. Berita 24 jam tak ketemu.",
@@ -1119,9 +1119,9 @@
    "tech": {
     "bias": "bullish",
     "score": 0,
-    "trigger": null,
+    "trigger": "buy",
     "confirm": [],
-    "note": "M15 3680.47 di bawah tengah band (3675.8–3690.7) · RSI 45 · Stoch 39 · MACD +0.06 · H1 bullish"
+    "note": "M15 3670.85 di bawah tengah band (3670.4–3693.5) · RSI 38 · Stoch 13 · MACD -1.12 · H1 bullish · setup BUY (tanpa konfirmasi)"
    }
   },
   "fund": {
@@ -1208,24 +1208,24 @@
    "M10": {
     "bias": "sideways",
     "score": -1,
-    "price": 3670.7,
-    "ema20": 3683.22,
-    "ema50": 3685.27,
-    "rsi": 32.2,
+    "price": 3670.3,
+    "ema20": 3681.99,
+    "ema50": 3684.68,
+    "rsi": 31.8,
     "n": 299,
-    "slot": 2993401,
-    "at": 1796040646216
+    "slot": 2993402,
+    "at": 1796041247145
    },
    "M15": {
     "bias": "sideways",
     "score": -1,
-    "price": 3678.42,
-    "ema20": 3684.93,
-    "ema50": 3685.19,
-    "rsi": 42.5,
+    "price": 3668.65,
+    "ema20": 3683.38,
+    "ema50": 3684.54,
+    "rsi": 35.3,
     "n": 299,
-    "slot": 1995600,
-    "at": 1796040046470
+    "slot": 1995601,
+    "at": 1796040946279
    },
    "M30": {
     "bias": "sideways",
