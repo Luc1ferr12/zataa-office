@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T06:25:44.057Z",
+ "generated_at": "2026-11-30T06:35:44.064Z",
  "today": "2026-11-30",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-11-30 06:15:45"
+   "updated_at": "2026-11-30 06:30:45"
   },
   {
    "id": "tresearch",
@@ -106,23 +106,23 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Berita 24 jam tak terkonfirmasi (pencarian kosong). Data terakhir: NFP Okt +165k, PCE Okt 3,84% y/y, DXY ~102,3, pasar price hike Des ~78%.",
-   "updated_at": "2026-11-30 06:15:45"
+   "updated_at": "2026-11-30 06:30:45"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Setup BUY di band (MACD)",
-   "updated_at": "2026-11-30 06:15:45"
+   "current_task": "Belum ada pantulan band · H1 bullish",
+   "updated_at": "2026-11-30 06:30:45"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: setup BUY di band, konfirmasi baru 1/2 (MACD) · sesi Asia",
-   "updated_at": "2026-11-30 06:15:45"
+   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (sesi Asia)",
+   "updated_at": "2026-11-30 06:30:45"
   },
   {
    "id": "texec",
@@ -972,9 +972,14 @@
   "paused": false,
   "balance": 1757.48,
   "today_pnl": 0,
-  "price": 3693.25,
+  "price": 3686.469971,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-11-30 06:30:45",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+   },
    {
     "ts": "2026-11-30 06:15:45",
     "decision": "NO TRADE",
@@ -997,11 +1002,6 @@
    },
    {
     "ts": "2026-11-30 05:15:45",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-   },
-   {
-    "ts": "2026-11-30 05:00:45",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
    }
@@ -1081,7 +1081,7 @@
    1757.48
   ],
   "last": {
-   "ts": "2026-11-30 06:15:45",
+   "ts": "2026-11-30 06:30:45",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1090,7 +1090,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "setup BUY di band, konfirmasi baru 1/2 (MACD) · sesi Asia",
+   "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)",
    "fund": {
     "bias": -0.4,
     "note": "Berita 24 jam tak terkonfirmasi (pencarian kosong). Data terakhir: NFP Okt +165k, PCE Okt 3,84% y/y, DXY ~102,3, pasar price hike Des ~78%.",
@@ -1099,12 +1099,10 @@
    },
    "tech": {
     "bias": "bullish",
-    "score": 1,
-    "trigger": "buy",
-    "confirm": [
-     "MACD"
-    ],
-    "note": "M15 3699.82 di atas tengah band (3681.8–3706.7) · RSI 56 · Stoch 71 · MACD -0.46 · H1 bullish · setup BUY (MACD)"
+    "score": 0,
+    "trigger": null,
+    "confirm": [],
+    "note": "M15 3688.92 di bawah tengah band (3681.6–3704.3) · RSI 48 · Stoch 64 · MACD -1.13 · H1 bullish"
    }
   },
   "fund": {
@@ -1190,36 +1188,36 @@
   "tf": {
    "M10": {
     "bias": "sideways",
-    "score": 1,
-    "price": 3695.65,
-    "ema20": 3692.67,
-    "ema50": 3691.04,
-    "rsi": 52.1,
+    "score": -1,
+    "price": 3690,
+    "ema20": 3692.42,
+    "ema50": 3691,
+    "rsi": 47.7,
     "n": 299,
-    "slot": 2993366,
-    "at": 1796019644844
+    "slot": 2993367,
+    "at": 1796020244863
    },
    "M15": {
     "bias": "sideways",
-    "score": 1,
-    "price": 3701.05,
-    "ema20": 3693.15,
-    "ema50": 3686.99,
-    "rsi": 56.6,
+    "score": -1,
+    "price": 3690,
+    "ema20": 3692.85,
+    "ema50": 3687.11,
+    "rsi": 48.6,
     "n": 299,
-    "slot": 1995577,
-    "at": 1796019344852
+    "slot": 1995578,
+    "at": 1796020244869
    },
    "M30": {
     "bias": "sideways",
-    "score": -1,
-    "price": 3685.45,
-    "ema20": 3689.15,
-    "ema50": 3676.81,
-    "rsi": 49.7,
+    "score": 1,
+    "price": 3690,
+    "ema20": 3689.23,
+    "ema50": 3677.33,
+    "rsi": 53,
     "n": 299,
-    "slot": 997788,
-    "at": 1796018445012
+    "slot": 997789,
+    "at": 1796020244870
    },
    "H1": {
     "bias": "bullish",
