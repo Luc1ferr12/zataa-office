@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T04:45:44.057Z",
+ "generated_at": "2026-11-30T04:55:44.059Z",
  "today": "2026-11-30",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-11-30 04:30:45"
+   "updated_at": "2026-11-30 04:45:45"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Berita 24 jam tak terkonfirmasi (pencarian kosong). Data terakhir: NFP Okt +165k, PCE Okt 3,84% y/y, DXY ~102,3, pasar price hike Des ~78%.",
-   "updated_at": "2026-11-30 04:30:45"
+   "updated_at": "2026-11-30 04:45:45"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bullish",
-   "updated_at": "2026-11-30 04:30:45"
+   "updated_at": "2026-11-30 04:45:45"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (sesi Asia)",
-   "updated_at": "2026-11-30 04:30:45"
+   "updated_at": "2026-11-30 04:45:45"
   },
   {
    "id": "texec",
@@ -465,6 +465,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-11-30 04:45:44",
+   "agent_id": "ttech",
+   "message": "M15 berubah arah: sideways → bullish"
+  },
+  {
    "ts": "2026-11-30 04:40:44",
    "agent_id": "ttech",
    "message": "M10 berubah arah: sideways → bullish"
@@ -583,11 +588,6 @@
    "ts": "2026-11-30 03:20:44",
    "agent_id": "ttech",
    "message": "M10 berubah arah: sideways → bullish"
-  },
-  {
-   "ts": "2026-11-30 03:15:44",
-   "agent_id": "trisk",
-   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (sesi Asia)"
   }
  ],
  "chats": [
@@ -972,9 +972,14 @@
   "paused": false,
   "balance": 1757.48,
   "today_pnl": 0,
-  "price": 3700.370117,
+  "price": 3698.169922,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-11-30 04:45:45",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+   },
    {
     "ts": "2026-11-30 04:30:45",
     "decision": "NO TRADE",
@@ -997,11 +1002,6 @@
    },
    {
     "ts": "2026-11-30 03:30:45",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-   },
-   {
-    "ts": "2026-11-30 03:15:44",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
    }
@@ -1081,7 +1081,7 @@
    1757.48
   ],
   "last": {
-   "ts": "2026-11-30 04:30:45",
+   "ts": "2026-11-30 04:45:45",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1102,7 +1102,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3694.15 di bawah tengah band (3681.2–3718.3) · RSI 52 · Stoch 24 · MACD -1.69 · H1 bullish"
+    "note": "M15 3700.70 di atas tengah band (3682.4–3715.4) · RSI 57 · Stoch 29 · MACD -1.11 · H1 bullish"
    }
   },
   "fund": {
@@ -1189,24 +1189,24 @@
    "M10": {
     "bias": "bullish",
     "score": 2,
-    "price": 3701.35,
-    "ema20": 3695.93,
-    "ema50": 3690.88,
-    "rsi": 54.8,
+    "price": 3701.77,
+    "ema20": 3696.49,
+    "ema50": 3691.31,
+    "rsi": 55.1,
     "n": 299,
-    "slot": 2993356,
-    "at": 1796013644781
+    "slot": 2993357,
+    "at": 1796014244789
    },
    "M15": {
-    "bias": "sideways",
-    "score": 0,
-    "price": 3693.57,
-    "ema20": 3694.03,
-    "ema50": 3685.24,
-    "rsi": 51.2,
+    "bias": "bullish",
+    "score": 2,
+    "price": 3694.15,
+    "ema20": 3694.04,
+    "ema50": 3685.59,
+    "rsi": 51.7,
     "n": 299,
-    "slot": 1995570,
-    "at": 1796013044973
+    "slot": 1995571,
+    "at": 1796013944787
    },
    "M30": {
     "bias": "sideways",
