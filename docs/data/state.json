@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T01:25:43.840Z",
+ "generated_at": "2026-11-30T01:35:43.842Z",
  "today": "2026-11-30",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-11-30 01:15:44"
+   "updated_at": "2026-11-30 01:30:44"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Berita 24 jam tak terkonfirmasi (pencarian kosong). Data terakhir: NFP Okt +165k, PCE Okt 3,84% y/y, DXY ~102,3, pasar price hike Des ~78%.",
-   "updated_at": "2026-11-30 01:15:44"
+   "updated_at": "2026-11-30 01:30:44"
   },
   {
    "id": "ttech",
@@ -114,15 +114,15 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bullish",
-   "updated_at": "2026-11-30 01:15:44"
+   "updated_at": "2026-11-30 01:30:44"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: ada candle spike di M15 (kemungkinan berita dadakan), tunggu tenang",
-   "updated_at": "2026-11-30 01:15:44"
+   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (sesi Asia)",
+   "updated_at": "2026-11-30 01:30:44"
   },
   {
    "id": "texec",
@@ -958,9 +958,14 @@
   "paused": false,
   "balance": 1757.48,
   "today_pnl": 0,
-  "price": 3717.550049,
+  "price": 3715.5,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-11-30 01:30:44",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+   },
    {
     "ts": "2026-11-30 01:15:44",
     "decision": "NO TRADE",
@@ -983,11 +988,6 @@
    },
    {
     "ts": "2026-11-30 00:15:44",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-   },
-   {
-    "ts": "2026-11-30 00:00:44",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
    }
@@ -1067,7 +1067,7 @@
    1757.48
   ],
   "last": {
-   "ts": "2026-11-30 01:15:44",
+   "ts": "2026-11-30 01:30:44",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1076,7 +1076,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "ada candle spike di M15 (kemungkinan berita dadakan), tunggu tenang",
+   "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)",
    "fund": {
     "bias": -0.4,
     "note": "Berita 24 jam tak terkonfirmasi (pencarian kosong). Data terakhir: NFP Okt +165k, PCE Okt 3,84% y/y, DXY ~102,3, pasar price hike Des ~78%.",
@@ -1088,7 +1088,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3709.25 di atas tengah band (3643.7–3732.7) · RSI 75 · Stoch 64 · MACD +1.49 · H1 bullish"
+    "note": "M15 3711.85 di atas tengah band (3645.6–3735.4) · RSI 77 · Stoch 68 · MACD +1.37 · H1 bullish"
    }
   },
   "fund": {
@@ -1175,35 +1175,35 @@
    "M10": {
     "bias": "bullish",
     "score": 2,
-    "price": 3709.25,
-    "ema20": 3698.82,
-    "ema50": 3684.92,
-    "rsi": 61.7,
+    "price": 3711.57,
+    "ema20": 3700.03,
+    "ema50": 3685.97,
+    "rsi": 63,
     "n": 299,
-    "slot": 2993336,
-    "at": 1796001644610
+    "slot": 2993337,
+    "at": 1796002244633
    },
    "M15": {
     "bias": "bullish",
     "score": 3,
-    "price": 3703.3,
-    "ema20": 3691.58,
-    "ema50": 3678.22,
-    "rsi": 71.3,
+    "price": 3711.57,
+    "ema20": 3693.49,
+    "ema50": 3679.53,
+    "rsi": 76.5,
     "n": 299,
-    "slot": 1995557,
-    "at": 1796001344618
+    "slot": 1995558,
+    "at": 1796002244640
    },
    "M30": {
     "bias": "bullish",
     "score": 2,
-    "price": 3704.35,
-    "ema20": 3680.39,
-    "ema50": 3667.8,
-    "rsi": 78.3,
+    "price": 3711.57,
+    "ema20": 3683.36,
+    "ema50": 3669.52,
+    "rsi": 81.1,
     "n": 299,
-    "slot": 997778,
-    "at": 1796000444782
+    "slot": 997779,
+    "at": 1796002244644
    },
    "H1": {
     "bias": "bullish",
