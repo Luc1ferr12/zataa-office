@@ -36,49 +36,109 @@ TEAMS = {   # id tim (docs/js/schedule.js) → nama, warna sekat, warna karpet
 MANAGERS = {'trd': 'tdir', 'mkt': 'dir', 'clip': 'cdir', 'st': 'sdir', 'yt': 'ydir', 'mv': 'vdir', 'cb': 'bdir'}
 
 
-def R(id, L, x0, x1, band, name, kind, door=None, team=None, n=0, wall='glass', dw=1.4):
-    z0, z1 = {'B': (ZB, CB), 'F': (CF, ZF)}[band]
+def R(id, L, x0, x1, band, name, kind, door=None, team=None, n=0, wall='glass', dw=1.4, out=0.0, skin='window'):
+    """out = ruang menjorok keluar dari garis gedung (m) → bentuk gedung bertingkat-tingkat, bukan kotak.
+    skin = kulit fasad sisi luar ruang: window · blind · curtain (kaca penuh) · louver (sirip) · perf (panel berlubang) · dark."""
+    z0, z1 = {'B': (ZB - out, CB), 'F': (CF, ZF + out)}[band]
     return dict(id=id, L=L, x0=x0, x1=x1, z0=z0, z1=z1, band=band, name=name, kind=kind,
-                door=x0 + 1.15 if door is None else door, team=team, n=n, wall=wall, dw=dw)
+                door=x0 + 1.15 if door is None else door, team=team, n=n, wall=wall, dw=dw, skin=skin)
 
 
 ROOMS = [
     # Lantai 1: taman & gazebo + kolam (halaman), santai, cafetaria & pantry, musola & wudhu, gudang
     R('musola', 1, -24, -9, 'B', 'Musola', 'musola', door=-10.5, wall='solid'),
-    R('wudhu', 1, -9, -3, 'B', 'Tempat Wudhu', 'wudhu', door=-6.0, wall='solid'),
-    R('gudang', 1, 3, 10, 'B', 'Gudang', 'gudang', door=6.5, wall='solid'),
-    R('dapur', 1, 10, 24, 'B', 'Pantry', 'dapur', door=12.0, dw=1.8),
-    R('santai', 1, -24, -3, 'F', 'Ruang Santai', 'santai', door=-6.0, dw=2.4),
+    R('wudhu', 1, -9, -3, 'B', 'Tempat Wudhu', 'wudhu', door=-6.0, wall='solid', skin='blind'),
+    R('gudang', 1, 3, 10, 'B', 'Gudang', 'gudang', door=6.5, wall='solid', skin='blind'),
+    R('dapur', 1, 10, 24, 'B', 'Pantry', 'dapur', door=12.0, dw=1.8, out=1.5),
+    R('santai', 1, -24, -3, 'F', 'Ruang Santai', 'santai', door=-6.0, dw=2.4, skin='curtain'),
     R('lobby', 1, -3, 3, 'F', 'Lobi', 'lobby', door=0.0),
-    R('cafe', 1, 3, 24, 'F', 'Cafetaria', 'cafe', door=6.0, dw=2.4),
-    # Lantai 2: bilik trading 6, about esports 8, zaa clips 8; 3 manajer; pantry; billiard 4 meja
-    R('mgr_trd', 2, -24, -17, 'B', 'R. Manajer Trading', 'manager', team='trd'),
+    R('cafe', 1, 3, 24, 'F', 'Cafetaria', 'cafe', door=6.0, dw=2.4, skin='curtain'),
+    # Lantai 2: bilik trading 6, about esports 8, zaa clips 8; 3 manajer (+ mini golf); pantry; billiard 4 meja
+    R('mgr_trd', 2, -24, -17, 'B', 'R. Manajer Trading', 'manager', team='trd', out=1.0),
     R('mgr_mkt', 2, -17, -10, 'B', 'R. Manajer About Esports', 'manager', team='mkt'),
-    R('mgr_clip', 2, -10, -3, 'B', 'R. Manajer Zaa Clips', 'manager', team='clip'),
-    R('billiard', 2, 3, 24, 'B', 'Ruang Billiard', 'billiard', door=4.4, dw=1.8),
-    R('trd', 2, -24, -12, 'F', 'Bilik Trading', 'bilik', team='trd', n=6),
+    R('mgr_clip', 2, -10, -3, 'B', 'R. Manajer Zaa Clips', 'manager', team='clip', out=1.0),
+    R('billiard', 2, 3, 24, 'B', 'Ruang Billiard', 'billiard', door=4.4, dw=1.8, out=2.0, skin='louver'),
+    R('trd', 2, -24, -12, 'F', 'Bilik Trading', 'bilik', team='trd', n=6, out=2.5, skin='perf'),
     R('mkt', 2, -12, 2, 'F', 'Bilik About Esports', 'bilik', team='mkt', n=8),
-    R('clip', 2, 2, 16, 'F', 'Bilik Zaa Clips', 'bilik', team='clip', n=8),
-    R('pantry2', 2, 16, 24, 'F', 'Pantry', 'pantry', door=18.0, dw=1.8),
-    # Lantai 3: bilik story 6, history 6, marvel 8, cowo bingung 6; pantry; bioskop mini 60 kursi
-    R('st', 3, -24, -13.5, 'B', 'Bilik Zaa Story', 'bilik', team='st', n=6),
+    R('clip', 2, 2, 16, 'F', 'Bilik Zaa Clips', 'bilik', team='clip', n=8, skin='louver'),
+    R('pantry2', 2, 16, 24, 'F', 'Pantry', 'pantry', door=18.0, dw=1.8, out=2.5, skin='perf'),
+    # Lantai 3: bilik story 6, history 6, marvel 8, cowo bingung 6; bioskop mini 60 kursi; ruang server; studio rekaman; pantry
+    R('st', 3, -24, -13.5, 'B', 'Bilik Zaa Story', 'bilik', team='st', n=6, out=1.5),
     R('yt', 3, -13.5, -3, 'B', 'Bilik Zaa History', 'bilik', team='yt', n=6),
-    R('bioskop', 3, 3, 24, 'B', 'Bioskop Mini', 'bioskop', door=5.0, wall='solid', dw=1.8),
-    R('mv', 3, -24, -6, 'F', 'Bilik Marvel Talk', 'bilik', team='mv', n=8),
-    R('cb', 3, -6, 10, 'F', 'Bilik Cowo Bingung', 'bilik', team='cb', n=6),
-    R('pantry3', 3, 10, 24, 'F', 'Pantry', 'pantry', door=12.0, dw=1.8),
-    # Lantai 4: bos, sekretaris, 7 ruang meeting, pantry
+    R('bioskop', 3, 3, 17, 'B', 'Bioskop Mini', 'bioskop', door=5.0, wall='solid', dw=1.8, skin='dark'),
+    R('server', 3, 17, 24, 'B', 'Ruang Server', 'server', door=18.4, out=1.0, skin='dark'),
+    R('mv', 3, -24, -10, 'F', 'Bilik Marvel Talk', 'bilik', team='mv', n=8, out=1.0),
+    R('cb', 3, -10, 4, 'F', 'Bilik Cowo Bingung', 'bilik', team='cb', n=6, out=2.0, skin='louver'),
+    R('studio', 3, 4, 17, 'F', 'Studio Rekaman', 'studio', door=5.6, wall='solid', dw=1.6, skin='dark'),
+    R('pantry3', 3, 17, 24, 'F', 'Pantry', 'pantry', door=18.6, dw=1.6, out=1.0),
+    # Lantai 4: bos (+ mini golf, kaca penuh menjorok 3 m), sekretaris, 7 ruang meeting, pantry
     R('meet_trd', 4, -24, -17, 'B', 'Meeting Trading', 'meeting', team='trd'),
-    R('meet_mkt', 4, -17, -10, 'B', 'Meeting About Esports', 'meeting', team='mkt'),
+    R('meet_mkt', 4, -17, -10, 'B', 'Meeting About Esports', 'meeting', team='mkt', out=1.5, skin='louver'),
     R('meet_clip', 4, -10, -3, 'B', 'Meeting Zaa Clips', 'meeting', team='clip'),
-    R('meet_st', 4, 3, 10, 'B', 'Meeting Zaa Story', 'meeting', team='st'),
+    R('meet_st', 4, 3, 10, 'B', 'Meeting Zaa Story', 'meeting', team='st', out=1.5, skin='louver'),
     R('meet_yt', 4, 10, 17, 'B', 'Meeting Zaa History', 'meeting', team='yt'),
-    R('meet_mv', 4, 17, 24, 'B', 'Meeting Marvel Talk', 'meeting', team='mv'),
+    R('meet_mv', 4, 17, 24, 'B', 'Meeting Marvel Talk', 'meeting', team='mv', out=1.5, skin='louver'),
     R('meet_cb', 4, -24, -14, 'F', 'Meeting Cowo Bingung', 'meeting', team='cb', door=-15.4),
     R('pantry4', 4, -14, -4, 'F', 'Pantry', 'pantry', door=-12.4, dw=1.8),
-    R('sekretaris', 4, -4, 6, 'F', 'Ruang Sekretaris', 'sekretaris', door=-1.0),
-    R('bos', 4, 6, 24, 'F', 'Ruang Bos', 'bos', door=8.0, wall='solid', dw=1.8),
+    R('sekretaris', 4, -4, 6, 'F', 'Ruang Sekretaris', 'sekretaris', door=-1.0, out=1.5),
+    R('bos', 4, 6, 24, 'F', 'Ruang Bos', 'bos', door=8.0, dw=1.8, out=3.0, skin='curtain'),
 ]
+BAY = 3.0          # lobi kaca setengah lingkaran di depan pintu masuk (jari-jari, pusat x=0 z=ZF)
+
+
+# ------------------------------------------------------------------ denah gedung = gabungan kotak per lantai
+def foot(L):
+    """Tapak lantai L: semua ruang + koridor + ruang tangga. Lantai di luar 1..4 = kosong."""
+    if not 1 <= L <= 4:
+        return []
+    return [(r['x0'], r['x1'], r['z0'], r['z1']) for r in ROOMS if r['L'] == L] + [(X0, X1, CB, CF), (-SX, SX, ZB, CB)]
+
+
+def inside(rects, x, z, e=0.0):
+    return any(a - e < x < b + e and c - e < z < d + e for a, b, c, d in rects)
+
+
+def cells(rects, minus=()):
+    """Daerah `rects` dikurangi `minus`, dipecah jadi kotak-kotak (baris per baris, digabung ke samping)."""
+    allr = list(rects) + list(minus)
+    xs = sorted({v for r in allr for v in r[:2]})
+    zs = sorted({v for r in allr for v in r[2:]})
+    out = []
+    for j in range(len(zs) - 1):
+        run = None
+        for i in range(len(xs) - 1):
+            cx, cz = (xs[i] + xs[i + 1]) / 2, (zs[j] + zs[j + 1]) / 2
+            if inside(rects, cx, cz) and not inside(minus, cx, cz):
+                if run and abs(run[1] - xs[i]) < 1e-6:
+                    run[1] = xs[i + 1]
+                else:
+                    run = [xs[i], xs[i + 1], zs[j], zs[j + 1]]
+                    out.append(run)
+            else:
+                run = None
+    return [tuple(r) for r in out]
+
+
+def outline(rects, extra=()):
+    """Tepi luar gabungan kotak → [(axis, c, a0, a1, outward)]; axis 'x' = dinding sejajar x di z=c.
+    Dipotong juga di batas kotak `extra` (lantai atasnya) supaya tiap potongan seragam."""
+    allr = list(rects) + list(extra)
+    xs = sorted({v for r in allr for v in r[:2]})
+    zs = sorted({v for r in allr for v in r[2:]})
+    segs = []
+    for x0, x1, z0, z1 in rects:
+        for axis, c, a0, a1, out in (('x', z0, x0, x1, -1), ('x', z1, x0, x1, 1), ('z', x0, z0, z1, -1), ('z', x1, z0, z1, 1)):
+            brk = [a0] + [v for v in (xs if axis == 'x' else zs) if a0 + 1e-6 < v < a1 - 1e-6] + [a1]
+            for u0, u1 in zip(brk, brk[1:]):
+                m = (u0 + u1) / 2
+                px, pz = (m, c + out * 0.02) if axis == 'x' else (c + out * 0.02, m)
+                if not inside(rects, px, pz):
+                    segs.append((axis, c, u0, u1, out))
+    return segs
+
+
+def room_at(L, x, z):
+    return next((r for r in ROOMS if r['L'] == L and r['x0'] < x < r['x1'] and r['z0'] < z < r['z1']), None)
 
 W = {}          # data jalan kaki (dipakai export_web.py)
 SPOTS = {}      # tempat tiap pegawai: id → (x, y, z, ry, duduk)
@@ -284,6 +344,7 @@ def desk(path, x, y, z, ry, i, monitors=2, top='#2b2935', chair_kind='gaming', w
         item(('Lampu meja', col), kit.m_desk_lamp(col), ex, y + 0.78, ez, ry, path)
     else:
         item(('Tanaman meja',), kit.m_plant(0.35, True, 3), ex, y + 0.78, ez, i, path, scale=0.34)
+    clutter(path, x, y, z, ry, i, w, mons, monitors)
     oblk(x, z, w, 0.85, ry, y, y + 1.4)
     cx, cz = at(0, 0.95)
     if chair_kind == 'gaming':
@@ -293,6 +354,69 @@ def desk(path, x, y, z, ry, i, monitors=2, top='#2b2935', chair_kind='gaming', w
         chair(path, cx, y, cz, ry + pi, fab or '#3a3648', 1.1)
     sx_, sz_ = at(0, 0.93)
     return (sx_, y, sz_, ry + pi, True)
+
+
+def clutter(path, x, y, z, ry, i, w, mons, monitors):
+    """Meja yang 'hidup': kabel, sticky note, gelas kopi, kaleng, bungkus snack, kertas remas, tas di lantai."""
+    rn = random.Random(i * 31 + 7)
+    m = static(path, 'Perabot')
+
+    def at(lx, lz):
+        dx, dz = rot(lx, lz, ry)
+        return x + dx, z + dz
+    top = y + 0.78
+    # kabel monitor menjuntai lewat belakang meja ke stop kontak di lantai
+    plug = at(rn.uniform(-0.4, 0.4), -0.32)
+    for lx, _ in mons:
+        a = at(lx, -0.3)
+        mid = at(lx * 0.7, -0.4)
+        col = C(rn.choice(['#1d1c24', '#2c2a34', '#3a3846']))
+        m.beam((a[0], y + 0.98, a[1]), (mid[0], y + 0.4, mid[1]), 0.011, 0.011, col, 4)
+        m.beam((mid[0], y + 0.4, mid[1]), (plug[0], y + 0.04, plug[1]), 0.011, 0.011, col, 4)
+    m.box((plug[0], y + 0.03, plug[1]), (0.34, 0.05, 0.08), C('#e9e6df'), ry=ry)
+    m.box((plug[0], y + 0.058, plug[1]), (0.05, 0.008, 0.03), C('#ff5a4a', 2.0), ry=ry, bev=0)
+    # sticky note di pinggir monitor
+    mw, mh = (0.68, 0.42) if monitors == 3 else (0.78, 0.47)
+    for lx, tilt in mons:
+        if rn.random() < 0.55:
+            mx, mz = at(lx, -0.24)
+            for k in range(rn.randint(1, 3)):
+                side = rn.choice((-1, 1))
+                obox(path, mx, y, mz, ry + tilt, side * (mw / 2 + 0.01), 1.2 + mh / 2 - 0.06 - k * 0.09, 0.03, (0.07, 0.07, 0.004),
+                     C(rn.choice(['#f8e27a', '#ff9ec4', '#9ff0a6', '#8fd3ff'])), bev=0)
+    # barang-barang di atas meja (hindari keyboard di tengah)
+    spots = [(-w / 2 + 0.22, 0.25), (w / 2 - 0.22, 0.25), (-w / 2 + 0.45, 0.05), (w / 2 - 0.45, 0.05), (-0.42, 0.3), (0.42, 0.3)]
+    rn.shuffle(spots)
+    for lx, lz in spots[:rn.randint(2, 4)]:
+        px, pz = at(lx, lz)
+        kind = rn.choice(['cup', 'can', 'snack', 'ball', 'phone', 'pens', 'cup'])
+        if kind == 'cup':                  # gelas kopi take-away
+            m.cyl((px, top + 0.07, pz), 0.035, 0.045, 0.14, C('#f2efe8'), 8)
+            m.cyl((px, top + 0.15, pz), 0.048, 0.048, 0.02, C('#5a3a2a'), 8)
+            m.cyl((px, top + 0.07, pz), 0.046, 0.046, 0.04, C('#8a5a3a'), 8)
+        elif kind == 'can':
+            m.cyl((px, top + 0.06, pz), 0.033, 0.033, 0.12, C(rn.choice(['#2f6fd8', '#e0503f', '#4fd86a', '#1d1c24'])), 8)
+            m.cyl((px, top + 0.122, pz), 0.028, 0.028, 0.006, C('#cdd2dc'), 8)
+        elif kind == 'snack':
+            m.box((px, top + 0.025, pz), (0.16, 0.05, 0.22), C(rn.choice(['#f5c451', '#e0503f', '#3f8fd8'])), ry=ry + rn.uniform(-0.6, 0.6))
+        elif kind == 'ball':               # kertas diremas
+            for k in range(rn.randint(1, 3)):
+                m.blob((px + rn.uniform(-0.06, 0.06), top + 0.04, pz + rn.uniform(-0.06, 0.06)), (0.04,) * 3, C('#f4f1ea'), 0.3, 0, i + k)
+        elif kind == 'phone':
+            m.box((px, top + 0.006, pz), (0.08, 0.012, 0.16), C('#1d1c24'), ry=ry + rn.uniform(-0.4, 0.4), bev=0)
+            m.box((px, top + 0.013, pz), (0.07, 0.002, 0.14), C('#4fa8ff', 1.2), ry=ry, bev=0)
+        else:                              # tempat pensil
+            m.cyl((px, top + 0.06, pz), 0.04, 0.04, 0.12, C('#3a3846'), 8)
+            for k in range(3):
+                m.beam((px + (k - 1) * 0.015, top + 0.08, pz), (px + (k - 1) * 0.03, top + 0.2, pz + 0.02), 0.006, 0.006,
+                       C(['#e0503f', '#3f8fd8', '#f5c451'][k]), 4)
+    # tas / kardus di lantai
+    if rn.random() < 0.45:
+        bx_, bz_ = at(rn.choice((-1, 1)) * (w / 2 - 0.25), 0.62)
+        m.blob((bx_, y + 0.2, bz_), (0.17, 0.21, 0.12), C(rn.choice(['#2f3a5a', '#4a2c2c', '#2c4a3a', '#33303c'])), 0.12, 1, i)
+    elif rn.random() < 0.5:
+        bx_, bz_ = at(rn.uniform(-0.5, 0.5), -0.1)
+        m.box((bx_, y + 0.14, bz_), (0.42, 0.28, 0.32), C('#c9a06a'), ry=ry + 0.3)
 
 
 # ------------------------------------------------------------------ dinding
@@ -361,8 +485,12 @@ def wall(path, axis, c, a0, a1, y, openings=(), style='solid', color='#ece4d4', 
             part(hinge, 1.0, 1.08, knob - 0.06, knob + 0.06, C('#c9a24a'), 'Pintu', 0.05)
 
 
-def facade(path, axis, c, a0, a1, y, outward, blind=(), entrance=None):
-    """Dinding luar setinggi satu lantai penuh, berjendela. outward = arah luar (+1/−1) di sumbu seberang."""
+WARM_GLASS = '#ffd9a2'     # kaca luar: lampu dalam yang hangat kelihatan dari luar (suasana malam)
+
+
+def facade(path, axis, c, a0, a1, y, outward, blind=(), entrance=None, skin='window'):
+    """Dinding luar setinggi satu lantai penuh. outward = arah luar (+1/−1) di sumbu seberang.
+    skin: window (jendela biasa) · blind · curtain (kaca penuh) · louver (sirip tegak) · perf (panel berlubang) · dark."""
     cream, frame, band = C('#e6dfd2'), C('#3d3a4a'), C('#5b45a8')
 
     def seg(u0, u1, v0, v1, m, kind='Fasad', th=0.3, off=0.0):
@@ -378,6 +506,62 @@ def facade(path, axis, c, a0, a1, y, outward, blind=(), entrance=None):
             blk(u0, u1, c - 0.15, c + 0.15, y, y + FH)
         else:
             blk(c - 0.15, c + 0.15, u0, u1, y, y + FH)
+    length = a1 - a0
+    if skin == 'curtain' and length >= 1.2 and not entrance:      # dinding kaca penuh (rangka gelap, kaca kebiruan)
+        dk = C('#2b3346')
+        solid(a0, a1)
+        seg(a0, a1, 0, 0.12, dk)
+        seg(a0, a1, 3.28, FH, dk)
+        seg(a0, a1, 0.12, 3.28, C('#a9cdf5', alpha=0.28), 'Kaca', 0.04)
+        n = max(1, round(length / 1.5))
+        for i in range(n + 1):
+            u = a0 + length * i / n
+            seg(max(a0, u - 0.04), min(a1, u + 0.04), 0.12, 3.28, dk, th=0.16)
+        for v in (1.15, 2.3):
+            seg(a0, a1, v - 0.025, v + 0.025, dk, th=0.12)
+        seg(a0, a1, 3.38, FH, band, th=0.08, off=outward * 0.17)
+        return
+    if skin == 'dark' and not entrance:                           # panel gelap + celah jendela tegak yang menyala
+        dk, joint = C('#2a2833'), C('#3a3846')
+        solid(a0, a1)
+        n = max(1, round(length / 1.6))
+        w = length / n
+        for i in range(n):
+            u0, u1 = a0 + i * w, a0 + (i + 1) * w
+            mid = (u0 + u1) / 2
+            seg(u0, mid - 0.13, 0, FH, dk)
+            seg(mid + 0.13, u1, 0, FH, dk)
+            seg(mid - 0.13, mid + 0.13, 0, 0.5, dk)
+            seg(mid - 0.13, mid + 0.13, 2.95, FH, dk)
+            seg(mid - 0.12, mid + 0.12, 0.5, 2.95, C('#ffcf8a', 1.1), 'Fasad', 0.06)
+            seg(u0, u0 + 0.03, 0, FH, joint, th=0.32)
+        seg(a0, a1, 1.78, 1.81, joint, th=0.32)
+        seg(a0, a1, 3.48, FH, C('#a97cff', 1.4), th=0.08, off=outward * 0.17)
+        return
+    facade_windows(seg, solid, a0, a1, blind if skin != 'blind' else [(a0, a1)], entrance, cream, frame)
+    seg(a0, a1, 3.38, FH, band, th=0.08, off=outward * 0.17)
+    if skin == 'louver' and length >= 1.2:                        # sirip tegak di depan jendela
+        fin = C('#cfc6b6')
+        n = max(2, round(length / 0.55))
+        for i in range(n + 1):
+            u = a0 + 0.1 + (length - 0.2) * i / n
+            seg(u - 0.035, u + 0.035, 0.1, FH - 0.04, fin, th=0.5, off=outward * 0.42)
+        seg(a0, a1, FH - 0.08, FH - 0.02, fin, th=0.6, off=outward * 0.42)
+    elif skin == 'perf' and length >= 1.2:                        # panel aluminium berlubang (kisi rapat) agak jauh dari kaca
+        al = C('#c3c8d1')
+        u = a0 + 0.12
+        while u < a1 - 0.1:
+            seg(u - 0.02, u + 0.02, 0.15, FH - 0.08, al, th=0.04, off=outward * 0.4)
+            u += 0.3
+        v = 0.15
+        while v < FH - 0.1:
+            seg(a0 + 0.1, a1 - 0.1, v - 0.02, v + 0.02, al, th=0.04, off=outward * 0.4)
+            v += 0.3
+        for u0, u1 in ((a0, a0 + 0.1), (a1 - 0.1, a1)):
+            seg(u0, u1, 0, FH, al, th=0.5, off=outward * 0.3)
+
+
+def facade_windows(seg, solid, a0, a1, blind, entrance, cream, frame):
     n = max(1, round((a1 - a0) / 3.0))
     w = (a1 - a0) / n
     for i in range(n):
@@ -399,32 +583,52 @@ def facade(path, axis, c, a0, a1, y, outward, blind=(), entrance=None):
             seg(g1, u1, 0, FH, cream)
             seg(g0, g1, 0, 0.85, cream)
             seg(g0, g1, 2.75, FH, cream)
-            seg(g0, g1, 0.85, 2.75, C('#a9d6f2', alpha=0.3), 'Kaca', 0.04)
+            seg(g0, g1, 0.85, 2.75, C(WARM_GLASS, alpha=0.3), 'Kaca', 0.04)
             for a, b, v0, v1 in ((g0, g0 + 0.06, 0.85, 2.75), (g1 - 0.06, g1, 0.85, 2.75), (mid - 0.025, mid + 0.025, 0.85, 2.75),
                                  (g0, g1, 0.85, 0.92), (g0, g1, 2.68, 2.75), (g0, g1, 2.15, 2.19)):
                 seg(a, b, v0, v1, frame, th=0.16)
-            seg(g0 - 0.08, g1 + 0.08, 0.78, 0.85, frame, th=0.1, off=outward * 0.18)
-    seg(a0, a1, 3.38, FH, band, th=0.08, off=outward * 0.17)
+
+
+def parapet(path, axis, c, a0, a1, y, h=0.6):
+    """Dinding pembatas di tepi atap / teras terbuka."""
+    for v0, v1, m, th in ((0, h, C('#e6dfd2'), 0.3), (h, h + 0.1, C('#5b45a8'), 0.38)):
+        if axis == 'x':
+            box(path, a0 - 0.15, a1 + 0.15, y + v0, y + v1, c - th / 2, c + th / 2, m, 'Atap')
+        else:
+            box(path, c - th / 2, c + th / 2, y + v0, y + v1, a0 - 0.15, a1 + 0.15, m, 'Atap')
 
 
 # ------------------------------------------------------------------ struktur
 def structure():
     surf(-45, 45, -39, 36, 0.0)
+    hole = (-SX, SX, ZB, HOLE_Z)
     for L in range(1, 5):
         y = LY[L - 1]
         P = f'Lantai {L}/Struktur Lt{L}'
+        fp, up = foot(L), foot(L + 1)
         if L > 1:       # pelat lantai (bolong di tangga)
-            for a0, a1, b0, b1 in ((X0, -SX, ZB, ZF), (SX, X1, ZB, ZF), (-SX, SX, HOLE_Z, ZF)):
+            for a0, a1, b0, b1 in cells(fp, [hole]):
                 box(P, a0, a1, y - 0.24, y - 0.002, b0, b1, C('#bfb7aa'), 'Pelat')
                 surf(a0, a1, b0, b1, y)
         else:
-            box(P, X0 - 0.15, X1 + 0.15, -0.2, -0.004, ZB - 0.15, ZF + 0.15, C('#9a948c'), 'Pelat')
-        # dinding luar (tanpa jendela di wudhu, gudang, bioskop)
+            for a0, a1, b0, b1 in fp:
+                box(P, a0 - 0.15, a1 + 0.15, -0.2, -0.004, b0 - 0.15, b1 + 0.15, C('#9a948c'), 'Pelat')
+        # atap datar di bagian lantai ini yang nggak ketutup lantai atasnya (teras / atap utama)
+        top = ROOF if L == 4 else y + FH
+        for a0, a1, b0, b1 in cells(fp, up):
+            box('Atap', a0, a1, top - 0.24, top + (0.06 if L == 4 else 0.0), b0, b1, C('#8f8a90'), 'Atap')
+        # dinding luar mengikuti tapak yang berliku; kulitnya ikut ruang di baliknya
         F = f'Lantai {L}/Fasad Lt{L}'
-        facade(F, 'x', ZB, X0, X1, y, -1, blind={1: [(-9, -3), (3, 10)], 3: [(3, 24)]}.get(L, []))
-        facade(F, 'x', ZF, X0, X1, y, 1, entrance=(-1.6, 1.6) if L == 1 else None)
-        for c, out in ((X0, -1), (X1, 1)):
-            facade(F, 'z', c, ZB + 0.15, ZF - 0.15, y, out, blind=[(ZB, CB)] if (L == 3 and out > 0) else [])
+        for axis, c, a0, a1, out in outline(fp, up):
+            mid = (a0 + a1) / 2
+            ix, iz = (mid, c - out * 0.3) if axis == 'x' else (c - out * 0.3, mid)
+            r = room_at(L, ix, iz)
+            skin = 'dark' if (abs(ix) < SX and iz < CB) else (r['skin'] if r else 'window')
+            ent = (-2.6, 2.6) if L == 1 and r and r['kind'] == 'lobby' and axis == 'x' and out > 0 else None
+            facade(F, axis, c, a0, a1, y, out, skin='blind' if a1 - a0 < 1.6 and skin in ('window', 'louver', 'perf') else skin,
+                   entrance=ent)
+            if not inside(up, ix, iz):
+                parapet('Atap', axis, c, a0, a1, top + (0.06 if L == 4 else 0.0), 0.85 if L == 4 else 0.55)
         # koridor
         K = f'Lantai {L}/Koridor Lt{L}'
         floor(K, X0, X1, CB, CF, y, 'stone', '#d3cab8', L)
@@ -441,15 +645,16 @@ def structure():
                     continue                      # sela = ruang tangga (dindingnya sendiri)
                 x, P = a['x1'], f"Lantai {L}/{a['name']}"
                 ids = (a['id'], b['id'])
+                zlo, zhi = max(a['z0'], b['z0']), min(a['z1'], b['z1'])     # sisa yang menjorok = fasad luar
                 if ids == ('musola', 'wudhu'):
-                    wall(P, 'z', x, ZB, CB, y, [(-16.0, -14.6)], swing=-1)
+                    wall(P, 'z', x, zlo, zhi, y, [(-16.0, -14.6)], swing=-1)
                 elif ids == ('sekretaris', 'bos'):
-                    wall(P, 'z', x, CF, ZF, y, [(-5.8, -4.2)], color='#d9c3a5')
+                    wall(P, 'z', x, zlo, zhi, y, [(-5.8, -4.2)], color='#d9c3a5')
                 elif 'lobby' in ids:
-                    wall(P, 'z', x, CF, ZF, y, [(-3.2, -1.6)], 'glass', swing=1 if x > 0 else -1)
-                else:
-                    glass = a['wall'] == 'glass' and b['wall'] == 'glass' and band == 'F' and b['kind'] != 'pantry'
-                    wall(P, 'z', x, a['z0'], a['z1'], y, [], 'glass' if glass else 'solid')
+                    wall(P, 'z', x, zlo, zhi, y, [(-3.2, -1.6)], 'glass', swing=1 if x > 0 else -1)
+                else:      # dinding kaca antar ruang kerja: kegiatan tiap ruang kelihatan
+                    glass = a['wall'] == 'glass' and b['wall'] == 'glass' and 'pantry' not in (a['kind'], b['kind'])
+                    wall(P, 'z', x, zlo, zhi, y, [], 'glass' if glass else 'solid')
         for r in (r for r in ROOMS if r['L'] == L and r['kind'] != 'lobby'):
             P = f"Lantai {L}/{r['name']}"
             c = CB if r['band'] == 'B' else CF
@@ -529,14 +734,69 @@ def ceilings():
                     box(P, cx - 0.55, cx + 0.55, y + CH - 0.035, y + CH - 0.02, cz - 0.28, cz + 0.28, C('#fff4d8', 1.8), 'Plafon')
 
 
+def cantilever():
+    """Lantai 2 yang menjorok melewati lantai 1: tiang bulat di bawahnya + lampu sorot di plafon luar (seperti teras)."""
+    P = 'Halaman'
+    low, y = foot(1), LY[1] - 0.24
+    m = static(P, 'Kanopi')
+    for a0, a1, b0, b1 in cells(foot(2), low):
+        ni, nj = max(1, round((a1 - a0) / 2.4)), max(1, round((b1 - b0) / 2.4))
+        for i in range(ni):
+            for j in range(nj):
+                cx, cz = a0 + (a1 - a0) * (i + 0.5) / ni, b0 + (b1 - b0) * (j + 0.5) / nj
+                m.box((cx, y - 0.012, cz), (0.34, 0.024, 0.34), C('#ffe2a8', 2.0), bev=0)
+        # sisi yang nempel gedung → tiang di sisi seberangnya (hanya kalau jorokannya dalam)
+        for axis, c, out, u0, u1, far in (('x', b0, -1, a0, a1, b1), ('x', b1, 1, a0, a1, b0),
+                                          ('z', a0, -1, b0, b1, a1), ('z', a1, 1, b0, b1, a0)):
+            px, pz = ((u0 + u1) / 2, c + out * 0.05) if axis == 'x' else (c + out * 0.05, (u0 + u1) / 2)
+            if not inside(low, px, pz) or abs(far - c) < 2.0:
+                continue
+            inset = far + (0.35 if c > far else -0.35)
+            n = max(1, int((u1 - u0) / 6.0))
+            for k in range(n + 1):
+                u = u0 + 0.35 + (u1 - u0 - 0.7) * k / n
+                x, z = (u, inset) if axis == 'x' else (inset, u)
+                if abs(x) < 2.4:
+                    continue
+                m.cyl((x, y / 2, z), 0.17, 0.17, y, C('#3d3a4a'), 10)
+                m.cyl((x, 0.05, z), 0.26, 0.26, 0.1, C('#5b45a8'), 10)
+                cir(x, z, 0.2, 0, y)
+
+
+def bay():
+    """Lobi kaca setengah lingkaran di depan pintu masuk (ganti kanopi kotak)."""
+    P = 'Halaman/Lobi kaca'
+    m = static(P, 'Lobi kaca')
+    n, gap = 14, 0.42                       # celah pintu = sudut ±gap dari depan
+    pts = [(BAY * cos(pi * i / n), BAY * sin(pi * i / n)) for i in range(n + 1)]
+    fan = [(x, ZF + z) for x, z in pts]
+    m.face([(x, 0.008, z) for x, z in reversed(fan)], C('#d8d0c0'))                     # lantai batu
+    m.face([(x, 0.012, z) for x, z in reversed([(x * 0.6, ZF + (z - ZF) * 0.6) for x, z in fan])], C('#3a2f60'))
+    ring = lambda r, yy: [(x * r / BAY, yy, ZF + (z - ZF) * r / BAY) for x, z in fan]
+    m.hull([ring(BAY + 0.35, 3.05), ring(BAY + 0.35, 3.3)], C('#3d3a4a'))               # atap bundar
+    m.hull([ring(BAY + 0.4, 2.98), ring(BAY + 0.4, 3.05)], C('#a97cff', 1.6), cap_bottom=False, cap_top=False)
+    for i in range(n):
+        (xa, za), (xb, zb) = fan[i], fan[i + 1]
+        ang = pi * (i + 0.5) / n
+        mx, mz = (xa + xb) / 2, (za + zb) / 2
+        L_ = ((xb - xa) ** 2 + (zb - za) ** 2) ** 0.5
+        ry = atan2(-(zb - za), xb - xa)
+        m.box((xa, 1.5, za), (0.08, 3.0, 0.08), C('#2b3346'))
+        if abs(ang - pi / 2) < gap:          # pintu geser terbuka
+            continue
+        m.box((mx, 1.55, mz), (L_ + 0.01, 2.9, 0.035), C('#ffd9a2', alpha=0.22), ry=ry, bev=0)
+        m.box((mx, 0.06, mz), (L_, 0.12, 0.1), C('#2b3346'), ry=ry)
+        oblk(mx, mz, L_ + 0.05, 0.12, ry, 0, 3.0)
+    m.box((fan[-1][0], 1.5, fan[-1][1]), (0.08, 3.0, 0.08), C('#2b3346'))
+    for k in range(6):                      # lampu sorot di plafon lobi kaca
+        a = pi * (k + 0.5) / 6
+        m.box((cos(a) * BAY * 0.62, 3.03, ZF + sin(a) * BAY * 0.62), (0.22, 0.02, 0.22), C('#fff1c4', 2.2), bev=0)
+    text_obj('LOBI', 0, 3.17, ZF + BAY + 0.38, 0.2, 2.0, C('#f4eeff', 0.9), P, 'Tulisan lobi')
+
+
 def roof():
     P = 'Atap'
-    box(P, X0 - 0.15, X1 + 0.15, ROOF - 0.24, ROOF + 0.06, ZB - 0.15, ZF + 0.15, C('#8f8a90'), 'Atap')
     cream, cap = C('#e6dfd2'), C('#5b45a8')
-    for a0, a1, b0, b1 in ((X0 - 0.2, X1 + 0.2, ZF - 0.15, ZF + 0.2), (X0 - 0.2, X1 + 0.2, ZB - 0.2, ZB + 0.15),
-                           (X0 - 0.2, X0 + 0.15, ZB + 0.15, ZF - 0.15), (X1 - 0.15, X1 + 0.2, ZB + 0.15, ZF - 0.15)):
-        box(P, a0, a1, ROOF + 0.06, ROOF + 0.9, b0, b1, cream, 'Atap')
-        box(P, a0 - 0.06, a1 + 0.06, ROOF + 0.9, ROOF + 1.02, b0 - 0.06, b1 + 0.06, cap, 'Atap')
     m = static(P, 'Atap')
     for x, z in ((-20, -20), (-17, -20), (-14, -20), (-20, -16), (-17, -16)):      # unit AC luar
         m.box((x, ROOF + 0.55, z), (2.0, 0.95, 1.3), C('#d5d8de'), bev=0.08)
@@ -558,11 +818,18 @@ def roof():
     m.cyl((5.2, ROOF + 2.0, -22), 0.05, 0.03, 4.0, C('#9a9fac'), 6)
     for k in range(3):
         m.box((5.2, ROOF + 2.6 + k * 0.5, -22), (1.0 - k * 0.25, 0.04, 0.04), C('#9a9fac'))
-    # papan nama gedung di muka atap
-    box(P, -7.2, 7.2, ROOF - 0.15, ROOF + 2.15, ZF + 0.2, ZF + 0.42, C('#221d33'), 'Atap')
-    box(P, -7.2, 7.2, ROOF - 0.2, ROOF - 0.12, ZF + 0.22, ZF + 0.46, C('#a97cff', 1.6), 'Atap')
-    text_obj('ZAA OFFICE', 1.1, ROOF + 1.0, ZF + 0.47, 1.35, 9.8, C('#f6f0ff', 1.2), P, 'Tulisan atap', depth=0.04)
-    logo('Logo atap', -5.4, ROOF + 1.0, ZF + 0.45, 2.0, P)
+    # papan nama gedung di atas ruang Bos yang menjorok paling depan
+    bos = next(r for r in ROOMS if r['id'] == 'bos')
+    zf, cx = bos['z1'], (bos['x0'] + bos['x1']) / 2
+    box(P, cx - 6.4, cx + 6.4, ROOF + 0.3, ROOF + 2.55, zf + 0.22, zf + 0.44, C('#221d33'), 'Atap')
+    box(P, cx - 6.4, cx + 6.4, ROOF + 0.25, ROOF + 0.33, zf + 0.24, zf + 0.48, C('#a97cff', 1.6), 'Atap')
+    for s in (-4.5, 4.5):
+        m.box((cx + s, ROOF + 0.4, zf - 0.1), (0.14, 0.7, 0.6), C('#3d3a4a'))
+    text_obj('ZAA OFFICE', cx + 1.1, ROOF + 1.42, zf + 0.49, 1.25, 9.0, C('#f6f0ff', 1.2), P, 'Tulisan atap', depth=0.04)
+    logo('Logo atap', cx - 4.9, ROOF + 1.42, zf + 0.47, 1.8, P)
+    # tulisan tegak di panel gelap studio (dilihat dari halaman)
+    st = next(r for r in ROOMS if r['id'] == 'studio')
+    text_obj('STUDIO', (st['x0'] + st['x1']) / 2, LY[2] + 2.45, st['z1'] + 0.2, 0.5, 4.5, C('#ffcf8a', 1.3), P, 'Tulisan studio', depth=0.03)
 
 
 _logo_mat = None
@@ -666,6 +933,34 @@ def fill_manager(r, P, y, staff_ids):
     plant(P, x1 - 0.55, y, z0 + 0.6, 1.5, True)
     plant(P, x0 + 0.55, y, z0 + 0.6, 1.2)
     item(('AC',), kit.m_aircon, x1 - 0.2, y + 2.85, z0 + 7.6, -pi / 2, P)
+    mini_golf(P, y, x0 + 2.6, x1 - 0.55, z0 + 5.7, r['z1'] - 0.75, int(abs(x0)))
+
+
+def mini_golf(P, y, x0, x1, z0, z1, seed):
+    """Lapangan putting mini (fasilitas manajer): rumput sintetis, lubang + bendera, bola, stik."""
+    rn = random.Random(seed)
+    m = static(P, 'Perabot')
+    m.box(((x0 + x1) / 2, y + 0.012, (z0 + z1) / 2), (x1 - x0, 0.024, z1 - z0), C('#2f6b3a'), bev=0)
+    m.box(((x0 + x1) / 2, y + 0.03, (z0 + z1) / 2), (x1 - x0 - 0.16, 0.02, z1 - z0 - 0.16), C('#4fae4f'), bev=0)
+    long_x = x1 - x0 >= z1 - z0
+    holes = [(x1 - 0.55, (z0 + z1) / 2)] if long_x else [((x0 + x1) / 2, z0 + 0.55)]
+    if max(x1 - x0, z1 - z0) > 7:
+        holes.append((x0 + (x1 - x0) * 0.42, z1 - 0.5) if long_x else (x0 + 0.5, z0 + (z1 - z0) * 0.55))
+    tee = (x0 + 0.5, (z0 + z1) / 2) if long_x else ((x0 + x1) / 2, z1 - 0.5)
+    m.box((tee[0], y + 0.045, tee[1]), (0.5, 0.01, 0.5), C('#8fd47a'), bev=0)
+    for k, (hx, hz) in enumerate(holes):
+        m.cyl((hx, y + 0.041, hz), 0.08, 0.08, 0.004, C('#101010'), 10)
+        m.cyl((hx, y + 0.65, hz), 0.012, 0.012, 1.25, C('#e9e6df'), 5)
+        m.face([(hx, y + 1.25, hz), (hx + 0.34, y + 1.16, hz), (hx, y + 1.06, hz)], C('#e0302f' if k == 0 else '#f5c451'))
+        m.face([(hx, y + 1.06, hz), (hx + 0.34, y + 1.16, hz), (hx, y + 1.25, hz)], C('#e0302f' if k == 0 else '#f5c451'))
+    if max(x1 - x0, z1 - z0) > 6:                                      # gundukan kecil di tengah
+        m.blob(((x0 + x1) / 2, y + 0.03, (z0 + z1) / 2), (0.55, 0.07, 0.45), C('#58b856'), 0.05, 1, seed)
+    for k in range(4):
+        m.blob((rn.uniform(x0 + 0.4, x1 - 0.4), y + 0.075, rn.uniform(z0 + 0.3, z1 - 0.3)), (0.025,) * 3, C('#f6f4ee'), 0, 0)
+    px_, pz_ = (x0 + 0.12, z0 + 0.25)
+    m.beam((px_ + 0.3, y + 0.05, pz_ + 0.1), (px_, y + 0.92, pz_), 0.012, 0.012, C('#9a9fac'), 5)
+    m.box((px_ + 0.33, y + 0.05, pz_ + 0.1), (0.11, 0.04, 0.03), C('#3a3e4a'))
+    m.blob((px_, y + 0.93, pz_), (0.025, 0.06, 0.025), C('#1d1c24'), 0, 0)
 
 
 def fill_meeting(r, P, y, staff_ids):
@@ -895,6 +1190,133 @@ def fill_bos(r, P, y, staff_ids):
     plant(P, x1 - 0.6, y, z0 + 0.7, 1.7, True)
     plant(P, x1 - 0.6, y, z1 - 0.6, 1.7)
     item(('AC',), kit.m_aircon, x0 + 4.5, y + 2.9, z0 + 0.2, 0, P)
+    if z1 - z0 > 12:                         # bagian yang menjorok: lapangan mini golf menghadap kaca
+        mini_golf(P, y, x0 + 2.6, x1 - 1.6, z0 + 9.9, z1 - 1.2, 99)
+
+
+def fill_server(r, P, y):
+    x0, x1, z0, z1 = r['x0'], r['x1'], r['z0'], r['z1']
+    floor(P, x0, x1, z0, z1, y, 'tile', '#9aa0ab', 131)
+    m = static(P, 'Perabot')
+    rn = random.Random(17)
+    leds = ['#4fe08a', '#4fd8ff', '#4fe08a', '#ffb347', '#4fd8ff']
+    rows = ((x0 + 2.45, 1), (x1 - 1.45, -1))          # (x tengah baris, arah muka rak)
+    zr0, zr1 = z0 + 1.0, z0 + 8.2
+    for rx, face in rows:
+        n = int((zr1 - zr0) / 0.66)
+        for k in range(n):
+            z = zr0 + 0.33 + k * 0.66
+            m.box((rx, y + 1.05, z), (0.8, 2.1, 0.62), C('#17161d'), bev=0.02)
+            fx = rx + face * 0.405
+            m.box((fx, y + 1.05, z), (0.01, 1.95, 0.5), C('#24232c'), bev=0)
+            for j in range(9):                             # unit server + lampu kedip
+                yy = y + 0.25 + j * 0.2
+                m.box((fx + face * 0.006, yy, z), (0.008, 0.012, 0.46), C('#3a3846'), bev=0)
+                for q in range(rn.randint(1, 4)):
+                    m.box((fx + face * 0.012, yy + 0.06, z - 0.18 + q * 0.07), (0.006, 0.025, 0.025), C(rn.choice(leds), 2.4), bev=0)
+        blk(rx - 0.4, rx + 0.4, zr0, zr0 + n * 0.66, y, y + 2.1)
+        # rak kabel di atas baris + kabel turun ke tiap rak
+        for s in (-0.22, 0.22):
+            m.box((rx + s, y + 2.48, (zr0 + zr1) / 2), (0.04, 0.06, zr1 - zr0), C('#e0b02f'), bev=0)
+        for k in range(int((zr1 - zr0) / 0.5)):
+            m.box((rx, y + 2.46, zr0 + 0.25 + k * 0.5), (0.48, 0.02, 0.04), C('#e0b02f'), bev=0)
+        for k in range(5):
+            col = rn.choice(['#3f8fd8', '#e0503f', '#f2f0ea', '#4fa35f', '#8a5ac0'])
+            off = -0.15 + k * 0.075
+            m.box((rx + off, y + 2.53, (zr0 + zr1) / 2), (0.05, 0.05, zr1 - zr0 - 0.2), C(col), bev=0)
+            zz = zr0 + 0.5 + k * 1.3
+            m.beam((rx + off, y + 2.5, zz), (rx + off * 0.5, y + 2.1, zz + 0.1), 0.018, 0.018, C(col), 4)
+        static(P, 'Perabot').cyl((rx, y + 2.9, (zr0 + zr1) / 2), 0.01, 0.01, 0.8, C('#9a9fac'), 4)
+    # lorong dingin: strip lampu biru di lantai
+    ax = (rows[0][0] + rows[1][0]) / 2
+    m.box((ax, y + 0.015, (zr0 + zr1) / 2), (0.12, 0.02, zr1 - zr0), C('#4fb8ff', 2.0), bev=0)
+    # AC presisi + kabinet UPS
+    box(P, x1 - 0.95, x1 - 0.12, y, y + 2.2, z1 - 3.4, z1 - 2.2, C('#d5d8de'), 'Perabot', 0.03, solid=True)
+    for j in range(6):
+        bx(P, (x1 - 0.97, y + 0.5 + j * 0.25, z1 - 2.8), (0.01, 0.12, 1.0), C('#8a8f96'))
+    bx(P, (x1 - 0.97, y + 2.0, z1 - 2.8), (0.01, 0.12, 0.3), C('#4fe0a0', 2.0))
+    box(P, x0 + 0.12, x0 + 0.85, y, y + 1.4, z0 + 0.3, z0 + 1.6, C('#2b2935'), 'Perabot', 0.03, solid=True)
+    bx(P, (x0 + 0.86, y + 1.2, z0 + 0.95), (0.01, 0.1, 0.4), C('#ffb347', 2.0))
+    # meja operator (menghadap rak) + kursi
+    spot = desk(P, ax + 0.2, y, z1 - 2.85, 0.0, 77, 2, '#2b2935', chair_kind='office', w=1.6, fab='#33303c')
+    act('server', 'Cek server', r['L'], spot[0], y, spot[2], spot[3], 'type', (spot[0], spot[2] + 0.7), hip=0.56)
+    act('server', 'Cek rak server', r['L'], ax, y, z0 + 4.2, -pi / 2, 'make')
+    item(('Pemadam',), lambda mm: (mm.cyl((0, 0.32, 0), 0.11, 0.11, 0.62, C('#d8302f'), 9), mm.cyl((0, 0.68, 0), 0.04, 0.03, 0.12, C('#33303c'), 7)),
+         x0 + 0.35, y, z1 - 0.5, 0, P)
+    sign(P, 'SERVER', ax, y + 2.95, z0 + 0.22, 0, 1.6, bg='#141824', glow='#4fd8ff', color='#cfe9ff')
+
+
+def fill_studio(r, P, y):
+    x0, x1, z0, z1 = r['x0'], r['x1'], r['z0'], r['z1']
+    floor(P, x0, x1, z0, z1, y, 'wood', '#5a4636', 141)
+    green, gd = C('#2fbf4a'), C('#24a03c')
+    gx0, gx1 = x0 + 3.2, x1 - 1.6
+    cx = (gx0 + gx1) / 2
+    # green screen: dinding + lantai + lengkung di sudutnya
+    box(P, gx0, gx1, y, y + 3.2, z1 - 0.4, z1 - 0.22, green, 'Perabot', solid=True)
+    box(P, gx0, gx1, y + 0.004, y + 0.02, z1 - 4.0, z1 - 0.6, green, 'Lantai')
+    for k, (dz, dy, rx) in enumerate(((-0.58, 0.08, 0.35), (-0.47, 0.24, 0.8), (-0.41, 0.44, 1.2))):
+        bx(P, (cx, y + dy, z1 + dz), (gx1 - gx0, 0.04, 0.26), gd if k % 2 else green, rx=rx)
+    for s in (gx0, gx1):
+        bx(P, (s, y + 1.6, z1 - 0.31), (0.06, 3.2, 0.22), C('#1d1c24'))
+    # lampu: 2 softbox + lampu cincin + rangka lampu di plafon
+    m = static(P, 'Perabot')
+    for sx_, ang in ((gx0 + 0.9, 0.55), (gx1 - 0.9, -0.55)):
+        sz_ = z1 - 4.8
+        for a in range(3):
+            t = a * 2 * pi / 3
+            m.beam((sx_, y + 0.9, sz_), (sx_ + cos(t) * 0.38, y + 0.02, sz_ + sin(t) * 0.38), 0.014, 0.014, C('#2c2a34'), 4)
+        m.beam((sx_, y + 0.9, sz_), (sx_, y + 2.0, sz_), 0.02, 0.02, C('#2c2a34'), 5)
+        m.box((sx_, y + 2.15, sz_ + 0.1), (0.7, 0.55, 0.3), C('#1d1c24'), ry=ang)
+        dx, dz = rot(0, 0.16, ang)
+        m.box((sx_ + dx, y + 2.15, sz_ + 0.1 + dz), (0.64, 0.5, 0.01), C('#fff4e0', 2.2), ry=ang, bev=0)
+        cir(sx_, sz_, 0.3, y, y + 2.3)
+    rx_, rz_ = cx + 1.3, z1 - 5.6
+    m.beam((rx_, y, rz_), (rx_, y + 1.45, rz_), 0.02, 0.02, C('#2c2a34'), 5)
+    for k in range(12):
+        a, b = k * 2 * pi / 12, (k + 1) * 2 * pi / 12
+        m.beam((rx_ + cos(a) * 0.28, y + 1.62 + sin(a) * 0.28, rz_), (rx_ + cos(b) * 0.28, y + 1.62 + sin(b) * 0.28, rz_), 0.03, 0.03,
+               C('#fff8ea', 2.4), 4)
+    cir(rx_, rz_, 0.15, y, y + 1.9)
+    for k in range(2):
+        tz = z1 - 3.6 + k * 1.6
+        m.box((cx, y + 3.05, tz), (gx1 - gx0 - 0.6, 0.05, 0.05), C('#3a3846'), bev=0)
+        for j in range(4):
+            lx = gx0 + 0.8 + j * (gx1 - gx0 - 1.6) / 3
+            m.cyl((lx, y + 2.9, tz), 0.09, 0.12, 0.24, C('#1d1c24'), 7)
+            m.cyl((lx, y + 2.77, tz), 0.1, 0.1, 0.01, C('#ffe9b8', 2.4), 7)
+    # kamera di tripod menghadap green screen
+    kx, kz = cx - 0.2, z1 - 6.3
+    for a in range(3):
+        t = a * 2 * pi / 3 + 0.3
+        m.beam((kx, y + 1.2, kz), (kx + cos(t) * 0.4, y + 0.02, kz + sin(t) * 0.4), 0.016, 0.016, C('#2c2a34'), 4)
+    m.box((kx, y + 1.36, kz), (0.22, 0.24, 0.38), C('#1d1c24'))
+    m.cyl((kx, y + 1.38, kz + 0.27), 0.07, 0.08, 0.16, C('#33303c'), 8)
+    m.box((kx + 0.15, y + 1.42, kz - 0.06), (0.01, 0.12, 0.16), C('#4fd8ff', 1.6), bev=0)
+    m.box((kx - 0.07, y + 1.53, kz - 0.05), (0.03, 0.03, 0.03), C('#ff3b3b', 2.6), bev=0)
+    cir(kx, kz, 0.32, y, y + 1.5)
+    # mic boom + kursi narasumber
+    m.beam((gx1 - 1.5, y, z1 - 2.6), (gx1 - 1.5, y + 2.2, z1 - 2.6), 0.02, 0.02, C('#2c2a34'), 5)
+    m.beam((gx1 - 1.5, y + 2.2, z1 - 2.6), (cx + 0.6, y + 2.0, z1 - 2.3), 0.015, 0.015, C('#2c2a34'), 5)
+    m.blob((cx + 0.6, y + 1.92, z1 - 2.3), (0.05, 0.11, 0.05), C('#1d1c24'), 0, 0)
+    cir(gx1 - 1.5, z1 - 2.6, 0.12, y, y + 2.2)
+    for k, sx_ in enumerate((cx - 0.75, cx + 0.75)):
+        stool(P, sx_, y, z1 - 2.2, '#33303c')
+        act('studio', 'Rekaman di studio', r['L'], sx_, y, z1 - 2.2, pi, 'relax', (sx_, z1 - 3.0), hip=0.62)
+    act('studio', 'Jaga kamera di studio', r['L'], kx, y, kz - 0.75, 0.0, 'make')
+    # meja kontrol dekat pintu
+    spot = desk(P, x1 - 2.4, y, z0 + 2.3, pi, 88, 3, '#2b2935', chair_kind='office', w=2.1, fab='#33303c')
+    act('studio', 'Ngedit di studio', r['L'], spot[0], y, spot[2], spot[3], 'type', (spot[0], spot[2] - 0.7), hip=0.56)
+    # panel peredam di dinding samping
+    for wx, s in ((x0 + 0.1, 1), (x1 - 0.1, -1)):
+        for j in range(3):
+            for k in range(5):
+                zz = z0 + 2.4 + k * 1.1
+                if wx > x0 + 1 and zz < z0 + 3.6:
+                    continue
+                bx(P, (wx + s * 0.04, y + 0.8 + j * 0.75, zz), (0.07, 0.68, 0.98), C(['#3a2a50', '#4a3466', '#2e2142'][(j + k) % 3]))
+    sign(P, 'ON AIR', r['door'] + 2.1, y + 2.55, CF - 0.1, pi, 1.1, h=0.3, bg='#2a0f12', glow='#ff3b3b', color='#ff6a6a')
+    sign(P, 'STUDIO', x0 + 0.24, y + 2.6, z0 + 4.0, pi / 2, 1.8, bg='#18121f', glow='#ff5a6a')
 
 
 def fill_sekretaris(r, P, y, staff_ids):
@@ -1168,14 +1590,34 @@ def fill_lobby(r, P, y):
     z0, z1 = r['z0'], r['z1']
     floor(P, r['x0'], r['x1'], z0, z1, y, 'stone', '#d8d0c0', 121)
     box(P, -1.5, 1.5, y + 0.006, y + 0.014, z1 - 1.7, z1 - 0.3, C('#3a2f60'), 'Lantai')
-    for s in (-1, 1):
-        plant(P, s * 2.5, y, z1 - 0.65, 1.6, s > 0)
-        box(P, s * 1.65 - 0.025, s * 1.65 + 0.025, y + 0.02, y + 2.65, z1 + 0.16, z1 + 1.65, C('#bfe6f5', alpha=0.2), 'Kaca')   # pintu terbuka
-        bx(P, (s * 2.55, y + 0.45, z0 + 3.0), (0.55, 0.1, 2.4), C('#8d5f3d'))                                             # bangku
-        for k in (-1.0, 1.0):
-            bx(P, (s * 2.55, y + 0.2, z0 + 3.0 + k), (0.45, 0.4, 0.08), C('#33303c'))
-        blk(s * 2.55 - 0.3, s * 2.55 + 0.3, z0 + 1.8, z0 + 4.2, y, y + 0.55)
-    logo('Logo lobi', -SX + 0.09, y + 2.05, z0 + 3.0, 1.2, P, pi / 2)
+    plant(P, 2.5, y, z1 - 0.65, 1.6, True)
+    plant(P, -2.5, y, z1 - 0.65, 1.6)
+    # bangku tunggu (kanan)
+    bx(P, (2.55, y + 0.45, z0 + 3.0), (0.55, 0.1, 2.4), C('#8d5f3d'))
+    for k in (-1.0, 1.0):
+        bx(P, (2.55, y + 0.2, z0 + 3.0 + k), (0.45, 0.4, 0.08), C('#33303c'))
+    blk(2.25, 2.85, z0 + 1.8, z0 + 4.2, y, y + 0.55)
+    # meja resepsionis (kiri) + dinding kayu berlogo di belakangnya
+    rz0, rz1 = z0 + 2.6, z0 + 5.8
+    box(P, -2.93, -2.86, y, y + 3.1, z0 + 1.6, z0 + 6.6, C('#8a5a3a'), 'Dinding')
+    for k in range(8):
+        zz = z0 + 1.75 + k * 0.65
+        box(P, -2.87, -2.82, y + 0.1, y + 3.05, zz - 0.06, zz + 0.06, C('#6e4430'), 'Dinding')
+    box(P, -1.75, -1.4, y, y + 1.1, rz0, rz1, C('#c9965f'), 'Perabot', 0.02, solid=True)
+    box(P, -2.2, -1.38, y + 1.1, y + 1.16, rz0 - 0.05, rz1 + 0.05, C('#efe9df'), 'Perabot', 0.01)
+    box(P, -2.3, -1.75, y, y + 0.76, rz0, rz0 + 0.12, C('#a8754a'), 'Perabot', solid=True)
+    box(P, -1.41, -1.38, y + 0.15, y + 0.95, rz0 + 0.3, rz1 - 0.3, C('#ffcf8a', 1.4), 'Perabot')        # lampu strip depan meja
+    sign(P, 'RESEPSIONIS', -1.37, y + 0.62, (rz0 + rz1) / 2, pi / 2, 1.5, h=0.26, bg='#2a1c14', glow='#f5c451', color='#ffe0a0')
+    mx_, mz_ = -2.1, (rz0 + rz1) / 2
+    obox(P, mx_, y, mz_, pi / 2, 0, 1.38, 0, (0.62, 0.4, 0.04), C('#17161d'))
+    quad_screen(P, mx_ + 0.03, y + 1.38, mz_, pi / 2, 0.56, 0.34, 'doc')
+    jar = static(P, 'Perabot')
+    for k, (rx_, rz_, col) in enumerate(((0.04, 0.02, '#e0503f'), (-0.05, 0.03, '#f5c451'), (0.0, -0.05, '#4fa35f'), (0.05, -0.03, '#3f8fd8'))):
+        jar.blob((-1.6 + rx_, y + 1.24 + k * 0.05, rz1 - 0.35 + rz_), (0.035,) * 3, C(col), 0, 0)
+    jar.cyl((-1.6, y + 1.31, rz1 - 0.35), 0.13, 0.13, 0.3, C('#cfe8f5', alpha=0.45))
+    chair(P, -2.45, y, mz_ + 0.6, -pi / 2, '#33303c')
+    logo('Logo lobi', -2.8, y + 2.25, z0 + 4.2, 1.1, P, pi / 2)
+    sign(P, 'ZAA OFFICE', -2.8, y + 2.95, z0 + 4.2, pi / 2, 2.2, h=0.3, bg='#2a1c14', glow='#f5c451', color='#ffe0a0')
 
 
 def corridors():
@@ -1222,7 +1664,8 @@ def furnish(staff):
             fill_gudang(r, P, y, [p['id'] for p in staff if p['ob']])
         else:
             {'billiard': fill_billiard, 'bioskop': fill_bioskop, 'musola': fill_musola, 'wudhu': fill_wudhu,
-             'dapur': fill_dapur, 'cafe': fill_cafe, 'santai': fill_santai, 'lobby': fill_lobby}[k](r, P, y)
+             'dapur': fill_dapur, 'cafe': fill_cafe, 'santai': fill_santai, 'lobby': fill_lobby,
+             'server': fill_server, 'studio': fill_studio}[k](r, P, y)
     corridors()
     for r in ROOMS:                      # tempat Mbak Sari nyapu
         if r['kind'] in ('musola', 'bioskop', 'wudhu'):
@@ -1276,10 +1719,35 @@ def people(staff):
 
 
 # ------------------------------------------------------------------ halaman depan
+def m_pine(h, seed):
+    def f(m):
+        rn = random.Random(seed)
+        m.cyl((0, h * 0.12, 0), h * 0.035, h * 0.025, h * 0.26, mat('trunk'), 6)
+        cols = ['#1f4a32', '#27583a', '#2f6a42', '#1b3f2e']
+        for k in range(4):
+            y0, r = h * (0.17 + k * 0.18), h * (0.3 - k * 0.062)
+            rot0 = rn.random()
+            m.hull([m.ring(0, y0, 0, r, r, 7, rot0), m.ring(0, y0 + h * 0.3, 0, r * 0.06, r * 0.06, 7, rot0)], C(cols[(k + seed) % 4]))
+    return f
+
+
+def m_street_lamp(m):
+    dk = C('#26242c')
+    m.cyl((0, 0.08, 0), 0.16, 0.2, 0.16, dk, 8)
+    m.cyl((0, 1.78, 0), 0.055, 0.04, 3.3, dk, 7)
+    m.box((0, 3.45, 0), (0.36, 0.06, 0.36), dk, bev=0)
+    m.box((0, 3.62, 0), (0.28, 0.3, 0.28), C('#ffe2a8', 2.6), bev=0)
+    for sx_ in (-1, 1):
+        for sz_ in (-1, 1):
+            m.box((sx_ * 0.155, 3.62, sz_ * 0.155), (0.035, 0.32, 0.035), dk, bev=0)
+    m.hull([m.ring(0, 3.78, 0, 0.3, 0.3, 4, pi / 4), m.ring(0, 3.98, 0, 0.03, 0.03, 4, pi / 4)], dk)
+
+
 def yard():
     P = 'Halaman'
     rn = random.Random(5)
     px0, px1, pz0, pz1 = POOL
+    ground = foot(1)
     m = static(P, 'Tanah')
     tones = [C(shade(PAL['grass'], k)) for k in (-0.05, -0.025, 0.0, 0.025, 0.055)]
     step, nx, nz = 2.0, 46, 40
@@ -1288,7 +1756,7 @@ def yard():
         for j in range(nz + 1):
             x, z = -46 + i * step, -40 + j * step
             near_pool = px0 - 3 < x < px1 + 3 and pz0 - 3 < z < pz1 + 3
-            near_bld = X0 - 3 < x < X1 + 3 and ZB - 3 < z < ZF + 3
+            near_bld = inside(ground, x, z, 3)
             r2 = random.Random(i * 977 + j * 131)
             jit = 0 if near_pool or near_bld or i in (0, nx) or j in (0, nz) else 0.5
             pts[i, j] = (x + r2.uniform(-jit, jit), -0.03, z + r2.uniform(-jit, jit))
@@ -1296,7 +1764,7 @@ def yard():
         for j in range(nz):
             a, b, c, d = pts[i, j + 1], pts[i + 1, j + 1], pts[i + 1, j], pts[i, j]
             mx_, mz_ = (a[0] + c[0]) / 2, (a[2] + c[2]) / 2
-            if (px0 < mx_ < px1 and pz0 < mz_ < pz1) or (X0 < mx_ < X1 and ZB < mz_ < ZF):
+            if (px0 < mx_ < px1 and pz0 < mz_ < pz1) or inside(ground, mx_, mz_):
                 continue
             m.face([a, b, c], rn.choice(tones))
             m.face([a, c, d], rn.choice(tones))
@@ -1338,18 +1806,12 @@ def yard():
             m.face([(x, 2.75, z), (x + cos(b) * 1.35, 2.3, z - sin(b) * 1.35), (x + cos(a) * 1.35, 2.3, z - sin(a) * 1.35)],
                    C('#7c3aed' if i % 2 else '#f4f0e6'))
         cir(x, z, 0.12, 0, 2.2)
-    # jalan setapak: gerbang → pintu lobi, cabang ke gazebo & kolam
-    floor(P, -1.7, 1.7, 0.15, 30.0, 0.0, 'stone', '#cfc6b4', 3)
+    # jalan setapak: gerbang → lobi kaca, cabang ke gazebo & kolam, selasar di bawah lantai 2 yang menjorok
+    floor(P, -1.7, 1.7, ZF + BAY - 0.2, 30.0, 0.0, 'stone', '#cfc6b4', 3)
     floor(P, GAZEBO[0] + 3.3, -1.7, GAZEBO[1] - 0.8, GAZEBO[1] + 0.8, 0.0, 'stone', '#cfc6b4', 4)
     floor(P, 1.7, px0 - 2.0, GAZEBO[1] - 0.8, GAZEBO[1] + 0.8, 0.0, 'stone', '#cfc6b4', 5)
-    floor(P, X0 + 2, -1.7, 1.2, 2.6, 0.0, 'stone', '#cfc6b4', 6)
-    floor(P, 1.7, X1 - 2, 1.2, 2.6, 0.0, 'stone', '#cfc6b4', 11)
-    # kanopi pintu masuk
-    box(P, -3.2, 3.2, 3.05, 3.3, 0.15, 2.6, C('#3d3a4a'), 'Kanopi')
-    box(P, -3.2, 3.2, 3.0, 3.05, 2.45, 2.6, C('#a97cff', 1.6), 'Kanopi')
-    for s in (-2.9, 2.9):
-        box(P, s - 0.12, s + 0.12, 0, 3.05, 2.25, 2.49, C('#3d3a4a'), 'Kanopi', 0.02, solid=True)
-    text_obj('LOBI', 0, 3.17, 2.63, 0.2, 2.0, C('#f4eeff', 0.9), P, 'Tulisan lobi')
+    floor(P, X0 + 2, -BAY + 0.1, 1.2, 2.6, 0.0, 'stone', '#cfc6b4', 6)
+    floor(P, BAY - 0.1, X1 - 2, 1.2, 2.6, 0.0, 'stone', '#cfc6b4', 11)
     # gazebo
     gx, gz, s = GAZEBO
     h = s / 2
@@ -1382,17 +1844,28 @@ def yard():
     for x, z, h_ in ((-24, 6, 4.5), (-27, 13, 5.5), (-22, 21, 5.0), (-9, 22, 4.5), (-29, 26, 4.5), (-6, 7, 4.0), (28, 7, 5.0),
                      (29, 19, 4.5), (6, 26, 4.5), (22, 27, 5.0), (-16, 26.5, 4.0), (13, 27, 4.0)):
         tree(x, z, h_, int(x) % 3 == 0)
-    for k in range(44):             # pepohonan di sekeliling
-        x = rn.uniform(-44, 44)
-        z = rn.uniform(-38, -28) if k < 24 else rn.uniform(-26, 24)
-        if k >= 24:
-            x = rn.choice((-1, 1)) * rn.uniform(28.5, 43)
-        tree(x, z, rn.uniform(4.2, 6.5), rn.random() < 0.5)
-    for z in (5.0, 10.5, 18.0, 23.5):
-        for x in (-3.2, 3.2):
-            v = int(abs(x + z)) % 3
-            inst(('Palem', v), kit.m_palm(3.5, 21 + v), x, 0, z, (z * 1.7) % 6.28, path=P, scale=0.95)
-            cir(x, z, 0.28, 0, 3.0)
+    # 187 pohon pinus mengelilingi kompleks (di luar pagar & di belakang gedung)
+    rp, pines = random.Random(187), []
+    while len(pines) < 187:
+        x, z = rp.uniform(-45, 45), rp.uniform(-39.5, 39.5)
+        if abs(x) <= 34.5 and -29.5 < z < 32.5:
+            continue
+        if all((x - a) ** 2 + (z - b) ** 2 > 2.4 ** 2 for a, b, _ in pines):
+            pines.append((x, z, rp.uniform(5.5, 9.5)))
+    for x, z, h_ in pines:
+        v = int(abs(x * 13 + z * 7)) % 4
+        inst(('Pinus', v), m_pine(7.0, 40 + v), x, 0, z, (x * 1.7 + z) % 6.28, path=P, scale=h_ / 7.0)
+        cir(x, z, 0.3, 0, 4.0)
+    W['pinus'] = len(pines)
+    # lampu jalan (titiknya juga dipakai web untuk genangan cahaya di tanah)
+    lamps = [(s * 2.75, z) for z in (5.2, 11.0, 18.2, 24.4) for s in (-1, 1)]
+    lamps += [(s * x, 3.9) for x in (9.8, 16.6, 23.5) for s in (-1, 1)]
+    lamps += [(px0 - 1.3, pz0 - 1.1), (px1 + 1.4, pz1 + 3.6), (-4.4, 29.0), (4.4, 29.0), (-27.0, -12.0), (27.0, -12.0),
+              (-27.5, -28.0), (27.5, -28.0), (-12.0, -29.0), (12.0, -29.0), (-21.0, 13.0), (-9.0, 20.0)]
+    for x, z in lamps:
+        inst(('Lampu jalan',), m_street_lamp, x, 0, z, 0, path=P)
+        cir(x, z, 0.16, 0, 3.6)
+        W['lamps'].append(r3(x, z))
     for x in (-27.0, -20.0, -13.0, -6.5, 6.5, 13.0, 20.0, 27.0):      # bedeng bunga
         m = static(P, 'Taman')
         m.box((x, 0.15, 3.9), (3.0, 0.3, 1.0), C('#4a3426'))
@@ -1442,10 +1915,10 @@ def lighting():
     sc.world = w
     w.use_nodes = True
     bg = w.node_tree.nodes['Background']
-    bg.inputs['Color'].default_value = rgb('#bcd6f2')
-    bg.inputs['Strength'].default_value = 0.8
-    sun = bpy.data.lights.new('Matahari', 'SUN')
-    sun.energy, sun.color, sun.angle = 2.8, (1.0, 0.9, 0.76), radians(3)
+    bg.inputs['Color'].default_value = rgb('#121a36')        # malam (sama dengan versi web)
+    bg.inputs['Strength'].default_value = 0.35
+    sun = bpy.data.lights.new('Bulan', 'SUN')
+    sun.energy, sun.color, sun.angle = 0.35, (0.62, 0.72, 1.0), radians(3)
     o = bpy.data.objects.new('Matahari', sun)
     o.rotation_euler = (radians(44), radians(6), radians(28))
     coll('Lampu & Kamera').objects.link(o)
@@ -1547,7 +2020,7 @@ def main():
         cache.clear()
     SPOTS.clear()
     W.clear()
-    W.update(boxes=[], circles=[], surfaces=[], ramps=[], people=[], acts=[])
+    W.update(boxes=[], circles=[], surfaces=[], ramps=[], people=[], acts=[], lamps=[])
     remove_scene(SCENE_NAME)
     scene = bpy.data.scenes.new(SCENE_NAME)
     if bpy.context.window:
@@ -1565,6 +2038,8 @@ def main():
     missing = people(staff)
     ceilings()
     roof()
+    cantilever()
+    bay()
     yard()
     kit.flush_static()
     lighting()

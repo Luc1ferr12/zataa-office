@@ -75,9 +75,12 @@ function rigGeometry(buf, r, lut) {
   return g;
 }
 
-export function createAvatars(scene, data, buf, lut) {
-  const material = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true, side: THREE.DoubleSide });
+// indoor(L, x, z) = kena lampu dalam gedung; di luar badan ikut gelap malam (sama dengan warna gedung dari export_web.py)
+export function createAvatars(scene, data, buf, lut, indoor = () => true) {
+  const tone = (k) => new THREE.Color().setRGB(k[0], k[1], k[2], THREE.SRGBColorSpace);
+  const WARM = tone(data.meta.warm ?? [1, 1, 1]), NIGHT = tone(data.meta.night ?? [1, 1, 1]);
   const people = data.people.map((p) => {
+    const material = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true, side: THREE.DoubleSide });
     const mesh = new THREE.SkinnedMesh(rigGeometry(buf, p.rig, lut), material);
     const bones = p.rig.joints.map(() => new THREE.Bone());
     p.rig.joints.forEach(([parent, at], i) => {
@@ -90,7 +93,7 @@ export function createAvatars(scene, data, buf, lut) {
     mesh.bind(new THREE.Skeleton(bones));
     mesh.frustumCulled = false;                       // badan bergerak jauh dari kotak pose awal; disaring manual di bawah
     scene.add(mesh);
-    return { mesh, bones, y: HIP, lean: 0, a: new Array(8).fill(0), ready: false, offset: Math.random() * 20 };
+    return { mesh, material, bones, y: HIP, lean: 0, a: new Array(8).fill(0), ready: false, offset: Math.random() * 20, lit: null };
   });
 
   // bayangan bulat di bawah kaki (bayangan matahari dihitung sekali, jadi orang yang bergerak nggak ikut)
@@ -113,11 +116,14 @@ export function createAvatars(scene, data, buf, lut) {
       v.lean += (goal.lean - v.lean) * k;
       for (let j = 0; j < 8; j++) v.a[j] += (goal.a[j] - v.a[j]) * k;
       ball.center.set(g.x, g.y + 0.9, g.z);
-      const show = visible(g.L) && (!camera || frustum.intersectsSphere(ball));
+      // g.held = badan Owner yang sedang "dipakai" pemain (kamera 3D = matanya) → nggak digambar
+      const show = !g.held && visible(g.L) && (!camera || frustum.intersectsSphere(ball));
       v.mesh.visible = show;
       v.mesh.scale.setScalar(size);
       dummy.position.set(g.x, g.y + 0.025, g.z);
-      dummy.scale.setScalar(visible(g.L) && g.mode !== 'home' && g.pose !== 'swim' ? size : 0.001);
+      dummy.scale.setScalar(!g.held && visible(g.L) && g.mode !== 'home' && g.pose !== 'swim' ? size : 0.001);
+      const lit = indoor(g.L, g.x, g.z);
+      if (lit !== v.lit) { v.lit = lit; v.material.color.copy(lit ? WARM : NIGHT); }
       dummy.updateMatrix();
       blob.setMatrixAt(i, dummy.matrix);
       if (!show) return;

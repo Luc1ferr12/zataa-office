@@ -48,7 +48,27 @@ class Soup:
         self.i.append(k)
 
 
-def feed(soups, me, mx, group, ceiling=False):
+# Suasana malam: permukaan di dalam gedung dapat cahaya lampu hangat, di luar gelap kebiruan.
+# Dihitung per segitiga dari titik tengahnya (dinding luar: muka dalam hangat, muka luar gelap).
+WARM, NIGHT = (1.0, 0.93, 0.8), (0.27, 0.32, 0.5)
+FEET = {L: B.foot(L) for L in range(1, 5)}
+
+
+def indoors(x, y, z):
+    """x, y, z = koordinat web (y atas)."""
+    if y > B.ROOF + 0.02:
+        return False
+    if y < B.FH and z > B.ZF and x * x + (z - B.ZF) ** 2 < B.BAY ** 2:      # lobi kaca
+        return True
+    L = max(1, min(4, int((y + 0.02) // B.FH) + 1))
+    return B.inside(FEET[L], x, z)
+
+
+def tint(rgb, k):
+    return tuple(max(0, min(255, round(c * f))) for c, f in zip(rgb, k))
+
+
+def feed(soups, me, mx, group, ceiling=False, night=True):
     me.calc_loop_triangles()
     infos = [mat_info(m) for m in me.materials]
     world = [mx @ v.co for v in me.vertices]
@@ -56,9 +76,12 @@ def feed(soups, me, mx, group, ceiling=False):
         cls, rgb, a = infos[t.material_index]
         if ceiling and cls == 'o':
             cls = 'c'                       # plafon: tanpa pencahayaan arah (menghadap bawah jadi terlalu gelap)
+        pts = [world[vi] for vi in t.vertices]
+        if night and cls in ('o', 'c', 't'):
+            cx, cy, cz = (sum(p.x for p in pts) / 3, sum(p.z for p in pts) / 3, sum(-p.y for p in pts) / 3)
+            rgb = tint(rgb, WARM if indoors(cx, cy, cz) else NIGHT)
         s = soups.setdefault((group, cls), Soup())
-        for vi in t.vertices:
-            p = world[vi]
+        for p in pts:
             s.add((p.x, p.z, -p.y), rgb + (a,))     # Blender → web (y atas)
 
 
@@ -94,7 +117,7 @@ def write_rig(blob, person):
     for bone, part in enumerate(parts):
         me = part.mesh('rig')
         local = {}
-        feed(local, me, Matrix.Identity(4), 'x')
+        feed(local, me, Matrix.Identity(4), 'x', night=False)
         for s in local.values():
             base = len(soup.v)
             soup.v += s.v
@@ -141,8 +164,9 @@ def main():
             pts = [mx @ v.co for v in me.vertices]
             logos.append({'group': group, 'p': [[round(p.x, 3), round(p.z, 3), round(-p.y, 3)] for p in pts]})
         elif uses[(me, group)] >= INSTANCE_MIN:
-            inst.setdefault((me, group), []).append([round(o.location.x, 3), round(o.location.z, 3), round(-o.location.y, 3),
-                                                     round(o.rotation_euler.z, 4), round(o.scale.x, 4)])
+            x, y, z = o.location.x, o.location.z, -o.location.y
+            inst.setdefault((me, group), []).append([round(x, 3), round(y, 3), round(z, 3), round(o.rotation_euler.z, 4), round(o.scale.x, 4),
+                                                     1 if indoors(x, y + 0.3, z) else 0])    # 1 = kena lampu dalam
         else:
             feed(soups, me, mx, group, ceil)
     blob = bytearray()
@@ -151,14 +175,17 @@ def main():
     for (me, group), list_ in inst.items():
         if me not in cache:
             local = {}
-            feed(local, me, Matrix.Identity(4), 'x')
+            feed(local, me, Matrix.Identity(4), 'x', night=False)
             cache[me] = [{**write(blob, s), 'cls': cls} for (_, cls), s in local.items()]
         meshes.extend({**rec, 'group': group, 'at': list_} for rec in cache[me])
     W = B.W
     people = [{**p, 'rig': write_rig(blob, p)} for p in W['people']]
+    rects = [r for L in range(1, 5) for r in FEET[L]]
     data = {
-        'meta': {'LY': B.LY, 'x0': B.X0, 'x1': B.X1, 'zb': B.ZB, 'zf': B.ZF, 'cb': B.CB, 'cf': B.CF, 'sx': B.SX, 'ch': B.CH,
-                 'pool': B.POOL, 'gazebo': B.GAZEBO},
+        'meta': {'LY': B.LY, 'x0': min(r[0] for r in rects), 'x1': max(r[1] for r in rects), 'zb': min(r[2] for r in rects),
+                 'zf': max(r[3] for r in rects), 'sb': B.ZB, 'cb': B.CB, 'cf': B.CF, 'sx': B.SX, 'ch': B.CH,
+                 'pool': B.POOL, 'gazebo': B.GAZEBO, 'bay': B.BAY, 'foot': [FEET[L] for L in range(1, 5)], 'lamps': W['lamps'],
+                 'warm': WARM, 'night': NIGHT},
         'rooms': [{k: r[k] for k in ('id', 'L', 'x0', 'x1', 'z0', 'z1', 'name', 'band', 'door', 'kind')} for r in B.ROOMS],
         'boxes': W['boxes'], 'circles': W['circles'], 'surfaces': W['surfaces'], 'ramps': W['ramps'],
         'people': people, 'acts': W['acts'], 'logos': logos, 'meshes': meshes,

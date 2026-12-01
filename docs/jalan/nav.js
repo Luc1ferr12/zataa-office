@@ -3,6 +3,7 @@ const CELL = 0.3, BODY = 0.22;
 
 export function createNav(world, data) {
   const { LY, x0: X0, x1: X1, zb: ZB, zf: ZF, sx: SX } = data.meta;
+  const SB = data.meta.sb ?? ZB;          // dinding belakang ruang tangga
   const HOLE_Z = -16, STAIR_Z = -15.1;
 
   function makeFloor(L) {
@@ -13,7 +14,7 @@ export function createNav(world, data) {
     for (let j = 0; j < nz; j++) {
       for (let i = 0; i < nx; i++) {
         const x = ax + i * CELL, z = az + j * CELL;
-        if (Math.abs(x) < SX && z < HOLE_Z && z > ZB) continue;          // ruang tangga dilewati lewat titik tetap
+        if (Math.abs(x) < SX && z < HOLE_Z && z > SB) continue;          // ruang tangga dilewati lewat titik tetap
         const g = world.groundAt(x, z, y + 0.05);
         if (g < y - 0.05 || g > y + 0.45) continue;
         if (!world.blocked(x, z, g, BODY)) open[j * nx + i] = 1;
