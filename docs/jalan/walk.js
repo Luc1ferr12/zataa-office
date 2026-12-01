@@ -55,8 +55,10 @@ const MATS = {
   c: new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, color: new THREE.Color(0.8, 0.8, 0.8) }),   // plafon
 };
 
+// no-cache = selalu tanya server (ETag, 304 kalau sama): office.json & office.bin harus versi yang sama,
+// kalau satu masih dari cache lama → "Invalid typed array length"
 async function fetchOk(url) {
-  const r = await fetch(url);
+  const r = await fetch(url, { cache: 'no-cache' });
   if (!r.ok) throw new Error(`${url} → ${r.status}`);
   return r;
 }
