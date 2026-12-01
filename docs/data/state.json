@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T23:55:44.366Z",
+ "generated_at": "2026-12-01T00:05:44.358Z",
  "today": "2026-12-01",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-11-30 23:45:46"
+   "updated_at": "2026-12-01 00:00:46"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Data terbaru Okt 2026: pasar pasang hike Fed Des, USD kuat, emas tertekan; Hormuz menopang. Bias lemah, data stale.",
-   "updated_at": "2026-11-30 23:45:46"
+   "updated_at": "2026-12-01 00:00:46"
   },
   {
    "id": "ttech",
@@ -114,15 +114,15 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-11-30 23:45:46"
+   "updated_at": "2026-12-01 00:00:46"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu",
-   "updated_at": "2026-11-30 23:45:46"
+   "current_task": "NO TRADE: kondisi berita bahaya: Berita 24 jam & harga live tak terverifikasi, cek ulang dulu",
+   "updated_at": "2026-12-01 00:00:46"
   },
   {
    "id": "texec",
@@ -1047,9 +1047,14 @@
   "paused": false,
   "balance": 1757.48,
   "today_pnl": 0,
-  "price": 3650.300049,
+  "price": 3645.169922,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-01 00:00:46",
+    "decision": "NO TRADE",
+    "reason": "kondisi berita bahaya: Berita 24 jam & harga live tak terverifikasi, cek ulang dulu"
+   },
    {
     "ts": "2026-11-30 23:45:46",
     "decision": "NO TRADE",
@@ -1072,11 +1077,6 @@
    },
    {
     "ts": "2026-11-30 21:45:46",
-    "decision": "NO TRADE",
-    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
-   },
-   {
-    "ts": "2026-11-30 21:30:46",
     "decision": "NO TRADE",
     "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
    }
@@ -1156,7 +1156,7 @@
    1757.48
   ],
   "last": {
-   "ts": "2026-11-30 23:45:46",
+   "ts": "2026-12-01 00:00:46",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1165,7 +1165,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu",
+   "reason": "kondisi berita bahaya: Berita 24 jam & harga live tak terverifikasi, cek ulang dulu",
    "fund": {
     "bias": -0.2,
     "note": "Data terbaru Okt 2026: pasar pasang hike Fed Des, USD kuat, emas tertekan; Hormuz menopang. Bias lemah, data stale.",
@@ -1177,7 +1177,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3652.67 di bawah tengah band (3650.2–3659.8) · RSI 42 · Stoch 40 · MACD +0.41 · H1 sideways"
+    "note": "M15 3645.15 di bawah band bawah (3646.6–3661.3) · RSI 34 · Stoch 16 · MACD -0.39 · H1 sideways"
    }
   },
   "fund": {
@@ -1264,46 +1264,46 @@
    "M10": {
     "bias": "bearish",
     "score": -2,
-    "price": 3654.3,
-    "ema20": 3655.2,
-    "ema50": 3658.28,
-    "rsi": 46.8,
+    "price": 3646.2,
+    "ema20": 3654.34,
+    "ema50": 3657.81,
+    "rsi": 34.1,
     "n": 299,
-    "slot": 2993471,
-    "at": 1796082646546
+    "slot": 2993472,
+    "at": 1796083246561
    },
    "M15": {
     "bias": "bearish",
     "score": -2,
-    "price": 3653.9,
-    "ema20": 3655.9,
-    "ema50": 3661.58,
-    "rsi": 44.3,
+    "price": 3646.2,
+    "ema20": 3654.98,
+    "ema50": 3660.98,
+    "rsi": 34.8,
     "n": 299,
-    "slot": 1995647,
-    "at": 1796082346561
+    "slot": 1995648,
+    "at": 1796083246567
    },
    "M30": {
     "bias": "bearish",
     "score": -3,
-    "price": 3655.22,
-    "ema20": 3659.96,
-    "ema50": 3666.82,
-    "rsi": 42.5,
+    "price": 3646.2,
+    "ema20": 3658.65,
+    "ema50": 3666.01,
+    "rsi": 35.9,
     "n": 299,
-    "slot": 997823,
-    "at": 1796081446722
+    "slot": 997824,
+    "at": 1796083246568
    },
    "H1": {
     "bias": "sideways",
     "score": -1,
-    "price": 3654.35,
-    "ema20": 3666.27,
-    "ema50": 3664.51,
-    "rsi": 42.1,
+    "price": 3646.2,
+    "ema20": 3664.36,
+    "ema50": 3663.79,
+    "rsi": 38.4,
     "n": 299,
-    "slot": 498911,
-    "at": 1796079646525
+    "slot": 498912,
+    "at": 1796083246573
    }
   },
   "currency": "USC",
