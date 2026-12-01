@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T15:37:00.592Z",
+ "generated_at": "2026-12-01T15:47:00.585Z",
  "today": "2026-12-01",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-01 15:31:01"
+   "updated_at": "2026-12-01 15:46:01"
   },
   {
    "id": "tresearch",
@@ -106,23 +106,23 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Data terbaru tipis (Sep–Nov 2026). Ekspektasi kenaikan Fed & USD kuat menekan emas; geopolitik menahan. Bias ringan negatif.",
-   "updated_at": "2026-12-01 15:31:01"
+   "updated_at": "2026-12-01 15:46:01"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Setup BUY di band (RSI)",
-   "updated_at": "2026-12-01 15:31:01"
+   "current_task": "Belum ada pantulan band · H1 sideways",
+   "updated_at": "2026-12-01 15:46:01"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: setup BUY di band, konfirmasi baru 1/3 (RSI) · London–NY (mode aman)",
-   "updated_at": "2026-12-01 15:31:01"
+   "current_task": "NO TRADE: ada candle spike di M15 (kemungkinan berita dadakan), tunggu tenang",
+   "updated_at": "2026-12-01 15:46:01"
   },
   {
    "id": "texec",
@@ -967,18 +967,18 @@
    "yt_posted": 8,
    "yt_pending": 0,
    "yt_scheduled": 0,
-   "views": 4000,
+   "views": 4171,
    "likes": 32,
-   "comments": 1,
+   "comments": 2,
    "shares": 0,
    "saves": 0,
-   "yt_views": 2060,
+   "yt_views": 2088,
    "top": [
     {
      "title": "Free Fire Jadi Anime! Trailer Kedua Free Fire: Daybreak Muncul di FFWS",
      "format": "video",
      "pillar": "news",
-     "views": 1550
+     "views": 1559
     },
     {
      "title": "Peta Bintang Tertua di Dunia Ini Pernah Dijual di Pasar Gelap",
@@ -990,7 +990,7 @@
      "title": "Free Fire x Ben 10 Resmi Rilis! Tampilan Heatblast & Alien X, Hadiah Gratis sampai 29 Desember",
      "format": "video",
      "pillar": "news",
-     "views": 390
+     "views": 524
     }
    ],
    "clicks": 0,
@@ -1014,7 +1014,7 @@
    "yt_posted": 27,
    "yt_pending": 0,
    "yt_scheduled": 0,
-   "views": 24524,
+   "views": 24533,
    "likes": 385,
    "comments": 8,
    "shares": 0,
@@ -1037,7 +1037,7 @@
      "title": "Poin Tertinggi Tapi Nggak Juara: Fluxo W7M Juara FFWS 2026 Lewat Champion Rush",
      "format": "video",
      "pillar": "news",
-     "views": 1645
+     "views": 1647
     }
    ],
    "clicks": 0,
@@ -1075,9 +1075,14 @@
   "paused": false,
   "balance": 1757.48,
   "today_pnl": 0,
-  "price": 3638.370117,
+  "price": 3608.52002,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-01 15:46:01",
+    "decision": "NO TRADE",
+    "reason": "ada candle spike di M15 (kemungkinan berita dadakan), tunggu tenang"
+   },
    {
     "ts": "2026-12-01 15:31:01",
     "decision": "NO TRADE",
@@ -1100,11 +1105,6 @@
    },
    {
     "ts": "2026-12-01 14:31:01",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-01 14:16:01",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1184,7 +1184,7 @@
    1757.48
   ],
   "last": {
-   "ts": "2026-12-01 15:31:01",
+   "ts": "2026-12-01 15:46:01",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1193,7 +1193,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "setup BUY di band, konfirmasi baru 1/3 (RSI) · London–NY (mode aman)",
+   "reason": "ada candle spike di M15 (kemungkinan berita dadakan), tunggu tenang",
    "fund": {
     "bias": -0.3,
     "note": "Data terbaru tipis (Sep–Nov 2026). Ekspektasi kenaikan Fed & USD kuat menekan emas; geopolitik menahan. Bias ringan negatif.",
@@ -1202,12 +1202,10 @@
    },
    "tech": {
     "bias": "sideways",
-    "score": 1,
-    "trigger": "buy",
-    "confirm": [
-     "RSI"
-    ],
-    "note": "M15 3642.67 di bawah tengah band (3639.8–3712.1) · RSI 33 · Stoch 16 · MACD -5.17 · H1 sideways · setup BUY (RSI)"
+    "score": 0,
+    "trigger": null,
+    "confirm": [],
+    "note": "M15 3610.44 di bawah band bawah (3615.6–3726.0) · RSI 23 · Stoch 4 · MACD -8.34 · H1 sideways"
    }
   },
   "fund": {
@@ -1294,24 +1292,24 @@
    "M10": {
     "bias": "bearish",
     "score": -2,
-    "price": 3639.17,
-    "ema20": 3666.86,
-    "ema50": 3671.43,
-    "rsi": 29,
+    "price": 3638.97,
+    "ema20": 3664.2,
+    "ema50": 3670.16,
+    "rsi": 28.9,
     "n": 299,
-    "slot": 2993565,
-    "at": 1796139061320
+    "slot": 2993566,
+    "at": 1796139661539
    },
    "M15": {
     "bias": "sideways",
-    "score": 1,
-    "price": 3639.17,
-    "ema20": 3671.07,
-    "ema50": 3670.26,
-    "rsi": 29.9,
+    "score": -1,
+    "price": 3608.56,
+    "ema20": 3665.12,
+    "ema50": 3667.84,
+    "rsi": 21.8,
     "n": 299,
-    "slot": 1995710,
-    "at": 1796139061328
+    "slot": 1995711,
+    "at": 1796139961388
    },
    "M30": {
     "bias": "sideways",
