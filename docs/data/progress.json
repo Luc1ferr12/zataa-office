@@ -1,5 +1,5 @@
 {
- "at": "2026-12-01T23:07:01.010Z",
+ "at": "2026-12-01T23:17:01.013Z",
  "today": "2026-12-02",
  "laptop": {
   "at": "2026-12-01T12:51:38.543Z",
@@ -16,6 +16,30 @@
    "state": "antre",
    "startAt": "2026-12-02T01:45:00.000Z",
    "etaAt": "2026-12-02T02:05:00.000Z",
+   "waitingWindow": true
+  },
+  {
+   "id": 269,
+   "channel": "story",
+   "title": "Danau di Puncak Gunung Ini Membunuh 5.000 Orang dalam Semalam",
+   "style": "newsreel",
+   "estMin": 3,
+   "pos": 2,
+   "state": "antre",
+   "startAt": "2026-12-02T02:05:00.000Z",
+   "etaAt": "2026-12-02T02:08:00.000Z",
+   "waitingWindow": true
+  },
+  {
+   "id": 270,
+   "channel": "marvel",
+   "title": "Kenapa Thanos Mirip Penjahat dari Komik Sebelah?",
+   "style": "pop-art",
+   "estMin": 4,
+   "pos": 3,
+   "state": "antre",
+   "startAt": "2026-12-02T02:08:00.000Z",
+   "etaAt": "2026-12-02T02:12:00.000Z",
    "waitingWindow": true
   }
  ],
@@ -41,7 +65,13 @@
   {
    "key": "history",
    "name": "Zaa History",
-   "working": null,
+   "working": {
+    "id": "yscript",
+    "name": "Laras",
+    "task": "Naskah Pompeii kampanye",
+    "stage": "naskah",
+    "at": "2026-12-01T23:15:08.000Z"
+   },
    "items": [],
    "nextSession": "besok 07:00"
   },
@@ -49,14 +79,58 @@
    "key": "story",
    "name": "Zaa Story",
    "working": null,
-   "items": [],
+   "items": [
+    {
+     "id": 269,
+     "day": "2026-12-02",
+     "title": "Danau di Puncak Gunung Ini Membunuh 5.000 Orang dalam Semalam",
+     "revisions": 0,
+     "airAt": "2026-12-02T12:00:00.000Z",
+     "stage": "antre",
+     "render": {
+      "id": 269,
+      "channel": "story",
+      "title": "Danau di Puncak Gunung Ini Membunuh 5.000 Orang dalam Semalam",
+      "style": "newsreel",
+      "estMin": 3,
+      "pos": 2,
+      "state": "antre",
+      "startAt": "2026-12-02T02:05:00.000Z",
+      "etaAt": "2026-12-02T02:08:00.000Z",
+      "waitingWindow": true
+     },
+     "note": ""
+    }
+   ],
    "nextSession": "besok 07:00"
   },
   {
    "key": "marvel",
    "name": "Marvel Talk",
    "working": null,
-   "items": [],
+   "items": [
+    {
+     "id": 270,
+     "day": "2026-12-02",
+     "title": "Kenapa Thanos Mirip Penjahat dari Komik Sebelah?",
+     "revisions": 0,
+     "airAt": "2026-12-02T05:00:00.000Z",
+     "stage": "antre",
+     "render": {
+      "id": 270,
+      "channel": "marvel",
+      "title": "Kenapa Thanos Mirip Penjahat dari Komik Sebelah?",
+      "style": "pop-art",
+      "estMin": 4,
+      "pos": 3,
+      "state": "antre",
+      "startAt": "2026-12-02T02:08:00.000Z",
+      "etaAt": "2026-12-02T02:12:00.000Z",
+      "waitingWindow": true
+     },
+     "note": ""
+    }
+   ],
    "nextSession": "besok 07:00"
   },
   {
