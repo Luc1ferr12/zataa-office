@@ -101,11 +101,18 @@ export function createWorld(data) {
     return p;
   }
 
+  // tapak gedung per lantai = gabungan kotak (gedungnya nggak kotak polos); lobi kaca setengah lingkaran ikut Lt.1
+  const FOOT = meta.foot ?? LY.map(() => [[X0, X1, ZB, ZF]]);
+  function indoor(L, x, z) {
+    if (L === 1 && meta.bay && z > 0 && x * x + z * z < meta.bay * meta.bay) return true;
+    return (FOOT[L - 1] ?? []).some(([a, b, c, d]) => x > a && x < b && z > c && z < d);
+  }
+
   // {L, inside, room, corridor, stairs} dari posisi pemain
   function where(p) {
     let L = 1;
     for (let t = 2; t <= LY.length; t++) if (p.y > LY[t - 1] - 1.2) L = t;
-    const inside = p.x > X0 && p.x < X1 && p.z > ZB && p.z < ZF;
+    const inside = indoor(L, p.x, p.z);
     const room = inside ? rooms.find((r) => r.L === L && p.x >= r.x0 && p.x <= r.x1 && p.z >= r.z0 && p.z <= r.z1) ?? null : null;
     const corridor = inside && p.z >= CB && p.z <= CF;
     const stairs = inside && Math.abs(p.x) <= SX && p.z < CB;
@@ -115,9 +122,9 @@ export function createWorld(data) {
   // titik teleport sebuah ruang: selangkah di dalam pintunya, menghadap ke dalam
   const spot = (r) => {
     const y = LY[r.L - 1];
-    if (r.kind === 'lobby') return { x: 0, y, z: ZF - 1.6, vy: 0, heading: 0 };
+    if (r.kind === 'lobby') return { x: 0, y, z: r.z1 - 1.6, vy: 0, heading: 0 };
     return r.band === 'B' ? { x: r.door, y, z: r.z1 - 0.65, vy: 0, heading: 0 } : { x: r.door, y, z: r.z0 + 0.65, vy: 0, heading: Math.PI };
   };
 
-  return { step, groundAt, blocked, where, spot, rooms, meta, spawn: { x: 0, y: 0, z: 28.5, vy: 0, heading: 0 } };
+  return { step, groundAt, blocked, where, spot, indoor, rooms, meta, spawn: { x: 0, y: 0, z: 28.5, vy: 0, heading: 0 } };
 }

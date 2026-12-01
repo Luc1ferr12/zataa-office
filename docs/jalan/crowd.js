@@ -7,10 +7,11 @@ const DURATION = {                     // detik
   pantry: [14, 30], kopi: [8, 16], cafe: [22, 45], santai: [20, 45], billiard: [30, 55], bioskop: [35, 70], gazebo: [22, 40], kolam: [20, 40],
   taman: [15, 30], arcade: [15, 30], pingpong: [25, 45], baca: [12, 25], masak: [14, 26], wudhu: [7, 10], sholat: [28, 40], lapor: [14, 28],
   lapor_bos: [16, 30], tamu: [18, 35], tunggu_bos: [10, 20], visit: [10, 20], sapu: [8, 16], meeting: [40, 55], pimpin: [40, 55],
+  studio: [25, 50], server: [12, 25],
 };
 const WEIGHTS = {
   staf: { pantry: 3, kopi: 2, cafe: 2.2, santai: 1.6, wudhu: 1.4, billiard: 1.2, bioskop: 0.25, gazebo: 0.8, kolam: 0.5, taman: 0.5, arcade: 0.7,
-    pingpong: 0.6, baca: 0.3, masak: 0.2, visit: 2.2, lapor: 0.8 },
+    pingpong: 0.6, baca: 0.3, masak: 0.2, visit: 2.2, lapor: 0.8, studio: 0.8, server: 0.3 },
   manajer: { visit: 3, kopi: 2, pantry: 1, cafe: 1.4, wudhu: 1, lapor_bos: 1.2, tunggu_bos: 0.4, billiard: 0.5, gazebo: 0.5 },
   bos: { visit: 3, tamu: 2, kopi: 1, cafe: 1, wudhu: 1, gazebo: 0.6, kolam: 0.3 },
   sekretaris: { lapor_bos: 3, kopi: 2, pantry: 1, cafe: 1, wudhu: 1, visit: 1 },
@@ -46,7 +47,9 @@ export function createCrowd(data, nav, rng = Math.random, { driven = false } = {
   function routeTo(g, goal, enter) {
     const leave = [];
     let from;
-    if (g.mode === 'home') {
+    if (g.mode === 'free') {                       // berdiri bebas (habis dikendalikan pemain): mulai dari posisinya sekarang
+      from = { x: g.x, y: data.meta.LY[g.L - 1], z: g.z, L: g.L };
+    } else if (g.mode === 'home') {
       from = homeApproach(g);
       leave.push({ ...from, y: g.def.home.p[1], kind: 'seat' });
     } else {
@@ -159,6 +162,7 @@ export function createCrowd(data, nav, rng = Math.random, { driven = false } = {
     const g = agents.find((a) => a.id === id);
     if (!g) return;
     g.label = label;
+    if (g.held) { g.pending = { spot, pose, label }; return; }      // lagi dikendalikan pemain: tujuan disimpan dulu
     if (how !== 'init' && g.mode === 'walk') {          // masih di jalan: selesaikan dulu, baru ke tujuan baru
       g.next = spot === g.goal ? null : { spot, pose, label };
       if (spot === g.goal) g.goalPose = pose;
@@ -173,6 +177,28 @@ export function createCrowd(data, nav, rng = Math.random, { driven = false } = {
     if (!route) { if (how !== 'init') stats.gagal++; settle(g); return; }
     stats.jalan++;
     Object.assign(g, { spot, route, mode: 'walk', pose: 'walk', boost: how === 'rush' ? 4 : 1 });
+  }
+
+  // Owner dikendalikan pemain di tampilan 3D: jadwalnya ditahan & posisinya diisi dari luar (kamera = matanya).
+  // Dilepas → jalan dari tempat pemain berdiri ke tujuan jadwal terakhir (nggak teleport)
+  function hold(id, on) {
+    const g = agents.find((a) => a.id === id);
+    if (!g || !!g.held === on) return g ?? null;
+    if (on) {
+      g.held = true;
+      g.pending = g.next ?? (g.goal ? { spot: g.goal, pose: g.goalPose, label: g.label } : null);
+      g.next = null;
+      return g;
+    }
+    g.held = false;
+    Object.assign(g, { mode: 'free', route: [], pose: 'idle', boost: 1 });
+    const want = g.pending;
+    g.pending = null;
+    if (want) {
+      g.goal = { free: true };
+      send(id, want.spot, want.pose, want.label, 'walk');
+    }
+    return g;
   }
 
   function arrive(g) {
@@ -229,6 +255,7 @@ export function createCrowd(data, nav, rng = Math.random, { driven = false } = {
   function update(dt, player = null) {
     if (!driven) runEvents(dt);
     for (const g of agents) {
+      if (g.held) continue;
       if (g.mode === 'walk') { walk(g, dt, player); continue; }
       if (driven || (g.timer -= dt) > 0) continue;
       if (g.mode === 'home') {
@@ -250,5 +277,5 @@ export function createCrowd(data, nav, rng = Math.random, { driven = false } = {
     }
   }
 
-  return { agents, spots, update, send, stats };
+  return { agents, spots, update, send, hold, stats };
 }

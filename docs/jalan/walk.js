@@ -24,17 +24,19 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.shadowMap.autoUpdate = false;          // kantor nggak bergerak → bayangan dihitung sekali
 const scene = new THREE.Scene();
-scene.background = new THREE.Color('#b9d7f3');
-scene.fog = new THREE.Fog('#b9d7f3', 60, 190);
+// selalu malam: langit biru gelap + bintang + bulan. Warna gedung sudah dibagi di export_web.py: dalam = lampu hangat, luar = gelap
+const NIGHT_SKY = '#0b1230';
+scene.background = new THREE.Color(NIGHT_SKY);
+scene.fog = new THREE.Fog(NIGHT_SKY, 45, 175);
 const camera = new THREE.PerspectiveCamera(70, 1, 0.08, 300);
 camera.rotation.order = 'YXZ';
 
-scene.add(new THREE.HemisphereLight('#f2f6ff', '#b9a690', 1.75));
-const fill = new THREE.DirectionalLight('#cfe0ff', 0.45);     // pembeda sisi dinding di dalam ruangan (tanpa bayangan)
+scene.add(new THREE.HemisphereLight('#fff3e2', '#7a6550', 1.7));
+const fill = new THREE.DirectionalLight('#ffe2bf', 0.4);     // pembeda sisi dinding di dalam ruangan (tanpa bayangan)
 fill.position.set(-30, 18, -14);
 scene.add(fill);
-const sun = new THREE.DirectionalLight('#fff0d6', 1.7);
-sun.position.set(26, 52, 40);
+const sun = new THREE.DirectionalLight('#a9bcff', 0.75);      // cahaya bulan (berbayangan)
+sun.position.set(-34, 56, 30);
 sun.target.position.set(0, 3, -6);
 sun.castShadow = true;
 sun.shadow.mapSize.set(4096, 4096);
@@ -100,15 +102,19 @@ const group = (name) => {
 };
 function build(data, buf) {
   const dummy = new THREE.Object3D(), geos = new Map();
+  const tone = (k) => new THREE.Color().setRGB(k[0], k[1], k[2], THREE.SRGBColorSpace);
+  const WARM = tone(data.meta.warm ?? [1, 1, 1]), NIGHT = tone(data.meta.night ?? [1, 1, 1]);
   for (const m of data.meshes) {
     if (!geos.has(m.pos)) geos.set(m.pos, geometry(buf, m));
     const g = geos.get(m.pos), ceil = m.cls === 'c';
     let obj;
     if (m.at) {
       obj = new THREE.InstancedMesh(g, MATS[m.cls], m.at.length);
-      m.at.forEach(([x, y, z, ry, s], i) => {
+      const lit = m.cls !== 'e' && m.cls !== 'g' && m.at.some((a) => a.length > 5);
+      m.at.forEach(([x, y, z, ry, s, indoor], i) => {
         dummy.position.set(x, y, z); dummy.rotation.set(0, ry, 0); dummy.scale.setScalar(s); dummy.updateMatrix();
         obj.setMatrixAt(i, dummy.matrix);
+        if (lit) obj.setColorAt(i, indoor ? WARM : NIGHT);       // perabot sama dipakai di dalam & luar: warnanya per buah
       });
       obj.computeBoundingSphere();
     } else obj = new THREE.Mesh(g, MATS[m.cls]);
@@ -117,6 +123,7 @@ function build(data, buf) {
     obj.matrixAutoUpdate = false;
     group(m.group).add(obj);
   }
+  nightSky(data);
   new THREE.TextureLoader().load('../assets/logo.png', (tex) => {
     tex.colorSpace = THREE.SRGBColorSpace;
     const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true });
@@ -128,6 +135,40 @@ function build(data, buf) {
       group(logo.group).add(new THREE.Mesh(g, mat));
     }
   });
+}
+
+// bintang, bulan, dan genangan cahaya kuning di bawah tiap lampu jalan (murah: tanpa lampu sungguhan)
+function nightSky(data) {
+  const rnd = (() => { let s = 11; return () => (s = (s * 48271) % 2147483647) / 2147483647; })();
+  const pos = [];
+  for (let i = 0; i < 700; i++) {
+    const a = rnd() * Math.PI * 2, h = 0.08 + rnd() * 0.92, r = 240;
+    pos.push(Math.cos(a) * r * Math.sqrt(1 - h * h), h * r, Math.sin(a) * r * Math.sqrt(1 - h * h));
+  }
+  const stars = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)),
+    new THREE.PointsMaterial({ color: '#e8eeff', size: 1.6, sizeAttenuation: false, fog: false, transparent: true, opacity: 0.85 }));
+  const moon = new THREE.Mesh(new THREE.CircleGeometry(9, 28), new THREE.MeshBasicMaterial({ color: '#f4f1df', fog: false }));
+  moon.position.set(-110, 120, 150);
+  moon.lookAt(0, 0, 0);
+  const halo = new THREE.Mesh(new THREE.CircleGeometry(22, 28), new THREE.MeshBasicMaterial({ color: '#8fa5ff', fog: false, transparent: true, opacity: 0.12, depthWrite: false }));
+  halo.position.copy(moon.position).multiplyScalar(1.01);
+  halo.lookAt(0, 0, 0);
+  group('langit').add(stars, moon, halo);
+
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const g = c.getContext('2d'), grad = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  grad.addColorStop(0, 'rgba(255,214,150,0.95)'); grad.addColorStop(0.35, 'rgba(255,190,120,0.45)'); grad.addColorStop(1, 'rgba(255,170,90,0)');
+  g.fillStyle = grad; g.fillRect(0, 0, 128, 128);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const lamps = data.meta.lamps ?? [];
+  const pool = new THREE.InstancedMesh(new THREE.PlaneGeometry(9, 9).rotateX(-Math.PI / 2),
+    new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.6, depthWrite: false, blending: THREE.AdditiveBlending }), lamps.length);
+  const d = new THREE.Object3D();
+  lamps.forEach(([x, z], i) => { d.position.set(x, 0.035, z); d.updateMatrix(); pool.setMatrixAt(i, d.matrix); });
+  pool.renderOrder = 2;
+  group('luar').add(pool);
 }
 
 // ---------------------------------------------------------------- kontrol
@@ -203,6 +244,7 @@ function visit(id) {
   if (flat) return top.focus(id);
   const g = crowd.agents.find((a) => a.id === id);
   if (!g) return false;
+  if (g.held) { toggleMenu(false); return true; }      // Zamiir = kamu sendiri
   const y = data.meta.LY[g.L - 1];
   const roomOf = (p) => world.where({ x: p.x, y, z: p.z }).room?.id;
   const room = roomOf(g);
@@ -258,16 +300,18 @@ function drawMap(w) {
   };
   if (outdoor) {
     const [px0, px1, pz0, pz1] = m.pool, [gx, gz, gs] = m.gazebo;
-    rect(-33, 33, m.zf, 31, '#2f4a2c');
+    rect(-33, 33, m.zb - 1, 31, '#24391f');
     rect(-1.7, 1.7, m.zf, 31, '#8d877a');
     rect(px0, px1, pz0, pz1, '#2b9fc0');
     rect(gx - gs / 2, gx + gs / 2, gz - gs / 2, gz + gs / 2, '#8a5a3a');
   }
-  rect(m.x0, m.x1, m.zb, m.zf, '#4a4658', '#8f86b8');
-  rect(-m.sx, m.sx, m.zb, m.cb, '#6b4a37', '#8f86b8');
+  const L = outdoor ? 1 : w.L;
+  for (const [a, b, c, d] of m.foot?.[L - 1] ?? [[m.x0, m.x1, m.zb, m.zf]]) rect(a, b, c, d, '#4a4658');
+  if (L === 1 && m.bay) { mx.fillStyle = '#4a4658'; mx.beginPath(); mx.arc(X(0), Z(0), m.bay * s, 0, Math.PI); mx.fill(); }
+  rect(-m.sx, m.sx, m.sb ?? m.zb, m.cb, '#6b4a37', '#8f86b8');
   for (const r of data.rooms.filter((r) => r.L === (outdoor ? 1 : w.L))) rect(r.x0, r.x1, r.z0, r.z1, w.room?.id === r.id ? '#7c3aed' : '#2a2638', '#8f86b8');
   for (const g of crowd.agents) {
-    if (g.L !== (outdoor ? 1 : w.L)) continue;
+    if (g.L !== L || g.held) continue;
     mx.fillStyle = g.def.color; mx.strokeStyle = '#fff'; mx.lineWidth = dpr * 0.6;
     mx.beginPath(); mx.arc(X(g.x), Z(g.z), 2.4 * dpr, 0, Math.PI * 2); mx.fill(); mx.stroke();
   }
@@ -283,6 +327,7 @@ const tags = [], v3 = new THREE.Vector3();
 function drawTags(w) {
   const list = [];
   crowd.agents.forEach((g, i) => {
+    if (g.held) return;
     const d = Math.hypot(g.x - player.x, g.z - player.z);
     if (d > 8 || Math.abs(g.y - player.y) > 1.4) return;
     const r = w.room, sameRoom = r && g.L === r.L && g.x >= r.x0 && g.x <= r.x1 && g.z >= r.z0 && g.z <= r.z1;
@@ -335,8 +380,13 @@ function frame(now) {
   }
   // pegawai hidup terus; badan Owner nggak bisa menembus mereka
   crowd.update(dt, started ? player : null);
+  if (me) {                       // Zamiir = pemain: posisinya di kantor (2D, peta, jadwal) ikut langkah pemain
+    const moved = Math.hypot(player.x - me.x, player.z - me.z) > 1e-3;
+    Object.assign(me, { x: player.x, y: player.y, z: player.z, L: world.where(player).L, ry: yaw + Math.PI, pose: moved ? 'walk' : 'idle' });
+  }
   if (started) {
     for (const g of crowd.agents) {
+      if (g.held) continue;
       const dx = player.x - g.x, dz = player.z - g.z, d = Math.hypot(dx, dz);
       if (d < 0.48 && d > 1e-3 && Math.abs(g.y - player.y) < 1) world.step(player, (dx / d) * (0.48 - d), (dz / d) * (0.48 - d), 0);
     }
@@ -349,7 +399,7 @@ function frame(now) {
 
   const w = world.where(player);
   // di dalam gedung cukup tampilkan lantai sendiri + tetangganya (yang lain tertutup pelat lantai)
-  for (const [name, g] of Object.entries(groups)) g.visible = name === 'luar' || !w.inside || Math.abs(+name.slice(1) - w.L) <= 1;
+  for (const [name, g] of Object.entries(groups)) g.visible = name === 'luar' || name === 'langit' || !w.inside || Math.abs(+name.slice(1) - w.L) <= 1;
   const shown = (L) => !w.inside || Math.abs(L - w.L) <= 1;
   camera.updateMatrixWorld();
   avatars.update(crowd.agents, clock, dt, camera, shown);
@@ -373,9 +423,36 @@ function resize() {
 }
 addEventListener('resize', resize);
 
+// Di dashboard, pemain 3D = Zamiir (Owner). Masuk 3D → kamera pindah ke tempat Zamiir sekarang (bukan ke gerbang),
+// badannya disembunyikan & ikut langkah pemain. Balik 2D → Zamiir muncul di tempat pemain berdiri lalu jalan sendiri
+// ke tujuan jadwalnya. Jadi 2D & 3D selalu sepakat soal posisi Zamiir.
+const OWNER = 'owner';
+let me = null, placed = false;
+function standNear(g) {
+  const s = g.mode === 'walk' || g.mode === 'free' ? null : g.spot ?? (g.mode === 'home' ? { a: [g.def.home.a[0], g.def.home.a[2]] } : null);
+  const want = s?.a ? { x: s.a[0], z: s.a[1] } : { x: g.x, z: g.z };
+  return nav.near(g.L, want.x, want.z, 2.5) ?? want;
+}
+function takeOver() {
+  if (!EMBED || me || flat) return;
+  const g = crowd.agents.find((a) => a.id === OWNER);
+  if (!g) return;
+  const at = standNear(g);
+  go({ x: at.x, y: data.meta.LY[g.L - 1], z: at.z }, g.ry + Math.PI);
+  me = crowd.hold(OWNER, true);
+}
+function letGo() {
+  if (!me) return;
+  Object.assign(me, { x: player.x, z: player.z, L: world.where(player).L });
+  crowd.hold(OWNER, false);
+  me = null;
+}
+
 const sky = { background: scene.background, fog: scene.fog };
 function setView(v) {
   flat = v === '2d';
+  if (flat) letGo();
+  else if (placed) takeOver();
   document.body.classList.toggle('top', flat);
   keys.clear();
   Object.assign(stick, { id: null, x: 0, y: 0 }); $('#stick').hidden = true;
@@ -391,6 +468,8 @@ function setView(v) {
 // tujuan tiap pegawai dari dashboard; how: 'init' | 'walk' | 'rush'
 function apply(list, how) {
   for (const o of placer.assign(new Map(list.map((i) => [i.id, i])))) crowd.send(o.id, o.spot, o.pose, o.label, how);
+  placed = true;
+  if (!flat) takeOver();          // pertama kali dapat posisi asli: kamera 3D langsung di tempat Zamiir
 }
 
 (async () => {
@@ -404,7 +483,7 @@ function apply(list, how) {
     status.textContent = 'Menyiapkan pegawai…';
     nav = createNav(world, data);
     crowd = createCrowd(data, nav, Math.random, { driven: EMBED });
-    avatars = createAvatars(scene, data, buf, LUT);
+    avatars = createAvatars(scene, data, buf, LUT, world.indoor);
     if (EMBED) {
       placer = createPlacer(data, nav);
       top = createTopView({ renderer, scene, groups, data, canvas, avatars, crowd, onSelect: (id) => { top.select(id); tell('select', id); } });
