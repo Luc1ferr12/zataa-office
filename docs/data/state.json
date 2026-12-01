@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T06:15:44.670Z",
+ "generated_at": "2026-12-01T06:25:44.667Z",
  "today": "2026-12-01",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-01 06:00:47"
+   "updated_at": "2026-12-01 06:15:47"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Data terbaru Okt 2026: pasar pasang hike Fed Des, USD kuat, emas tertekan; Hormuz menopang. Bias lemah, data stale.",
-   "updated_at": "2026-12-01 06:00:47"
+   "updated_at": "2026-12-01 06:15:47"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-01 06:00:47"
+   "updated_at": "2026-12-01 06:15:47"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: kondisi berita bahaya: Berita 24 jam & harga live tak terverifikasi, cek ulang dulu",
-   "updated_at": "2026-12-01 06:00:47"
+   "updated_at": "2026-12-01 06:15:47"
   },
   {
    "id": "texec",
@@ -521,6 +521,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-01 06:20:46",
+   "agent_id": "ttech",
+   "message": "M10 berubah arah: sideways → bullish"
+  },
+  {
    "ts": "2026-12-01 06:10:46",
    "agent_id": "ttech",
    "message": "M10 berubah arah: bullish → sideways"
@@ -639,11 +644,6 @@
    "ts": "2026-12-01 02:16:12",
    "agent_id": "spublish",
    "message": "Kirim Shorts #263 ke Owner buat approval"
-  },
-  {
-   "ts": "2026-12-01 02:15:46",
-   "agent_id": "trisk",
-   "message": "NO TRADE · kondisi berita bahaya: Berita 24 jam & harga live tak terverifikasi, cek ulang dulu"
   }
  ],
  "chats": [
@@ -1047,9 +1047,14 @@
   "paused": false,
   "balance": 1757.48,
   "today_pnl": 0,
-  "price": 3655.219971,
+  "price": 3657.050049,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-01 06:15:47",
+    "decision": "NO TRADE",
+    "reason": "kondisi berita bahaya: Berita 24 jam & harga live tak terverifikasi, cek ulang dulu"
+   },
    {
     "ts": "2026-12-01 06:00:47",
     "decision": "NO TRADE",
@@ -1072,11 +1077,6 @@
    },
    {
     "ts": "2026-12-01 05:00:47",
-    "decision": "NO TRADE",
-    "reason": "kondisi berita bahaya: Berita 24 jam & harga live tak terverifikasi, cek ulang dulu"
-   },
-   {
-    "ts": "2026-12-01 04:45:46",
     "decision": "NO TRADE",
     "reason": "kondisi berita bahaya: Berita 24 jam & harga live tak terverifikasi, cek ulang dulu"
    }
@@ -1156,7 +1156,7 @@
    1757.48
   ],
   "last": {
-   "ts": "2026-12-01 06:00:47",
+   "ts": "2026-12-01 06:15:47",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1177,7 +1177,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3658.75 di atas tengah band (3614.0–3681.5) · RSI 55 · Stoch 74 · MACD +1.47 · H1 sideways"
+    "note": "M15 3655.05 di atas tengah band (3616.7–3681.3) · RSI 52 · Stoch 64 · MACD +0.78 · H1 sideways"
    }
   },
   "fund": {
@@ -1262,26 +1262,26 @@
   "proposals": [],
   "tf": {
    "M10": {
-    "bias": "sideways",
-    "score": 1,
-    "price": 3651.15,
-    "ema20": 3656.16,
-    "ema50": 3652.44,
-    "rsi": 47.3,
+    "bias": "bullish",
+    "score": 3,
+    "price": 3660.6,
+    "ema20": 3656.59,
+    "ema50": 3652.76,
+    "rsi": 54.6,
     "n": 299,
-    "slot": 2993509,
-    "at": 1796105446864
+    "slot": 2993510,
+    "at": 1796106046872
    },
    "M15": {
     "bias": "sideways",
     "score": 1,
-    "price": 3658.7,
-    "ema20": 3653.02,
-    "ema50": 3653.33,
-    "rsi": 55.2,
+    "price": 3656.95,
+    "ema20": 3653.39,
+    "ema50": 3653.47,
+    "rsi": 53.8,
     "n": 299,
-    "slot": 1995672,
-    "at": 1796104846860
+    "slot": 1995673,
+    "at": 1796105746870
    },
    "M30": {
     "bias": "sideways",
