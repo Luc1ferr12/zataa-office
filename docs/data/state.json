@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T00:15:44.363Z",
+ "generated_at": "2026-12-01T00:25:44.364Z",
  "today": "2026-12-01",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-01 00:00:46"
+   "updated_at": "2026-12-01 00:15:46"
   },
   {
    "id": "tresearch",
@@ -106,15 +106,15 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Data terbaru Okt 2026: pasar pasang hike Fed Des, USD kuat, emas tertekan; Hormuz menopang. Bias lemah, data stale.",
-   "updated_at": "2026-12-01 00:00:46"
+   "updated_at": "2026-12-01 00:15:46"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-01 00:00:46"
+   "current_task": "Setup BUY di band (RSI)",
+   "updated_at": "2026-12-01 00:15:46"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: kondisi berita bahaya: Berita 24 jam & harga live tak terverifikasi, cek ulang dulu",
-   "updated_at": "2026-12-01 00:00:46"
+   "updated_at": "2026-12-01 00:15:46"
   },
   {
    "id": "texec",
@@ -521,6 +521,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-01 00:15:46",
+   "agent_id": "trisk",
+   "message": "NO TRADE · kondisi berita bahaya: Berita 24 jam & harga live tak terverifikasi, cek ulang dulu"
+  },
+  {
    "ts": "2026-11-30 23:30:46",
    "agent_id": "ttech",
    "message": "M15 berubah arah: sideways → bearish"
@@ -639,11 +644,6 @@
    "ts": "2026-11-30 18:15:46",
    "agent_id": "ttech",
    "message": "M15 berubah arah: sideways → bearish"
-  },
-  {
-   "ts": "2026-11-30 18:00:46",
-   "agent_id": "ttech",
-   "message": "M15 berubah arah: bearish → sideways"
   }
  ],
  "chats": [
@@ -1047,9 +1047,14 @@
   "paused": false,
   "balance": 1757.48,
   "today_pnl": 0,
-  "price": 3632.300049,
+  "price": 3636.120117,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-01 00:15:46",
+    "decision": "NO TRADE",
+    "reason": "kondisi berita bahaya: Berita 24 jam & harga live tak terverifikasi, cek ulang dulu"
+   },
    {
     "ts": "2026-12-01 00:00:46",
     "decision": "NO TRADE",
@@ -1072,11 +1077,6 @@
    },
    {
     "ts": "2026-11-30 23:01:05",
-    "decision": "NO TRADE",
-    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
-   },
-   {
-    "ts": "2026-11-30 21:45:46",
     "decision": "NO TRADE",
     "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
    }
@@ -1156,7 +1156,7 @@
    1757.48
   ],
   "last": {
-   "ts": "2026-12-01 00:00:46",
+   "ts": "2026-12-01 00:15:46",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1174,10 +1174,12 @@
    },
    "tech": {
     "bias": "sideways",
-    "score": 0,
-    "trigger": null,
-    "confirm": [],
-    "note": "M15 3645.15 di bawah band bawah (3646.6–3661.3) · RSI 34 · Stoch 16 · MACD -0.39 · H1 sideways"
+    "score": 1,
+    "trigger": "buy",
+    "confirm": [
+     "RSI"
+    ],
+    "note": "M15 3643.35 di bawah tengah band (3642.1–3663.6) · RSI 37 · Stoch 22 · MACD -0.97 · H1 sideways · setup BUY (RSI)"
    }
   },
   "fund": {
@@ -1264,24 +1266,24 @@
    "M10": {
     "bias": "bearish",
     "score": -2,
-    "price": 3640.6,
-    "ema20": 3653.03,
-    "ema50": 3657.14,
-    "rsi": 28.4,
+    "price": 3635.4,
+    "ema20": 3651.35,
+    "ema50": 3656.28,
+    "rsi": 24.3,
     "n": 299,
-    "slot": 2993473,
-    "at": 1796083846572
+    "slot": 2993474,
+    "at": 1796084446778
    },
    "M15": {
     "bias": "bearish",
     "score": -2,
-    "price": 3646.2,
-    "ema20": 3654.98,
-    "ema50": 3660.98,
-    "rsi": 34.8,
+    "price": 3637.87,
+    "ema20": 3653.35,
+    "ema50": 3660.07,
+    "rsi": 27.9,
     "n": 299,
-    "slot": 1995648,
-    "at": 1796083246567
+    "slot": 1995649,
+    "at": 1796084146570
    },
    "M30": {
     "bias": "bearish",
