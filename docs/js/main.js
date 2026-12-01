@@ -154,8 +154,8 @@ function renderSocials() {
 
 // ---------- KPI audiens (socials.json): total semua akun YouTube & TikTok + rincian per divisi (IG dijeda, tidak dihitung)
 // + perubahan 7 hari (trend.json) + progres target subscriber. Zaa Clips libur (nggak ada clip minggu ini) = disembunyikan.
-// warna = identitas divisi, urutan tetap (palet kategorikal tervalidasi utk latar gelap kartu)
-const KPI_DIV = [['esports', 'About Esports', '#3987e5'], ['history', 'Zaa History', '#d95926'], ['story', 'Zaa Story', '#199e70'], ['marvel', 'Marvel Talk', '#c98500'], ['cowo', 'Cowo Bingung', '#8a63d2'], ['clip', 'Zaa Clips', '#d55181']];
+// warna = identitas divisi, urutan tetap (palet kategorikal tervalidasi utk latar kayu gelap)
+const KPI_DIV = [['esports', 'About Esports', '#6f9bc2'], ['history', 'Zaa History', '#c8613a'], ['story', 'Zaa Story', '#7fa35a'], ['marvel', 'Marvel Talk', '#d9a441'], ['cowo', 'Cowo Bingung', '#a585c4'], ['clip', 'Zaa Clips', '#c9768a']];
 const SUB_TARGET = 500;                                        // ±500 subscriber → divisi Shorts tambah video panjang
 const SUB_TARGET_DIV = ['history', 'story', 'marvel', 'cowo'];
 const YT = /youtube$/, TT = /^(.+_)?tiktok$/;
@@ -205,7 +205,7 @@ function renderAudienceKpis() {
   }
   const both = [...keysOf(YT), ...keysOf(TT)];
   head('k-views', both, 'views', 'v');
-  pie('k-views', [['YouTube', '#e66767', YT], ['TikTok', '#9085e9', TT]].flatMap(([n, c, re]) => { const v = total(keysOf(re), 'views'); return v == null ? [] : [{ n, c, v }]; }), 'Total views per platform');
+  pie('k-views', [['YouTube', '#c8613a', YT], ['TikTok', '#74aeb0', TT]].flatMap(([n, c, re]) => { const v = total(keysOf(re), 'views'); return v == null ? [] : [{ n, c, v }]; }), 'Total views per platform');
   head('k-yt-subs', keysOf(YT), 'subscribers', 'a');
   const subs = divRows(YT, 'subscribers', 'a');
   $('k-yt-subs-leg').innerHTML = subs.length ? subs.map((x) => {
