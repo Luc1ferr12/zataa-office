@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T13:07:00.586Z",
+ "generated_at": "2026-12-01T13:17:00.580Z",
  "today": "2026-12-01",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-01 13:01:01"
+   "updated_at": "2026-12-01 13:16:01"
   },
   {
    "id": "tresearch",
@@ -106,23 +106,23 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Data terbaru tipis (Sep–Nov 2026). Ekspektasi kenaikan Fed & USD kuat menekan emas; geopolitik menahan. Bias ringan negatif.",
-   "updated_at": "2026-12-01 13:01:01"
+   "updated_at": "2026-12-01 13:16:01"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Setup SELL di band (RSI+MACD+divergensi)",
-   "updated_at": "2026-12-01 13:01:01"
+   "current_task": "Setup SELL di band (MACD+divergensi)",
+   "updated_at": "2026-12-01 13:16:01"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: SELL lawan tren H1 (sideways), di luar jam Asia cari aman",
-   "updated_at": "2026-12-01 13:01:01"
+   "current_task": "NO TRADE: setup SELL di band, konfirmasi baru 2/3 (MACD+divergensi) · London–NY (mode aman)",
+   "updated_at": "2026-12-01 13:16:01"
   },
   {
    "id": "texec",
@@ -1075,9 +1075,14 @@
   "paused": false,
   "balance": 1757.48,
   "today_pnl": 0,
-  "price": 3692.399902,
+  "price": 3687.600098,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-01 13:16:01",
+    "decision": "NO TRADE",
+    "reason": "setup SELL di band, konfirmasi baru 2/3 (MACD+divergensi) · London–NY (mode aman)"
+   },
    {
     "ts": "2026-12-01 13:01:01",
     "decision": "NO TRADE",
@@ -1102,11 +1107,6 @@
     "ts": "2026-12-01 12:01:01",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-01 11:46:00",
-    "decision": "NO TRADE",
-    "reason": "setup SELL di band, konfirmasi baru 2/3 (RSI+MACD) · London–NY (mode aman)"
    }
   ],
   "trades": [
@@ -1184,7 +1184,7 @@
    1757.48
   ],
   "last": {
-   "ts": "2026-12-01 13:01:01",
+   "ts": "2026-12-01 13:16:01",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1193,7 +1193,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "SELL lawan tren H1 (sideways), di luar jam Asia cari aman",
+   "reason": "setup SELL di band, konfirmasi baru 2/3 (MACD+divergensi) · London–NY (mode aman)",
    "fund": {
     "bias": -0.3,
     "note": "Data terbaru tipis (Sep–Nov 2026). Ekspektasi kenaikan Fed & USD kuat menekan emas; geopolitik menahan. Bias ringan negatif.",
@@ -1202,14 +1202,13 @@
    },
    "tech": {
     "bias": "sideways",
-    "score": 3,
+    "score": 2,
     "trigger": "sell",
     "confirm": [
-     "RSI",
      "MACD",
      "divergensi"
     ],
-    "note": "M15 3689.65 di atas tengah band (3669.7–3698.1) · RSI 60 · Stoch 62 · MACD -0.15 · H1 sideways · setup SELL (RSI+MACD+divergensi)"
+    "note": "M15 3691.45 di atas tengah band (3671.6–3698.5) · RSI 62 · Stoch 60 · MACD -0.21 · H1 sideways · setup SELL (MACD+divergensi)"
    }
   },
   "fund": {
@@ -1296,24 +1295,24 @@
    "M10": {
     "bias": "bullish",
     "score": 3,
-    "price": 3691.05,
-    "ema20": 3686.17,
-    "ema50": 3677.02,
-    "rsi": 57.6,
+    "price": 3693,
+    "ema20": 3686.82,
+    "ema50": 3677.65,
+    "rsi": 59.3,
     "n": 299,
-    "slot": 2993550,
-    "at": 1796130060688
+    "slot": 2993551,
+    "at": 1796130660735
    },
    "M15": {
     "bias": "bullish",
     "score": 3,
-    "price": 3691.05,
-    "ema20": 3683,
-    "ema50": 3672.28,
-    "rsi": 62,
+    "price": 3691.82,
+    "ema20": 3683.84,
+    "ema50": 3673.05,
+    "rsi": 62.6,
     "n": 299,
-    "slot": 1995700,
-    "at": 1796130060708
+    "slot": 1995701,
+    "at": 1796130960768
    },
    "M30": {
     "bias": "bullish",
