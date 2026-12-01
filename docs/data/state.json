@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T15:27:00.579Z",
+ "generated_at": "2026-12-01T15:37:00.592Z",
  "today": "2026-12-01",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -98,31 +98,31 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-01 15:16:01"
+   "updated_at": "2026-12-01 15:31:01"
   },
   {
    "id": "tresearch",
    "name": "Davina",
    "title": "Research & Fundamental",
    "status": "done",
-   "current_task": "Waspada rilis ISM Manufacturing PMI (23.00 WITA)",
-   "updated_at": "2026-12-01 15:16:01"
+   "current_task": "Fundamental: Data terbaru tipis (Sep–Nov 2026). Ekspektasi kenaikan Fed & USD kuat menekan emas; geopolitik menahan. Bias ringan negatif.",
+   "updated_at": "2026-12-01 15:31:01"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Setup BUY di band (divergensi)",
-   "updated_at": "2026-12-01 15:16:01"
+   "current_task": "Setup BUY di band (RSI)",
+   "updated_at": "2026-12-01 15:31:01"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: berita berdampak tinggi: ISM Manufacturing PMI (23.00 WITA)",
-   "updated_at": "2026-12-01 15:16:01"
+   "current_task": "NO TRADE: setup BUY di band, konfirmasi baru 1/3 (RSI) · London–NY (mode aman)",
+   "updated_at": "2026-12-01 15:31:01"
   },
   {
    "id": "texec",
@@ -549,6 +549,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-01 15:31:01",
+   "agent_id": "trisk",
+   "message": "NO TRADE · setup BUY di band, konfirmasi baru 1/3 (RSI) · London–NY (mode aman)"
+  },
+  {
    "ts": "2026-12-01 15:11:01",
    "agent_id": "ttech",
    "message": "M10 berubah arah: sideways → bearish"
@@ -667,11 +672,6 @@
    "ts": "2026-12-01 09:15:55",
    "agent_id": "video",
    "message": "video #267 dirender di laptop & dikirim ke Owner"
-  },
-  {
-   "ts": "2026-12-01 09:01:00",
-   "agent_id": "ttech",
-   "message": "M60 berubah arah: sideways → bullish"
   }
  ],
  "chats": [
@@ -1075,9 +1075,14 @@
   "paused": false,
   "balance": 1757.48,
   "today_pnl": 0,
-  "price": 3645.300049,
+  "price": 3638.370117,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-01 15:31:01",
+    "decision": "NO TRADE",
+    "reason": "setup BUY di band, konfirmasi baru 1/3 (RSI) · London–NY (mode aman)"
+   },
    {
     "ts": "2026-12-01 15:16:01",
     "decision": "NO TRADE",
@@ -1102,11 +1107,6 @@
     "ts": "2026-12-01 14:16:01",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-01 14:01:01",
-    "decision": "NO TRADE",
-    "reason": "setup BUY di band, konfirmasi baru 0/3 (-) · London–NY (mode aman)"
    }
   ],
   "trades": [
@@ -1184,7 +1184,7 @@
    1757.48
   ],
   "last": {
-   "ts": "2026-12-01 15:16:01",
+   "ts": "2026-12-01 15:31:01",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1193,21 +1193,21 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "berita berdampak tinggi: ISM Manufacturing PMI (23.00 WITA)",
+   "reason": "setup BUY di band, konfirmasi baru 1/3 (RSI) · London–NY (mode aman)",
    "fund": {
     "bias": -0.3,
     "note": "Data terbaru tipis (Sep–Nov 2026). Ekspektasi kenaikan Fed & USD kuat menekan emas; geopolitik menahan. Bias ringan negatif.",
     "danger": null,
-    "blackout": "ISM Manufacturing PMI (23.00 WITA)"
+    "blackout": null
    },
    "tech": {
     "bias": "sideways",
     "score": 1,
     "trigger": "buy",
     "confirm": [
-     "divergensi"
+     "RSI"
     ],
-    "note": "M15 3650.35 di bawah tengah band (3649.2–3707.4) · RSI 34 · Stoch 23 · MACD -4.21 · H1 sideways · setup BUY (divergensi)"
+    "note": "M15 3642.67 di bawah tengah band (3639.8–3712.1) · RSI 33 · Stoch 16 · MACD -5.17 · H1 sideways · setup BUY (RSI)"
    }
   },
   "fund": {
@@ -1294,35 +1294,35 @@
    "M10": {
     "bias": "bearish",
     "score": -2,
-    "price": 3643.4,
-    "ema20": 3669.77,
-    "ema50": 3672.75,
-    "rsi": 30.6,
+    "price": 3639.17,
+    "ema20": 3666.86,
+    "ema50": 3671.43,
+    "rsi": 29,
     "n": 299,
-    "slot": 2993564,
-    "at": 1796138461264
+    "slot": 2993565,
+    "at": 1796139061320
    },
    "M15": {
     "bias": "sideways",
     "score": 1,
-    "price": 3659.95,
-    "ema20": 3674.43,
-    "ema50": 3671.53,
-    "rsi": 39.2,
+    "price": 3639.17,
+    "ema20": 3671.07,
+    "ema50": 3670.26,
+    "rsi": 29.9,
     "n": 299,
-    "slot": 1995709,
-    "at": 1796138161274
+    "slot": 1995710,
+    "at": 1796139061328
    },
    "M30": {
     "bias": "sideways",
     "score": 1,
-    "price": 3669.47,
-    "ema20": 3673.53,
-    "ema50": 3668.4,
-    "rsi": 48.7,
+    "price": 3639.17,
+    "ema20": 3670.26,
+    "ema50": 3667.25,
+    "rsi": 34.8,
     "n": 299,
-    "slot": 997854,
-    "at": 1796137261223
+    "slot": 997855,
+    "at": 1796139061329
    },
    "H1": {
     "bias": "sideways",
