@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T02:45:44.429Z",
+ "generated_at": "2026-12-01T02:55:44.739Z",
  "today": "2026-12-01",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-01 02:30:47"
+   "updated_at": "2026-12-01 02:45:47"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Data terbaru Okt 2026: pasar pasang hike Fed Des, USD kuat, emas tertekan; Hormuz menopang. Bias lemah, data stale.",
-   "updated_at": "2026-12-01 02:30:47"
+   "updated_at": "2026-12-01 02:45:47"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-01 02:30:47"
+   "updated_at": "2026-12-01 02:45:47"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: kondisi berita bahaya: Berita 24 jam & harga live tak terverifikasi, cek ulang dulu",
-   "updated_at": "2026-12-01 02:30:47"
+   "updated_at": "2026-12-01 02:45:47"
   },
   {
    "id": "texec",
@@ -521,6 +521,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-01 02:45:46",
+   "agent_id": "ttech",
+   "message": "M15 berubah arah: bearish → sideways"
+  },
+  {
    "ts": "2026-12-01 02:40:46",
    "agent_id": "ttech",
    "message": "M10 berubah arah: bearish → sideways"
@@ -639,11 +644,6 @@
    "ts": "2026-11-30 23:06:00",
    "agent_id": "bvisual",
    "message": "Film cowo-lubang-gembok lolos check, #262 antre laptop"
-  },
-  {
-   "ts": "2026-11-30 23:05:52",
-   "agent_id": "bvideo",
-   "message": "Shorts #262 \"Kenapa Gembok Ada Lubang Kecil di Bawahnya?\" masuk antrean render laptop (film lemo-opuscar films/cowo-lubang-gembok)"
   }
  ],
  "chats": [
@@ -1047,9 +1047,14 @@
   "paused": false,
   "balance": 1757.48,
   "today_pnl": 0,
-  "price": 3644.300049,
+  "price": 3642.399902,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-01 02:45:47",
+    "decision": "NO TRADE",
+    "reason": "kondisi berita bahaya: Berita 24 jam & harga live tak terverifikasi, cek ulang dulu"
+   },
    {
     "ts": "2026-12-01 02:30:47",
     "decision": "NO TRADE",
@@ -1072,11 +1077,6 @@
    },
    {
     "ts": "2026-12-01 01:30:46",
-    "decision": "NO TRADE",
-    "reason": "kondisi berita bahaya: Berita 24 jam & harga live tak terverifikasi, cek ulang dulu"
-   },
-   {
-    "ts": "2026-12-01 01:15:46",
     "decision": "NO TRADE",
     "reason": "kondisi berita bahaya: Berita 24 jam & harga live tak terverifikasi, cek ulang dulu"
    }
@@ -1156,7 +1156,7 @@
    1757.48
   ],
   "last": {
-   "ts": "2026-12-01 02:30:47",
+   "ts": "2026-12-01 02:45:47",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1177,7 +1177,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3627.82 di bawah tengah band (3613.4–3669.5) · RSI 39 · Stoch 22 · MACD -1.56 · H1 sideways"
+    "note": "M15 3641.10 di bawah tengah band (3614.8–3668.2) · RSI 49 · Stoch 49 · MACD +0.26 · H1 sideways"
    }
   },
   "fund": {
@@ -1264,24 +1264,24 @@
    "M10": {
     "bias": "sideways",
     "score": -1,
-    "price": 3642.2,
-    "ema20": 3635.84,
-    "ema50": 3645.58,
-    "rsi": 52.8,
+    "price": 3644.6,
+    "ema20": 3636.68,
+    "ema50": 3645.54,
+    "rsi": 54.5,
     "n": 299,
-    "slot": 2993488,
-    "at": 1796092846683
+    "slot": 2993489,
+    "at": 1796093446858
    },
    "M15": {
-    "bias": "bearish",
-    "score": -3,
-    "price": 3626.62,
-    "ema20": 3639.34,
-    "ema50": 3651.2,
-    "rsi": 38.2,
+    "bias": "sideways",
+    "score": -1,
+    "price": 3640.45,
+    "ema20": 3639.45,
+    "ema50": 3650.78,
+    "rsi": 48.5,
     "n": 299,
-    "slot": 1995658,
-    "at": 1796092246743
+    "slot": 1995659,
+    "at": 1796093146867
    },
    "M30": {
     "bias": "bearish",
