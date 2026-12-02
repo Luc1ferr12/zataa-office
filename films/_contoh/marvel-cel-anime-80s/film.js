@@ -53,7 +53,8 @@ const CARDS = {
 function buildChunks(WORDS) {   // ≤3 words per caption chunk, broken at punctuation
   CHUNKS = [];
   for (const [id] of LINES) {
-    const ws = (WORDS[id] || []).map(w => ({ w: w.w ?? w.word, t0: K[id] + (w.t0 ?? w.start), t1: K[id] + (w.t1 ?? w.end) }));
+    const ws = (WORDS[id] || []).map(w => Array.isArray(w) ? { w: w[0].replace(/[“”"]/g, ''), t0: K[id] + w[1], t1: K[id] + w[2] }   // words.json: [word, t0, t1]
+      : { w: w.w ?? w.word, t0: K[id] + (w.t0 ?? w.start), t1: K[id] + (w.t1 ?? w.end) });
     let cur = []; const flush = () => { if (cur.length) CHUNKS.push({ words: cur, t0: cur[0].t0 - .05, t1: cur[cur.length - 1].t1 + .12 }); cur = []; };
     for (const w of ws) { cur.push(w); if (cur.length >= 3 || /[.,!?:;]$/.test(w.w)) flush(); }
     flush();
