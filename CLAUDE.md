@@ -17,10 +17,10 @@ Kantor virtual **Zaa Office** (dulu Zataa, ganti nama 15 Nov 2026): divisi **Abo
 | dir | Andre | Director About Esports (santai tapi tegas). Pilih 1–3 berita hangat tiap sesi riset (tanpa plan mingguan sejak 22 Nov 2026). Minggu: evaluasi + ide minggu depan |
 | sec | Nabila | Sekretaris pribadi Owner: catat keuangan pribadi Owner lewat bot Telegram sendiri @zataaaccountingbot ke Google Sheet (`scripts/finance-bot.mjs` + `finance.mjs`, haiku, data TIDAK masuk DB/web). Meja sendiri di ruang Bos |
 | researcher | Salsa | Tren & berita ML / Valorant / Free Fire, turnamen, transfer pemain, update patch |
-| copywriter | Tiara | Headline, isi template, caption, hashtag, CTA |
-| designer | Vania | Render feed/carousel dari template → JPG 1080×1080 IG feed (+9:16) |
-| video | Dimas | Render video 9:16 dari template |
-| publisher | Fikri | QA akhir, kirim ke Telegram Owner untuk approval (`scripts/approval.mjs submit <id>`); video yang di-✅ tayang TikTok + YouTube Publik (via Zernio, IG dimatikan 23 Nov 2026); draf IG Story harian + balasan komen ke Owner buat posting manual (`scripts/engage.mjs`, otomatis di watcher) |
+| copywriter | Tiara | Naskah film `lines.json`, judul, caption, hashtag, CTA |
+| designer | Vania | Aset & desain adegan film (logo tim, foto pemain, `film.js`); feed/carousel cuma kalau `IG_ON=1` |
+| video | Dimas | Kerangka film (`film.mjs new/check`), antre render laptop (`render.mjs`), cek hasil 9:16 |
+| publisher | Fikri | QA akhir, kirim ke Telegram Owner untuk approval (`scripts/approval.mjs submit <id>`); video yang di-✅ tayang TikTok + YouTube Publik (via Zernio, IG dimatikan 23 Nov 2026); draf IG Story + balasan komen (`scripts/engage.mjs`) mati selama IG mati (`IG_ON` ≠ 1) |
 | ads | Fahriah | **LIBUR sejak 20 Okt 2026** (iklan Meta belum bisa; default libur kecuali `ADS_PAUSE=0`, nyalain lagi `boost.mjs resume` kalau Owner minta). Boost post IG terbaik (usul via Telegram, budget bulanan dikunci; otomatis lewat watcher, `scripts/boost.mjs`). Owner minta ubah budget → `boost.mjs budget <bulanan> [per_boost] [hari]` (min Meta ±Rp18rb/hari). Jeda/lanjut: `boost.mjs pause|resume` |
 | analyst | Raka | Data IG tiap 3 jam + laporan About Esports harian 19:00 & mingguan Minggu 19:30 WITA di bot kantor (otomatis, `scripts/analyst.mjs`); riset pagi dari data |
 | price | Budi | **LIBUR sejak 15 Nov 2026** (web top up mati, `STORE_ON` ≠ 1). Pantau harga zataa.my.id tiap 2 jam, perubahan → usul konten promo (otomatis, `scripts/price.mjs`) |
@@ -35,20 +35,20 @@ Kantor virtual **Zaa Office** (dulu Zataa, ganti nama 15 Nov 2026): divisi **Abo
 | ydir | Bagas | Manajer YouTube Shorts **Zaa History** (sejarah kuno dunia): antrean topik, briefing, evaluasi Minggu |
 | yresearch | Nadhira | Riset misteri kuno dunia + sumber (≤5 pencarian/hari) |
 | yscript | Laras | Naskah Shorts + cek fakta (label fakta/teori/mitos) |
-| yvisual | Galih | Visual berlisensi bebas / gambar kode / Blender |
-| yvideo | Yoga | Render Shorts 9:16 + VO OmniVoice |
+| yvisual | Galih | Film lemo-opuscar woodcut / dark-documentary / stained-glass sesuai pilar (`film.js`) |
+| yvideo | Yoga | Suara VoxCPM2, caption per kata, cek render laptop |
 | ypublish | Kirana | ✅ Owner di @zataashortbot, judul/deskripsi/SEO, upload YouTube (Publik via Zernio) + TikTok @zaa.history (sejak 16 Nov 2026: konten baru langsung ikut tayang jam 18:00, 10:00 WIB upload ulang 1 konten lama dari YouTube; Zernio `ZERNIO_HISTORY_API_KEY`, satu login dengan YouTube), laporan Shorts harian 19:00 & mingguan Minggu 19:30 WITA (channel + produksi + kuota) |
 | sdir | Raditya | Manajer **Zaa Story** (misteri & horor Nusantara): antrean topik, briefing, evaluasi Minggu |
 | sresearch | Sekar | Riset misteri & horor Nusantara + sumber (≤5 pencarian/hari) |
 | sscript | Dinda | Naskah + hook + cek fakta (label fakta/teori/mitos) |
-| svisual | Arga | Foto arsip & lokasi berlisensi bebas / gambar kode / Blender |
-| svideo | Bima | Render Shorts 9:16 + VO OmniVoice |
+| svisual | Arga | Film lemo-opuscar shadow-puppet / backrooms / newsreel sesuai pilar (`film.js`, foto arsip public domain boleh) |
+| svideo | Bima | Suara ElevenLabs Naya, caption per kata, cek render laptop |
 | spublish | Nayla | ✅ Owner di @zataastorybot, tayang YouTube + TikTok Zaa Story (Zernio akun 2), laporan harian 19:00 & mingguan Minggu 19:30 WITA |
 | vdir | Reza | Manajer **Marvel Talk** (lore, teori, fakta & berita MCU): antrean topik, briefing, evaluasi Minggu |
 | vresearch | Citra | Riset Marvel & berita/rumor MCU + sumber (≤5 pencarian/hari) |
 | vscript | Fajar | Naskah + hook + cek fakta (label FAKTA/TEORI/RUMOR) |
-| vvisual | Intan | Visual = klip film/komik asli yang RELEVAN dengan topik (cari+unduh+pilih momen otomatis di laptop, `clip-scout.mjs`), potongan 1–2 dtk, grafik kode hanya pelengkap |
-| vvideo | Kevin | Render Shorts 9:16 + VO OmniVoice |
+| vvisual | Intan | Film lemo-opuscar pop-art / manga-panels / text-flash-cuts sesuai pilar (`film.js`), figur orisinal (klip film asli dipensiunkan 23 Nov 2026) |
+| vvideo | Kevin | Suara ElevenLabs Indah, caption per kata, cek render laptop |
 | vpublish | Putri | ✅ Owner di bot Marvel Talk, tayang YouTube + TikTok (Zernio akun 3), laporan harian & mingguan |
 | cdir | Hendra | Manajer **Zaa Clips**: saring campaign Clippo (app.clippo.id), usul 3 terbaik ke Owner tiap pagi |
 | cbrief | Maya | Baca brief campaign, pilih momen dari transkrip |
@@ -58,14 +58,15 @@ Kantor virtual **Zaa Office** (dulu Zataa, ganti nama 15 Nov 2026): divisi **Abo
 | bdir | Aurel | Manajer **Cowo Bingung** (fakta unik/nyeleneh, tim cewek semua): antrean topik, briefing, evaluasi Minggu |
 | bresearch | Keisha | Riset fakta unik + ≥2 sumber (≤5 pencarian/hari) |
 | bscript | Naura | Naskah coba–gagal–berhasil + tag ekspresi ElevenLabs (`lines.json`) + cek fakta |
-| bvisual | Zahra | Film lemo-opuscar Brick Toy (`film.js`, dari `films/_contoh/cowo-brick-toy`) |
+| bvisual | Zahra | Film lemo-opuscar brick-toy / isometric-picture-book / colored-pencil sesuai pilar (`film.js`) |
 | bvideo | Celine | Suara ElevenLabs Depa, caption per kata, cek render laptop |
 | bpublish | Alya | ✅ Owner di @cowobingungbot, tayang YouTube + TikTok (Zernio `ZERNIO_COWO_API_KEY`), laporan harian & mingguan |
 
 ## Shorts: empat divisi, kode sama (`scripts/brand.mjs`, pilih `--brand=history|story|marvel|cowo`)
-**Cowo Bingung** (tim Aurel, `b*`, cewek semua, sejak 23 Nov 2026): fakta unik/nyeleneh/lucu sehari-hari (format "coba kita bikin sendiri"), YouTube + TikTok cowo.bingung65, 7/minggu ≥3 Kenapa Gitu?, `channel 'cowo'`, SOP `office/cowo.md`, bot @cowobingungbot `COWO_BOT_TOKEN` (proses anak watcher), Zernio `ZERNIO_COWO_API_KEY`, film brick-toy / isometric-picture-book / colored-pencil sesuai tema + suara ElevenLabs Depa. Ruang di Lt.4 (bekas Studio Podcast), briefing Meeting Kreator 09:00.
+**SOP bersama riset→upload + cara kerja & skill tiap peran: `office/shorts.md`** (file brand `office/<youtube|story|marvel|cowo>.md` cuma isi khusus brand).
+**Cowo Bingung** (tim Aurel, `b*`, cewek semua, sejak 23 Nov 2026): fakta unik/nyeleneh/lucu sehari-hari (format "coba kita bikin sendiri"), YouTube + TikTok cowo.bingung65, 7/minggu ≥3 Kenapa Gitu?, `channel 'cowo'`, SOP `office/cowo.md`, bot @cowobingungbot `COWO_BOT_TOKEN` (proses anak watcher), Zernio `ZERNIO_COWO_API_KEY`, film brick-toy / isometric-picture-book / colored-pencil sesuai tema + suara ElevenLabs Depa. Bilik di Lt.3, briefing Meeting Kreator Lt.4 09:00.
 Alur film (semua brand): naskah `films/<slug>/lines.json` + adegan `film.js` → `film.mjs check` → `shorts-bot.mjs new` dengan `"spec":{"film":"films/<slug>"}` → laptop (`shorts-laptop.mjs` → `film.mjs build`: suara → whisper caption per kata → lemo-opuscar 1080×1920 → −14 LUFS) → submit.
-**Marvel Talk** (tim Reza, `v*`, sejak 16 Nov 2026): lore/teori/fakta + berita MCU, YouTube + TikTok baru, 7/minggu ≥3 Lore & Teori, `channel 'marvel'`, SOP `office/marvel.md`, bot `MARVEL_BOT_TOKEN` (proses anak watcher, nyala sendiri begitu token diisi), Zernio akun 3 `ZERNIO_MARVEL_API_KEY`. Gaya video sejak 23 Nov 2026 = film lemo-opuscar pop-art / manga-panels / text-flash-cuts sesuai tema (gaya klip film asli `shorts-clip.mjs` DIPENSIUNKAN, cuma untuk antrean lama); karakter = figur/siluet orisinal, DILARANG kostum persis/logo/musik Marvel. Ruang & meeting di Lt.4 (Meeting Kreator 08:00).
+**Marvel Talk** (tim Reza, `v*`, sejak 16 Nov 2026): lore/teori/fakta + berita MCU, YouTube + TikTok baru, 7/minggu ≥3 Lore & Teori, `channel 'marvel'`, SOP `office/marvel.md`, bot `MARVEL_BOT_TOKEN` (proses anak watcher, nyala sendiri begitu token diisi), Zernio akun 3 `ZERNIO_MARVEL_API_KEY`. Gaya video sejak 23 Nov 2026 = film lemo-opuscar pop-art / manga-panels / text-flash-cuts sesuai tema (gaya klip film asli `shorts-clip.mjs` DIPENSIUNKAN, cuma untuk antrean lama); karakter = figur/siluet orisinal, DILARANG kostum persis/logo/musik Marvel. Bilik di Lt.3, meeting di Lt.4 (Meeting Kreator 08:00).
 | | **Zaa History** (tim Bagas, `y*`) | **Zaa Story** (tim Raditya, `s*`) |
 |---|---|---|
 | Niche | sejarah misteri kuno dunia + mitologi Yunani | misteri & horor Nusantara berbasis sejarah (gaib selalu "konon") |
@@ -73,8 +74,8 @@ Alur film (semua brand): naskah `films/<slug>/lines.json` + adegan `film.js` →
 | Kuota | **7/minggu** (1/hari), ≥2 Hidden History | **7/minggu** (1/hari), ≥3 Horor Bersejarah |
 | Bot / Zernio | @zataashortbot `SHORTS_BOT_TOKEN` · Zernio `ZERNIO_HISTORY_API_KEY` (YouTube + TikTok) | @zataastorybot `STORY_BOT_TOKEN` · Zernio `ZERNIO_STORY_API_KEY` (YouTube + TikTok) |
 | DB / SOP | `channel 'youtube'` · `office/youtube.md` | `channel 'story'` · `office/story.md` (semua perintah `--brand=story`) |
-Zaa History & Zaa Story: ruang di Lt.2 (bilik & ruang manajer sendiri per brand), meeting di Lt.3 (Meeting YouTube gantian: History 08:00, Story 08:30). Tiap ide wajib dari **bank topik** `scripts/shorts-topics.mjs` (pilar milik satu brand; topic_id, pillar, subject, core_question, angle, hook, sources, evergreen_score, status, published_url); kuota dicek otomatis per brand. Target: **±500 subscriber → tambah video panjang 5–10 menit**; Shorts tetap jalan bareng.
-Alur: sesi harian `node scripts/shorts-bot.mjs new <file.json> [--brand=story]` → render OmniVoice otomatis di laptop (`laptop-worker.mjs` → `shorts-laptop.mjs`, submit ikut brand) → publisher kirim ke Owner di bot brand itu → ✅ Approve / ✏️ Revisi / ❌ Tolak (❌ = tim bikin pengganti) → upload YouTube di jam tayang **langsung Publik lewat Zernio** akun brand → `posted` → Story otomatis juga posting TikTok. Bot History jalan di watcher, bot Story = proses anak watcher. Upload + statistik/retensi YouTube **cuma lewat Zernio** (OAuth Google & `youtube.mjs` dihapus 21 Nov 2026). About Esports punya login Zernio sendiri `ZERNIO_ESPORTS_API_KEY` (TikTok esports.news12 + YouTube About Esports).
+Zaa History & Zaa Story: bilik di Lt.3, meeting di Lt.4 (Meeting YouTube gantian: History 08:00, Story 08:30). Tiap ide wajib dari **bank topik** `scripts/shorts-topics.mjs` (pilar milik satu brand; topic_id, pillar, subject, core_question, angle, hook, sources, evergreen_score, status, published_url); kuota dicek otomatis per brand. Target: **±500 subscriber → tambah video panjang 5–10 menit**; Shorts tetap jalan bareng.
+Alur: sesi harian `node scripts/shorts-bot.mjs new <file.json> [--brand=story]` → render film otomatis di laptop mulai 09:45 WITA (`laptop-worker.mjs` → `shorts-laptop.mjs` → `film.mjs build`, submit ikut brand; kirim gagal → VPS kirim ulang otomatis lewat `laptop-fallback.mjs`) → publisher kirim ke Owner di bot brand itu → ✅ Approve / ✏️ Revisi / ❌ Tolak (❌ = tim bikin pengganti) → upload YouTube di jam tayang **langsung Publik lewat Zernio** akun brand → `posted` → TikTok brand itu ikut tayang. Bot History jalan di watcher, bot Story = proses anak watcher. Upload + statistik/retensi YouTube **cuma lewat Zernio** (OAuth Google & `youtube.mjs` dihapus 21 Nov 2026). About Esports punya login Zernio sendiri `ZERNIO_ESPORTS_API_KEY` (TikTok esports.news12 + YouTube About Esports).
 Skill `.claude/skills/yt-*` (MIT): manajer `/yt-plan` + `/yt-audit` bulanan, riset `/yt-viral`, naskah `/yt-script` (`hookscore.py`), publisher `/yt-package` `/yt-seo` `/yt-retention` (kurva manual dari YouTube Studio) `/yt-comment`; suara `office/youtube/voice-<brand>.md`. Cara pakai per pegawai ada di playbook-nya.
 
 ## Divisi Zaa Clips (campaign Clippo → TikTok + IG, sejak 16 Nov 2026, SOP `office/clipper.md`)

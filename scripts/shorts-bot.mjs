@@ -36,7 +36,7 @@ import { claude, formatReply, ESCALATE, isStatusQuestion } from './ask.mjs';
 import { haiku, OFFICE, ANSWER_ANY } from './haiku.mjs';
 import { annotate } from './learn-core.mjs';
 import * as growth from './growth.mjs';
-import { check as filmCheck, filmHash } from './film.mjs';
+import { check as filmCheck, filmHash, styleFor } from './film.mjs';
 import { addressedAgent, redirectText } from './bots.mjs';
 import { digest } from './media.mjs';
 import { wita } from '../docs/js/schedule.js';
@@ -134,6 +134,13 @@ export async function newShort(p) {
     if (!topic) throw new Error(`topik ${p.topic_id} tidak ada di bank`);
     if (topic.status !== 'approved') throw new Error(`topik ${p.topic_id} statusnya ${topic.status}, harus approved dulu`);
     checkQuota(d, day, topic.pillar);
+    // 2 Des 2026: gaya film wajib cocok sama pilar topik (Owner 23 Nov: 3 gaya per divisi sesuai tema). Sebelumnya sesi lupa --pillar →
+    // History cuma woodcut, Marvel cuma pop-art, Cowo cuma brick-toy. Sengaja beda (Owner minta / tema lebih cocok) → film.json "style_reason".
+    if (p.spec?.film) {
+      const meta = JSON.parse(readFileSync(join(ROOT, p.spec.film, 'film.json'), 'utf8'));
+      const want = styleFor(B.key, topic.pillar);
+      if (want && meta.style !== want && !meta.style_reason) throw new Error(`gaya film "${meta.style}" nggak cocok pilar ${topic.pillar} (harusnya "${want}", office/film.md). Bikin ulang pakai node scripts/film.mjs new <slug> ${BR} --pillar=${topic.pillar}, atau kalau memang sengaja isi "style_reason": "<alasan>" di ${p.spec.film}/film.json`);
+    }
   }
   const usulan = p.usulan != null && !p.test ? growth.checkTag(d, B.key, p.usulan) : null; // video yang menjalankan usulan manajer (growth.mjs)
   // Fase 1/2/4 (learn-core.mjs): eksperimen mingguan memasang varian (suara/kecepatan/mood/jam), gerak visual diacak, atribut video dicatat buat dianalisis
@@ -354,11 +361,11 @@ BRAND: tambahkan ${BR} di SETIAP perintah scripts/shorts-bot.mjs & scripts/short
 "${note}"${extra}
 
 Langkah:
-1. Baca ${B.sop}, lalu playbook yang kepakai: office/roles/${T.script}.md (naskah), office/roles/${T.visual}.md (gambar), office/roles/${T.publish}.md (judul/deskripsi).
+1. Baca ${B.sop}, lalu playbook yang kepakai: office/roles/${T.script}.md (naskah), office/roles/${T.visual}.md (visual/adegan film), office/roles/${T.publish}.md (judul/deskripsi).
 2. node scripts/shorts-bot.mjs get ${id}
 ${film ? `3. Video ini FILM lemo-opuscar di folder ${film}/ (skill lemo-opuscar, gaya di film.json; gaya divisi: ${B.films.join(' / ')}). Naskah = ${film}/lines.json (text bersih + el dengan tag ekspresi ElevenLabs), adegan = ${film}/film.js. Ubah file di folder itu sesuai catatan Owner (gaya boleh diganti ke salah satu gaya divisi kalau Owner minta; kontrak tetap: timeline dari out/vo/dur.json, caption per kata dari out/vo/words.json), lalu: node scripts/film.mjs check ${film}. Judul/caption/hashtag/sumber: node scripts/shorts-bot.mjs set ${id} <file.json> (JANGAN ubah data_json).
 ` : `3. Ubah seperlunya (tulis JSON ke file sementara di tmp/ lalu: node scripts/shorts-bot.mjs set ${id} <file.json>; kunci: title, caption, hashtags, sources, data_json = spec render lengkap { voice, speed, tag, mood, scenes[{img, vo, sub, place?, credit?, move?}] }).
-`}   Path img relatif dari root repo (mis. assets/shorts/<topik>/s1.jpg). Durasi 30–40 dtk (5–6 adegan, 55–70 kata narasi, spec.hook wajib). Aturan fakta/teori/mitos & kredit visual tetap berlaku.${B.key === 'marvel' && !film ? `
+`}   ${film ? 'Naskah film ±8–11 baris, ≤1.100 karakter (55–65 dtk), kalimat terakhir ajak komen.' : 'Path img relatif dari root repo (mis. assets/shorts/<topik>/s1.jpg). Format lama (legacy): durasi 30–40 dtk (5–6 adegan, 55–70 kata narasi, spec.hook wajib).'} Aturan fakta/teori/mitos & kredit visual tetap berlaku.${B.key === 'marvel' && !film ? `
    KHUSUS MARVEL: adegan BUKAN pakai img, tapi { vo, hl:[kata], clips:[{find:"query klip film yang PERSIS menampilkan hal yang diomongin", note:"apa yang harus terlihat", n?}] }. Kalau Owner komplain isi/visual, ubah vo DAN find tiap adegan supaya klipnya relevan (bukan klip generik Avengers/Thanos); naskah & klip yang berubah WAJIB dirender ulang.` : ''}
 4. JANGAN render (render jalan otomatis di laptop), jangan kirim Telegram, jangan ubah konten lain.
 Kalau yang diubah cuma judul/deskripsi/hashtag (naskah & gambar tetap), tulis persis ${NO_RENDER} di baris terakhir sebelum ringkasan.

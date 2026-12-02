@@ -1,5 +1,5 @@
 // Bot kantor (About Esports, TELEGRAM_BOT_TOKEN) langsung dari watcher — pengganti workflow n8n (16 Nov 2026, Owner berhenti langganan n8n).
-// Logika sama persis dengan node "Proses" n8n/zataa-approval.json: tombol ✅/✏️/❌ konten, plan mingguan, ide briefing, boost, promo harga,
+// Logika sama persis dengan node "Proses" workflow n8n lama (dihapus 2 Des 2026, ada di riwayat git): tombol ✅/✏️/❌ konten, plan mingguan, ide briefing, boost, promo harga,
 // reply ke pesan konten = revisi, foto/video/dokumen ditahan 15 menit buat ikut revisi/pesan berikutnya (maks 4), chat bebas → tim (ask.mjs).
 // Keputusan masuk antrean lokal tmp/office-bot.json → approval.mjs poll() (format sama dengan antrean n8n, jadi watcher nggak berubah).
 // Aktif kalau .env OFFICE_BOT_DIRECT=1 (atau N8N_DECISIONS_URL kosong). Webhook Telegram (n8n) otomatis dilepas, cek ulang tiap 10 menit.

@@ -8,7 +8,7 @@ Satu orang: penonton Indonesia 15–30 tahun yang doyan cerita angker & legenda 
 Shorts / TikTok sebelum tidur, penasaran "beneran kejadian nggak sih?".
 
 ## Cara kita ngomong
-- Narator `misteri-cewe` (OmniVoice), ±1,9 kata/detik, pelan & seram (gaya cerita horor, bukan ceramah). Faceless.
+- Narator **ElevenLabs Naya** (tag ekspresi `[whispers]` `[mysterious]` di `lines.json`), ±1,9 kata/detik, pelan & seram (gaya cerita horor, bukan ceramah). Faceless: film lemo-opuscar shadow-puppet / backrooms / newsreel sesuai pilar.
 - Bangun suasana dulu, lalu bayar dengan fakta sejarahnya. Mulai dari momen paling seram.
 - Contoh hook yang "kita": {{3 kalimat pembuka Shorts dengan retensi terbaik, dari laporan Nayla}}
 
@@ -23,5 +23,5 @@ Hal gaib sebagai fakta (selalu "konon"), angka/tanggal tanpa sumber, nama orang 
 Label wajib: FAKTA / TEORI / MITOS.
 
 ## Format
-Shorts 9:16, 28–45 detik (target 30–40), 55–70 kata, 5–6 adegan, akhir = pertanyaan komentar + loop
+Shorts 9:16 film lemo-opuscar, 55–65 detik, ±8–11 baris naskah (≤1.100 karakter, `office/film.md`), akhir = pertanyaan komentar + loop
 (seri Part 1: cliffhanger). YouTube + TikTok @zataa.story. 7/minggu (1/hari), ≥3 Horor Bersejarah.

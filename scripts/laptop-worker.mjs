@@ -137,7 +137,10 @@ try {
     const why = full.split('\n').map((l) => l.trim()).filter((l) => /^Error:|error|gagal|ENOENT|403|timeout/i.test(l)).slice(-2).join(' | ') || full.slice(-300);
     log(ok ? `selesai #${id}: ${r.stdout.trim().slice(-300)}` : `gagal #${id}: ${why.slice(0, 400)} (lengkap: logs/render-${id}.log)`);
     const what = shorts ? 'Shorts' : 'video';
-    const msg = ok ? `${what} #${id} dirender di laptop & dikirim ke Owner` : `Render laptop ${what} #${id} gagal, cek logs/laptop-worker.log di laptop`;
+    const unsent = ok && /"submit":"gagal/.test(r.stdout ?? ''); // render beres tapi kirim ke Owner gagal → VPS kirim ulang (laptop-fallback.mjs)
+    const msg = !ok ? `Render laptop ${what} #${id} gagal, cek logs/laptop-worker.log di laptop`
+      : unsent ? `${what} #${id} dirender di laptop, kirim ke Owner gagal → dikirim ulang otomatis dari VPS`
+        : `${what} #${id} dirender di laptop & dikirim ke Owner`;
     vps(`node scripts/office.mjs log ${shorts ? 'yvideo' : 'video'} ${JSON.stringify(msg)}`);
   }
   if (reporter) { reporter.kill(); reporter = null; await ping(); }

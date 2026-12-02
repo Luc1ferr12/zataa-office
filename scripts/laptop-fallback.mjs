@@ -5,11 +5,15 @@
 // macet >30 mnt dianggap laptop mati → antre ulang (1). Gagal (3) → kabari Owner sekali, Dimas antre ulang di sesi berikutnya.
 // Antrean (1) baru dihitung telat sejak jendela render buka (≥09:45 WITA, laptop sengaja menahan sebelum itu).
 // Status "Render laptop" di web: merah selama ada render gagal/telat/macet yang belum diambil lagi, selain itu hijau.
+// Kirim ulang (2 Des 2026): video sudah jadi (asset_path ada) tapi kirim ke Owner dari laptop gagal (SSH/Telegram putus,
+// #251 & #267 nyangkut di draft) → VPS kirim ulang sendiri, maks 3×; tetap gagal → kabari Owner sekali.
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFile } from 'node:child_process';
 import { openDb } from './db.mjs';
-import { SLOT, sayAs } from './approval.mjs';
+import { SLOT, sayAs, submit } from './approval.mjs';
+import { brandOfChannel } from './brand.mjs';
 import { beat } from './health.mjs';
 
 const MIN = 60_000;
@@ -32,6 +36,42 @@ function deadline(c, open) {
   return Math.max(air - 120 * MIN, start + 20 * MIN);
 }
 const esc = (s) => String(s ?? '').replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+
+// ---- video jadi tapi belum terkirim ke Owner
+// Tanda: status masih draft, asset_path ada, tidak di antrean laptop (_laptop kosong), 10 menit–12 jam sejak render.
+// Cuma 'draft' (bukan 'revision': selama revisi asset_path lama memang masih ada). Lebih tua dari 12 jam = berita basi → tidak disentuh.
+const SEND_TRIES = 3;
+const shortsSubmit = (key, id) => new Promise((ok, no) => execFile(process.execPath, [join(dirname(fileURLToPath(import.meta.url)), 'shorts-bot.mjs'), 'submit', String(id), `--brand=${key}`],
+  { cwd: join(dirname(fileURLToPath(import.meta.url)), '..'), timeout: 5 * MIN }, (e, out) => (e ? no(new Error(String(out || e.message).trim().split('\n').pop())) : ok(out))));
+async function resendUnsent(db, log) {
+  const rows = db.prepare(`SELECT id, channel, title, json_extract(data_json, '$._send') tries, json_extract(data_json, '$._sendWarned') warned FROM contents
+    WHERE format IN ('video', 'shorts') AND status = 'draft' AND asset_path IS NOT NULL AND json_extract(data_json, '$._laptop') IS NULL
+      AND updated_at <= datetime('now', '-10 minutes') AND updated_at >= datetime('now', '-12 hours')`).all();
+  let bad = false;
+  for (const c of rows) {
+    const tries = c.tries ?? 0;
+    if (tries >= SEND_TRIES) {
+      bad = true;
+      if (c.warned) continue;
+      db.prepare("UPDATE contents SET data_json = json_set(COALESCE(data_json, '{}'), '$._sendWarned', 1) WHERE id = ?").run(c.id);
+      const b = brandOfChannel(c.channel);
+      await sayAs(b ? b.team.publish : 'publisher', `⚠️ Video #${c.id} "${esc(c.title)}" udah jadi tapi ${SEND_TRIES}× gagal dikirim ke sini. Cek manual: <code>${b ? `shorts-bot.mjs submit ${c.id} --brand=${b.key}` : `approval.mjs submit ${c.id}`}</code>`).catch(() => {});
+      continue;
+    }
+    // hitung dulu (updated_at ikut maju → percobaan berikut ≥10 menit lagi), baru kirim: proses mati di tengah jalan nggak bikin loop
+    db.prepare("UPDATE contents SET data_json = json_set(COALESCE(data_json, '{}'), '$._send', ?), updated_at = datetime('now') WHERE id = ?").run(tries + 1, c.id);
+    try {
+      const b = brandOfChannel(c.channel);
+      if (b) await shortsSubmit(b.key, c.id);
+      else await submit(c.id, { note: 'Kirim ulang otomatis (kiriman dari laptop sempat gagal)' });
+      log(`#${c.id}: video jadi tapi belum terkirim → dikirim ulang (percobaan ${tries + 1})`);
+    } catch (e) {
+      bad = true;
+      log(`#${c.id}: kirim ulang gagal (percobaan ${tries + 1}): ${e.message}`);
+    }
+  }
+  return bad;
+}
 
 let running = false;
 export async function laptopFallback(log) {
@@ -62,6 +102,7 @@ export async function laptopFallback(log) {
         ? `❌ Video #${c.id} "${esc(c.title)}" gagal dirender di laptop.\nSebab: ${esc(c.err ?? '?')}\nTim beresin di sesi berikutnya. Kalau mau cepat, suruh Dimas antre ulang #${c.id} di sini.`
         : `⏳ Video #${c.id} "${esc(c.title)}" masih nunggu laptop nyala (render video cuma bisa di laptop). Begitu laptop nyala langsung kurender & kirim, jadi tayangnya bisa telat ya Bos.`).catch(() => {});
     }
+    if (await resendUnsent(db, log)) bad = true;
     if (!bad) beat('laptop', true, 'antrean render aman');
   } finally {
     db.close();

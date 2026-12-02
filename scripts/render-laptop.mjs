@@ -98,7 +98,8 @@ try {
   const out = { ok: true, id: c.id, ...paths, duration: res.duration, music: res.music, bg: res.bg, vo: res.vo };
   if (flag === '--submit') {
     const r2 = ssh(`node scripts/approval.mjs submit ${c.id}`);
-    out.submit = r2.status === 0 ? r2.stdout.trim() : `gagal: ${(r2.stderr || '').trim().slice(-200)}`;
+    // approval.mjs CLI nulis error ke stdout ("gagal: …") → ambil dua-duanya; gagal kirim = VPS kirim ulang otomatis (laptop-fallback.mjs)
+    out.submit = r2.status === 0 ? r2.stdout.trim() : `gagal: ${(r2.stderr || r2.stdout || '').trim().slice(-200)}`;
   }
   console.log(JSON.stringify(out));
 } catch (e) {

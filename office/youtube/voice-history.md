@@ -8,7 +8,7 @@ Satu orang: penonton Indonesia 16–30 tahun yang scroll Shorts malam-malam, suk
 belum tentu suka pelajaran sejarah di sekolah. Nonton tanpa suara sering → teks layar wajib jelas.
 
 ## Cara kita ngomong
-- Narator `misteri-cewe` (OmniVoice), ±1,9 kata/detik, kalem & misterius. Faceless: foto arsip/museum, peta, rekonstruksi.
+- Narator **VoxCPM2** (laptop), tempo natural ±1,9 kata/detik, kalem & misterius. Faceless: film lemo-opuscar woodcut / dark-documentary / stained-glass sesuai pilar (`office/film.md`).
 - Bahasa Indonesia santai tapi rapi, kalimat pendek. Mulai dari momen paling aneh, bukan kronologis.
 - Contoh hook yang "kita": {{3 kalimat pembuka Shorts dengan retensi terbaik, dari laporan Kirana}}
 
@@ -24,5 +24,5 @@ Angka/tanggal tanpa sumber, teori pinggiran sebagai fakta, mitos sebagai kejadia
 Label wajib: FAKTA / TEORI (siapa yang bilang) / MITOS.
 
 ## Format
-Shorts 9:16, 28–45 detik (target 30–40), 55–70 kata, 5–6 adegan, akhir = pertanyaan komentar + loop ke hook.
+Shorts 9:16 film lemo-opuscar, 55–65 detik, ±8–11 baris naskah (≤1.100 karakter, `office/film.md`), akhir = pertanyaan komentar + loop ke hook.
 7/minggu (1/hari), ≥2 Hidden History. Video panjang 5–10 menit menyusul setelah ±500 subscriber.
