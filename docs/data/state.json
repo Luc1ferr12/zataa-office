@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T00:37:00.950Z",
+ "generated_at": "2026-12-02T00:47:00.950Z",
  "today": "2026-12-02",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-02 00:31:02"
+   "updated_at": "2026-12-02 00:46:02"
   },
   {
    "id": "tresearch",
@@ -106,23 +106,23 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Berita 24 jam tak terverifikasi (pencarian kosong). Backdrop terakhir: Fed hawkish, CPI/PCE tinggi, yield naik = tekanan emas. Yakin rendah.",
-   "updated_at": "2026-12-02 00:31:02"
+   "updated_at": "2026-12-02 00:46:02"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-02 00:31:02"
+   "current_task": "Setup BUY di band (tanpa konfirmasi)",
+   "updated_at": "2026-12-02 00:46:02"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (sesi Asia)",
-   "updated_at": "2026-12-02 00:31:02"
+   "current_task": "NO TRADE: setup BUY di band, konfirmasi baru 0/2 (-) · sesi Asia",
+   "updated_at": "2026-12-02 00:46:02"
   },
   {
    "id": "texec",
@@ -1131,9 +1131,14 @@
   "paused": false,
   "balance": 1757.48,
   "today_pnl": 0,
-  "price": 3596.389893,
+  "price": 3588.689941,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-02 00:46:02",
+    "decision": "NO TRADE",
+    "reason": "setup BUY di band, konfirmasi baru 0/2 (-) · sesi Asia"
+   },
    {
     "ts": "2026-12-02 00:31:02",
     "decision": "NO TRADE",
@@ -1156,11 +1161,6 @@
    },
    {
     "ts": "2026-12-01 23:31:02",
-    "decision": "NO TRADE",
-    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
-   },
-   {
-    "ts": "2026-12-01 23:16:02",
     "decision": "NO TRADE",
     "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
    }
@@ -1240,7 +1240,7 @@
    1757.48
   ],
   "last": {
-   "ts": "2026-12-02 00:31:02",
+   "ts": "2026-12-02 00:46:02",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1249,7 +1249,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)",
+   "reason": "setup BUY di band, konfirmasi baru 0/2 (-) · sesi Asia",
    "fund": {
     "bias": -0.1,
     "note": "Berita 24 jam tak terverifikasi (pencarian kosong). Backdrop terakhir: Fed hawkish, CPI/PCE tinggi, yield naik = tekanan emas. Yakin rendah.",
@@ -1259,9 +1259,9 @@
    "tech": {
     "bias": "sideways",
     "score": 0,
-    "trigger": null,
+    "trigger": "buy",
     "confirm": [],
-    "note": "M15 3600.19 di bawah tengah band (3593.1–3620.6) · RSI 36 · Stoch 21 · MACD +0.44 · H1 sideways"
+    "note": "M15 3588.82 di bawah tengah band (3588.2–3621.8) · RSI 26 · Stoch 20 · MACD -0.51 · H1 sideways · setup BUY (tanpa konfirmasi)"
    }
   },
   "fund": {
@@ -1330,24 +1330,24 @@
    "M10": {
     "bias": "bearish",
     "score": -2,
-    "price": 3598.89,
-    "ema20": 3603.6,
-    "ema50": 3613.32,
-    "rsi": 37.4,
+    "price": 3595.39,
+    "ema20": 3602.82,
+    "ema50": 3612.62,
+    "rsi": 33,
     "n": 299,
-    "slot": 2993619,
-    "at": 1796171462358
+    "slot": 2993620,
+    "at": 1796172062377
    },
    "M15": {
     "bias": "bearish",
     "score": -2,
-    "price": 3598.89,
-    "ema20": 3606.38,
-    "ema50": 3621.28,
-    "rsi": 33.8,
+    "price": 3590.83,
+    "ema20": 3604.9,
+    "ema50": 3620.08,
+    "rsi": 27.3,
     "n": 299,
-    "slot": 1995746,
-    "at": 1796171462365
+    "slot": 1995747,
+    "at": 1796172362382
    },
    "M30": {
     "bias": "bearish",
