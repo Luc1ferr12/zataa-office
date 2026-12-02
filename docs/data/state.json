@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T09:27:01.102Z",
+ "generated_at": "2026-12-02T09:36:30.693Z",
  "today": "2026-12-02",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-02 09:16:03"
+   "updated_at": "2026-12-02 09:31:03"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: netral (belum ada ringkasan hari ini)",
-   "updated_at": "2026-12-02 09:16:03"
+   "updated_at": "2026-12-02 09:31:03"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bearish",
-   "updated_at": "2026-12-02 09:16:03"
+   "updated_at": "2026-12-02 09:31:03"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-02 09:16:03"
+   "updated_at": "2026-12-02 09:31:03"
   },
   {
    "id": "texec",
@@ -619,6 +619,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-02 09:36:30",
+   "agent_id": "dir",
+   "message": "Kode kantor diperbarui, restart otomatis: scripts/golink.mjs"
+  },
+  {
    "ts": "2026-12-02 09:01:02",
    "agent_id": "ttech",
    "message": "M60 berubah arah: bearish → sideways"
@@ -737,11 +742,6 @@
    "ts": "2026-12-02 07:00:13",
    "agent_id": "analyst",
    "message": "Update data 13 post IG 📈"
-  },
-  {
-   "ts": "2026-12-02 06:46:03",
-   "agent_id": "trisk",
-   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (sesi Asia)"
   }
  ],
  "chats": [
@@ -1145,9 +1145,14 @@
   "paused": false,
   "balance": 1757.48,
   "today_pnl": 0,
-  "price": 3623.77002,
+  "price": 3624.949951,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-02 09:31:03",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-02 09:16:03",
     "decision": "NO TRADE",
@@ -1170,11 +1175,6 @@
    },
    {
     "ts": "2026-12-02 08:16:02",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-02 08:01:03",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1254,7 +1254,7 @@
    1757.48
   ],
   "last": {
-   "ts": "2026-12-02 09:16:03",
+   "ts": "2026-12-02 09:31:03",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1275,7 +1275,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3625.64 di atas tengah band (3592.1–3629.9) · RSI 69 · Stoch 94 · MACD +1.89 · H1 bearish"
+    "note": "M15 3624.42 di atas tengah band (3592.8–3631.0) · RSI 66 · Stoch 88 · MACD +1.46 · H1 bearish"
    }
   },
   "fund": null,
@@ -1341,35 +1341,35 @@
    "M10": {
     "bias": "bullish",
     "score": 3,
-    "price": 3624.17,
-    "ema20": 3614.7,
-    "ema50": 3607.41,
-    "rsi": 65.1,
+    "price": 3622.74,
+    "ema20": 3615.46,
+    "ema50": 3608.01,
+    "rsi": 62.9,
     "n": 299,
-    "slot": 2993672,
-    "at": 1796203262802
+    "slot": 2993673,
+    "at": 1796203862908
    },
    "M15": {
     "bias": "bullish",
     "score": 2,
-    "price": 3625.07,
-    "ema20": 3610.25,
-    "ema50": 3607.91,
-    "rsi": 68.5,
+    "price": 3622.74,
+    "ema20": 3611.44,
+    "ema50": 3608.49,
+    "rsi": 65.2,
     "n": 299,
-    "slot": 1995781,
-    "at": 1796202962791
+    "slot": 1995782,
+    "at": 1796203862915
    },
    "M30": {
     "bias": "sideways",
     "score": 1,
-    "price": 3624.93,
-    "ema20": 3606.63,
-    "ema50": 3618.5,
-    "rsi": 60.5,
+    "price": 3622.74,
+    "ema20": 3608.17,
+    "ema50": 3618.67,
+    "rsi": 58.8,
     "n": 299,
-    "slot": 997890,
-    "at": 1796202062808
+    "slot": 997891,
+    "at": 1796203862916
    },
    "H1": {
     "bias": "sideways",
