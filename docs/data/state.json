@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T13:52:21.256Z",
+ "generated_at": "2026-12-02T14:02:21.258Z",
  "today": "2026-12-02",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-02 13:45:51"
+   "updated_at": "2026-12-02 14:00:51"
   },
   {
    "id": "tresearch",
@@ -106,23 +106,23 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed condong hawkish (price hike Des 2026), emas kalah dari USD saat perang Iran. Berita terbaru Okt 2026; NFP/CPI terbaru belum ketemu.",
-   "updated_at": "2026-12-02 13:45:51"
+   "updated_at": "2026-12-02 14:00:51"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-02 13:45:51"
+   "current_task": "Setup SELL di band (Stokastik+MACD+divergensi)",
+   "updated_at": "2026-12-02 14:00:51"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: ada candle spike di M15 (kemungkinan berita dadakan), tunggu tenang",
-   "updated_at": "2026-12-02 13:45:51"
+   "current_task": "NO TRADE: lot minimum terlalu besar untuk risiko 0.5% (SL 19.63)",
+   "updated_at": "2026-12-02 14:00:51"
   },
   {
    "id": "texec",
@@ -1145,9 +1145,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": -8.21,
-  "price": 3674.48999,
+  "price": 3661.449951,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-02 14:00:51",
+    "decision": "NO TRADE",
+    "reason": "lot minimum terlalu besar untuk risiko 0.5% (SL 19.63)"
+   },
    {
     "ts": "2026-12-02 13:45:51",
     "decision": "NO TRADE",
@@ -1170,11 +1175,6 @@
    },
    {
     "ts": "2026-12-02 12:45:51",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-02 12:30:51",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1265,7 +1265,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-02 13:45:51",
+   "ts": "2026-12-02 14:00:51",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1274,7 +1274,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "ada candle spike di M15 (kemungkinan berita dadakan), tunggu tenang",
+   "reason": "lot minimum terlalu besar untuk risiko 0.5% (SL 19.63)",
    "fund": {
     "bias": -0.3,
     "note": "Fed condong hawkish (price hike Des 2026), emas kalah dari USD saat perang Iran. Berita terbaru Okt 2026; NFP/CPI terbaru belum ketemu.",
@@ -1283,10 +1283,14 @@
    },
    "tech": {
     "bias": "sideways",
-    "score": 0,
-    "trigger": null,
-    "confirm": [],
-    "note": "M15 3677.80 di atas band atas (3602.6–3669.8) · RSI 82 · Stoch 99 · MACD +3.70 · H1 sideways"
+    "score": 3,
+    "trigger": "sell",
+    "confirm": [
+     "Stokastik",
+     "MACD",
+     "divergensi"
+    ],
+    "note": "M15 3663.90 di atas tengah band (3605.2–3669.6) · RSI 69 · Stoch 82 · MACD +2.71 · H1 sideways · setup SELL (Stokastik+MACD+divergensi)"
    }
   },
   "fund": {
@@ -1355,46 +1359,46 @@
    "M10": {
     "bias": "bullish",
     "score": 3,
-    "price": 3677.27,
-    "ema20": 3641.06,
-    "ema50": 3627.72,
-    "rsi": 82.5,
+    "price": 3663.37,
+    "ema20": 3643.18,
+    "ema50": 3629.12,
+    "rsi": 67.4,
     "n": 299,
-    "slot": 2993699,
-    "at": 1796219451196
+    "slot": 2993700,
+    "at": 1796220051387
    },
    "M15": {
     "bias": "bullish",
     "score": 3,
-    "price": 3677.27,
-    "ema20": 3634.96,
-    "ema50": 3622.64,
-    "rsi": 81.7,
+    "price": 3663.37,
+    "ema20": 3637.67,
+    "ema50": 3624.24,
+    "rsi": 68.8,
     "n": 299,
-    "slot": 1995799,
-    "at": 1796219151185
+    "slot": 1995800,
+    "at": 1796220051394
    },
    "M30": {
     "bias": "bullish",
     "score": 3,
-    "price": 3648.08,
-    "ema20": 3623.56,
-    "ema50": 3623.15,
-    "rsi": 71.4,
+    "price": 3663.37,
+    "ema20": 3627.35,
+    "ema50": 3624.73,
+    "rsi": 77,
     "n": 299,
-    "slot": 997899,
-    "at": 1796218251150
+    "slot": 997900,
+    "at": 1796220051397
    },
    "H1": {
     "bias": "sideways",
     "score": -1,
-    "price": 3641.04,
-    "ema20": 3619.82,
-    "ema50": 3633,
-    "rsi": 58,
+    "price": 3663.37,
+    "ema20": 3623.97,
+    "ema50": 3634.19,
+    "rsi": 65,
     "n": 299,
-    "slot": 498949,
-    "at": 1796216451110
+    "slot": 498950,
+    "at": 1796220051402
    }
   },
   "currency": "USC",
