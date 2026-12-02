@@ -1,6 +1,6 @@
-# Referensi: channel Kingsmap (dibedah 2 Des 2026, permintaan Owner)
+# Referensi Zaa History: channel Kingsmap (dibedah 2 Des 2026, permintaan Owner)
 
-Bacaan wajib **semua divisi video** sebelum bikin hook, thumbnail, judul & deskripsi. Kingsmap itu video panjang sejarah berbasis peta (±20 menit); kita bikin Shorts 9:16 → ambil **polanya**, jangan ditiru mentah.
+**Khusus divisi Zaa History** (tim Bagas `y*`): baca sebelum bikin hook, thumbnail, judul & deskripsi. Divisi lain JANGAN pakai dulu (tema beda, keputusan Owner 2 Des 2026). Kingsmap itu video panjang sejarah berbasis peta (±20 menit); kita bikin Shorts 9:16 → ambil **polanya**, jangan ditiru mentah.
 
 ## Angkanya (2 Des 2026)
 | Video (judul EN hasil lokalisasi) | Tayang | Durasi | Views | Like | Komen |
@@ -27,7 +27,7 @@ Channel baru, **3 video dalam 10 hari → 7,17rb subs, ±3,5 jt views**. Kategor
 6. **Janji alur + orientasi**: "Kita telusuri dari awal, berurutan." (+ "semua tanggal di sini SM, makin muda kejadiannya makin kecil angkanya").
 → Jawabannya baru dikasih di akhir ("tiga alasan…"), jadi penonton nonton sampai habis.
 
-**Versi Shorts kita (≤3 detik)**: puncak + paradoks dalam 1 kalimat. Contoh: "Kerajaan ini menguasai separuh Nusantara… lalu hilang dalam satu malam." Pertanyaannya di detik 3–6, jawabannya di akhir.
+**Versi Shorts Zaa History (≤3 detik)**: puncak + paradoks dalam 1 kalimat. Contoh pola: "Kota ini pernah jadi yang terbesar di dunia… lalu ditinggalkan tanpa jejak." Pertanyaannya di detik 3–6, jawabannya di akhir.
 
 ## Style visual
 - 4K (2160p), 60fps. Basis **peta satelit gelap + relief** (Sentinel-2, terrain). Wilayah = blok warna terang solid dengan glow tipis (merah Rusia, oranye Persia, ungu Makedonia).
@@ -66,17 +66,16 @@ Channel baru, **3 video dalam 10 hari → 7,17rb subs, ±3,5 jt views**. Kategor
 - Teks 2 baris kapital tebal putih + **1 kata kuning** sebagai kata kunci emosi ("…sebesar INI?", "…tak bisa DIKALAHKAN?"); teksnya **variasi judul, bukan salinan judul**. Video ketiga tanpa teks, cukup bendera + panah.
 - Tidak ramai: 1 peta, 1 wajah, 1 kalimat.
 
-## Terapkan ke divisi kita
-| Divisi | Yang diambil |
+## Cara pakai di Zaa History
+| Pegawai | Yang diambil |
 |---|---|
-| **Semua** | Hook 5 langkah (versi 3 detik), deskripsi blok tetap (hook → cek fakta → yang dipelajari → yang diperdebatkan → ajakan koreksi → sumber), thumbnail 1 visual + 1 wajah + 1 kata kuning, teks di layar sesedikit mungkin biar gampang di-dubbing. |
-| **Zaa History** | Paling pas. Topik kerajaan/peradaban → adegan peta yang tumbuh/menyusut (gaya lemo-opuscar `Satellite Briefing` bisa diusulkan ke Owner sebagai gaya ke-4). Ini juga **template video panjang 5–10 menit** begitu tembus ±500 subs. |
-| **Zaa Story** | *Cold open* adegan akhir (contoh pola: "Malam itu, seluruh desa…"), peta lokasi kejadian di Nusantara, blok "yang diperdebatkan" = label fakta/teori/mitos kita. |
-| **Marvel Talk** | Paradoks di detik 1 ("Thanos menang… tapi sebenarnya kalah"), timeline seperti peta, desk "Yang akan kamu pelajari", label TEORI/RUMOR di blok jujur. |
-| **Cowo Bingung** | Skala + paradoks ("Benda sekecil ini menghidupi 2 miliar orang…"), panah + angka besar di thumbnail. |
-| **About Esports** | Bracket/klasemen dijadikan "peta" yang bergerak, kontras ("tim juru kunci → juara"), blok sumber + "nemu yang salah? komen". |
+| **Bagas** (manajer) | Pilih topik "besar & dicari orang" bertipe pertanyaan *bagaimana/kenapa* (kerajaan, peradaban, tokoh penakluk). Template **video panjang 5–10 menit** begitu tembus ±500 subs. |
+| **Nadhira** (riset) | Kumpulkan angka skala + paradoks (umur kerajaan, luas, jumlah pasukan, berapa cepat runtuh) dan poin yang masih diperdebatkan sejarawan, plus sumbernya. |
+| **Laras** (naskah) | Hook 5 langkah versi 3 detik; kalimat pendek present tense, satu fakta per kalimat; pertanyaan di awal dijawab di akhir; label fakta/teori/mitos = blok "yang diperdebatkan". |
+| **Galih** (visual) | Topik kerajaan/peradaban → peta yang tumbuh/menyusut + panah + kartu potret tokoh (nama + tahun); teks di layar sedikit. Gaya lemo-opuscar `Satellite Briefing` bisa diusulkan ke Owner sebagai gaya ke-4 (belum ada di 3 gaya History). |
+| **Kirana** (publish) | Judul pertanyaan ≤60 karakter; deskripsi blok tetap (hook → cek fakta → yang dipelajari → yang diperdebatkan → ajakan koreksi + sumber → sumber); thumbnail 1 peta/visual + 1 wajah + teks 2 baris dengan 1 kata kuning. |
 
-## Usulan buat Owner (perlu keputusan/aksi Owner)
-1. **Aktifkan dubbing otomatis YouTube + terjemahan judul/deskripsi** di YouTube Studio untuk channel kita (Settings → Upload defaults / Languages). Inilah pengali views terbesar Kingsmap. Cek dulu apakah Shorts kita kebagian fitur dubbing di Studio.
-2. Tambah **tag multi-bahasa** di `shorts-bot.mjs` (keyword inti + terjemahan EN/ES/PT dll.) setelah Owner setuju.
-3. Video panjang peta untuk Zaa History saat target 500 subs tercapai.
+## Usulan buat Owner (belum dijalankan, perlu keputusan Owner)
+1. Aktifkan **dubbing otomatis YouTube + terjemahan judul/deskripsi** di YouTube Studio channel Zaa History (pengali views terbesar Kingsmap; cek dulu apakah Shorts kebagian fitur dubbing).
+2. Tag multi-bahasa di `shorts-bot.mjs` (khusus brand history).
+3. Gaya ke-4 `Satellite Briefing` untuk topik peta.
