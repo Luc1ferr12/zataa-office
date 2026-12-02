@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T16:44:53.608Z",
+ "generated_at": "2026-12-02T16:54:53.601Z",
  "today": "2026-12-03",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-02 16:30:53"
+   "updated_at": "2026-12-02 16:45:53"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed condong hawkish (price hike Des 2026), emas kalah dari USD saat perang Iran. Berita terbaru Okt 2026; NFP/CPI terbaru belum ketemu.",
-   "updated_at": "2026-12-02 16:30:53"
+   "updated_at": "2026-12-02 16:45:53"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-02 16:30:53"
+   "updated_at": "2026-12-02 16:45:53"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-02 16:30:53"
+   "updated_at": "2026-12-02 16:45:53"
   },
   {
    "id": "texec",
@@ -678,7 +678,7 @@
    "game": "sejarah",
    "pillar": "fakta_aneh",
    "title": "Kenapa Antre Naik Pesawat Lama Banget?",
-   "status": "draft",
+   "status": "pending_approval",
    "asset_url": null,
    "scheduled_at": null,
    "posted_at": null,
@@ -702,6 +702,11 @@
  "clip_jobs": [],
  "today_tasks": [],
  "activity": [
+  {
+   "ts": "2026-12-02 16:48:44",
+   "agent_id": "bpublish",
+   "message": "Kirim Shorts #274 ke Owner buat approval"
+  },
   {
    "ts": "2026-12-02 16:42:04",
    "agent_id": "ypublish",
@@ -821,11 +826,6 @@
    "ts": "2026-12-02 14:15:51",
    "agent_id": "trisk",
    "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-  },
-  {
-   "ts": "2026-12-02 13:35:51",
-   "agent_id": "texec",
-   "message": "Posisi #6 ditutup (SL) −8,21 USC"
   }
  ],
  "chats": [
@@ -1115,11 +1115,11 @@
    "week": "2026-11-30",
    "total": 22,
    "posted": 15,
-   "pending": 4,
+   "pending": 5,
    "scheduled": 0,
    "yt_total": 18,
    "yt_posted": 12,
-   "yt_pending": 4,
+   "yt_pending": 5,
    "yt_scheduled": 0,
    "views": 7656,
    "likes": 62,
@@ -1229,9 +1229,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": -8.21,
-  "price": 3641.379883,
+  "price": 3644.840088,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-02 16:45:53",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-02 16:30:53",
     "decision": "NO TRADE",
@@ -1254,11 +1259,6 @@
    },
    {
     "ts": "2026-12-02 15:30:53",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-02 15:15:53",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1349,7 +1349,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-02 16:30:53",
+   "ts": "2026-12-02 16:45:53",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1370,7 +1370,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3643.99 di bawah tengah band (3625.0–3669.8) · RSI 52 · Stoch 32 · MACD -2.12 · H1 sideways"
+    "note": "M15 3640.26 di bawah tengah band (3625.7–3669.5) · RSI 49 · Stoch 19 · MACD -2.57 · H1 sideways"
    }
   },
   "fund": {
@@ -1439,24 +1439,24 @@
    "M10": {
     "bias": "sideways",
     "score": -1,
-    "price": 3644.45,
-    "ema20": 3647.01,
-    "ema50": 3638.3,
-    "rsi": 49.1,
+    "price": 3641.67,
+    "ema20": 3646.51,
+    "ema50": 3638.43,
+    "rsi": 46.6,
     "n": 299,
-    "slot": 2993716,
-    "at": 1796229653149
+    "slot": 2993717,
+    "at": 1796230253151
    },
    "M15": {
     "bias": "sideways",
-    "score": 1,
-    "price": 3646.83,
-    "ema20": 3644.8,
-    "ema50": 3632.48,
-    "rsi": 53.7,
+    "score": -1,
+    "price": 3641.38,
+    "ema20": 3644.48,
+    "ema50": 3632.83,
+    "rsi": 50.1,
     "n": 299,
-    "slot": 1995810,
-    "at": 1796229053141
+    "slot": 1995811,
+    "at": 1796229953154
    },
    "M30": {
     "bias": "bullish",
