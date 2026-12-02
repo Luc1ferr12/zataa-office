@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T23:44:26.024Z",
+ "generated_at": "2026-12-02T23:52:41.570Z",
  "today": "2026-12-03",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-02 23:30:56"
+   "updated_at": "2026-12-02 23:45:56"
   },
   {
    "id": "tresearch",
@@ -106,15 +106,15 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Berita 24 jam & data Des 2026 tak ditemukan (hasil pencarian cuma 2025–2026 awal). Bias netral; cek ulang harga & berita sebelum entry.",
-   "updated_at": "2026-12-02 23:30:56"
+   "updated_at": "2026-12-02 23:45:56"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-02 23:30:56"
+   "current_task": "Setup BUY di band (tanpa konfirmasi)",
+   "updated_at": "2026-12-02 23:45:56"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu",
-   "updated_at": "2026-12-02 23:30:56"
+   "updated_at": "2026-12-02 23:45:56"
   },
   {
    "id": "texec",
@@ -703,6 +703,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-02 23:52:25",
+   "agent_id": "dir",
+   "message": "Kode kantor diperbarui, restart otomatis: scripts/golink.mjs, scripts/trading/run.mjs, scripts/watch.mjs"
+  },
+  {
    "ts": "2026-12-02 23:15:56",
    "agent_id": "ttech",
    "message": "M15 berubah arah: bullish → sideways"
@@ -821,11 +826,6 @@
    "ts": "2026-12-02 17:24:09",
    "agent_id": "dir",
    "message": "Kode kantor diperbarui, restart otomatis: scripts/golink.mjs, scripts/trading/run.mjs, scripts/watch.mjs"
-  },
-  {
-   "ts": "2026-12-02 17:23:09",
-   "agent_id": "ypublish",
-   "message": "Kirim Shorts #276 ke Owner buat approval"
   }
  ],
  "chats": [
@@ -1229,9 +1229,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": -8.21,
-  "price": 3652.139893,
+  "price": 3646.77002,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-02 23:45:56",
+    "decision": "NO TRADE",
+    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
+   },
    {
     "ts": "2026-12-02 23:30:56",
     "decision": "NO TRADE",
@@ -1254,11 +1259,6 @@
    },
    {
     "ts": "2026-12-02 21:30:56",
-    "decision": "NO TRADE",
-    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
-   },
-   {
-    "ts": "2026-12-02 21:15:56",
     "decision": "NO TRADE",
     "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
    }
@@ -1349,7 +1349,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-02 23:30:56",
+   "ts": "2026-12-02 23:45:56",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1368,9 +1368,9 @@
    "tech": {
     "bias": "sideways",
     "score": 0,
-    "trigger": null,
+    "trigger": "buy",
     "confirm": [],
-    "note": "M15 3654.05 di bawah tengah band (3652.8–3668.7) · RSI 46 · Stoch 4 · MACD -1.67 · H1 sideways"
+    "note": "M15 3650.97 di bawah tengah band (3650.8–3669.9) · RSI 42 · Stoch 8 · MACD -2.04 · H1 sideways · setup BUY (tanpa konfirmasi)"
    }
   },
   "fund": {
@@ -1439,24 +1439,24 @@
    "M10": {
     "bias": "sideways",
     "score": 0,
-    "price": 3653.48,
-    "ema20": 3658.98,
-    "ema50": 3655.02,
-    "rsi": 36.5,
+    "price": 3646.77,
+    "ema20": 3657.82,
+    "ema50": 3654.7,
+    "rsi": 26.9,
     "n": 299,
-    "slot": 2993758,
-    "at": 1796254856098
+    "slot": 2993759,
+    "at": 1796255456294
    },
    "M15": {
     "bias": "sideways",
     "score": 0,
-    "price": 3653.52,
-    "ema20": 3658.43,
-    "ema50": 3649.95,
-    "rsi": 44.9,
+    "price": 3650.47,
+    "ema20": 3657.67,
+    "ema50": 3649.97,
+    "rsi": 41,
     "n": 299,
-    "slot": 1995838,
-    "at": 1796254256097
+    "slot": 1995839,
+    "at": 1796255156109
    },
    "M30": {
     "bias": "bullish",
