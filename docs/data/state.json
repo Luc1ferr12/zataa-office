@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T04:07:01.104Z",
+ "generated_at": "2026-12-02T04:17:01.116Z",
  "today": "2026-12-02",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-02 04:01:02"
+   "updated_at": "2026-12-02 04:16:03"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Berita 24 jam tak terverifikasi (pencarian kosong). Backdrop terakhir: Fed hawkish, CPI/PCE tinggi, yield naik = tekanan emas. Yakin rendah.",
-   "updated_at": "2026-12-02 04:01:02"
+   "updated_at": "2026-12-02 04:16:03"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bearish",
-   "updated_at": "2026-12-02 04:01:02"
+   "updated_at": "2026-12-02 04:16:03"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (sesi Asia)",
-   "updated_at": "2026-12-02 04:01:02"
+   "updated_at": "2026-12-02 04:16:03"
   },
   {
    "id": "texec",
@@ -605,6 +605,16 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-02 04:16:03",
+   "agent_id": "trisk",
+   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+  },
+  {
+   "ts": "2026-12-02 04:16:02",
+   "agent_id": "ttech",
+   "message": "M15 berubah arah: bearish → sideways"
+  },
+  {
    "ts": "2026-12-02 04:01:31",
    "agent_id": "dir",
    "message": "Sesi siang: #303 Masters Seoul dikirim untuk ✅ Owner"
@@ -718,16 +728,6 @@
    "ts": "2026-12-01 23:01:12",
    "agent_id": "researcher",
    "message": "Nemu 2 topik baru"
-  },
-  {
-   "ts": "2026-12-01 23:01:02",
-   "agent_id": "ttech",
-   "message": "M30 berubah arah: bearish → sideways"
-  },
-  {
-   "ts": "2026-12-01 22:00:21",
-   "agent_id": "analyst",
-   "message": "Update data 14 post IG 📈"
   }
  ],
  "chats": [
@@ -1131,9 +1131,14 @@
   "paused": false,
   "balance": 1757.48,
   "today_pnl": 0,
-  "price": 3596.379883,
+  "price": 3592.199951,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-02 04:16:03",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+   },
    {
     "ts": "2026-12-02 04:01:02",
     "decision": "NO TRADE",
@@ -1158,11 +1163,6 @@
     "ts": "2026-12-02 03:01:02",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-   },
-   {
-    "ts": "2026-12-02 02:46:03",
-    "decision": "NO TRADE",
-    "reason": "tren H1 bearish kuat banget, BUY dilewati"
    }
   ],
   "trades": [
@@ -1240,7 +1240,7 @@
    1757.48
   ],
   "last": {
-   "ts": "2026-12-02 04:01:02",
+   "ts": "2026-12-02 04:16:03",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1261,7 +1261,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3587.01 di atas tengah band (3567.4–3606.1) · RSI 45 · Stoch 52 · MACD +1.42 · H1 bearish"
+    "note": "M15 3595.81 di atas tengah band (3568.0–3605.4) · RSI 54 · Stoch 78 · MACD +2.53 · H1 bearish"
    }
   },
   "fund": {
@@ -1330,24 +1330,24 @@
    "M10": {
     "bias": "sideways",
     "score": -1,
-    "price": 3587.17,
-    "ema20": 3584.36,
-    "ema50": 3595.73,
-    "rsi": 50.3,
+    "price": 3595.11,
+    "ema20": 3585.39,
+    "ema50": 3595.71,
+    "rsi": 57.7,
     "n": 299,
-    "slot": 2993640,
-    "at": 1796184062528
+    "slot": 2993641,
+    "at": 1796184662540
    },
    "M15": {
-    "bias": "bearish",
-    "score": -3,
-    "price": 3587.17,
-    "ema20": 3587.37,
-    "ema50": 3604.29,
-    "rsi": 45.6,
+    "bias": "sideways",
+    "score": -1,
+    "price": 3592.37,
+    "ema20": 3587.84,
+    "ema50": 3603.83,
+    "rsi": 50.8,
     "n": 299,
-    "slot": 1995760,
-    "at": 1796184062537
+    "slot": 1995761,
+    "at": 1796184962738
    },
    "M30": {
     "bias": "bearish",
