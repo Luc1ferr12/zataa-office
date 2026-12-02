@@ -35,8 +35,8 @@ export const BRANDS = {
     sop: 'office/marvel.md', state: 'tmp/marvel-bot.json', hashtags: '#Shorts #marvel #mcu', tag: 'MARVEL TALK',
     team: { dir: 'vdir', research: 'vresearch', script: 'vscript', visual: 'vvisual', video: 'vvideo', publish: 'vpublish' },
     week: 7, core: 'lore_teori', coreMin: 3, quotaStart: '2026-11-16',
-    film: 'pop-art', films: ['pop-art', 'manga-panels', 'text-flash-cuts'], voice: 'eleven',
-    filmBy: { fakta_marvel: 'pop-art', karakter: 'manga-panels', ranking: 'manga-panels', lore_teori: 'text-flash-cuts', berita_mcu: 'text-flash-cuts' },
+    film: 'pop-art', films: ['pop-art', 'halftone-dossier', 'cel-anime-80s'], voice: 'eleven',
+    filmBy: { fakta_marvel: 'pop-art', karakter: 'cel-anime-80s', ranking: 'cel-anime-80s', lore_teori: 'halftone-dossier', berita_mcu: 'halftone-dossier' },
   },
   cowo: {
     key: 'cowo', name: 'Cowo Bingung', channel: 'cowo', niche: 'fakta unik, nyeleneh & lucu sehari-hari (kenapa benda/aturan begini, coba bikin sendiri)',

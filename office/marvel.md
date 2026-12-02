@@ -5,7 +5,7 @@ Alur, bank topik, laporan & cara kerja per peran: **`office/shorts.md`**. Cara b
 ## Channel & akun
 - Sejak 16 Nov 2026: YouTube **Marvel Talk** + TikTok Marvel Talk. Ngobrolin Marvel (MCU, komik, serial) dalam bahasa Indonesia santai: lore, teori fans, fakta/easter egg, profil karakter, ranking/versus, berita & rumor MCU.
 - Bot Marvel Talk (`MARVEL_BOT_TOKEN`, proses anak watcher) · Zernio `ZERNIO_MARVEL_API_KEY` (akun 3; kunci id akun kalau perlu `ZERNIO_MARVEL_YOUTUBE_ACCOUNT` / `ZERNIO_MARVEL_TIKTOK_ACCOUNT`). Key akun lain jangan dipakai. DB `channel 'marvel'`.
-- **Video = film lemo-opuscar** (sejak 23 Nov 2026): `pop-art` / `manga-panels` / `text-flash-cuts` sesuai pilar (`office/film.md`), suara **ElevenLabs Indah**.
+- **Video = film lemo-opuscar** (sejak 23 Nov 2026): `pop-art` / `halftone-dossier` / `cel-anime-80s` sesuai pilar (manga-panels & text-flash-cuts diganti 2 Des 2026 karena butuh generator gambar AI) (`office/film.md`), suara **ElevenLabs Indah**.
 - **Gaya klip film asli (15–23 Nov) DIPENSIUNKAN.** Jangan bikin spec `clips`/`find`, jangan pakai `clip-scout.mjs`/`shorts-clip.mjs` untuk video baru. Video lama bergaya klip punya risiko "reused content" saat daftar monetisasi (`office/kpi.md` §6).
 
 ## Ritme & kuota
@@ -15,11 +15,11 @@ Alur, bank topik, laporan & cara kerja per peran: **`office/shorts.md`**. Cara b
 ## Pilar (kode `pillar` → gaya film)
 | pillar | kode | isi | gaya |
 |---|---|---|---|
-| `lore_teori` | LT | asal-usul, timeline, multiverse, teori fans (**wajib ≥3/minggu**) | text-flash-cuts |
+| `lore_teori` | LT | asal-usul, timeline, multiverse, teori fans (**wajib ≥3/minggu**) | halftone-dossier |
 | `fakta_marvel` | FM | fakta jarang diketahui, easter egg, komik vs film | pop-art |
-| `berita_mcu` | BM | casting, rilis, trailer, box office (rumor ditulis "rumor") | text-flash-cuts |
-| `karakter` | KR | profil, kekuatan/kelemahan, versi terkuat | manga-panels |
-| `ranking` | RK | top 5, versus, siapa menang (ajak debat di komen) | manga-panels |
+| `berita_mcu` | BM | casting, rilis, trailer, box office (rumor ditulis "rumor") | halftone-dossier |
+| `karakter` | KR | profil, kekuatan/kelemahan, versi terkuat | cel-anime-80s |
+| `ranking` | RK | top 5, versus, siapa menang (ajak debat di komen) | cel-anime-80s |
 
 ## Aturan khusus (hak cipta & fakta)
 - **Karakter = figur/siluet orisinal.** DILARANG kostum persis, logo, poster, cuplikan film/komik, atau musik/soundtrack Marvel. Nama karakter disebut di narasi.
