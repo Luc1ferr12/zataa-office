@@ -5,6 +5,7 @@
 //   node scripts/approval.mjs poll          tarik keputusan dari n8n → approved / rejected / revision
 //   node scripts/approval.mjs say "<teks>"  kirim pesan biasa ke Owner
 process.removeAllListeners('warning');
+import './net.mjs';   // timeout koneksi 2,5 dtk (Telegram dari VPS), lihat net.mjs
 import { homeOf, botReady, sayVia } from './bots.mjs';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';

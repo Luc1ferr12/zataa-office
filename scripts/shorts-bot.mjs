@@ -21,15 +21,13 @@
 //   node scripts/shorts-bot.mjs weekly [--dry]        laporan mingguan sekarang (otomatis Minggu 19:30 WITA)
 //   .env: SHORTS_OWNER_ID + per brand: History SHORTS_BOT_TOKEN / ZERNIO_HISTORY_API_KEY · Story STORY_BOT_TOKEN / ZERNIO_STORY_API_KEY
 process.removeAllListeners('warning');
+import './net.mjs';   // timeout koneksi 2,5 dtk (Telegram dari VPS), lihat net.mjs
 import { join, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openDb } from './db.mjs';
 import { readFileSync, writeFileSync, existsSync, mkdirSync, unlinkSync, statSync, readdirSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { execFile } from 'node:child_process';
-import { setDefaultAutoSelectFamilyAttemptTimeout } from 'node:net';
-// Node 22 nyerah konek IPv4/IPv6 setelah 250 ms → upload video ke Telegram dari VPS sering "fetch failed" (ETIMEDOUT 0,3 dtk, 3 Des 2026)
-setDefaultAutoSelectFamilyAttemptTimeout(2500);
 import ffmpegPath from 'ffmpeg-static';
 import { loadEnv, NAMA, lesson } from './approval.mjs';
 import { zernioOn, tiktokOn, tiktokEnv, youtubeUpload, tiktokPost, api as zernioApi } from './zernio.mjs';

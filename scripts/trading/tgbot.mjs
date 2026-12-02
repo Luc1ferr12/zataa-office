@@ -1,6 +1,7 @@
 // Bot Telegram khusus tim Trading (terpisah dari bot marketing). Token & chat Owner di .env VPS:
 //   TRD_TG_TOKEN=...   TRD_TG_CHAT=<chat id Owner>
 // Kalau belum diisi, pesan trading tetap lewat bot marketing (approval.mjs).
+import '../net.mjs';   // timeout koneksi 2,5 dtk (Telegram dari VPS), lihat net.mjs
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';

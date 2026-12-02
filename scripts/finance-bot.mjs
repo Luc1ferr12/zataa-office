@@ -2,6 +2,7 @@
 // Cuma nerima pesan dari FINANCE_OWNER_ID. Teks bebas / foto struk / mutasi → Claude CLI model ringan + scripts/finance.mjs.
 // Privasi: obrolan nggak masuk DB/web; konteks singkat di tmp/finance-chat.json (gitignore), foto dihapus setelah dibaca.
 //   .env: FINANCE_BOT_TOKEN, FINANCE_OWNER_ID, FINANCE_SHEET_URL, FINANCE_SHEET_TOKEN, (opsional) FINANCE_MODEL=haiku
+import './net.mjs';   // timeout koneksi 2,5 dtk (Telegram dari VPS), lihat net.mjs
 import { join, dirname, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readFileSync, writeFileSync, unlinkSync, mkdirSync } from 'node:fs';

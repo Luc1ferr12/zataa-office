@@ -2,6 +2,7 @@
 // - sayVia/botReady: kirim ke bot yang benar (approval.mjs sayAs ikut ini, jadi Nabila nggak nongol di bot About Esports lagi)
 // - addressedAgent/redirectText: Owner manggil pegawai di bot yang salah → pegawai bot ini nunjuk kamar yang benar (bukan dijawab orang asing)
 // Murni tanpa import ke modul lain (approval.mjs mengimpor ini), .env dibaca sendiri.
+import './net.mjs';   // timeout koneksi 2,5 dtk (Telegram dari VPS), lihat net.mjs
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';

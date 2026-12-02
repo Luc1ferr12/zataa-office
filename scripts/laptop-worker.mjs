@@ -5,6 +5,7 @@
 // Antrean = konten draft/revision bertanda data_json._laptop = 1 (video: render.mjs VPS, Shorts: shorts-bot.mjs new/queue).
 // VPS nggak kejangkau ≥20 menit → kabari Owner langsung lewat Telegram bot kantor (.env laptop), maks 1×/3 jam; pulih → kabari lagi.
 // SSH dicoba port 22 dulu (zataa-vps), lalu 443 (zataa-vps-443 di ~/.ssh/config) — beberapa wifi blok port 22.
+import './net.mjs';   // timeout koneksi 2,5 dtk (Telegram dari VPS), lihat net.mjs
 import { spawn, spawnSync } from 'node:child_process';
 import { openSync, closeSync, unlinkSync, readFileSync, writeFileSync, existsSync, appendFileSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';

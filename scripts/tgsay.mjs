@@ -1,5 +1,6 @@
 // Kirim pesan ke bot divisi yang BENAR (dipakai laptop-worker lewat SSH, karena .env laptop cuma punya bot kantor About Esports).
 // Pakai: node scripts/tgsay.mjs <clips|shorts|story|marvel|cowo|office> "<pesan>"
+import './net.mjs';   // timeout koneksi 2,5 dtk (Telegram dari VPS), lihat net.mjs
 import { loadEnv } from './approval.mjs';
 const env = { ...loadEnv(), ...process.env };
 const BOTS = {

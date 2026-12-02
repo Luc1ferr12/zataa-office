@@ -15,6 +15,7 @@
 // Clippo nolak request dari server (403) → semua akses Clippo lewat Chrome laptop Owner yang sudah login (clipper-chrome.mjs, ekstensi Claude in Chrome).
 // .env VPS: CLIPPER_BOT_TOKEN, CLIPPER_OWNER_ID (default SHORTS_OWNER_ID), ZERNIO_CLIP_API_KEY (+ ZERNIO_CLIP_TIKTOK_ACCOUNT / _INSTAGRAM_ACCOUNT), CLIP_PER_DAY.
 process.removeAllListeners('warning');
+import './net.mjs';   // timeout koneksi 2,5 dtk (Telegram dari VPS), lihat net.mjs
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { existsSync, readFileSync, readdirSync, unlinkSync } from 'node:fs';

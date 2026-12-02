@@ -7,6 +7,7 @@
 //   PDF / dokumen lain → disimpan, path-nya dikasih (Read bisa buka PDF)
 //   link di teks → YouTube/TikTok/IG/X/FB: judul, kreator, durasi, deskripsi, thumbnail (yt-dlp); web biasa: judul + isi ringkas
 // Batas Bot API: file >20 MB nggak bisa diunduh bot → minta Owner kirim link. File di tmp/telegram/<bot>/ (gitignore), dihapus >3 hari.
+import './net.mjs';   // timeout koneksi 2,5 dtk (Telegram dari VPS), lihat net.mjs
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, writeFileSync, readdirSync, statSync, rmSync, existsSync } from 'node:fs';
 import { join, dirname, extname } from 'node:path';

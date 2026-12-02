@@ -2,6 +2,7 @@
 // ke bot divisinya, supaya nggak tenggelam di chat. Dipanggil watcher tiap menit (0 token); dibatasi jam & jeda.
 //   Marketing (About Esports) → bot kantor (callback ok:/rev:/no:)
 //   Zaa History / Zaa Story / Marvel Talk → bot brand masing-masing (callback yok:/yrev:/yno:)
+import './net.mjs';   // timeout koneksi 2,5 dtk (Telegram dari VPS), lihat net.mjs
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';

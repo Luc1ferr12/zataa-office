@@ -4,6 +4,7 @@
 // (kind 'nimbrung') → ikut tampil di panel Chit-chat web setelah sinkron.
 //   .env: CHITCHAT_BOT_TOKEN, (opsional) CHITCHAT_OWNER_ID (default TELEGRAM_CHAT_ID)
 // Perintah di bot: /siapa (yang lagi di kantor) · /rame (semua obrolan) · /santai (default, sesekali) · /diem (nggak nerusin)
+import './net.mjs';   // timeout koneksi 2,5 dtk (Telegram dari VPS), lihat net.mjs
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';

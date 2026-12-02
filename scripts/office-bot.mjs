@@ -3,6 +3,7 @@
 // reply ke pesan konten = revisi, foto/video/dokumen ditahan 15 menit buat ikut revisi/pesan berikutnya (maks 4), chat bebas → tim (ask.mjs).
 // Keputusan masuk antrean lokal tmp/office-bot.json → approval.mjs poll() (format sama dengan antrean n8n, jadi watcher nggak berubah).
 // Aktif kalau .env OFFICE_BOT_DIRECT=1 (atau N8N_DECISIONS_URL kosong). Webhook Telegram (n8n) otomatis dilepas, cek ulang tiap 10 menit.
+import './net.mjs';   // timeout koneksi 2,5 dtk (Telegram dari VPS), lihat net.mjs
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
