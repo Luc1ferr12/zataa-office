@@ -61,6 +61,8 @@ export const styleFor = (brand, pillar) => BR(brand)?.filmBy?.[pillar] ?? null;
 export const EXAMPLE = {
   woodcut: 'films/history-perang-babi', 'shadow-puppet': 'films/story-kelimutu', 'brick-toy': 'films/_contoh/cowo-brick-toy', 'pop-art': 'films/marvel-vibranium-pop',
   newsreel: 'films/story-banda-pala',
+  'colored-pencil': 'films/_contoh/cowo-colored-pencil', 'isometric-picture-book': 'films/_contoh/cowo-isometric-picture-book',
+  'dark-documentary': 'films/_contoh/history-dark-documentary', 'stained-glass': 'films/_contoh/history-stained-glass', 'halftone-dossier': 'films/_contoh/marvel-halftone-dossier',
   'caption-news': 'films/masters-seoul-tiket', 'game-show': 'films/esports-lcq-ffws-prediksi', telestrator: 'films/esports-champion-rush-ffws',
 };
 const exampleOf = (style) => (EXAMPLE[style] && existsSync(join(ROOT, EXAMPLE[style], 'film.js')) ? EXAMPLE[style] : null);
