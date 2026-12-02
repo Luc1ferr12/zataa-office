@@ -164,8 +164,8 @@ export async function queue(id) {
   return { ok: true, id, queued: 'laptop' };
 }
 
-// Bot API maks 50 MB → video lebih besar dikirim versi preview terkompres (upload YouTube tetap pakai file asli)
-const TG_MAX = 49 * 1024 * 1024;
+// Bot API maks 50 MB, tapi upload >~35 MB dari VPS sering putus ("fetch failed", 3 Des 2026) → video >30 MB dikirim versi preview terkompres (upload YouTube tetap pakai file asli)
+const TG_MAX = 30 * 1024 * 1024;
 function tgVideo(id, video) {
   if (statSync(video).size <= TG_MAX) return Promise.resolve(video);
   const prev = join(ROOT, 'tmp', `shorts-preview-${id}.mp4`);
