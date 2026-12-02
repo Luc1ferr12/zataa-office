@@ -2,6 +2,8 @@
 
 > **23 Nov 2026 (keputusan Owner): video = film lemo-opuscar (3 gaya sesuai tema, tabel `office/film.md`), suara VoxCPM2** → SOP `office/film.md`. Bagian visual/render di bawah yang menyebut gambar, Ken Burns atau OmniVoice hanya untuk konten lama yang sudah antre.
 
+> **2 Des 2026:** referensi hook/thumbnail/judul/deskripsi = `office/youtube/ref-kingsmap.md` (pola paling pas buat divisi ini, termasuk calon video panjang).
+
 **Channel lama @zataastory, sejak 25 Okt berganti nama jadi Zaa History** (akun zataatopup@gmail.com, Zernio akun 1). Niche misteri/horor Nusantara pindah ke divisi baru **Zaa Story** (tim Raditya, `office/story.md`); divisi ini tetap sejarah misteri kuno dunia.
 
 **Status: JALAN** (sejak 16 Okt 2026). Produksi **7 Shorts/minggu** (1/hari, keputusan Owner 30 Okt; 25–29 Okt sempat 4/minggu) lewat sesi harian; render otomatis di laptop, approval & upload lewat bot **@zataashortbot** (`scripts/shorts-bot.mjs`, jalan di watcher VPS).

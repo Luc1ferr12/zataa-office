@@ -2,6 +2,8 @@
 
 **Semua video divisi wajib dibuat pakai skill `lemo-opuscar`** (film yang digambar lewat kode, library `~/lemo-opuscar`, skill sudah terpasang di VPS & laptop). Gaya lama (gambar + Ken Burns `shorts.mjs`, klip film `shorts-clip.mjs`, template video About Esports) hanya untuk konten yang sudah terlanjur antre.
 
+**Referensi kemasan (Owner 2 Des 2026):** hook, gaya, retensi, judul/SEO, deskripsi & thumbnail semua divisi mengacu ke `office/youtube/ref-kingsmap.md` (channel peta-sejarah Kingsmap: 3 video → 7rb subs/3,5 jt views).
+
 ## 3 gaya per divisi, dipilih per video sesuai tema (Owner 23 Nov 2026, `node scripts/film.mjs styles`)
 Nggak pakem satu gaya: tiap divisi punya 3 gaya yang paling cocok, dan **tiap video pakai gaya yang paling pas dengan temanya**. `film.mjs new … --pillar=<pilar topik>` otomatis memilih dari peta pilar → gaya; boleh pilih manual `--style=<gaya>` (harus salah satu dari 3). Variasikan: hindari gaya yang sama 3 video berturut-turut kecuali temanya memang paling cocok.
 
