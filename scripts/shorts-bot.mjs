@@ -27,6 +27,9 @@ import { openDb } from './db.mjs';
 import { readFileSync, writeFileSync, existsSync, mkdirSync, unlinkSync, statSync, readdirSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { execFile } from 'node:child_process';
+import { setDefaultAutoSelectFamilyAttemptTimeout } from 'node:net';
+// Node 22 nyerah konek IPv4/IPv6 setelah 250 ms → upload video ke Telegram dari VPS sering "fetch failed" (ETIMEDOUT 0,3 dtk, 3 Des 2026)
+setDefaultAutoSelectFamilyAttemptTimeout(2500);
 import ffmpegPath from 'ffmpeg-static';
 import { loadEnv, NAMA, lesson } from './approval.mjs';
 import { zernioOn, tiktokOn, tiktokEnv, youtubeUpload, tiktokPost, api as zernioApi } from './zernio.mjs';
@@ -164,13 +167,13 @@ export async function queue(id) {
   return { ok: true, id, queued: 'laptop' };
 }
 
-// Bot API maks 50 MB, tapi upload >~35 MB dari VPS sering putus ("fetch failed", 3 Des 2026) → video >30 MB dikirim versi preview terkompres (upload YouTube tetap pakai file asli)
-const TG_MAX = 30 * 1024 * 1024;
+// Bot API maks 50 MB → video lebih besar dikirim versi preview terkompres (upload YouTube tetap pakai file asli)
+const TG_MAX = 49 * 1024 * 1024;
 function tgVideo(id, video) {
   if (statSync(video).size <= TG_MAX) return Promise.resolve(video);
   const prev = join(ROOT, 'tmp', `shorts-preview-${id}.mp4`);
   mkdirSync(dirname(prev), { recursive: true });
-  return new Promise((ok, no) => execFile(ffmpegPath, ['-v', 'error', '-y', '-i', video, '-c:v', 'libx264', '-preset', 'medium', '-crf', '24', '-maxrate', '3500k', '-bufsize', '7M', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', prev],
+  return new Promise((ok, no) => execFile(ffmpegPath, ['-v', 'error', '-y', '-i', video, '-c:v', 'libx264', '-preset', 'medium', '-crf', '24', '-maxrate', '6M', '-bufsize', '12M', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', prev],
     { timeout: 10 * 60_000 }, (e, so, se) => (e ? no(new Error(`kompres preview gagal: ${se || e.message}`)) : ok(prev))));
 }
 const BUTTONS = (id) => ({ inline_keyboard: [[{ text: '✅ Approve', callback_data: `yok:${id}` }, { text: '✏️ Revisi', callback_data: `yrev:${id}` }, { text: '❌ Tolak', callback_data: `yno:${id}` }]] });
