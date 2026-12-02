@@ -177,7 +177,11 @@ function build(dir, brand, { test = false } = {}) {
   if (existsSync(join(D, 'tools/fonts.sh'))) run(SH, [join(D, 'tools/fonts.sh')], { env: { ...process.env, LIB } });
   const engine = voice(D, brand);
   const size = '1080x1920', fps = test ? '8' : '24';   // ukuran tetap: overlay 2D film (caption, judul) dihitung untuk 1080×1920
-  const o = { cwd: LIB, env: { ...process.env, LIB }, stdio: ['ignore', 'pipe', 'pipe'] };
+  // Worker Task Scheduler tak bisa membaca AppData\Local\ms-playwright (ACL) → playwright mengira browser belum terpasang; salinan di C:/ms-playwright (error "browser of another playwright version"), jadi tunjuk langsung
+  const pwRoot = env.PLAYWRIGHT_BROWSERS_PATH || (WIN && existsSync('C:/ms-playwright') ? 'C:/ms-playwright' : WIN ? join(process.env.LOCALAPPDATA || join(process.env.USERPROFILE || 'C:/Users/arkan', 'AppData/Local'), 'ms-playwright') : '');
+  const shell = !process.env.PLAYWRIGHT_CHROME && !env.PLAYWRIGHT_CHROME && pwRoot && existsSync(pwRoot) ? readdirSync(pwRoot).filter((d) => d.startsWith('chromium_headless_shell-')).sort().pop() : null;
+  const pw = shell ? { PLAYWRIGHT_BROWSERS_PATH: pwRoot, ...(WIN ? { PLAYWRIGHT_CHROME: join(pwRoot, shell, 'chrome-headless-shell-win64', 'chrome-headless-shell.exe') } : {}) } : {};
+  const o = { cwd: LIB, env: { ...process.env, ...pw, LIB }, stdio: ['ignore', 'pipe', 'pipe'] };
   log('sampel musik…'); run(LIBPY, ['core/audio/sampler.py', '--need', join(D, 'mix.py')], o);
   log('event suara…'); run('node', ['core/render/events.mjs', D, '--size', size], o);
   log(`render ${size} @${fps}…`); run('node', ['core/render/video.mjs', D, '--fps', fps, '--workers', env.FILM_WORKERS || '3', '--size', size, '--out', join(D, 'out/video.mp4')], o);
