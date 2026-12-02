@@ -170,7 +170,7 @@ function tgVideo(id, video) {
   if (statSync(video).size <= TG_MAX) return Promise.resolve(video);
   const prev = join(ROOT, 'tmp', `shorts-preview-${id}.mp4`);
   mkdirSync(dirname(prev), { recursive: true });
-  return new Promise((ok, no) => execFile(ffmpegPath, ['-v', 'error', '-y', '-i', video, '-c:v', 'libx264', '-preset', 'medium', '-crf', '24', '-maxrate', '6M', '-bufsize', '12M', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', prev],
+  return new Promise((ok, no) => execFile(ffmpegPath, ['-v', 'error', '-y', '-i', video, '-c:v', 'libx264', '-preset', 'medium', '-crf', '24', '-maxrate', '3500k', '-bufsize', '7M', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', prev],
     { timeout: 10 * 60_000 }, (e, so, se) => (e ? no(new Error(`kompres preview gagal: ${se || e.message}`)) : ok(prev))));
 }
 const BUTTONS = (id) => ({ inline_keyboard: [[{ text: '✅ Approve', callback_data: `yok:${id}` }, { text: '✏️ Revisi', callback_data: `yrev:${id}` }, { text: '❌ Tolak', callback_data: `yno:${id}` }]] });
