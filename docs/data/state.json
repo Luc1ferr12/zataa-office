@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T19:24:25.945Z",
+ "generated_at": "2026-12-02T19:34:25.952Z",
  "today": "2026-12-03",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-02 19:15:56"
+   "updated_at": "2026-12-02 19:30:56"
   },
   {
    "id": "tresearch",
@@ -106,23 +106,23 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed condong hawkish (price hike Des 2026), emas kalah dari USD saat perang Iran. Berita terbaru Okt 2026; NFP/CPI terbaru belum ketemu.",
-   "updated_at": "2026-12-02 19:15:56"
+   "updated_at": "2026-12-02 19:30:56"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-02 19:15:56"
+   "current_task": "Setup SELL di band (tanpa konfirmasi)",
+   "updated_at": "2026-12-02 19:30:56"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-02 19:15:56"
+   "current_task": "NO TRADE: setup SELL di band, konfirmasi baru 0/3 (-) · London–NY (mode aman)",
+   "updated_at": "2026-12-02 19:30:56"
   },
   {
    "id": "texec",
@@ -703,6 +703,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-02 19:30:56",
+   "agent_id": "trisk",
+   "message": "NO TRADE · setup SELL di band, konfirmasi baru 0/3 (-) · London–NY (mode aman)"
+  },
+  {
    "ts": "2026-12-02 19:00:55",
    "agent_id": "ttech",
    "message": "M10 berubah arah: sideways → bullish"
@@ -821,11 +826,6 @@
    "ts": "2026-12-02 15:41:43",
    "agent_id": "bpublish",
    "message": "Kirim Shorts #273 ke Owner buat approval"
-  },
-  {
-   "ts": "2026-12-02 15:30:53",
-   "agent_id": "ttech",
-   "message": "M15 berubah arah: bullish → sideways"
   }
  ],
  "chats": [
@@ -1229,9 +1229,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": -8.21,
-  "price": 3662.889893,
+  "price": 3664.620117,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-02 19:30:56",
+    "decision": "NO TRADE",
+    "reason": "setup SELL di band, konfirmasi baru 0/3 (-) · London–NY (mode aman)"
+   },
    {
     "ts": "2026-12-02 19:15:56",
     "decision": "NO TRADE",
@@ -1254,11 +1259,6 @@
    },
    {
     "ts": "2026-12-02 18:15:55",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-02 18:00:56",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1349,7 +1349,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-02 19:15:56",
+   "ts": "2026-12-02 19:30:56",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1358,7 +1358,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
+   "reason": "setup SELL di band, konfirmasi baru 0/3 (-) · London–NY (mode aman)",
    "fund": {
     "bias": -0.3,
     "note": "Fed condong hawkish (price hike Des 2026), emas kalah dari USD saat perang Iran. Berita terbaru Okt 2026; NFP/CPI terbaru belum ketemu.",
@@ -1368,9 +1368,9 @@
    "tech": {
     "bias": "sideways",
     "score": 0,
-    "trigger": null,
+    "trigger": "sell",
     "confirm": [],
-    "note": "M15 3661.63 di atas tengah band (3638.0–3663.2) · RSI 63 · Stoch 94 · MACD +0.37 · H1 sideways"
+    "note": "M15 3664.80 di atas tengah band (3636.7–3666.3) · RSI 65 · Stoch 95 · MACD +0.80 · H1 sideways · setup SELL (tanpa konfirmasi)"
    }
   },
   "fund": {
@@ -1439,35 +1439,35 @@
    "M10": {
     "bias": "bullish",
     "score": 3,
-    "price": 3660.88,
-    "ema20": 3652.01,
-    "ema50": 3644.7,
-    "rsi": 62,
+    "price": 3664.21,
+    "ema20": 3653.17,
+    "ema50": 3645.47,
+    "rsi": 64.7,
     "n": 299,
-    "slot": 2993732,
-    "at": 1796239255873
+    "slot": 2993733,
+    "at": 1796239855882
    },
    "M15": {
     "bias": "bullish",
     "score": 2,
-    "price": 3659.63,
-    "ema20": 3649.61,
-    "ema50": 3639.1,
-    "rsi": 61.2,
+    "price": 3664.21,
+    "ema20": 3651,
+    "ema50": 3640.09,
+    "rsi": 64.1,
     "n": 299,
-    "slot": 1995821,
-    "at": 1796238956069
+    "slot": 1995822,
+    "at": 1796239855889
    },
    "M30": {
     "bias": "bullish",
     "score": 3,
-    "price": 3654.68,
-    "ema20": 3641.63,
-    "ema50": 3632.96,
-    "rsi": 61.3,
+    "price": 3664.21,
+    "ema20": 3643.78,
+    "ema50": 3634.18,
+    "rsi": 65.7,
     "n": 299,
-    "slot": 997910,
-    "at": 1796238055823
+    "slot": 997911,
+    "at": 1796239855890
    },
    "H1": {
     "bias": "sideways",
