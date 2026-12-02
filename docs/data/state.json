@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T02:27:01.115Z",
+ "generated_at": "2026-12-02T02:37:01.097Z",
  "today": "2026-12-02",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-02 02:16:02"
+   "updated_at": "2026-12-02 02:31:02"
   },
   {
    "id": "tresearch",
@@ -106,23 +106,23 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Berita 24 jam tak terverifikasi (pencarian kosong). Backdrop terakhir: Fed hawkish, CPI/PCE tinggi, yield naik = tekanan emas. Yakin rendah.",
-   "updated_at": "2026-12-02 02:16:02"
+   "updated_at": "2026-12-02 02:31:02"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Setup BUY di band (tanpa konfirmasi)",
-   "updated_at": "2026-12-02 02:16:02"
+   "current_task": "Belum ada pantulan band · H1 bearish",
+   "updated_at": "2026-12-02 02:31:02"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: setup BUY di band, konfirmasi baru 0/2 (-) · sesi Asia",
-   "updated_at": "2026-12-02 02:16:02"
+   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (sesi Asia)",
+   "updated_at": "2026-12-02 02:31:02"
   },
   {
    "id": "texec",
@@ -1131,9 +1131,14 @@
   "paused": false,
   "balance": 1757.48,
   "today_pnl": 0,
-  "price": 3578.810059,
+  "price": 3578.47998,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-02 02:31:02",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+   },
    {
     "ts": "2026-12-02 02:16:02",
     "decision": "NO TRADE",
@@ -1156,11 +1161,6 @@
    },
    {
     "ts": "2026-12-02 01:16:02",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-   },
-   {
-    "ts": "2026-12-02 01:01:02",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
    }
@@ -1240,7 +1240,7 @@
    1757.48
   ],
   "last": {
-   "ts": "2026-12-02 02:16:02",
+   "ts": "2026-12-02 02:31:02",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1249,7 +1249,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "setup BUY di band, konfirmasi baru 0/2 (-) · sesi Asia",
+   "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)",
    "fund": {
     "bias": -0.1,
     "note": "Berita 24 jam tak terverifikasi (pencarian kosong). Backdrop terakhir: Fed hawkish, CPI/PCE tinggi, yield naik = tekanan emas. Yakin rendah.",
@@ -1259,9 +1259,9 @@
    "tech": {
     "bias": "bearish",
     "score": 0,
-    "trigger": "buy",
+    "trigger": null,
     "confirm": [],
-    "note": "M15 3574.84 di bawah tengah band (3572.5–3618.9) · RSI 26 · Stoch 13 · MACD -1.31 · H1 bearish · setup BUY (tanpa konfirmasi)"
+    "note": "M15 3581.15 di bawah tengah band (3572.4–3617.1) · RSI 34 · Stoch 16 · MACD -0.66 · H1 bearish"
    }
   },
   "fund": {
@@ -1330,35 +1330,35 @@
    "M10": {
     "bias": "bearish",
     "score": -3,
-    "price": 3579.14,
-    "ema20": 3591.2,
-    "ema50": 3603.41,
-    "rsi": 33.9,
+    "price": 3581.53,
+    "ema20": 3590.28,
+    "ema50": 3602.55,
+    "rsi": 37.1,
     "n": 299,
-    "slot": 2993630,
-    "at": 1796178062454
+    "slot": 2993631,
+    "at": 1796178662455
    },
    "M15": {
     "bias": "bearish",
     "score": -3,
-    "price": 3575.74,
-    "ema20": 3595.43,
-    "ema50": 3612.42,
-    "rsi": 26.2,
+    "price": 3581.53,
+    "ema20": 3594.11,
+    "ema50": 3611.21,
+    "rsi": 33.8,
     "n": 299,
-    "slot": 1995753,
-    "at": 1796177762612
+    "slot": 1995754,
+    "at": 1796178662462
    },
    "M30": {
     "bias": "bearish",
     "score": -2,
-    "price": 3587.5,
-    "ema20": 3608.49,
-    "ema50": 3630.25,
-    "rsi": 27.5,
+    "price": 3581.53,
+    "ema20": 3605.92,
+    "ema50": 3628.34,
+    "rsi": 25,
     "n": 299,
-    "slot": 997876,
-    "at": 1796176862616
+    "slot": 997877,
+    "at": 1796178662464
    },
    "H1": {
     "bias": "bearish",
