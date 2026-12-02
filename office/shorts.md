@@ -10,7 +10,7 @@ Cara bikin film: `office/film.md`. Playbook tiap orang (`office/roles/<id>.md`) 
 | Tim (dir→riset→naskah→visual→video→publish) | Bagas → Nadhira → Laras → Galih → Yoga → Kirana | Raditya → Sekar → Dinda → Arga → Bima → Nayla | Reza → Citra → Fajar → Intan → Kevin → Putri | Aurel → Keisha → Naura → Zahra → Celine → Alya |
 | Kuota | 7/minggu, ≥2 `hidden_history` | 7/minggu, ≥3 `horor_sejarah` | 7/minggu, ≥3 `lore_teori` | 7/minggu, ≥3 `kenapa_gitu` |
 | Suara | VoxCPM2 (laptop) | ElevenLabs Naya | ElevenLabs Indah | ElevenLabs Depa |
-| 3 gaya film | woodcut · dark-documentary · stained-glass | shadow-puppet · backrooms · newsreel | pop-art · manga-panels · text-flash-cuts | brick-toy · isometric-picture-book · colored-pencil |
+| 3 gaya film | woodcut · dark-documentary · stained-glass | shadow-puppet · archive-lighttable · newsreel | pop-art · manga-panels · text-flash-cuts | brick-toy · isometric-picture-book · colored-pencil |
 | Bot ✅ | @zataashortbot | @zataastorybot | bot Marvel Talk | @cowobingungbot |
 | Tayang | YouTube + TikTok @zaa.history | YouTube + TikTok @zataa.story | YouTube + TikTok | YouTube + TikTok cowo.bingung65 |
 | Briefing | 08:00 Meeting YouTube | 08:30 Meeting YouTube | 08:00 Meeting Kreator | 09:00 Meeting Kreator |

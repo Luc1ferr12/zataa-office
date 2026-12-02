@@ -60,7 +60,7 @@ export const styleFor = (brand, pillar) => BR(brand)?.filmBy?.[pillar] ?? null;
 // cuma ada di VPS (tempat sesi bikin film); di mesin lain yang foldernya nggak ada → dianggap belum ada contoh (exampleOf).
 export const EXAMPLE = {
   woodcut: 'films/history-perang-babi', 'shadow-puppet': 'films/story-kelimutu', 'brick-toy': 'films/_contoh/cowo-brick-toy', 'pop-art': 'films/marvel-vibranium-pop',
-  backrooms: 'films/story-lawang-sewu', newsreel: 'films/story-banda-pala',
+  newsreel: 'films/story-banda-pala',
   'caption-news': 'films/masters-seoul-tiket', 'game-show': 'films/esports-lcq-ffws-prediksi', telestrator: 'films/esports-champion-rush-ffws',
 };
 const exampleOf = (style) => (EXAMPLE[style] && existsSync(join(ROOT, EXAMPLE[style], 'film.js')) ? EXAMPLE[style] : null);

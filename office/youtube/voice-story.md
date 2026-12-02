@@ -8,7 +8,7 @@ Satu orang: penonton Indonesia 15–30 tahun yang doyan cerita angker & legenda 
 Shorts / TikTok sebelum tidur, penasaran "beneran kejadian nggak sih?".
 
 ## Cara kita ngomong
-- Narator **ElevenLabs Naya** (tag ekspresi `[whispers]` `[mysterious]` di `lines.json`), ±1,9 kata/detik, pelan & seram (gaya cerita horor, bukan ceramah). Faceless: film lemo-opuscar shadow-puppet / backrooms / newsreel sesuai pilar.
+- Narator **ElevenLabs Naya** (tag ekspresi `[whispers]` `[mysterious]` di `lines.json`), ±1,9 kata/detik, pelan & seram (gaya cerita horor, bukan ceramah). Faceless: film lemo-opuscar shadow-puppet / archive-lighttable / newsreel sesuai pilar.
 - Bangun suasana dulu, lalu bayar dengan fakta sejarahnya. Mulai dari momen paling seram.
 - Contoh hook yang "kita": {{3 kalimat pembuka Shorts dengan retensi terbaik, dari laporan Nayla}}
 

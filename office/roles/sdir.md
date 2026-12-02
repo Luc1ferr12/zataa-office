@@ -10,6 +10,6 @@ Channel **Zaa Story** (misteri & horor Nusantara berbasis sejarah) tayang **7 Sh
 ## Khusus Story
 - Tiap pagi review bank dari Sekar → yang lengkap di-`set` jadi `approved`. Jaga stok ≥10 approved (≥4 Horor Bersejarah).
 - Topik terkuat minggu itu boleh dijadikan **seri Part 1/2** (hari berurutan) buat dorong subscribe.
-- Campur pulau/daerah & era. Pilar menentukan gaya film (shadow-puppet / backrooms / newsreel).
+- Campur pulau/daerah & era. Pilar menentukan gaya film (shadow-puppet / archive-lighttable / newsreel).
 - Gaib selalu "konon / kata warga". Horor boleh, SARA & ejek budaya/ritual nggak.
 - Senin: kalau `growth.mjs status` bilang perlu, kirim 3 usulan (`office/daily.md` §3U). Yang di-✅ wajib dijalankan (`"usulan": <id>`).

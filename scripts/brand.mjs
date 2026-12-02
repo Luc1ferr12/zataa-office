@@ -26,8 +26,8 @@ export const BRANDS = {
     sop: 'office/story.md', state: 'tmp/story-bot.json', hashtags: '#Shorts #misteri #nusantara #horor', tag: 'MISTERI NUSANTARA',
     team: { dir: 'sdir', research: 'sresearch', script: 'sscript', visual: 'svisual', video: 'svideo', publish: 'spublish' },
     week: 7, core: 'horor_sejarah', coreMin: 3, quotaStart: '2026-10-26',
-    film: 'shadow-puppet', films: ['shadow-puppet', 'backrooms', 'newsreel'], voice: 'eleven',
-    filmBy: { legenda_mitos: 'shadow-puppet', ritual_mistis: 'shadow-puppet', misteri_kuno: 'shadow-puppet', horor_sejarah: 'backrooms', sejarah_kelam: 'newsreel', peristiwa_aneh: 'newsreel' },
+    film: 'shadow-puppet', films: ['shadow-puppet', 'archive-lighttable', 'newsreel'], voice: 'eleven',
+    filmBy: { legenda_mitos: 'shadow-puppet', ritual_mistis: 'shadow-puppet', misteri_kuno: 'shadow-puppet', horor_sejarah: 'archive-lighttable', sejarah_kelam: 'newsreel', peristiwa_aneh: 'newsreel' },
   },
   marvel: {
     key: 'marvel', name: 'Marvel Talk', channel: 'marvel', niche: 'lore, teori, fakta & berita/rumor Marvel (MCU & komik)',
