@@ -60,6 +60,7 @@ async function body(req, max = 20_000) {
 
 // ---------- data yang nunggu keputusan Owner
 const safe = (fn) => { try { return fn(); } catch { return []; } };
+const clipsOn = () => env().CLIPPER_ON === '1';   // bot clipper.mjs cuma jalan kalau ini nyala (watch.mjs)
 const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Makassar' }).format(new Date());
 const mediaOf = (c) => {
   let A = {};
@@ -79,7 +80,8 @@ export async function pendingItems() {
   const plan = d.prepare("SELECT id, week_start, theme, goals FROM campaigns WHERE status = 'pending' ORDER BY week_start DESC LIMIT 1").get() ?? null;
   if (plan) plan.items = d.prepare("SELECT day, slot, format, game, pillar, title FROM contents WHERE campaign_id = ? ORDER BY day, id").all(plan.id);
   const ideas = d.prepare("SELECT id, agent_id, format, title, concept, slot FROM ideas WHERE day = ? AND status = 'proposed' ORDER BY format = 'video', id").all(today());
-  // Zaa Clips (tabel dibikin clipper.mjs; belum pernah jalan = kosong)
+  // Zaa Clips (tabel dibikin clipper.mjs; belum pernah jalan = kosong). LIBUR sejak 20 Nov 2026 → nggak tampil kecuali .env CLIPPER_ON=1
+  if (!clipsOn()) return { contents, plan, ideas, clipCampaigns: [], clips: [], at: new Date().toISOString() };
   const clipCampaigns = safe(() => d.prepare("SELECT id, title, creator, rate, platforms, budget, min_views, brief, proposed_at FROM clip_campaigns WHERE status = 'proposed' ORDER BY score DESC").all()
     .map((c) => ({ ...c, brief: String(c.brief ?? '').split('\n').filter(Boolean).slice(0, 8).join('\n').slice(0, 700), url: `https://app.clippo.id/campaigns/${c.id}` })));
   const clips = safe(() => d.prepare("SELECT j.id, j.day, j.hook, j.caption, j.file, c.title ctitle FROM clip_jobs j JOIN clip_campaigns c ON c.id = j.campaign_id WHERE j.status = 'review' ORDER BY j.id").all()
@@ -126,6 +128,7 @@ export async function decide(x) {
     return { ok: true, text: webDecision(ids[0], 'idea_approve', ids.join(',')) };
   }
   if (x.kind === 'clip_campaign' || x.kind === 'clip') {
+    if (!clipsOn()) throw Object.assign(new Error('Zaa Clips lagi libur (CLIPPER_ON mati)'), { code: 409 });
     if (!['ok', 'no'].includes(action)) throw Object.assign(new Error('aksi nggak dikenal'), { code: 400 });
     const row = x.kind === 'clip'
       ? safe(() => [d.prepare("SELECT id, status FROM clip_jobs WHERE id = ?").get(+x.id)])[0]
