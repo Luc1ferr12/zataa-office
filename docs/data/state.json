@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T08:37:01.101Z",
+ "generated_at": "2026-12-02T08:47:01.103Z",
  "today": "2026-12-02",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-02 08:31:03"
+   "updated_at": "2026-12-02 08:46:03"
   },
   {
    "id": "tresearch",
@@ -106,23 +106,23 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Berita 24 jam tak terverifikasi (pencarian kosong). Backdrop terakhir: Fed hawkish, CPI/PCE tinggi, yield naik = tekanan emas. Yakin rendah.",
-   "updated_at": "2026-12-02 08:31:03"
+   "updated_at": "2026-12-02 08:46:03"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Belum ada pantulan band · H1 bearish",
-   "updated_at": "2026-12-02 08:31:03"
+   "current_task": "Setup SELL di band (MACD)",
+   "updated_at": "2026-12-02 08:46:03"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-02 08:31:03"
+   "current_task": "NO TRADE: setup SELL di band, konfirmasi baru 1/3 (MACD) · London–NY (mode aman)",
+   "updated_at": "2026-12-02 08:46:03"
   },
   {
    "id": "texec",
@@ -619,6 +619,16 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-02 08:46:03",
+   "agent_id": "trisk",
+   "message": "NO TRADE · setup SELL di band, konfirmasi baru 1/3 (MACD) · London–NY (mode aman)"
+  },
+  {
+   "ts": "2026-12-02 08:46:02",
+   "agent_id": "ttech",
+   "message": "M15 berubah arah: sideways → bullish"
+  },
+  {
    "ts": "2026-12-02 08:07:31",
    "agent_id": "publisher",
    "message": "Posting #272 ke TikTok + YouTube ✅"
@@ -732,16 +742,6 @@
    "ts": "2026-12-02 06:41:02",
    "agent_id": "ttech",
    "message": "M10 berubah arah: sideways → bullish"
-  },
-  {
-   "ts": "2026-12-02 06:31:02",
-   "agent_id": "ttech",
-   "message": "M30 berubah arah: bearish → sideways"
-  },
-  {
-   "ts": "2026-12-02 06:16:02",
-   "agent_id": "ttech",
-   "message": "M15 berubah arah: bearish → sideways"
   }
  ],
  "chats": [
@@ -1145,9 +1145,14 @@
   "paused": false,
   "balance": 1757.48,
   "today_pnl": 0,
-  "price": 3624.290039,
+  "price": 3625.189941,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-02 08:46:03",
+    "decision": "NO TRADE",
+    "reason": "setup SELL di band, konfirmasi baru 1/3 (MACD) · London–NY (mode aman)"
+   },
    {
     "ts": "2026-12-02 08:31:03",
     "decision": "NO TRADE",
@@ -1170,11 +1175,6 @@
    },
    {
     "ts": "2026-12-02 07:31:03",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-02 07:16:03",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1254,7 +1254,7 @@
    1757.48
   ],
   "last": {
-   "ts": "2026-12-02 08:31:03",
+   "ts": "2026-12-02 08:46:03",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1263,7 +1263,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
+   "reason": "setup SELL di band, konfirmasi baru 1/3 (MACD) · London–NY (mode aman)",
    "fund": {
     "bias": -0.1,
     "note": "Berita 24 jam tak terverifikasi (pencarian kosong). Backdrop terakhir: Fed hawkish, CPI/PCE tinggi, yield naik = tekanan emas. Yakin rendah.",
@@ -1272,10 +1272,12 @@
    },
    "tech": {
     "bias": "bearish",
-    "score": 0,
-    "trigger": null,
-    "confirm": [],
-    "note": "M15 3626.07 di atas tengah band (3586.2–3626.4) · RSI 69 · Stoch 97 · MACD +2.27 · H1 bearish"
+    "score": 1,
+    "trigger": "sell",
+    "confirm": [
+     "MACD"
+    ],
+    "note": "M15 3621.23 di atas tengah band (3590.0–3625.5) · RSI 66 · Stoch 89 · MACD +1.84 · H1 bearish · setup SELL (MACD)"
    }
   },
   "fund": {
@@ -1344,24 +1346,24 @@
    "M10": {
     "bias": "bullish",
     "score": 2,
-    "price": 3621.26,
-    "ema20": 3608.19,
-    "ema50": 3603.58,
-    "rsi": 66.9,
+    "price": 3625.67,
+    "ema20": 3609.85,
+    "ema50": 3604.45,
+    "rsi": 69.9,
     "n": 299,
-    "slot": 2993667,
-    "at": 1796200262750
+    "slot": 2993668,
+    "at": 1796200862754
    },
    "M15": {
-    "bias": "sideways",
-    "score": 0,
-    "price": 3621.26,
-    "ema20": 3605.53,
-    "ema50": 3605.91,
-    "rsi": 66.4,
+    "bias": "bullish",
+    "score": 2,
+    "price": 3620.75,
+    "ema20": 3606.98,
+    "ema50": 3606.49,
+    "rsi": 65.8,
     "n": 299,
-    "slot": 1995778,
-    "at": 1796200262756
+    "slot": 1995779,
+    "at": 1796201162781
    },
    "M30": {
     "bias": "sideways",
