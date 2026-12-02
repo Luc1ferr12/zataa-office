@@ -64,6 +64,7 @@ export const EXAMPLE = {
   'colored-pencil': 'films/_contoh/cowo-colored-pencil', 'isometric-picture-book': 'films/_contoh/cowo-isometric-picture-book',
   'dark-documentary': 'films/_contoh/history-dark-documentary', 'stained-glass': 'films/_contoh/history-stained-glass', 'halftone-dossier': 'films/_contoh/marvel-halftone-dossier',
   'cel-anime-80s': 'films/_contoh/marvel-cel-anime-80s',
+  'archive-lighttable': 'films/_contoh/story-archive-lighttable',
   'caption-news': 'films/masters-seoul-tiket', 'game-show': 'films/esports-lcq-ffws-prediksi', telestrator: 'films/esports-champion-rush-ffws',
 };
 const exampleOf = (style) => (EXAMPLE[style] && existsSync(join(ROOT, EXAMPLE[style], 'film.js')) ? EXAMPLE[style] : null);

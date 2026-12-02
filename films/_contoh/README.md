@@ -12,7 +12,8 @@ Titik awal film Shorts tiap divisi. **Jangan desain dari nol**: salin satu folde
 | `history-dark-documentary/` | Zaa History | `dark-documentary` | three.js; kontrak lengkap; dicek still + mix sintetis. |
 | `history-stained-glass/` | Zaa History | `stained-glass` | Jam demo direntang ke awal baris (`TA` + event `warp`); dicek still + mix sintetis. |
 | `marvel-halftone-dossier/` | Marvel Talk | `halftone-dossier` | SVG, 1 kartu per baris; figur orisinal; dicek still + mix sintetis. |
+| `story-archive-lighttable/` | Zaa Story | `archive-lighttable` | Lawang Sewu dari 5 foto asli KITLV (CC BY 4.0, `scans/` ikut git, kredit di `CREDITS` wajib masuk deskripsi); loupe per baris, 2× masuk foto, lampu meja redup 1942–1945; dicek still + readcheck + mix sintetis. |
 | `marvel-cel-anime-80s/` | Marvel Talk | `cel-anime-80s` | Modul demo disalin + ditambal (helm api orisinal), adegan motor di-crop 9:16 + adegan potret sendiri; cut di bar musik 116 BPM, score demo dipotong per bar; dicek still + mix sintetis. |
 
-Belum punya contoh di sini: `archive-lighttable` (Story, butuh scan arsip asli); pop-art & gaya About Esports pakai film tayang di VPS (`EXAMPLE`): film pertama dibuat dari `~/lemo-opuscar/styles/<gaya>/STYLE.md` + `DIRECTOR.md`, lalu setelah di-✅ Owner disimpan di sini.
+Pop-art & gaya About Esports pakai film tayang di VPS (`EXAMPLE`): film pertama dibuat dari `~/lemo-opuscar/styles/<gaya>/STYLE.md` + `DIRECTOR.md`, lalu setelah di-✅ Owner disimpan di sini.
 Font tidak disimpan di git: `tools/fonts.sh` (kalau ada) mengunduhnya saat build.
