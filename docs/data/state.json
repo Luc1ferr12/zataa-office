@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T04:57:01.159Z",
+ "generated_at": "2026-12-02T05:07:01.106Z",
  "today": "2026-12-02",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-02 04:46:02"
+   "updated_at": "2026-12-02 05:01:03"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Berita 24 jam tak terverifikasi (pencarian kosong). Backdrop terakhir: Fed hawkish, CPI/PCE tinggi, yield naik = tekanan emas. Yakin rendah.",
-   "updated_at": "2026-12-02 04:46:02"
+   "updated_at": "2026-12-02 05:01:02"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bearish",
-   "updated_at": "2026-12-02 04:46:02"
+   "updated_at": "2026-12-02 05:01:03"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (sesi Asia)",
-   "updated_at": "2026-12-02 04:46:02"
+   "updated_at": "2026-12-02 05:01:03"
   },
   {
    "id": "texec",
@@ -552,7 +552,7 @@
    "game": "sejarah",
    "pillar": "kenapa_gitu",
    "title": "Kenapa Ukuran Kertas A4 Angkanya Ganjil?",
-   "status": "draft",
+   "status": "pending_approval",
    "asset_url": null,
    "scheduled_at": null,
    "posted_at": null,
@@ -604,6 +604,21 @@
  "clip_jobs": [],
  "today_tasks": [],
  "activity": [
+  {
+   "ts": "2026-12-02 05:06:47",
+   "agent_id": "yvideo",
+   "message": "Shorts #268 dirender di laptop & dikirim ke Owner"
+  },
+  {
+   "ts": "2026-12-02 05:06:46",
+   "agent_id": "bpublish",
+   "message": "Kirim Shorts #268 ke Owner buat approval"
+  },
+  {
+   "ts": "2026-12-02 05:01:02",
+   "agent_id": "ttech",
+   "message": "M30 berubah arah: bearish → sideways"
+  },
   {
    "ts": "2026-12-02 04:16:03",
    "agent_id": "trisk",
@@ -713,21 +728,6 @@
    "ts": "2026-12-01 23:06:49",
    "agent_id": "bvideo",
    "message": "Shorts #268 \"Kenapa Ukuran Kertas A4 Angkanya Ganjil?\" masuk antrean render laptop (film lemo-opuscar films/cowo-kertas-a4)"
-  },
-  {
-   "ts": "2026-12-01 23:01:20",
-   "agent_id": "trisk",
-   "message": "NO TRADE · jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
-  },
-  {
-   "ts": "2026-12-01 23:01:12",
-   "agent_id": "dir",
-   "message": "Sesi pagi: pilih 0, merger BOOM-Team Secret belum terverifikasi"
-  },
-  {
-   "ts": "2026-12-01 23:01:12",
-   "agent_id": "researcher",
-   "message": "Nemu 2 topik baru"
   }
  ],
  "chats": [
@@ -1017,11 +1017,11 @@
    "week": "2026-11-30",
    "total": 15,
    "posted": 10,
-   "pending": 0,
+   "pending": 1,
    "scheduled": 0,
    "yt_total": 12,
    "yt_posted": 8,
-   "yt_pending": 0,
+   "yt_pending": 1,
    "yt_scheduled": 0,
    "views": 6076,
    "likes": 46,
@@ -1131,9 +1131,14 @@
   "paused": false,
   "balance": 1757.48,
   "today_pnl": 0,
-  "price": 3604.73999,
+  "price": 3600.370117,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-02 05:01:03",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+   },
    {
     "ts": "2026-12-02 04:46:02",
     "decision": "NO TRADE",
@@ -1156,11 +1161,6 @@
    },
    {
     "ts": "2026-12-02 03:46:02",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-   },
-   {
-    "ts": "2026-12-02 03:31:02",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
    }
@@ -1240,7 +1240,7 @@
    1757.48
   ],
   "last": {
-   "ts": "2026-12-02 04:46:02",
+   "ts": "2026-12-02 05:01:03",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1261,7 +1261,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3603.04 di atas tengah band (3567.2–3607.1) · RSI 60 · Stoch 97 · MACD +3.87 · H1 bearish"
+    "note": "M15 3603.87 di atas tengah band (3566.6–3608.2) · RSI 60 · Stoch 94 · MACD +4.00 · H1 bearish"
    }
   },
   "fund": {
@@ -1330,46 +1330,46 @@
    "M10": {
     "bias": "sideways",
     "score": -1,
-    "price": 3604.24,
-    "ema20": 3590.16,
-    "ema50": 3596.29,
-    "rsi": 65.2,
+    "price": 3602.22,
+    "ema20": 3591.3,
+    "ema50": 3596.52,
+    "rsi": 62.4,
     "n": 299,
-    "slot": 2993645,
-    "at": 1796187062730
+    "slot": 2993646,
+    "at": 1796187662568
    },
    "M15": {
     "bias": "sideways",
     "score": -1,
-    "price": 3603.35,
-    "ema20": 3590.12,
-    "ema50": 3603.55,
-    "rsi": 60,
+    "price": 3602.22,
+    "ema20": 3591.27,
+    "ema50": 3603.5,
+    "rsi": 58.7,
     "n": 299,
-    "slot": 1995763,
-    "at": 1796186762628
+    "slot": 1995764,
+    "at": 1796187662575
    },
    "M30": {
-    "bias": "bearish",
-    "score": -3,
-    "price": 3597.08,
-    "ema20": 3599.06,
-    "ema50": 3621.86,
-    "rsi": 44,
+    "bias": "sideways",
+    "score": -1,
+    "price": 3602.22,
+    "ema20": 3599.36,
+    "ema50": 3621.09,
+    "rsi": 47.7,
     "n": 299,
-    "slot": 997881,
-    "at": 1796185862859
+    "slot": 997882,
+    "at": 1796187662578
    },
    "H1": {
     "bias": "bearish",
     "score": -3,
-    "price": 3587.17,
-    "ema20": 3616.31,
-    "ema50": 3638.59,
-    "rsi": 34.5,
+    "price": 3602.22,
+    "ema20": 3614.97,
+    "ema50": 3637.17,
+    "rsi": 41.7,
     "n": 299,
-    "slot": 498940,
-    "at": 1796184062543
+    "slot": 498941,
+    "at": 1796187662585
    }
   },
   "currency": "USC",
