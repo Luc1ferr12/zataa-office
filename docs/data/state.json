@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T12:38:44.357Z",
+ "generated_at": "2026-12-03T12:48:44.357Z",
  "today": "2026-12-03",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-03 12:30:44"
+   "updated_at": "2026-12-03 12:45:44"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Bias bearish ringan: pasar price hike 25bp FOMC 8–9 Des, emas sempat rebound 2% 23 Nov. Berita 24 jam minim; NFP 4 Des jadi kunci.",
-   "updated_at": "2026-12-03 12:30:44"
+   "updated_at": "2026-12-03 12:45:44"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-03 12:30:44"
+   "updated_at": "2026-12-03 12:45:44"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-03 12:30:44"
+   "updated_at": "2026-12-03 12:45:44"
   },
   {
    "id": "texec",
@@ -731,6 +731,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-03 12:45:44",
+   "agent_id": "trisk",
+   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+  },
+  {
    "ts": "2026-12-03 12:28:27",
    "agent_id": "dir",
    "message": "Kode kantor diperbarui, restart otomatis: scripts/golink.mjs, scripts/trading/run.mjs, scripts/watch.mjs"
@@ -849,11 +854,6 @@
    "ts": "2026-12-03 08:30:49",
    "agent_id": "trisk",
    "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-  },
-  {
-   "ts": "2026-12-03 08:30:48",
-   "agent_id": "ttech",
-   "message": "M30 berubah arah: bullish → sideways"
   }
  ],
  "chats": [
@@ -1236,20 +1236,20 @@
  },
  "kpi_retention": {
   "cowo": {
-   "apv": 57.7,
-   "n": 6
+   "apv": 51.6,
+   "n": 8
   },
   "history": {
-   "apv": 27.7,
-   "n": 10
+   "apv": 28.8,
+   "n": 11
   },
   "marvel": {
    "apv": 47,
    "n": 10
   },
   "story": {
-   "apv": 33.7,
-   "n": 10
+   "apv": 33.3,
+   "n": 11
   }
  },
  "trading": {
@@ -1257,9 +1257,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3748.919922,
+  "price": 3749.219971,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-03 12:45:44",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-03 12:30:44",
     "decision": "NO TRADE",
@@ -1282,11 +1287,6 @@
    },
    {
     "ts": "2026-12-03 11:31:11",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-03 11:15:54",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1377,7 +1377,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-03 12:30:44",
+   "ts": "2026-12-03 12:45:44",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1398,7 +1398,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3748.92 di atas tengah band (3622.2–3780.8) · RSI 72 · Stoch 88 · MACD +3.82 · H1 sideways"
+    "note": "M15 3754.51 di atas tengah band (3625.1–3788.0) · RSI 73 · Stoch 96 · MACD +3.92 · H1 sideways"
    }
   },
   "fund": {
@@ -1467,24 +1467,24 @@
    "M10": {
     "bias": "bullish",
     "score": 3,
-    "price": 3746.67,
-    "ema20": 3719.16,
-    "ema50": 3693.99,
-    "rsi": 70.1,
+    "price": 3748.98,
+    "ema20": 3722,
+    "ema50": 3696.15,
+    "rsi": 70.9,
     "n": 299,
-    "slot": 2993835,
-    "at": 1796301043666
+    "slot": 2993836,
+    "at": 1796301643487
    },
    "M15": {
     "bias": "bullish",
     "score": 3,
-    "price": 3746.67,
-    "ema20": 3707.87,
-    "ema50": 3683.64,
-    "rsi": 71.5,
+    "price": 3756.42,
+    "ema20": 3712.49,
+    "ema50": 3686.49,
+    "rsi": 73.8,
     "n": 299,
-    "slot": 1995890,
-    "at": 1796301043690
+    "slot": 1995891,
+    "at": 1796301943498
    },
    "M30": {
     "bias": "bullish",
@@ -1513,16 +1513,16 @@
   "usd_idr": 18350.060494
  },
  "control": {
-  "at": "2026-12-03T12:38:44.545Z",
+  "at": "2026-12-03T12:48:44.534Z",
   "videos": [
    {
     "id": 277,
     "key": "marvel",
     "title": "Ghost Rider: Kenapa Kepalanya Api?",
     "posted_at": "2026-12-03T12:00:55.000Z",
-    "yt": null,
+    "yt": 0,
     "tt": null,
-    "total": null,
+    "total": 0,
     "likeRate": null,
     "apv": null,
     "v24": null,
@@ -1535,9 +1535,9 @@
     "key": "story",
     "title": "Lawang Sewu Ternyata Nggak Punya Seribu Pintu",
     "posted_at": "2026-12-03T11:01:41.000Z",
-    "yt": null,
+    "yt": 0,
     "tt": null,
-    "total": null,
+    "total": 0,
     "likeRate": null,
     "apv": null,
     "v24": null,
@@ -1550,10 +1550,10 @@
     "key": "cowo",
     "title": "Kenapa Cacing Naik ke Permukaan Habis Hujan?",
     "posted_at": "2026-12-03T11:01:35.000Z",
-    "yt": null,
+    "yt": 373,
     "tt": null,
-    "total": null,
-    "likeRate": null,
+    "total": 373,
+    "likeRate": 1.3,
     "apv": null,
     "v24": null,
     "median": 1277,
@@ -1565,10 +1565,10 @@
     "key": "history",
     "title": "Kota Hilang Ini Ditemukan dari Luar Angkasa",
     "posted_at": "2026-12-03T11:01:08.000Z",
-    "yt": null,
+    "yt": 184,
     "tt": null,
-    "total": null,
-    "likeRate": null,
+    "total": 184,
+    "likeRate": 3.3,
     "apv": null,
     "v24": null,
     "median": 1255,
@@ -1610,12 +1610,12 @@
     "key": "story",
     "title": "Danau di Puncak Gunung Ini Membunuh 5.000 Orang dalam Semalam",
     "posted_at": "2026-12-02T12:00:30.000Z",
-    "yt": 846,
+    "yt": 1162,
     "tt": null,
-    "total": 846,
-    "likeRate": 0.7,
+    "total": 1162,
+    "likeRate": 0.5,
     "apv": null,
-    "v24": 846,
+    "v24": 1162,
     "median": 1256,
     "flag": null,
     "url": "https://youtube.com/shorts/NAbeJMUazv4"
@@ -1625,12 +1625,12 @@
     "key": "history",
     "title": "Tembok Pompeii Ini Penuh Iklan Kampanye 2.000 Tahun Lalu",
     "posted_at": "2026-12-02T11:00:40.000Z",
-    "yt": 433,
+    "yt": 434,
     "tt": null,
-    "total": 433,
+    "total": 434,
     "likeRate": 0,
     "apv": null,
-    "v24": 433,
+    "v24": 434,
     "median": 1255,
     "flag": "flop",
     "url": "https://youtube.com/shorts/C01Sd70GMG8"
@@ -1655,14 +1655,14 @@
     "key": "marvel",
     "title": "Kenapa Thanos Mirip Penjahat dari Komik Sebelah?",
     "posted_at": "2026-12-02T07:36:10.000Z",
-    "yt": 534,
+    "yt": 642,
     "tt": null,
-    "total": 534,
-    "likeRate": 1.3,
+    "total": 642,
+    "likeRate": 1.2,
     "apv": null,
-    "v24": 534,
+    "v24": 642,
     "median": 1192,
-    "flag": "flop",
+    "flag": null,
     "url": "https://youtube.com/shorts/ZBxJ7noCUNY"
    },
    {
@@ -1670,12 +1670,12 @@
     "key": "cowo",
     "title": "Kenapa Ukuran Kertas A4 Angkanya Ganjil?",
     "posted_at": "2026-12-02T07:35:48.000Z",
-    "yt": 1,
+    "yt": 3,
     "tt": null,
-    "total": 1,
+    "total": 3,
     "likeRate": 0,
     "apv": null,
-    "v24": 1,
+    "v24": 3,
     "median": 1277,
     "flag": "flop",
     "url": "https://youtube.com/shorts/cRqBV4ArNwM"
@@ -1685,10 +1685,10 @@
     "key": "marvel",
     "title": "RDJ Jadi Doctor Doom: Dia Tony Stark dari Semesta Lain?",
     "posted_at": "2026-12-01T12:00:36.000Z",
-    "yt": 551,
+    "yt": 578,
     "tt": null,
-    "total": 551,
-    "likeRate": 1.1,
+    "total": 578,
+    "likeRate": 1,
     "apv": null,
     "v24": 340,
     "median": 1192,
@@ -1700,10 +1700,10 @@
     "key": "story",
     "title": "Benteng Segi Delapan Ini Disebut Satu-satunya di Indonesia",
     "posted_at": "2026-12-01T12:00:35.000Z",
-    "yt": 1107,
+    "yt": 1160,
     "tt": null,
-    "total": 1107,
-    "likeRate": 0.5,
+    "total": 1160,
+    "likeRate": 0.6,
     "apv": null,
     "v24": 1105,
     "median": 1256,
@@ -1715,9 +1715,9 @@
     "key": "history",
     "title": "1859: Amerika dan Inggris Hampir Perang Gara-gara Seekor Babi",
     "posted_at": "2026-12-01T11:00:46.000Z",
-    "yt": 1082,
+    "yt": 1164,
     "tt": null,
-    "total": 1082,
+    "total": 1164,
     "likeRate": 0.6,
     "apv": null,
     "v24": 1083,
@@ -1745,11 +1745,11 @@
     "key": "cowo",
     "title": "Kenapa Gembok Ada Lubang Kecil di Bawahnya?",
     "posted_at": "2026-12-01T06:57:03.000Z",
-    "yt": 1484,
+    "yt": 1507,
     "tt": null,
-    "total": 1484,
+    "total": 1507,
     "likeRate": 0.9,
-    "apv": null,
+    "apv": 18.52,
     "v24": 1449,
     "median": 1277,
     "flag": null,
@@ -1764,7 +1764,7 @@
     "tt": null,
     "total": 1258,
     "likeRate": 0.6,
-    "apv": null,
+    "apv": 39.66,
     "v24": 1161,
     "median": 1255,
     "flag": null,
@@ -1779,7 +1779,7 @@
     "tt": null,
     "total": 213,
     "likeRate": 0,
-    "apv": null,
+    "apv": 28.370000000000005,
     "v24": 212,
     "median": 1256,
     "flag": "flop",
@@ -1790,11 +1790,11 @@
     "key": "cowo",
     "title": "Kenapa Jari Keriput Kalau Lama di Air?",
     "posted_at": "2026-11-30T11:00:59.000Z",
-    "yt": 1330,
+    "yt": 1338,
     "tt": null,
-    "total": 1330,
+    "total": 1338,
     "likeRate": 0.5,
-    "apv": null,
+    "apv": 48.23,
     "v24": 1260,
     "median": 1277,
     "flag": null,
@@ -1850,9 +1850,9 @@
     "key": "story",
     "title": "Gedung Seribu Pintu Ini Pintunya Nggak Sampai Seribu",
     "posted_at": "2026-11-29T12:00:43.000Z",
-    "yt": 578,
+    "yt": 579,
     "tt": null,
-    "total": 578,
+    "total": 579,
     "likeRate": 0.7,
     "apv": 39.7,
     "v24": 454,
@@ -1880,9 +1880,9 @@
     "key": "marvel",
     "title": "Marvel Pernah Menjaminkan Captain America ke Bank",
     "posted_at": "2026-11-29T11:00:31.000Z",
-    "yt": 742,
+    "yt": 744,
     "tt": null,
-    "total": 742,
+    "total": 744,
     "likeRate": 0.9,
     "apv": 53.18000000000001,
     "v24": 535,
@@ -1910,9 +1910,9 @@
     "key": "marvel",
     "title": "Nick Fury Udah Mirip Samuel L. Jackson 6 Tahun Sebelum Dia Main",
     "posted_at": "2026-11-28T11:01:23.000Z",
-    "yt": 1204,
+    "yt": 1205,
     "tt": null,
-    "total": 1204,
+    "total": 1205,
     "likeRate": 0.7,
     "apv": 43.48,
     "v24": 1192,
