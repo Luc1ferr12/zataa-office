@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T00:23:48.532Z",
+ "generated_at": "2026-12-03T00:33:48.529Z",
  "today": "2026-12-03",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-03 00:15:48"
+   "updated_at": "2026-12-03 00:30:48"
   },
   {
    "id": "tresearch",
@@ -106,15 +106,15 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Berita 24 jam & data Des 2026 tak ditemukan (hasil pencarian cuma 2025–2026 awal). Bias netral; cek ulang harga & berita sebelum entry.",
-   "updated_at": "2026-12-03 00:15:48"
+   "updated_at": "2026-12-03 00:30:48"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Belum ada pantulan band · H1 bearish",
-   "updated_at": "2026-12-03 00:15:48"
+   "current_task": "Belum ada pantulan band · H1 sideways",
+   "updated_at": "2026-12-03 00:30:48"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (sesi Asia)",
-   "updated_at": "2026-12-03 00:15:48"
+   "updated_at": "2026-12-03 00:30:48"
   },
   {
    "id": "texec",
@@ -1229,9 +1229,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3643.330078,
+  "price": 3650.290039,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-03 00:30:48",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+   },
    {
     "ts": "2026-12-03 00:15:48",
     "decision": "NO TRADE",
@@ -1254,11 +1259,6 @@
    },
    {
     "ts": "2026-12-02 23:15:56",
-    "decision": "NO TRADE",
-    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
-   },
-   {
-    "ts": "2026-12-02 23:01:14",
     "decision": "NO TRADE",
     "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
    }
@@ -1349,7 +1349,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-03 00:15:48",
+   "ts": "2026-12-03 00:30:48",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1366,11 +1366,11 @@
     "blackout": null
    },
    "tech": {
-    "bias": "bearish",
+    "bias": "sideways",
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3641.17 di bawah tengah band (3640.5–3675.2) · RSI 34 · Stoch 5 · MACD -3.14 · H1 bearish"
+    "note": "M15 3647.48 di bawah tengah band (3640.4–3674.4) · RSI 43 · Stoch 22 · MACD -2.45 · H1 sideways"
    }
   },
   "fund": {
@@ -1439,35 +1439,35 @@
    "M10": {
     "bias": "sideways",
     "score": 0,
-    "price": 3642.6,
-    "ema20": 3653.85,
-    "ema50": 3653.32,
-    "rsi": 25.6,
+    "price": 3646.25,
+    "ema20": 3653.13,
+    "ema50": 3653.05,
+    "rsi": 35.1,
     "n": 299,
-    "slot": 2993762,
-    "at": 1796257248566
+    "slot": 2993763,
+    "at": 1796257848404
    },
    "M15": {
     "bias": "sideways",
     "score": 0,
-    "price": 3638.96,
-    "ema20": 3654.7,
-    "ema50": 3649.31,
-    "rsi": 30.2,
+    "price": 3646.25,
+    "ema20": 3653.89,
+    "ema50": 3649.19,
+    "rsi": 41.2,
     "n": 299,
-    "slot": 1995841,
-    "at": 1796256948400
+    "slot": 1995842,
+    "at": 1796257848419
    },
    "M30": {
     "bias": "sideways",
     "score": 0,
-    "price": 3643.83,
-    "ema20": 3651.95,
-    "ema50": 3641.5,
-    "rsi": 46.3,
+    "price": 3646.25,
+    "ema20": 3651.41,
+    "ema50": 3641.68,
+    "rsi": 48.3,
     "n": 299,
-    "slot": 997920,
-    "at": 1796256048562
+    "slot": 997921,
+    "at": 1796257848421
    },
    "H1": {
     "bias": "sideways",
