@@ -17,6 +17,7 @@ import { CHAT_SQL, chat as chatTo, handoff } from './chatter.mjs';
 import { reloadStale } from './reload.mjs';
 import { markRedo } from './redo.mjs';
 import { writeProgress } from './progress.mjs';
+import { controlState } from './control.mjs';
 import { clickStats } from './golink.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -279,6 +280,8 @@ const commands = {
         WHERE v.platform = 'youtube' AND v.apv IS NOT NULL AND c.day >= ? AND v.day = (SELECT MAX(w.day) FROM video_stats w WHERE w.content_id = v.content_id AND w.platform = 'youtube' AND w.apv IS NOT NULL)
         GROUP BY v.brand`, addDays(t, -14)).map((r) => [r.brand, { apv: r.apv, n: r.n }])); } catch { return {}; } })(),
       trading: tradingState(),
+      // tab ⚡ Ringkasan: performa per video 7 hari + alarm (scripts/control.mjs → docs/js/control.js)
+      control: (() => { try { return controlState(db); } catch (e) { return { error: e.message }; } })(),
     };
     mkdirSync(dirname(STATE_PATH), { recursive: true });
     writeFileSync(STATE_PATH, JSON.stringify(state, null, 1));

@@ -102,6 +102,9 @@ Selain Telegram, Owner bisa ✅/✏️/❌ di tab **✅ Approval** web (`docs/js
 ## Progress di web (25 Nov 2026)
 Tab **📶 Progress** (`docs/js/progress.js`, setelah Jadwal): tahap tiap konten per divisi (Meeting → Riset → Copywriting → Editing → Antre render → Rendering → Approval → Waiting list → Uploading → Uploaded), antrean render + perkiraan selesai, waiting list upload. Data `scripts/progress.mjs` (status konten + pegawai `working`): live `GET /api/progress` (publik, cuma baca) tiap 15 dtk, cadangan `docs/data/progress.json` ikut `office.mjs export`. Selama render, laptop lapor tiap 20 dtk (`laptop-worker.mjs` → `render-progress.mjs` + `frame-log.mjs`, ditaruh di `tmp/render-progress.json` VPS); tahap persiapan cuma akurat kalau pegawai di-set `office.mjs agent <id> working`.
 
+## Ringkasan = panel kontrol (3 Des 2026)
+Tab **⚡ Ringkasan** (`docs/js/control.js`) di atas angka audiens: **Alarm** (upload/render gagal, telat tayang >1 jam, nunggu ✅ >3 jam, pengganti gagal, Shorts hari ini belum ada ≥10:00, kuota minggu ketinggalan, layanan error, data basi, ElevenLabs <15%, Claude ≥85%) · **Target & laju** (tayang x/7, status hari ini, ETA 500 subs dari laju 7 hari, subs per 1.000 views) · **Video 7 hari** (views YT/TT, like %, % ditonton, 🔥/💀 = views 24 jam vs median divisi 30 hari) · **Biaya & kuota**. Data: `scripts/control.mjs` → `state.json.control` (lewat `office.mjs export`) + `docs/data/costs.json` (watcher 1×/jam: ElevenLabs + limit Claude). Cek manual: `node scripts/control.mjs state|costs`.
+
 ## Skill di menu Tim (28 Nov 2026)
 Kartu pegawai di tab **👥 Tim** nampilin skill, alat & keahlian (+ "📚 Kamus skill & alat") dari `docs/js/skills.js` (ditulis manual). Playbook `office/roles/<id>.md` atau suara/mesin berubah, atau pegawai baru → samakan di file itu.
 

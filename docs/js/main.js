@@ -4,6 +4,7 @@ import { BIRTHDAYS, birthdaysOn, relationsOn, STAGE_LABEL, dateOf } from './soci
 import { change } from './trend.js';
 import { PERIODS, gain, chartDays, daily, sinceLabel } from './period.js';
 import { kpiModel, kpiHtml } from './kpi.js';
+import { controlModel, alarmsHtml, targetsHtml, videosHtml, costsHtml } from './control.js';
 import { skillsHtml, skillGuideHtml } from './skills.js';
 
 const $ = (id) => document.getElementById(id);
@@ -24,6 +25,8 @@ let socials = null;
 let trend = null; // docs/data/trend.json
 let kpi = null; // docs/data/kpi.json (target per divisi)
 let health = null; // docs/data/health.json
+let costs = null; // docs/data/costs.json (ElevenLabs + limit Claude, scripts/control.mjs)
+let progressData = null; // docs/data/progress.json (antrean render)
 let selected = null;
 let synced = false;   // posisi pegawai di kantor sudah disamakan dengan data asli?
 let lastSim = null;
@@ -57,6 +60,12 @@ async function loadState() {
     const r = await fetch(`data/health.json?t=${Date.now()}`, { cache: 'no-store' });
     if (r.ok) health = await r.json();
   } catch { /* belum ada data kesehatan */ }
+  for (const [f, set] of [['costs', (j) => { costs = j; }], ['progress', (j) => { progressData = j; }]]) {
+    try {
+      const r = await fetch(`data/${f}.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (r.ok) set(await r.json());
+    } catch { /* belum ada: panel kontrol tampil tanpa bagian ini */ }
+  }
   renderDashboard();
   renderSocials();
   renderHealth();
@@ -250,6 +259,22 @@ function renderAudienceKpis() {
   $('k-views-leg').innerHTML = plat.map((x) => `<li><i style="background:${x.c}"></i><span>${esc(x.n)}</span><b>${compact(x.v)}</b></li>`).join('');
 }
 
+// ---------- kontrol Ringkasan (control.js): alarm, target & laju, video 7 hari, biaya & kuota
+let videoDiv = savedPref('ringkasan-vdiv') ?? 'all';
+let ctl = null;
+function renderControl() {
+  ctl = controlModel({ state, socials, trend, health, progress: progressData, costs });
+  const set = (id, html) => { if ($(id) && $(id).innerHTML !== html) $(id).innerHTML = html; };
+  set('ctl-alarms', alarmsHtml(ctl));
+  set('ctl-target', targetsHtml(ctl));
+  set('ctl-videos', videosHtml(ctl, videoDiv));
+  set('ctl-costs', costsHtml(ctl));
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest?.('#ctl-videos button[data-vdiv]');
+  if (b) { videoDiv = b.dataset.vdiv; store('ringkasan-vdiv', videoDiv); $('ctl-videos').innerHTML = videosHtml(ctl, videoDiv); }
+});
+
 // ---------- grafik kenaikan harian per divisi (batang bertumpuk), ikut filter periode ----------
 const niceStep = (span) => { const raw = span / 4, p = 10 ** Math.floor(Math.log10(raw || 1)), m = raw / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p; };
 const dayLabel = (d, opt) => new Date(`${d}T00:00:00Z`).toLocaleDateString('id-ID', { timeZone: 'UTC', ...opt });
@@ -358,6 +383,7 @@ function renderDashboard() {
   renderChart();
   renderCompare();
   $('kpi-panel').innerHTML = kpiHtml(kpiModel(kpi, { socials, trend, state }));
+  renderControl();
   // klik link pelacak (golink.mjs) → toko (scripts/golink.mjs); nama sumber sama dengan SOURCES di sana
   const SRC = { ig: 'IG bio', igs: 'IG Story', tt: 'TikTok', tg: 'Telegram', yt: 'YouTube', wa: 'WA', '(direct)': 'langsung', google: 'Google' };
   const g = st.ga4;

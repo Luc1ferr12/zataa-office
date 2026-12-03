@@ -615,3 +615,44 @@ button.ap-media.vid { aspect-ratio: 9 / 16; max-height: 300px; width: auto; heig
 .chart-table summary { cursor: pointer; color: var(--muted); font-size: 12.5px; }
 .chart-table .compare { max-height: 320px; overflow-y: auto; margin-top: 6px; }
 .chart-table tr.hl > * { background: var(--tint-2); }
+
+/* ---------- Ringkasan: kontrol (docs/js/control.js, 3 Des 2026) ---------- */
+#ctl-alarms, #ctl-target, #ctl-videos, #ctl-costs { min-width: 0; }
+.ctl-calm { display: flex; gap: 10px; align-items: baseline; padding: 10px 14px; border-radius: var(--radius); border: 1px solid #8fb35a55; background: #8fb35a14; color: var(--muted); font-size: 13px; }
+.ctl-calm b { color: var(--ok); }
+.ctl-alarms { border: 1px solid #e3a64a66; background: #e3a64a12; border-radius: var(--radius); padding: 12px 16px; }
+.ctl-alarms.bad { border-color: #f8717188; background: #f871710f; }
+.ctl-alarms h2 { font-family: var(--serif); font-size: 16px; font-weight: 600; margin: 0 0 8px; }
+.ctl-alarms ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ctl-alarms li { display: flex; gap: 8px; align-items: baseline; font-size: 13.5px; min-width: 0; }
+.ctl-alarms li span { min-width: 0; overflow-wrap: anywhere; }
+.ctl-alarms li i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); transform: translateY(-1px); }
+.ctl-alarms li.bad span { color: #f4a3a3; }
+.ctl-alarms li a { color: var(--brand-2); white-space: nowrap; }
+.ctl-scroll { overflow-x: auto; margin: 0 -4px; padding: 0 4px; }
+.ctl-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.ctl-table th, .ctl-table td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ctl-table thead th { color: var(--muted); font-weight: 500; font-size: 12px; white-space: nowrap; }
+.ctl-table tbody tr:last-child > * { border-bottom: 0; }
+.ctl-table td { white-space: nowrap; }
+.ctl-table td small, .ctl-table th small { display: block; color: var(--muted); font-size: 11.5px; font-weight: 400; }
+.ctl-table td b small { display: inline; }
+.ctl-table tbody th { font-weight: 500; min-width: 180px; }
+.ctl-table tbody th i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; }
+.ctl-table tbody th a { color: var(--text); text-decoration: none; }
+.ctl-table tbody th a:hover { color: var(--brand-2); text-decoration: underline; }
+.ctl-videos .ctl-table tbody th { white-space: normal; max-width: 420px; }
+.ctl-table .ok, .ctl-cost .ok { color: var(--ok); } .ctl-table .warn { color: var(--warn); } .ctl-table .bad, .ctl-cost b.bad { color: #f08a7a; }
+.ctl-pill { display: inline-block; white-space: nowrap; padding: 2px 8px; border-radius: 999px; font-size: 12px; background: var(--tint-2); }
+.ctl-pill.ok { background: #8fb35a24; color: var(--ok); } .ctl-pill.warn { background: #e3a64a24; color: var(--warn); } .ctl-pill.bad { background: #f8717124; color: #f08a7a; }
+.ctl-note { font-size: 12px; margin: 10px 0 0; }
+.ctl-videos .card-head { flex-wrap: wrap; }
+.ctl-cost { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.ctl-cost li { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: grid; gap: 4px; min-width: 0; font-size: 13px; }
+.ctl-cost li > span, .ctl-cost li > small { color: var(--muted); overflow-wrap: anywhere; }
+.ctl-bar { height: 6px; border-radius: 3px; background: var(--tint-2); overflow: hidden; }
+.ctl-bar u { display: block; height: 100%; background: var(--ok); }
+.ctl-bar u.warn { background: var(--warn); } .ctl-bar u.bad { background: #f87171; }
+.ctl-videos .seg { overflow-x: auto; max-width: 100%; min-width: 0; scrollbar-width: none; }
+.ctl-videos .seg button { white-space: nowrap; }
+.card.ctl-target { --acc: var(--c-boss); } .card.ctl-videos { --acc: var(--c-pink); } .card.ctl-costs { --acc: var(--c-teal); }

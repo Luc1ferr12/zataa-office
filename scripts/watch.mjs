@@ -40,6 +40,7 @@ import { socialsTick } from './socials.mjs';
 import { learnTick } from './learn.mjs';
 import { priceTick, storeOn } from './price.mjs';
 import { limitsTick } from './limits.mjs';
+import { costsTick } from './control.mjs';
 import { laptopFallback } from './laptop-fallback.mjs';
 import { beat } from './health.mjs';
 import { markCode, holdReload } from './reload.mjs';
@@ -193,7 +194,7 @@ async function talk() {
 
 // GitHub Pages: push state.json tiap 10 menit kalau ada perubahan (status pegawai, aktivitas, chit-chat). 0 token.
 const SYNC_EVERY = 10 * 60_000;
-const PAGES_DATA = () => ['docs/data/state.json', 'docs/data/tiktok.json', 'docs/data/socials.json', 'docs/data/trend.json', 'docs/data/health.json', 'docs/data/api.json', 'docs/data/progress.json'].filter((f) => existsSync(join(ROOT, f)));
+const PAGES_DATA = () => ['docs/data/state.json', 'docs/data/tiktok.json', 'docs/data/socials.json', 'docs/data/trend.json', 'docs/data/health.json', 'docs/data/api.json', 'docs/data/progress.json', 'docs/data/costs.json'].filter((f) => existsSync(join(ROOT, f)));
 async function syncPages() {
   if (posting) return; // publish.mjs juga lagi push media, jangan tabrakan
   const git = (...a) => execFileSync('git', a, { cwd: ROOT, encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
@@ -226,6 +227,8 @@ async function staff() {
     }
     const l = await limitsTick().catch((e) => log(`cek limit gagal: ${e.message}`));
     if (l) log(`limit claude: ${JSON.stringify(l)}`);
+    const co = await costsTick().catch((e) => log(`biaya & kuota gagal: ${e.message}`)); // docs/data/costs.json, 1×/jam
+    if (co) log(`biaya: ${JSON.stringify(co)}`);
     const so = await socialsTick().catch((e) => { log(`analytics sosmed gagal: ${e.message}`); beat('socials', false, e.message); });
     if (so) { log(`analytics sosmed: ${JSON.stringify(so)}`); beat('socials', true, 'data akun ketarik'); }
     const lr = await learnTick(log).catch((e) => log(`loop belajar gagal: ${e.message}`)); // views per video → eksperimen → laporan belajar Minggu

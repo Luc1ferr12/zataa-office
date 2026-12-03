@@ -89,6 +89,9 @@
     </section>
 
     <section class="panel" data-panel="ringkasan" hidden>
+      <!-- kontrol (docs/js/control.js): alarm + target & laju di atas, video 7 hari + biaya di bawah grafik -->
+      <div id="ctl-alarms"></div>
+      <div id="ctl-target"></div>
       <div class="period-bar"><div class="seg" id="period-seg" role="group" aria-label="Periode ringkasan"></div><span class="muted" id="period-note"></span></div>
       <div class="kpis" aria-label="Rincian audiens">
       <!-- baris 2: rincian per divisi (semua akun) -->
@@ -105,6 +108,8 @@
         <div class="chart-box" id="chart-box"></div>
         <details class="chart-table"><summary>Lihat tabel</summary><div id="chart-table"></div></details>
       </div>
+      <div id="ctl-videos"></div>
+      <div id="ctl-costs"></div>
     </section>
     <!-- tab 💬 Aktivitas (3 Des 2026): kesehatan kantor + log + obrolan; Ringkasan cuma angka performa -->
     <section class="panel" data-panel="aktivitas" hidden>
