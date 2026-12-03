@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T14:38:44.397Z",
+ "generated_at": "2026-12-03T14:48:44.402Z",
  "today": "2026-12-03",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -98,15 +98,15 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-03 14:30:44"
+   "updated_at": "2026-12-03 14:45:44"
   },
   {
    "id": "tresearch",
    "name": "Davina",
    "title": "Research & Fundamental",
    "status": "done",
-   "current_task": "Fundamental: Bias bearish ringan: pasar price hike 25bp FOMC 8–9 Des, emas sempat rebound 2% 23 Nov. Berita 24 jam minim; NFP 4 Des jadi kunci.",
-   "updated_at": "2026-12-03 14:30:44"
+   "current_task": "Waspada rilis ISM Services PMI (23.00 WITA)",
+   "updated_at": "2026-12-03 14:45:44"
   },
   {
    "id": "ttech",
@@ -114,15 +114,15 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-03 14:30:44"
+   "updated_at": "2026-12-03 14:45:44"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-03 14:30:44"
+   "current_task": "NO TRADE: berita berdampak tinggi: ISM Services PMI (23.00 WITA)",
+   "updated_at": "2026-12-03 14:45:44"
   },
   {
    "id": "texec",
@@ -731,6 +731,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-03 14:45:44",
+   "agent_id": "trisk",
+   "message": "NO TRADE · berita berdampak tinggi: ISM Services PMI (23.00 WITA)"
+  },
+  {
    "ts": "2026-12-03 14:30:43",
    "agent_id": "ttech",
    "message": "M10 berubah arah: sideways → bullish"
@@ -849,11 +854,6 @@
    "ts": "2026-12-03 09:30:49",
    "agent_id": "trisk",
    "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-  },
-  {
-   "ts": "2026-12-03 09:30:48",
-   "agent_id": "ttech",
-   "message": "M30 berubah arah: sideways → bullish"
   }
  ],
  "chats": [
@@ -1257,9 +1257,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3759.699951,
+  "price": 3759.820068,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-03 14:45:44",
+    "decision": "NO TRADE",
+    "reason": "berita berdampak tinggi: ISM Services PMI (23.00 WITA)"
+   },
    {
     "ts": "2026-12-03 14:30:44",
     "decision": "NO TRADE",
@@ -1282,11 +1287,6 @@
    },
    {
     "ts": "2026-12-03 13:30:44",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-03 13:15:43",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1377,7 +1377,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-03 14:30:44",
+   "ts": "2026-12-03 14:45:44",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1386,19 +1386,19 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
+   "reason": "berita berdampak tinggi: ISM Services PMI (23.00 WITA)",
    "fund": {
     "bias": -0.2,
     "note": "Bias bearish ringan: pasar price hike 25bp FOMC 8–9 Des, emas sempat rebound 2% 23 Nov. Berita 24 jam minim; NFP 4 Des jadi kunci.",
     "danger": null,
-    "blackout": null
+    "blackout": "ISM Services PMI (23.00 WITA)"
    },
    "tech": {
     "bias": "sideways",
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3739.87 di bawah tengah band (3699.6–3780.9) · RSI 56 · Stoch 38 · MACD -2.86 · H1 sideways"
+    "note": "M15 3768.10 di atas tengah band (3706.6–3782.7) · RSI 66 · Stoch 66 · MACD -1.16 · H1 sideways"
    }
   },
   "fund": {
@@ -1467,24 +1467,24 @@
    "M10": {
     "bias": "bullish",
     "score": 3,
-    "price": 3746.54,
-    "ema20": 3743.27,
-    "ema50": 3717.08,
-    "rsi": 56.7,
+    "price": 3750.55,
+    "ema20": 3743.97,
+    "ema50": 3718.39,
+    "rsi": 58.8,
     "n": 299,
-    "slot": 2993847,
-    "at": 1796308243593
+    "slot": 2993848,
+    "at": 1796308843590
    },
    "M15": {
     "bias": "bullish",
     "score": 3,
-    "price": 3746.54,
-    "ema20": 3734.45,
-    "ema50": 3703.72,
-    "rsi": 59.6,
+    "price": 3760.03,
+    "ema20": 3736.89,
+    "ema50": 3705.93,
+    "rsi": 63.9,
     "n": 299,
-    "slot": 1995898,
-    "at": 1796308243605
+    "slot": 1995899,
+    "at": 1796309143793
    },
    "M30": {
     "bias": "bullish",
@@ -1513,7 +1513,7 @@
   "usd_idr": 18350.060494
  },
  "control": {
-  "at": "2026-12-03T14:38:44.584Z",
+  "at": "2026-12-03T14:48:44.582Z",
   "videos": [
    {
     "id": 277,
