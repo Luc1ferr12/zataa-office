@@ -23,5 +23,5 @@ Hal gaib sebagai fakta (selalu "konon"), angka/tanggal tanpa sumber, nama orang 
 Label wajib: FAKTA / TEORI / MITOS.
 
 ## Format
-Shorts 9:16 film lemo-opuscar, 55–65 detik, ±8–11 baris naskah (≤1.100 karakter, `office/film.md`), akhir = pertanyaan komentar + loop
+Shorts 9:16 film lemo-opuscar, **±40 detik, 6–8 baris naskah (≤560 karakter, sejak 3 Des 2026)**, `office/film.md`, akhir = pertanyaan komentar + loop
 (seri Part 1: cliffhanger). YouTube + TikTok @zataa.story. 7/minggu (1/hari), ≥3 Horor Bersejarah.

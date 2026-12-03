@@ -74,7 +74,9 @@ export function experimentFor(d, brand, day = todayWita()) {
   let e = d.prepare('SELECT * FROM experiments WHERE brand = ? AND week = ?').get(brand, week);
   if (!e) {
     const idx = Math.floor(Date.parse(`${week}T00:00:00Z`) / (7 * 86400_000));
-    const variable = ORDER[(idx + OFFSET[brand]) % ORDER.length];
+    // Zaa Story dikunci ±40 dtk (≤560 karakter, 3 Des 2026) → eksperimen panjang naskah nggak relevan
+    const order = brand === 'story' ? ORDER.filter((v) => v !== 'length') : ORDER;
+    const variable = order[(idx + OFFSET[brand]) % order.length];
     d.prepare('INSERT INTO experiments (brand, week, variable, variants) VALUES (?, ?, ?, ?)').run(brand, week, variable, JSON.stringify(VARIABLES[variable].variants(brand)));
     e = d.prepare('SELECT * FROM experiments WHERE brand = ? AND week = ?').get(brand, week);
   }

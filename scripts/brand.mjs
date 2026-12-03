@@ -15,6 +15,8 @@ export const BRANDS = {
     bot: '@zataashortbot', tokenEnv: 'SHORTS_BOT_TOKEN', zernioEnv: 'ZERNIO_HISTORY_API_KEY', zernioAcct: 'ZERNIO_HISTORY', tiktok: true, ttTags: ['#sejarah', '#misteri', '#fyp'], ttBackfill: '10:00', ttStart: '2026-11-16', // 21 Nov 2026: satu login Zernio History (YouTube + TikTok @zaa.history)
    
     sop: 'office/youtube.md', state: 'tmp/shorts-bot.json', hashtags: '#Shorts #sejarah #misteri', tag: 'MISTERI KUNO',
+    // 3 Des 2026 (Owner, kejar % ditonton): cuma 28% ditonton → 3 detik pertama dijaga ketat di film.mjs check
+    script: { hook: true },
     team: { dir: 'ydir', research: 'yresearch', script: 'yscript', visual: 'yvisual', video: 'yvideo', publish: 'ypublish' },
     week: 7, core: 'hidden_history', coreMin: 2, quotaStart: '2026-10-26',
     film: 'woodcut', films: ['woodcut', 'dark-documentary', 'stained-glass'], voice: 'voxcpm',
@@ -24,6 +26,8 @@ export const BRANDS = {
     key: 'story', name: 'Zaa Story', channel: 'story', niche: 'misteri & horor Nusantara berbasis sejarah',
     bot: '@zataastorybot', tokenEnv: 'STORY_BOT_TOKEN', zernioEnv: 'ZERNIO_STORY_API_KEY', zernioAcct: 'ZERNIO_STORY', tiktok: true, ttTags: ['#misteri', '#horor', '#nusantara', '#fyp'],
     sop: 'office/story.md', state: 'tmp/story-bot.json', hashtags: '#Shorts #misteri #nusantara #horor', tag: 'MISTERI NUSANTARA',
+    // 3 Des 2026 (Owner, kejar % ditonton): 53 dtk tapi cuma 34% ditonton → film dipendekkan ke ±40 dtk
+    script: { maxChars: 560, lines: '6–8', sec: '±40 dtk' },
     team: { dir: 'sdir', research: 'sresearch', script: 'sscript', visual: 'svisual', video: 'svideo', publish: 'spublish' },
     week: 7, core: 'horor_sejarah', coreMin: 3, quotaStart: '2026-10-26',
     film: 'shadow-puppet', films: ['shadow-puppet', 'archive-lighttable', 'newsreel'], voice: 'eleven',

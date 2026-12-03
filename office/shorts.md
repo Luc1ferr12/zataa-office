@@ -19,7 +19,7 @@ Cara bikin film: `office/film.md`. Playbook tiap orang (`office/roles/<id>.md`) 
 Sesi pagi 07:00 WITA (`office/daily.md` §3Y). Urutan kalau waktu mepet: Cowo Bingung → Story → Marvel → History. Jangan tinggalin film setengah jadi.
 1. **Manajer**: `node scripts/office.mjs brief <dir>` (baca `owner_feedback`, `usulan`, blok `belajar`) → `shorts-bot.mjs list --brand=…` (lanjutin yang revisi/gagal dulu, jangan dobel hari ini) → `shorts-topics.mjs week --brand=…` (kuota) → `shorts-topics.mjs next --brand=…` (topik hari ini, status `approved`).
 2. **Riset**: ≤5 pencarian web/hari per divisi, ≥2 sumber per klaim, label tiap klaim. Isi/lengkapi bank topik (§2).
-3. **Naskah** `films/<slug>/lines.json` (format di `office/film.md` §3): 8–11 baris, ≤1.100 karakter (55–65 dtk), L1 = hook, baris terakhir = pertanyaan komentar.
+3. **Naskah** `films/<slug>/lines.json` (format di `office/film.md` §3): 8–11 baris, ≤1.100 karakter (55–65 dtk; Zaa Story 6–8 baris ≤560 karakter ±40 dtk), L1 = hook, baris terakhir = pertanyaan komentar.
 4. **Visual**: `node scripts/film.mjs new <slug> --brand=… --pillar=<pilar topik>`. `--pillar` **wajib**, karena gaya dipilih dari pilar. Lanjut: salin film contoh yang dicetak (`example`), baca STYLE.md gaya itu, ubah `film.js`, lalu `node scripts/film.mjs check films/<slug>` sampai `ok:true`.
 5. **Publisher**: judul ≤60 karakter, caption (baris 1 = pertanyaan yang sama dengan penutup video), hashtags, sources, jam tayang (WIB).
 6. **Masuk antrean**: tulis `tmp/<slug>.json` lalu `node scripts/shorts-bot.mjs new tmp/<slug>.json --brand=…`:
@@ -68,6 +68,8 @@ Skill ada di `.claude/skills/` (MIT). Suara channel ada di `office/youtube/voice
 - Hook: tulis 5 calon beda formula (`.claude/skills/yt-script/hooks.json`) → `hooks.txt` → `python3 .claude/skills/yt-script/hookscore.py hooks.txt`, pilih skor ≥7, catat formulanya biar seminggu nggak dobel. Bagian lemah yang disebut tool (SPECIFICITY/STAKES) yang dibenerin.
 - Cek fakta: ≥2 sumber atau 1 sumber primer per klaim, angka beda-beda → "sekitar" + rentang, teori → "menurut sebagian peneliti…", mitos → "konon…". Keyakinan naskah nggak boleh lebih tinggi dari sumber terlemah. Klaim tanpa sumber dihapus.
 - Ikuti eksperimen minggu ini (hook/panjang) dari blok `belajar`.
+- **Hook History (3 Des 2026, Owner, kejar % ditonton; dicek `film.mjs check`)**: L1 ≤10 kata, kata pertama sudah keanehannya (benda/kejadian aneh), JANGAN buka pakai tahun/angka/"pada…"/"dahulu"/salam/"tahukah": tahun & konteks pindah ke L2. Contoh lolos: "Tulang kecil ini mungkin kalkulator tertua di dunia." Contoh ditolak: "Tahun 1739, Inggris dan Spanyol perang gara-gara satu kuping." → "Inggris dan Spanyol pernah perang gara-gara satu kuping." Adegan 1 film langsung visual keanehan itu (tanpa judul/logo pembuka).
+- **Panjang Zaa Story (3 Des 2026, Owner, kejar % ditonton; dicek `film.mjs check`)**: 6–8 baris, ≤560 karakter `text` (±40 dtk). Dulu ±53 dtk tapi cuma 34% ditonton: satu cerita, satu lokasi, langsung ke kejadian ganjilnya, buang konteks panjang.
 
 **Visual / film** (Galih, Arga, Intan, Zahra). Skill: lemo-opuscar (cuma STYLE.md gaya terpilih, `office/film.md` §2), `/yt-package` (frame pertama).
 - `film.mjs new … --pillar=…` → salin film contoh → ganti adegan. Satu baris naskah = satu ide visual. Adegan pertama = gambar paling kuat (frame pertama = thumbnail di feed: kecilin ±20%, subjek masih kebaca, kata di layar beda dari judul).
@@ -76,7 +78,7 @@ Skill ada di `.claude/skills/` (MIT). Suara channel ada di `office/youtube/voice
 - Jangan desain atau engine ulang dari nol, jangan baca seluruh library.
 
 **Video producer** (Yoga, Bima, Kevin, Celine). Skill: `/yt-edit` & `/yt-chapters` (video panjang nanti).
-- Render otomatis di laptop. Tugasnya **mengecek hasil**: suara jelas & nggak salah ucap, caption pas ucapan, nggak ada frame hitam, musik ±12 dB di bawah suara, −14 LUFS (puncak ≤−1 dBFS), 55–65 dtk (>70 dtk kepanjangan).
+- Render otomatis di laptop. Tugasnya **mengecek hasil**: suara jelas & nggak salah ucap, caption pas ucapan, nggak ada frame hitam, musik ±12 dB di bawah suara, −14 LUFS (puncak ≤−1 dBFS), 55–65 dtk (>70 dtk kepanjangan; Zaa Story ±40 dtk, >45 dtk kepanjangan).
 - Satu kata salah ucap (ElevenLabs) → ganti baris itu saja (`office/film.md` "Satu kata salah ucap"), jangan bikin ulang seluruh take.
 - Kredit ElevenLabs (`node scripts/eleven.mjs quota`) <15% → kabari manajer & Owner, naskah dipendekkan. Habis → `film.mjs` otomatis pakai VoxCPM.
 - Render gagal / laptop mati >3 jam → kabari Owner di bot brand.

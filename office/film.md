@@ -29,7 +29,7 @@ Nggak pakem satu gaya: tiap divisi punya 3 gaya yang paling cocok, dan **tiap vi
 ## Langkah (sesi harian, setelah naskah & cek fakta lolos)
 1. `node scripts/film.mjs new <slug> --brand=<brand> --pillar=<pilar topik>` (**`--pillar` wajib**) → kerangka `films/<slug>/` dengan gaya yang cocok (+ README berisi gaya & film contoh). Ganti gaya manual: `--style=<salah satu dari 3>` + `style_reason` di `film.json`.
 2. Baca **hanya** `~/lemo-opuscar/styles/<gaya>/STYLE.md` (+ `DIRECTOR.md` sekali kalau belum pernah). **Salin film contoh** (index.html, main.js, film.js, mix.py, file js pendukung) lalu ganti cerita & adegan. Jangan desain dari nol, jangan baca seluruh library (hemat token).
-3. `lines.json` = naskah per baris `L1…Ln` (±8–11 baris, total ≤1.100 karakter ≈ 55–65 dtk):
+3. `lines.json` = naskah per baris `L1…Ln` (±8–11 baris, total ≤1.100 karakter ≈ 55–65 dtk; **Zaa Story ≤560 karakter ±40 dtk**, **L1 Zaa History aturan hook ketat**, lihat `office/shorts.md` §4 Naskah):
    - `text` = kalimat bersih (dipakai caption & VoxCPM).
    - `el` = versi ElevenLabs (model v4) dengan tag ekspresi (`[curious]`, `[excited]`, `[whispers]`, `[surprised]`, `[confused]`, `[sighs]`, `[warmly]`, `[mysterious]`, `[impressed]`, `[annoyed]`), isi kata harus sama dengan `text`.
    - `style` (opsional, VoxCPM) = emosi baris dalam bahasa Indonesia ("bertanya penasaran lalu mengajak hangat").

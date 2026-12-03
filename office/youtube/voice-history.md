@@ -24,5 +24,5 @@ Angka/tanggal tanpa sumber, teori pinggiran sebagai fakta, mitos sebagai kejadia
 Label wajib: FAKTA / TEORI (siapa yang bilang) / MITOS.
 
 ## Format
-Shorts 9:16 film lemo-opuscar, 55–65 detik, ±8–11 baris naskah (≤1.100 karakter, `office/film.md`), akhir = pertanyaan komentar + loop ke hook.
+Shorts 9:16 film lemo-opuscar, 55–65 detik, ±8–11 baris naskah (≤1.100 karakter, `office/film.md`), akhir = pertanyaan komentar + loop ke hook. **Hook L1 ≤10 kata, langsung keanehannya, tanpa tahun di depan** (sejak 3 Des 2026, `office/shorts.md` §4).
 7/minggu (1/hari), ≥2 Hidden History. Video panjang 5–10 menit menyusul setelah ±500 subscriber.

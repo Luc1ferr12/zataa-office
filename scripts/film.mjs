@@ -95,8 +95,19 @@ export function filmHash(dir) {
   return h.digest('hex').slice(0, 12);
 }
 
+// L1 Zaa History = 3 detik pertama: langsung keanehannya, tanpa pembuka. Kenapa: rata-rata cuma 28% ditonton, banyak hook buka pakai tahun.
+const HOOK_MAX_WORDS = 10;
+const HOOK_BAD_START = /^(tahun|pada|di tahun|dahulu|zaman|abad|sejak|ribuan|ratusan|sekitar|\d+|seribu|dua ribu|halo|hai|guys|gaes|tahukah|pernahkah|pernah dengar|kamu tahu|di video ini|sejarah mencatat|ada sebuah|ada satu|alkisah)(?=[\s,.!?]|$)/i;
+export function hookIssues(text) {
+  const out = [], t = String(text).trim(), words = t.split(/\s+/).filter(Boolean).length;
+  if (words > HOOK_MAX_WORDS) out.push(`L1 (hook) ${words} kata, maks ${HOOK_MAX_WORDS}: 3 detik pertama harus langsung keanehannya`);
+  if (HOOK_BAD_START.test(t)) out.push(`L1 (hook) dibuka "${t.split(/[\s,]+/).slice(0, 3).join(' ')}…": jangan buka pakai tahun/waktu/salam/"tahukah". Taruh keanehan di kata pertama, tahun pindah ke L2`);
+  return out;
+}
+
 // ---------- check (VPS & laptop): kontrak proyek
-export function check(dir) {
+// strict=false (dipakai build): aturan naskah per brand cuma jadi warning, biar film yang sudah antre tetap bisa dirender
+export function check(dir, { strict = true } = {}) {
   const D = resolve(ROOT, dir), err = [], warn = [];
   for (const f of ['index.html', 'film.js', 'mix.py', 'lines.json']) if (!existsSync(join(D, f))) err.push(`${f} tidak ada`);
   const lines = readJson(join(D, 'lines.json'), { items: [] }).items ?? [];
@@ -108,6 +119,13 @@ export function check(dir) {
   });
   const chars = lines.reduce((n, it) => n + (it.el || it.text || '').length, 0);
   if (chars > 1400) warn.push(`narasi ${chars} karakter (>1400): film kepanjangan & boros kredit ElevenLabs`);
+  // aturan naskah per brand (brand.mjs → script), dipasang Owner 3 Des 2026 buat naikin % ditonton
+  const meta0 = readJson(join(D, 'film.json'), null);
+  const rule = BR(meta0?.brand)?.script ?? {};
+  const textChars = lines.reduce((n, it) => n + String(it.text ?? '').length, 0);
+  const ruleErr = strict ? err : warn;
+  if (rule.maxChars && textChars > rule.maxChars) ruleErr.push(`naskah ${textChars} karakter (text), maks ${rule.maxChars} buat ${BR(meta0.brand).name} (${rule.sec}, ${rule.lines} baris): penonton cuma tahan sepertiga video, potong konteks & beat yang nggak perlu`);
+  if (rule.hook && lines[0]?.text) ruleErr.push(...hookIssues(lines[0].text));
   const js = existsSync(join(D, 'film.js')) ? readFileSync(join(D, 'film.js'), 'utf8') : '';
   if (js && !/dur\.json/.test(js)) err.push('film.js harus baca out/vo/dur.json (timeline ikut durasi suara)');
   if (js && !/words\.json/.test(js)) warn.push('film.js belum baca out/vo/words.json (caption per kata wajib, contoh: films/_contoh/cowo-brick-toy/film.js karaoke())');
@@ -174,7 +192,7 @@ function voice(D, brand) {
 
 function build(dir, brand, { test = false } = {}) {
   const D = resolve(ROOT, dir);
-  const c = check(D); if (!c.ok) throw new Error(`proyek film belum lengkap: ${c.errors.join('; ')}`);
+  const c = check(D, { strict: false }); if (!c.ok) throw new Error(`proyek film belum lengkap: ${c.errors.join('; ')}`);
   const meta = readJson(join(D, 'film.json'), {});
   brand = brand || meta.brand;
   if (!existsSync(join(LIB, 'core/render/video.mjs'))) throw new Error(`library lemo-opuscar tidak ada di ${LIB} (isi LEMO_LIB)`);
