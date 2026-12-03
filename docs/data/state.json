@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T03:23:48.619Z",
+ "generated_at": "2026-12-03T03:33:48.621Z",
  "today": "2026-12-03",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-03 03:15:48"
+   "updated_at": "2026-12-03 03:30:49"
   },
   {
    "id": "tresearch",
@@ -106,23 +106,23 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Berita 24 jam & data Des 2026 tak ditemukan (hasil pencarian cuma 2025–2026 awal). Bias netral; cek ulang harga & berita sebelum entry.",
-   "updated_at": "2026-12-03 03:15:48"
+   "updated_at": "2026-12-03 03:30:49"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Setup SELL di band (MACD)",
-   "updated_at": "2026-12-03 03:15:48"
+   "current_task": "Belum ada pantulan band · H1 bullish",
+   "updated_at": "2026-12-03 03:30:49"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: setup SELL di band, konfirmasi baru 1/2 (MACD) · sesi Asia",
-   "updated_at": "2026-12-03 03:15:48"
+   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (sesi Asia)",
+   "updated_at": "2026-12-03 03:30:49"
   },
   {
    "id": "texec",
@@ -1135,12 +1135,12 @@
    "yt_posted": 12,
    "yt_pending": 0,
    "yt_scheduled": 6,
-   "views": 8332,
+   "views": 8420,
    "likes": 66,
    "comments": 2,
    "shares": 0,
    "saves": 0,
-   "yt_views": 4969,
+   "yt_views": 5057,
    "top": [
     {
      "title": "Free Fire Jadi Anime! Trailer Kedua Free Fire: Daybreak Muncul di FFWS",
@@ -1182,12 +1182,12 @@
    "yt_posted": 27,
    "yt_pending": 0,
    "yt_scheduled": 0,
-   "views": 24649,
+   "views": 24648,
    "likes": 385,
    "comments": 9,
    "shares": 0,
    "saves": 1,
-   "yt_views": 15525,
+   "yt_views": 15524,
    "top": [
     {
      "title": "Jemkin & something resmi bukan pemain impor lagi di VCT 2027",
@@ -1243,9 +1243,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3661.350098,
+  "price": 3671.030029,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-03 03:30:49",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+   },
    {
     "ts": "2026-12-03 03:15:48",
     "decision": "NO TRADE",
@@ -1270,11 +1275,6 @@
     "ts": "2026-12-03 02:15:48",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-   },
-   {
-    "ts": "2026-12-03 02:00:48",
-    "decision": "NO TRADE",
-    "reason": "ada candle spike di M15 (kemungkinan berita dadakan), tunggu tenang"
    }
   ],
   "trades": [
@@ -1363,7 +1363,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-03 03:15:48",
+   "ts": "2026-12-03 03:30:49",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1372,7 +1372,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "setup SELL di band, konfirmasi baru 1/2 (MACD) · sesi Asia",
+   "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)",
    "fund": {
     "bias": 0,
     "note": "Berita 24 jam & data Des 2026 tak ditemukan (hasil pencarian cuma 2025–2026 awal). Bias netral; cek ulang harga & berita sebelum entry.",
@@ -1381,12 +1381,10 @@
    },
    "tech": {
     "bias": "bullish",
-    "score": 1,
-    "trigger": "sell",
-    "confirm": [
-     "MACD"
-    ],
-    "note": "M15 3664.60 di atas tengah band (3633.1–3677.7) · RSI 56 · Stoch 74 · MACD +1.82 · H1 bullish · setup SELL (MACD)"
+    "score": 0,
+    "trigger": null,
+    "confirm": [],
+    "note": "M15 3663.69 di atas tengah band (3632.9–3678.4) · RSI 55 · Stoch 68 · MACD +1.49 · H1 bullish"
    }
   },
   "fund": {
@@ -1455,35 +1453,35 @@
    "M10": {
     "bias": "bullish",
     "score": 3,
-    "price": 3662.19,
-    "ema20": 3658.73,
-    "ema50": 3655.28,
-    "rsi": 53.9,
+    "price": 3666.28,
+    "ema20": 3659.45,
+    "ema50": 3655.71,
+    "rsi": 56.9,
     "n": 299,
-    "slot": 2993780,
-    "at": 1796268048515
+    "slot": 2993781,
+    "at": 1796268648708
    },
    "M15": {
     "bias": "bullish",
-    "score": 2,
-    "price": 3665.66,
-    "ema20": 3658.15,
-    "ema50": 3652.52,
-    "rsi": 57.1,
+    "score": 3,
+    "price": 3666.28,
+    "ema20": 3658.92,
+    "ema50": 3653.06,
+    "rsi": 57.6,
     "n": 299,
-    "slot": 1995853,
-    "at": 1796267748521
+    "slot": 1995854,
+    "at": 1796268648714
    },
    "M30": {
     "bias": "sideways",
     "score": 1,
-    "price": 3672.81,
-    "ema20": 3654.42,
-    "ema50": 3644.65,
-    "rsi": 63.9,
+    "price": 3666.28,
+    "ema20": 3655.55,
+    "ema50": 3645.5,
+    "rsi": 58.9,
     "n": 299,
-    "slot": 997926,
-    "at": 1796266848520
+    "slot": 997927,
+    "at": 1796268648715
    },
    "H1": {
     "bias": "bullish",
