@@ -225,6 +225,8 @@ export const ideaSlots = (ideas) => { let f = 0; return ideas.map((x) => (x.sesi
 const SESI = { pagi: '🌅 pagi', siang: '☀️ siang', sore: '🌇 sore', malam: '🌙 malam' };
 export async function submitIdeas() {
   const d = await db();
+  const { isPaused } = await import('./owner-ctl.mjs');
+  if (isPaused(d, 'esports')) throw new Error('About Esports lagi DIJEDA Owner (tombol di web): jangan kirim ide baru sampai dilanjut');
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Makassar' }).format(new Date());
   // ronde terbaru saja: ide ronde sebelumnya yang ditolak sudah berstatus skipped
   const ideas = d.prepare("SELECT * FROM ideas WHERE day = ? AND chosen = 1 AND status = 'pitched' ORDER BY format = 'video', id LIMIT 3").all(today);

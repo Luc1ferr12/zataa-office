@@ -4,7 +4,7 @@ import { BIRTHDAYS, birthdaysOn, relationsOn, STAGE_LABEL, dateOf } from './soci
 import { change } from './trend.js';
 import { PERIODS, gain, chartDays, daily, sinceLabel } from './period.js';
 import { kpiModel, kpiHtml } from './kpi.js';
-import { controlModel, alarmsHtml, targetsHtml, videosHtml, costsHtml } from './control.js';
+import { controlModel, alarmsHtml, targetsHtml, videosHtml, costsHtml, ctlCall, confirmText } from './control.js';
 import { skillsHtml, skillGuideHtml } from './skills.js';
 
 const $ = (id) => document.getElementById(id);
@@ -262,8 +262,11 @@ function renderAudienceKpis() {
 // ---------- kontrol Ringkasan (control.js): alarm, target & laju, video 7 hari, biaya & kuota
 let videoDiv = savedPref('ringkasan-vdiv') ?? 'all';
 let ctl = null;
+let liveCtl = null; // setelan jeda/kuota terbaru dari server (state.json baru nyusul ±10 menit)
+let retried = new Set(); // alarm pengganti yang barusan di-"coba lagi"
 function renderControl() {
-  ctl = controlModel({ state, socials, trend, health, progress: progressData, costs });
+  ctl = controlModel({ state, socials, trend, health, progress: progressData, costs, ctl: liveCtl });
+  ctl.alarms = ctl.alarms.filter((a) => !retried.has(a.retry));
   const set = (id, html) => { if ($(id) && $(id).innerHTML !== html) $(id).innerHTML = html; };
   set('ctl-alarms', alarmsHtml(ctl));
   set('ctl-target', targetsHtml(ctl));
@@ -272,8 +275,26 @@ function renderControl() {
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest?.('#ctl-videos button[data-vdiv]');
-  if (b) { videoDiv = b.dataset.vdiv; store('ringkasan-vdiv', videoDiv); $('ctl-videos').innerHTML = videosHtml(ctl, videoDiv); }
+  if (b) { videoDiv = b.dataset.vdiv; store('ringkasan-vdiv', videoDiv); $('ctl-videos').innerHTML = videosHtml(ctl, videoDiv); return; }
+  const c = e.target.closest?.('[data-panel="ringkasan"] button[data-ctl]');
+  if (c && !c.disabled) ctlClick(c);
 });
+const ctlMsg = (text, bad = false) => { const m = $('ctl-msg'); m.hidden = !text; m.textContent = text ?? ''; m.classList.toggle('bad', bad); };
+async function ctlClick(b) {
+  const q = confirmText(b, ctl);
+  if (q && !window.confirm(q)) return;
+  const body = { action: b.dataset.ctl, key: b.dataset.key, value: b.dataset.value ? +b.dataset.value : undefined, id: b.dataset.id ? +b.dataset.id : undefined };
+  const all = [...document.querySelectorAll('[data-panel="ringkasan"] button[data-ctl]')];
+  all.forEach((x) => { x.disabled = true; });
+  ctlMsg('Ngirim ke kantor…');
+  try {
+    const r = await ctlCall('/api/control', body);
+    if (r.ctl) liveCtl = r.ctl;
+    if (body.action === 'retry') retried.add(body.id);
+    ctlMsg(`✓ ${r.text}`);
+  } catch (err) { ctlMsg(err.message, true); }
+  renderControl();
+}
 
 // ---------- grafik kenaikan harian per divisi (batang bertumpuk), ikut filter periode ----------
 const niceStep = (span) => { const raw = span / 4, p = 10 ** Math.floor(Math.log10(raw || 1)), m = raw / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p; };

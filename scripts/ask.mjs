@@ -372,6 +372,7 @@ export async function handleDecision(x, log = console.log) {
 // ---------- ❌ Owner di bot kantor → cari konten / berita pengganti (antrean tabel redo, tahan restart; dipanggil watcher tiap menit)
 export async function runRedo(log = console.log) {
   const d = await db();
+  if ((await import('./owner-ctl.mjs')).isPaused(d, 'esports')) return null; // dijeda Owner: pengganti nunggu sampai dilanjut
   const job = claimRedo(d, 'esports');
   if (!job) return null;
   if (job.result) { doneRedo(d, job.id); return { id: job.id, ok: true }; } // keburu dibuat sebelum prosesnya mati

@@ -33,13 +33,16 @@ function todayOf(items) {
   }
 }
 
-export function controlModel({ state, socials, trend, health, progress, costs }, now = Date.now()) {
+export function controlModel({ state, socials, trend, health, progress, costs, ctl: live = null }, now = Date.now()) {
+  const ctl = live ?? state?.control?.ctl ?? null; // setelan Owner (owner-ctl.mjs): jeda + kuota
   const today = state?.today ?? witaDay(now);
   const contents = state?.week_contents ?? [];
   const weekDay = state?.week_start ? Math.min(7, Math.max(1, Math.round((Date.parse(today) - Date.parse(state.week_start)) / DAY) + 1)) : null;
 
   // ---------- 1. target & laju per divisi
-  const targets = DIVS.map(([key, name, color, acct, channel, quota]) => {
+  const targets = DIVS.map(([key, name, color, acct, channel, quota0]) => {
+    const quota = quota0 && (ctl?.quota?.[key] ?? quota0);
+    const paused = !!ctl?.pause?.[key];
     const mine = contents.filter((c) => (c.channel ?? '') === channel && (channel || c.format !== 'shorts'));
     const posted = mine.filter((c) => ['posted', 'uploaded'].includes(c.status)).length;
     const p = socials?.[acct];
@@ -49,9 +52,10 @@ export function controlModel({ state, socials, trend, health, progress, costs },
     const left = subs == null ? null : SUB_GOAL - subs;
     const eta = left == null ? null : left <= 0 ? 0 : perDay > 0 ? Math.ceil(left / perDay) : Infinity;
     return {
-      key, name, color, quota, posted, weekDay,
+      key, name, color, quota, quotaDefault: ctl?.quotaDefault?.[key] ?? quota0, posted, weekDay, paused, canCtl: !!ctl,
       // telat kuota = tayang < (hari ke-N − 1); hari ini belum tentu sudah jam tayang
-      quotaCls: !quota || !weekDay ? '' : posted >= weekDay ? 'ok' : posted >= weekDay - 1 ? 'ok' : posted >= weekDay - 2 ? 'warn' : 'bad',
+      // target berjalan = kuota dibagi rata ke 7 hari; ketinggalan >1 video = kuning, >2 = merah
+      quotaCls: !quota || !weekDay || paused ? '' : posted >= Math.floor((quota * weekDay) / 7) - 1 ? 'ok' : posted >= Math.floor((quota * weekDay) / 7) - 2 ? 'warn' : 'bad',
       today: todayOf(mine.filter((c) => c.day === today)),
       subs, perDay, eta, etaDate: eta && Number.isFinite(eta) ? witaDay(now + eta * DAY) : null,
       // sub per 1.000 views 7 hari (views < 300 = belum bermakna)
@@ -76,11 +80,13 @@ export function controlModel({ state, socials, trend, health, progress, costs },
   if (qGagal && !alarms.some((a) => /render gagal/.test(a.text))) alarms.push({ level: 'bad', text: `${qGagal} video render gagal di laptop` });
   const late = (progress?.queue ?? []).filter((q) => q.state === 'render' && q.late);
   if (late.length) alarms.push({ level: 'warn', text: `Render lewat perkiraan: ${late.map((q) => q.title).join(', ').slice(0, 90)}` });
+  for (const t of targets) if (t.paused) alarms.push({ level: 'info', key: t.key, text: `${t.name} lagi dijeda (nggak bikin konten baru)`, resume: t.key });
   for (const t of targets) if (t.quotaCls === 'bad') alarms.push({ level: 'warn', key: t.key, text: `${t.name}: baru ${t.posted}/${t.quota} tayang di hari ke-${t.weekDay}` });
   const el = costs?.eleven;
   if (el && !el.error && el.pct_left < 15) alarms.push({ level: el.pct_left < 5 ? 'bad' : 'warn', text: `ElevenLabs sisa ${el.pct_left}% (${el.left.toLocaleString('id-ID')} karakter), reset ${el.reset}` });
   for (const c of Array.isArray(costs?.claude) ? costs.claude : []) if (c.pct >= 85) alarms.push({ level: c.pct >= 95 ? 'bad' : 'warn', text: `Claude ${c.label.toLowerCase()} ${c.pct}%` });
-  alarms.sort((a, b) => (a.level === 'bad' ? 0 : 1) - (b.level === 'bad' ? 0 : 1));
+  const LV = { bad: 0, warn: 1, info: 2 };
+  alarms.sort((a, b) => (LV[a.level] ?? 1) - (LV[b.level] ?? 1));
 
   // ---------- 4. biaya & kuota
   let eleven = null;
@@ -108,18 +114,21 @@ const NAME = Object.fromEntries(DIVS.map(([k, n, c]) => [k, { n, c }]));
 
 export function alarmsHtml(m) {
   if (!m) return '';
+  const real = m.alarms.filter((a) => a.level !== 'info');
   if (!m.alarms.length) return '<div class="ctl-calm"><b>✓ Aman</b> Nggak ada yang macet, telat, atau gagal.</div>';
-  const bad = m.alarms.filter((a) => a.level === 'bad').length;
-  return `<div class="ctl-alarms${bad ? ' bad' : ''}" role="status">
-    <h2>${bad ? '⛔' : '⚠️'} ${m.alarms.length} hal butuh perhatian</h2>
-    <ul>${m.alarms.map((a) => `<li class="${a.level}">${a.key && NAME[a.key] ? `<i style="background:${NAME[a.key].c}"></i>` : '<i></i>'}<span>${esc(a.text)}</span>${a.link ? ` <a href="${a.link}">buka →</a>` : ''}</li>`).join('')}</ul>
+  const bad = real.filter((a) => a.level === 'bad').length;
+  return `<div class="ctl-alarms${bad ? ' bad' : ''}${real.length ? '' : ' info'}" role="status">
+    <h2>${bad ? '⛔' : real.length ? '⚠️' : '⏸️'} ${real.length ? `${real.length} hal butuh perhatian` : 'Ada divisi yang dijeda'}</h2>
+    <ul>${m.alarms.map((a) => `<li class="${a.level}">${a.key && NAME[a.key] ? `<i style="background:${NAME[a.key].c}"></i>` : '<i></i>'}<span>${esc(a.text)}</span>${a.link ? ` <a href="${a.link}">buka →</a>` : ''}${a.retry ? ` <button type="button" class="ctl-btn" data-ctl="retry" data-id="${a.retry}">🔄 Coba lagi</button>` : ''}${a.resume ? ` <button type="button" class="ctl-btn" data-ctl="resume" data-key="${a.resume}">▶ Lanjutkan</button>` : ''}</li>`).join('')}</ul>
   </div>`;
 }
 
 export function targetsHtml(m) {
   if (!m) return '';
   const rows = m.targets.map((t) => {
-    const quota = t.quota ? `<b class="${t.quotaCls}">${t.posted}/${t.quota}</b><small>hari ke-${t.weekDay ?? '—'}</small>` : `<b>${t.posted}</b><small>tayang, tanpa kuota</small>`;
+    const step = (d, label) => `<button type="button" class="ctl-step" data-ctl="quota" data-key="${t.key}" data-value="${t.quota + d}" aria-label="${label} kuota ${esc(t.name)}"${t.quota + d < 1 || t.quota + d > 7 ? ' disabled' : ''}>${d < 0 ? '−' : '+'}</button>`;
+    const quota = t.quota ? `<span class="ctl-q">${t.canCtl ? step(-1, 'Kurangi') : ''}<b class="${t.quotaCls}">${t.posted}/${t.quota}</b>${t.canCtl ? step(1, 'Tambah') : ''}</span><small>hari ke-${t.weekDay ?? '—'}${t.quota !== t.quotaDefault ? ` · default ${t.quotaDefault}` : ''}</small>` : `<b>${t.posted}</b><small>tayang, tanpa kuota</small>`;
+    const ctlBtn = t.paused ? `<button type="button" class="ctl-btn on" data-ctl="resume" data-key="${t.key}">▶ Lanjutkan</button>` : `<button type="button" class="ctl-btn" data-ctl="pause" data-key="${t.key}">⏸ Jeda</button>`;
     const eta = t.key === 'esports' ? '<small>bukan target Shorts</small>'
       : t.subs == null ? '—'
       : t.eta === 0 ? '<b class="ok">Tercapai</b>'
@@ -127,16 +136,16 @@ export function targetsHtml(m) {
       : `<b class="${t.eta > 365 ? 'bad' : t.eta > 90 ? 'warn' : 'ok'}">±${num(t.eta)} hari</b><small>${tgl(t.etaDate)}${t.etaDate.slice(0, 4) !== m.today.slice(0, 4) ? ` ${t.etaDate.slice(0, 4)}` : ''} · ${num(t.perDay, 1)}/hari</small>`;
     const p1k = t.per1k == null ? '<b>—</b><small>views 7 hari kurang</small>' : `<b class="${t.per1k >= 1 ? 'ok' : t.per1k >= 0.5 ? 'warn' : 'bad'}">${num(t.per1k, 2)}</b><small>${compact(t.viewsWeek)} views/minggu</small>`;
     return `<tr><th scope="row"><i style="background:${t.color}"></i>${esc(t.name)}</th>
-      <td>${quota}</td><td><span class="ctl-pill ${t.today.cls}">${esc(t.today.text)}</span></td>
-      <td><b>${num(t.subs)}</b><small>/${SUB_GOAL}</small></td><td>${eta}</td><td>${p1k}</td></tr>`;
+      <td>${quota}</td><td>${t.paused ? '<span class="ctl-pill">⏸ Dijeda</span>' : `<span class="ctl-pill ${t.today.cls}">${esc(t.today.text)}</span>`}</td>
+      <td><b>${num(t.subs)}</b><small>/${SUB_GOAL}</small></td><td>${eta}</td><td>${p1k}</td><td>${ctlBtn}</td></tr>`;
   }).join('');
   return `<div class="card ctl-target">
     <div class="card-head"><h2>Target &amp; laju</h2><span class="muted">minggu ini · laju = rata-rata 7 hari</span></div>
     <div class="ctl-scroll"><table class="ctl-table">
-      <thead><tr><th scope="col">Divisi</th><th scope="col">Tayang minggu ini</th><th scope="col">Hari ini</th><th scope="col">Subs YouTube</th><th scope="col">Sampai ${SUB_GOAL} subs</th><th scope="col">Subs per 1.000 views</th></tr></thead>
+      <thead><tr><th scope="col">Divisi</th><th scope="col">Tayang minggu ini</th><th scope="col">Hari ini</th><th scope="col">Subs YouTube</th><th scope="col">Sampai ${SUB_GOAL} subs</th><th scope="col">Subs per 1.000 views</th><th scope="col">Kontrol</th></tr></thead>
       <tbody>${rows}</tbody>
     </table></div>
-    <p class="muted ctl-note">Subs per 1.000 views: ≥1 sehat, &lt;0,5 = ditonton tapi nggak di-follow (cek CTA, judul, identitas channel).</p>
+    <p class="muted ctl-note">Subs per 1.000 views: ≥1 sehat, &lt;0,5 = ditonton tapi nggak di-follow (cek CTA, judul, identitas channel). ⏸ Jeda = tim nggak bikin konten/ide baru (yang udah di-✅ tetap tayang). − / + = kuota Shorts per minggu (1–7, maks 1/hari). Tombol butuh kunci yang sama dengan tab ✅ Approval.</p>
   </div>`;
 }
 
@@ -173,4 +182,35 @@ export function costsHtml(m) {
     <div class="card-head"><h2>Biaya &amp; kuota</h2><span class="muted">${c.at ? `dicek ${jam(c.at)} WITA` : ''}</span></div>
     <ul class="ctl-cost">${eleven}${claude}${render}</ul>
   </div>`;
+}
+
+// ---------- tombol kontrol → POST /api/control (scripts/web-api.mjs). Kunci & alamat server sama dengan tab ✅ Approval (approve.js).
+const ls = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+async function apiBase() {
+  if (['localhost', '127.0.0.1'].includes(location.hostname) && ls('ap-api')) return ls('ap-api');
+  const r = await fetch(`data/api.json?t=${Date.now()}`, { cache: 'no-store' }).catch(() => null);
+  return r?.ok ? (await r.json()).url ?? null : null;
+}
+// path + body → { ok, text, ctl } atau lempar Error berisi pesan buat Owner
+export async function ctlCall(path, body) {
+  const token = ls('ap-token');
+  if (!token) throw new Error('Masukkan kunci dulu di tab ✅ Approval (sekali aja, tersimpan di browser ini).');
+  const base = await apiBase();
+  if (!base) throw new Error('Server kantor belum kejangkau (tunnel VPS mati?). Coba lagi bentar, atau lewat Telegram.');
+  const r = await fetch(`${base}${path}`, { method: body ? 'POST' : 'GET', headers: { Authorization: `Bearer ${token}`, ...(body ? { 'Content-Type': 'application/json' } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}) })
+    .catch(() => { throw new Error('Server kantor nggak kejangkau. Coba lagi bentar.'); });
+  const j = r.headers.get('content-type')?.includes('json') ? await r.json() : null;
+  if (r.status === 401) throw new Error('Kunci salah. Masukkan lagi di tab ✅ Approval.');
+  if (!r.ok) throw new Error(j?.error ?? `server ${r.status}`);
+  return j;
+}
+// konfirmasi sebelum aksi yang ngubah kerja tim
+export function confirmText(b, m) {
+  const t = m?.targets.find((x) => x.key === b.dataset.key);
+  const n = t?.name ?? b.dataset.key;
+  if (b.dataset.ctl === 'pause') return `Jeda ${n}? Tim nggak bikin konten/ide baru sampai dilanjut. Yang udah di-✅ tetap tayang.`;
+  if (b.dataset.ctl === 'resume') return `Lanjutkan ${n}? Tim mulai kerja lagi di sesi berikutnya.`;
+  if (b.dataset.ctl === 'quota') return `Ubah kuota ${n} jadi ${b.dataset.value} Shorts/minggu?`;
+  if (b.dataset.ctl === 'retry') return 'Suruh tim coba bikin pengganti ini lagi?';
+  return null;
 }

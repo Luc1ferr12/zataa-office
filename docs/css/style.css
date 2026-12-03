@@ -656,3 +656,16 @@ button.ap-media.vid { aspect-ratio: 9 / 16; max-height: 300px; width: auto; heig
 .ctl-videos .seg { overflow-x: auto; max-width: 100%; min-width: 0; scrollbar-width: none; }
 .ctl-videos .seg button { white-space: nowrap; }
 .card.ctl-target { --acc: var(--c-boss); } .card.ctl-videos { --acc: var(--c-pink); } .card.ctl-costs { --acc: var(--c-teal); }
+.ctl-msg { margin: 0; padding: 8px 12px; border-radius: 10px; background: #8fb35a1f; color: var(--ok); font-size: 13px; }
+.ctl-msg.bad { background: #f871711f; color: #f08a7a; }
+.ctl-btn { font: 600 12px Sora, sans-serif; border: 1px solid var(--glass-edge); background: var(--tint-2); color: var(--text); border-radius: 8px; padding: 5px 10px; cursor: pointer; white-space: nowrap; }
+.ctl-btn:hover:not(:disabled) { border-color: var(--brand); color: var(--brand-ink); }
+.ctl-btn.on { background: linear-gradient(180deg, #e0b770, #b8863f); color: #2a1a0c; border-color: transparent; }
+.ctl-btn:disabled, .ctl-step:disabled { opacity: .4; cursor: default; }
+.ctl-btn:focus-visible, .ctl-step:focus-visible { outline: 2px solid var(--warn); outline-offset: 2px; }
+.ctl-q { display: inline-flex; align-items: center; gap: 6px; }
+.ctl-step { width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--glass-edge); background: var(--tint); color: var(--text); font: 600 14px/1 Sora, sans-serif; cursor: pointer; padding: 0; }
+.ctl-step:hover:not(:disabled) { border-color: var(--brand); }
+.ctl-alarms.info { border-color: var(--glass-edge); background: var(--tint); }
+.ctl-alarms li.info span { color: var(--muted); }
+.ctl-alarms li .ctl-btn { margin-left: 4px; }

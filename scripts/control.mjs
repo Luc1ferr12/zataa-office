@@ -6,6 +6,7 @@ import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BRANDS } from './brand.mjs';
+import { getCtl, isPaused } from './owner-ctl.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const COSTS = join(ROOT, 'docs', 'data', 'costs.json');
@@ -90,20 +91,20 @@ export function controlState(d, now = Date.now()) {
     }
   }
   if (has(d, 'redo')) {
-    for (const r of d.prepare("SELECT kind, ref, channel FROM redo WHERE status = 'failed' AND updated_at >= datetime('now', '-2 days')").all())
-      alarms.push({ level: 'bad', key: keyOf(r.channel === 'esports' ? '' : r.channel), text: `${name({ channel: r.channel === 'esports' ? '' : r.channel })}: gagal bikin pengganti ${r.kind === 'ideas' ? 'ide' : 'konten'} #${r.ref} (sudah 4× coba)` });
+    for (const r of d.prepare("SELECT id, kind, ref, channel FROM redo WHERE status = 'failed' AND updated_at >= datetime('now', '-2 days')").all())
+      alarms.push({ level: 'bad', key: keyOf(r.channel === 'esports' ? '' : r.channel), text: `${name({ channel: r.channel === 'esports' ? '' : r.channel })}: gagal bikin pengganti ${r.kind === 'ideas' ? 'ide' : 'konten'} #${r.ref} (sudah 4× coba)`, retry: r.id });
   }
   // Shorts hari ini belum ada sama sekali padahal sesi 07:00 sudah lewat ±3 jam
   const todayWita = new Date(now + 8 * H).toISOString().slice(0, 10);
   const hourWita = new Date(now + 8 * H).getUTCHours();
   if (hourWita >= 10) {
     for (const [k, b] of Object.entries(BRANDS)) {
-      if (b.paused) continue;
+      if (isPaused(d, k)) continue;
       const n = d.prepare("SELECT COUNT(*) n FROM contents WHERE day = ? AND channel = ? AND status != 'rejected'").get(todayWita, b.channel).n;
       if (!n) alarms.push({ level: 'warn', key: k, text: `${b.name}: belum ada Shorts buat hari ini` });
     }
   }
-  return { at: new Date(now).toISOString(), videos, alarms };
+  return { at: new Date(now).toISOString(), videos, alarms, ctl: getCtl(d) };
 }
 
 // ---------- biaya & kuota (dipanggil watcher; jalan maksimal 1× per jam)

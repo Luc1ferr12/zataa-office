@@ -17,6 +17,8 @@ import { timingSafeEqual, createHash } from 'node:crypto';
 import { db, loadEnv } from './approval.mjs';
 import { webDecision } from './office-bot.mjs';
 import { buildProgress } from './progress.mjs';
+import { BRANDS } from './brand.mjs';
+import { DIVISIONS, getCtl, setPause, setQuota, retryRedo } from './owner-ctl.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const env = () => ({ ...loadEnv(), ...process.env });
@@ -145,6 +147,26 @@ export async function decide(x) {
   throw Object.assign(new Error('jenis keputusan nggak dikenal'), { code: 400 });
 }
 
+// ---------- tombol kontrol tab ⚡ Ringkasan (scripts/owner-ctl.mjs): jeda/lanjut divisi, kuota Shorts, coba lagi pengganti
+const MANAGER = { esports: 'dir', ...Object.fromEntries(Object.entries(BRANDS).map(([k, b]) => [k, b.team.dir])) };
+export async function control(x) {
+  const d = await db();
+  const action = String(x.action ?? ''), key = String(x.key ?? '');
+  if (!['pause', 'resume', 'quota', 'retry'].includes(action)) throw Object.assign(new Error('aksi nggak dikenal'), { code: 400 });
+  // jeda/lanjut/kuota aman diulang; coba-lagi jangan dobel
+  if (action === 'retry' && dupe(`ctl:retry:${x.id}`)) throw Object.assign(new Error('barusan udah diproses'), { code: 409 });
+  const text = action === 'retry' ? retryRedo(d, x.id) : action === 'quota' ? setQuota(d, key, x.value) : setPause(d, key, action === 'pause');
+  d.prepare('INSERT INTO activity (agent_id, message) VALUES (?, ?)').run('owner', `Kontrol dari web: ${text}`);
+  // kabari manajer divisinya di bot kamar (Telegram), biar tim & Owner sama-sama tahu
+  const who = MANAGER[key] ?? 'dir';
+  if (action !== 'retry' && DIVISIONS[key]) {
+    const say = { pause: `⏸️ Siap Bos, ${DIVISIONS[key]} dijeda dari web. Tim nggak bikin konten/ide baru dulu; yang udah di-✅ tetap tayang sesuai jadwal.`,
+      resume: `▶️ Siap Bos, ${DIVISIONS[key]} jalan lagi mulai sesi berikutnya.`, quota: `🎯 Siap Bos, ${text.toLowerCase()} (berlaku mulai sekarang, maks 1/hari).` }[action];
+    try { const { sayAs } = await import('./approval.mjs'); await sayAs(who, `🌐 Dari web: ${say}`); } catch { /* Telegram gagal: setelan tetap tersimpan */ }
+  }
+  return { ok: true, text, ctl: getCtl(d) };
+}
+
 // file media konten (cuma file dari asset_path konten yang lagi nunggu approval, path dikunci di dalam repo)
 const TYPES = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.mp4': 'video/mp4' };
 async function media(req, res, url) {
@@ -175,6 +197,8 @@ async function route(req, res) {
   if (!authed(req)) { fail(ip); return json(res, 401, { error: 'token salah' }); }
   if (req.method === 'GET' && url.pathname === '/api/pending') return json(res, 200, await pendingItems());
   if (req.method === 'GET' && url.pathname === '/api/media') return media(req, res, url);
+  if (req.method === 'GET' && url.pathname === '/api/control') return json(res, 200, getCtl(await db()));
+  if (req.method === 'POST' && url.pathname === '/api/control') return json(res, 200, await control(await body(req)));
   if (req.method === 'POST' && url.pathname === '/api/decide') {
     const r = await decide(await body(req));
     (await db()).prepare('INSERT INTO activity (agent_id, message) VALUES (?, ?)').run('owner', `Keputusan dari web: ${r.text.replace(/^🌐 Dari web: /, '').split('\n')[0]}`);

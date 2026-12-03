@@ -12,6 +12,8 @@ mkdir -p logs
 export PATH="$HOME/.local/bin:$PATH" TZ=Asia/Makassar
 LOG="logs/esports-$(date +%F)-$SESI.log"
 git pull -q --rebase --autostash >>"$LOG" 2>&1
+# Owner jeda About Esports dari web (tombol ⏸ di tab Ringkasan) → sesi riset dilewati, 0 token
+if node scripts/owner-ctl.mjs paused esports; then echo "=== $(date) About Esports dijeda Owner, sesi $SESI dilewati" >>"$LOG"; exit 0; fi
 
 PROMPT="Kamu menjalankan SESI RISET $SESI About Esports (media esports, web top up mati: nol promo) di folder ini.
 Baca office/daily.md bagian '1. About Esports — 4 sesi riset sehari' lalu ikuti PERSIS (sesi=\"$SESI\" dipakai di field sesi tiap ide). Hanya riset berita HANGAT → idea add (sesi=$SESI, sources) → idea pick 1–3 → node scripts/approval.mjs ideas, lalu STOP: jangan produksi sebelum Owner approve (watcher yang melanjutkan). JANGAN kerjakan Shorts di sesi ini. Patuhi CLAUDE.md (hemat token, aturan konten). Akhiri dengan ringkasan 2 kalimat."

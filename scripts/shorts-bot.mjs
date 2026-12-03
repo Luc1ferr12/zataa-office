@@ -41,6 +41,7 @@ import { check as filmCheck, filmHash, styleFor } from './film.mjs';
 import { addressedAgent, redirectText } from './bots.mjs';
 import { digest } from './media.mjs';
 import { wita } from '../docs/js/schedule.js';
+import { isPaused } from './owner-ctl.mjs';
 import { REDO_ENV, addRedo, getRedo, dueRedo, claimRedo, markRedo, redoResult, doneRedo, failRedo } from './redo.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -104,6 +105,7 @@ const head = (c) => {
 const description = (c) => [c.caption, c.hashtags].filter(Boolean).join('\n\n');
 
 export async function newShort(p) {
+  if (!p.test && isPaused(await db(), B.key)) throw new Error(`${B.name} lagi DIJEDA Owner (tombol di web). Jangan bikin Shorts baru sampai dilanjut (node scripts/owner-ctl.mjs paused)`);
   // 23 Nov 2026: video = film lemo-opuscar → spec { film: "films/<slug>" } (proyek dicek film.mjs check; adegan untuk loop belajar diambil dari lines.json)
   if (p.spec?.film) {
     const c = filmCheck(p.spec.film);
@@ -441,6 +443,7 @@ const kickRedo = (log) => {
 
 export async function replaceNext(log = console.log) {
   const d = await db();
+  if (isPaused(d, B.key)) return null; // dijeda Owner: pengganti nunggu sampai dilanjut
   const job = claimRedo(d, CH);
   if (!job) return null;
   const old = getShort(d, job.ref);
@@ -631,7 +634,7 @@ export async function dailyReport({ dry = false } = {}) {
     '<b>Produksi</b>',
     `Hari ini: ${today.length ? today.map(prodLine).join('; ') : '⚠️ belum ada Shorts'}`,
     `Besok: ${tomorrow.length ? tomorrow.map(prodLine).join('; ') : 'belum disiapkan (dikerjain sesi pagi)'}`,
-    `Kuota minggu ini: ${wk.rows.length}/${WEEK_TOTAL} Shorts · ${wk.quota ? `${PILLARS[CORE].label} ${wk.core}/${CORE_MIN}` : 'kuota baru mulai 26 Okt'} · bank topik siap: ${ready}`,
+    `Kuota minggu ini: ${wk.rows.length}/${wk.total} Shorts · ${wk.quota ? `${PILLARS[CORE].label} ${wk.core}/${CORE_MIN}` : 'kuota baru mulai 26 Okt'} · bank topik siap: ${ready}`,
     ...(st.subscribers >= LONGFORM_SUBS && !state().longform ? [`\n🎉 <b>Tembus ${num(LONGFORM_SUBS)} subscriber!</b> Sesuai rencana Bos, waktunya nambah video panjang 5–10 menit (Shorts tetap jalan seperti biasa). ${NAMA[T.dir]} siapin rencananya ya.`] : []),
     prev ? `\n<i>(angka dalam kurung = kenaikan sejak laporan ${dm(prev.date)})</i>` : '\n<i>Laporan pertama, kenaikan harian mulai muncul besok.</i>',
   ];
@@ -669,12 +672,12 @@ export async function weeklyReport({ dry = false } = {}) {
     ...(st.err ? ytOff(st) : [`👥 Subscriber: <b>${num(st.subscribers)}</b>${prev?.subs != null ? plus(st.subscribers - prev.subs) : ''} · target video panjang ${num(LONGFORM_SUBS)}`,
     `👁️ Views: <b>${num(views)}</b>${prev?.views != null ? plus(views - prev.views) : ''}`]), '',
     '<b>Produksi</b>',
-    `🎬 ${rows.length}/${WEEK_TOTAL} Shorts · 📢 tayang ${live.length} · ${PILLARS[CORE].label} ${!wk.quota ? '– (kuota baru mulai 26 Okt)' : tagged ? `${wk.core}/${CORE_MIN}${wk.core >= CORE_MIN ? ' ✅' : ' ⚠️'}` : '– (belum lewat bank topik)'} · ❌ ditolak ${rejected} · ✏️ revisi ${rows.reduce((a, r) => a + (r.revisions ?? 0), 0)}×`,
+    `🎬 ${rows.length}/${wk.total} Shorts · 📢 tayang ${live.length} · ${PILLARS[CORE].label} ${!wk.quota ? '– (kuota baru mulai 26 Okt)' : tagged ? `${wk.core}/${CORE_MIN}${wk.core >= CORE_MIN ? ' ✅' : ' ⚠️'}` : '– (belum lewat bank topik)'} · ❌ ditolak ${rejected} · ✏️ revisi ${rows.reduce((a, r) => a + (r.revisions ?? 0), 0)}×`,
     ...(live.length ? ['', '<b>Top video minggu ini</b>', ...[...live].sort((a, b) => b.v.views - a.v.views).slice(0, 3).map((r, i) => `${i + 1}. #${r.id} ${esc(r.title.slice(0, 45))} · 👁️ ${num(r.v.views)} · 👍 ${num(r.v.likes)}`)] : []),
     ...retentionLines(ret, st.list, 7),
     ...tiktokLines(tt),
     ...(avg.length ? ['', '<b>Pilar paling ditonton</b>', ...avg.map(([k, v]) => `• ${esc(label(k))}: rata-rata ${num(Math.round(v))} views`)] : []), '',
-    `📚 Bank topik siap produksi: ${ready}${ready < WEEK_TOTAL ? ` (kurang buat seminggu, ${NAMA[T.research]} tambah riset)` : ''}`,
+    `📚 Bank topik siap produksi: ${ready}${ready < wk.total ? ` (kurang buat seminggu, ${NAMA[T.research]} tambah riset)` : ''}`,
     avg.length ? `Saran: perbanyak <b>${esc(label(avg[0][0]))}</b> di slot bebas minggu depan. ${NAMA[T.dir]} pakai ini buat antrean topik.` : '',
     prev ? `<i>(angka dalam kurung = kenaikan sejak laporan ${dm(prev.date)})</i>` : '',
   ].filter((l, i, a) => l !== '' || a[i - 1] !== '');
@@ -739,7 +742,7 @@ Perbaiki spec: ganti query find yang gagal dengan query lebih umum & pasti ada d
       await sayAs(T.video, `💻 Shorts #${c.id} "${esc(c.title)}" udah 3 jam nunggu laptop nyala buat render suara OmniVoice, Bos. Begitu laptop on, otomatis aku render & kirim ke sini.`).catch(() => {});
     }
   }
-  if (dueRedo(d, CH)) kickRedo(log); // pengganti yang belum jadi (kepotong restart / gagal)
+  if (dueRedo(d, CH) && !isPaused(d, B.key)) kickRedo(log); // pengganti yang belum jadi (kepotong restart / gagal)
   // sudah di-✅ Owner → upload begitu masuk jam tayang
   for (const c of d.prepare(`SELECT * FROM contents WHERE channel = '${CH}' AND status = 'approved' AND youtube_id IS NULL`).all()) {
     if (Date.now() >= slotAt(c) && !uploading.has(c.id)) { uploading.add(c.id); later(() => { uploading.delete(c.id); return doUpload(c.id, log); }, log); }

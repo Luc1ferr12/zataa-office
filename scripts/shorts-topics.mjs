@@ -15,6 +15,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { openDb } from './db.mjs';
 import { B, BRANDS, cliArgs } from './brand.mjs';
+import { quotaOf } from './owner-ctl.mjs';
 
 export const PILLARS = {
   // Zaa History: sejarah misteri kuno dunia
@@ -132,16 +133,17 @@ export function weekStats(d, day, excludeId = null) {
     WHERE c.channel = ? AND c.status != 'rejected' AND COALESCE(json_extract(c.data_json, '$._test'), 0) = 0 AND c.day BETWEEN ? AND ? AND c.id IS NOT ?
     ORDER BY c.day, c.id`).all(B.channel, mon, sun, excludeId);
   const core = rows.filter((r) => r.pillar === CORE).length;
-  const left = Math.max(0, WEEK_TOTAL - rows.length);
-  const needCore = Math.max(0, CORE_MIN - core);
-  return { mon, sun, rows, core, left, needCore, quota: mon >= B.quotaStart, mustCore: mon >= B.quotaStart && needCore > 0 && needCore >= left };
+  const total = quotaOf(d, B.key) ?? WEEK_TOTAL; // kuota bisa diubah Owner dari web (owner-ctl.mjs)
+  const left = Math.max(0, total - rows.length);
+  const needCore = Math.max(0, Math.min(CORE_MIN, total) - core);
+  return { mon, sun, rows, core, left, needCore, total, quota: mon >= B.quotaStart, mustCore: mon >= B.quotaStart && needCore > 0 && needCore >= left };
 }
 // lempar error kalau Shorts dengan pilar ini melanggar kuota brand minggu itu
 export function checkQuota(d, day, pillar, excludeId = null) {
   if (PILLARS[pillar]?.brand !== B.key) throw new Error(`pilar ${pillar} bukan milik ${B.name} (pakai: ${mine().join(', ')})`);
   const w = weekStats(d, day, excludeId);
   if (!w.quota) return w;
-  if (w.left <= 0) throw new Error(`${B.name} minggu ${w.mon}–${w.sun} sudah ${WEEK_TOTAL} Shorts (kuota penuh)`);
+  if (w.left <= 0) throw new Error(`${B.name} minggu ${w.mon}–${w.sun} sudah ${w.total} Shorts (kuota penuh)`);
   if (w.rows.some((r) => r.day === day)) throw new Error(`${B.name} sudah punya Shorts di ${day} (maks 1/hari)`);
   if (pillar !== CORE && w.needCore >= w.left) throw new Error(`kuota: minggu ini masih butuh ${w.needCore} ${PILLARS[CORE].label} dan sisa slot ${w.left}, jadi Shorts ini WAJIB pilar ${CORE}`);
   return w;
@@ -173,11 +175,11 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
       const w = weekStats(d, day);
       const lbl = PILLARS[CORE].label;
       if (cmd === 'week') {
-        print(`${B.name} minggu ${w.mon}–${w.sun}: ${w.rows.length}/${WEEK_TOTAL} Shorts, ${lbl} ${w.core}/${CORE_MIN} (sisa slot ${w.left})`);
+        print(`${B.name} minggu ${w.mon}–${w.sun}: ${w.rows.length}/${w.total} Shorts, ${lbl} ${w.core}/${CORE_MIN} (sisa slot ${w.left})`);
         for (const r of w.rows) print(`  ${r.day} #${r.id} [${r.topic ?? 'tanpa topik'}${r.pillar ? ` ${PILLARS[r.pillar]?.code ?? r.pillar}` : ''}] ${r.title}`);
       }
       const used = w.rows.some((r) => r.day === day);
-      print(used ? `${day}: ${B.name} sudah ada Shorts.` : w.quota && w.left <= 0 ? `${day}: kuota ${B.name} minggu ini sudah penuh (${WEEK_TOTAL}), libur.`
+      print(used ? `${day}: ${B.name} sudah ada Shorts.` : w.quota && w.left <= 0 ? `${day}: kuota ${B.name} minggu ini sudah penuh (${w.total}), libur.`
         : `${day}: ${w.mustCore ? `WAJIB ${lbl}` : `bebas (masih butuh ${w.needCore} ${lbl} dari ${w.left} slot)`}`);
       if (cmd === 'next' && !used && !(w.quota && w.left <= 0)) {
         const rows = d.prepare(`SELECT * FROM shorts_topics WHERE status = 'approved' AND pillar IN (${own}) ${w.mustCore ? `AND pillar = '${CORE}'` : ''}
