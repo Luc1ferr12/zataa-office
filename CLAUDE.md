@@ -22,7 +22,7 @@ Kantor virtual **Zaa Office** (dulu Zataa, ganti nama 15 Nov 2026): divisi **Abo
 | video | Dimas | Kerangka film (`film.mjs new/check`), antre render laptop (`render.mjs`), cek hasil 9:16 |
 | publisher | Fikri | QA akhir, kirim ke Telegram Owner untuk approval (`scripts/approval.mjs submit <id>`); video yang di-✅ tayang TikTok + YouTube Publik (via Zernio, IG dimatikan 23 Nov 2026); draf IG Story + balasan komen (`scripts/engage.mjs`) mati selama IG mati (`IG_ON` ≠ 1) |
 | ads | Fahriah | **LIBUR sejak 20 Okt 2026** (iklan Meta belum bisa; default libur kecuali `ADS_PAUSE=0`, nyalain lagi `boost.mjs resume` kalau Owner minta). Boost post IG terbaik (usul via Telegram, budget bulanan dikunci; otomatis lewat watcher, `scripts/boost.mjs`). Owner minta ubah budget → `boost.mjs budget <bulanan> [per_boost] [hari]` (min Meta ±Rp18rb/hari). Jeda/lanjut: `boost.mjs pause|resume` |
-| analyst | Raka | Data IG tiap 3 jam + laporan About Esports harian 19:00 & mingguan Minggu 19:30 WITA di bot kantor (otomatis, `scripts/analyst.mjs`); riset pagi dari data |
+| analyst | Raka | Data TikTok + YouTube About Esports (tiap jam via `socials.mjs`; IG cuma kalau `IG_ON=1`) → `analyst.mjs score` per pilar/gaya film/game buat Andre + laporan harian 19:00 & mingguan Minggu 19:30 WITA di bot kantor (otomatis, `scripts/analyst.mjs`); riset dari data |
 | price | Budi | **LIBUR sejak 15 Nov 2026** (web top up mati, `STORE_ON` ≠ 1). Pantau harga zataa.my.id tiap 2 jam, perubahan → usul konten promo (otomatis, `scripts/price.mjs`) |
 | ob | Mbak Sari | Office girl (animasi kantor saja, tidak diperankan Claude) |
 | tdir | Mahendra | Trading Director: atur alur agent trading XAUUSD |

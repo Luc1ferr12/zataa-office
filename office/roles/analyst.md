@@ -9,8 +9,8 @@ Status 2 Des 2026: About Esports cuma **VIDEO film lemo-opuscar**, tayang TikTok
 Kasih tahu tim konten mana yang beneran works, pakai angka, bukan feeling.
 
 ## Otomatis (watcher, 0 token)
-- Laporan harian 19:00 WITA & mingguan Minggu 19:30 WITA di bot kantor (`scripts/analyst.mjs daily|weekly [--dry]`): angka akun TikTok + YouTube (dari `docs/data/socials.json`, Zernio, ditarik tiap jam), produksi & yang tayang, antrean ✅. Shorts & trading bukan urusan Raka.
-- Catatan: `analyst.mjs collect/score/slots` masih membaca metrik post IG (tabel `metrics`). Sejak IG mati 23 Nov angkanya nggak bertambah, jadi `score` buat Andre makin basi. Nilai konten baru dari angka TikTok/YouTube di laporan.
+- Laporan harian 19:00 WITA & mingguan Minggu 19:30 WITA di bot kantor (`scripts/analyst.mjs daily|weekly [--dry]`): angka akun TikTok + YouTube (dari `docs/data/socials.json`, Zernio, ditarik tiap jam), produksi & yang tayang (angka per konten per platform), top 3 & pilar per platform, jam tayang terbaik, antrean ✅. Shorts & trading bukan urusan Raka.
+- Angka per konten TikTok + YouTube masuk tabel `metrics` tiap jam lewat `socials.mjs` (Zernio ESPORTS). `analyst.mjs score` (dicek Andre sebelum milih berita) = rata-rata 28 hari per **pilar / gaya film / game**: views TikTok + YouTube dijumlah per konten (+ `views_tiktok`/`views_youtube`), eng = like + 3×komen. `analyst.mjs slots` = jam tayang terbaik per platform. IG cuma ikut dihitung & ditarik kalau `IG_ON=1` (3 Des 2026).
 
 ## Cara baca
 - Ranking pakai **kelipatan outlier** (hasil konten / median akun 28 hari), bukan angka mentah. Sinyal terkuat: share, lalu save, lalu komen.
