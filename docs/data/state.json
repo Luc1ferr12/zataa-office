@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T20:58:44.565Z",
+ "generated_at": "2026-12-03T21:08:44.566Z",
  "today": "2026-12-04",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-03 20:45:44"
+   "updated_at": "2026-12-03 21:00:45"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Bias bearish ringan: pasar price hike 25bp FOMC 8–9 Des, emas sempat rebound 2% 23 Nov. Berita 24 jam minim; NFP 4 Des jadi kunci.",
-   "updated_at": "2026-12-03 20:45:44"
+   "updated_at": "2026-12-03 21:00:44"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bullish",
-   "updated_at": "2026-12-03 20:45:44"
+   "updated_at": "2026-12-03 21:00:45"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu",
-   "updated_at": "2026-12-03 20:45:44"
+   "updated_at": "2026-12-03 21:00:45"
   },
   {
    "id": "texec",
@@ -731,6 +731,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-03 21:00:45",
+   "agent_id": "trisk",
+   "message": "NO TRADE · jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
+  },
+  {
    "ts": "2026-12-03 20:30:43",
    "agent_id": "ttech",
    "message": "M15 berubah arah: bullish → sideways"
@@ -849,11 +854,6 @@
    "ts": "2026-12-03 12:01:38",
    "agent_id": "vpublish",
    "message": "Cross-post Shorts #277 ke TikTok Marvel Talk"
-  },
-  {
-   "ts": "2026-12-03 12:00:55",
-   "agent_id": "vpublish",
-   "message": "Upload Shorts #277 ke Marvel Talk (Publik via Zernio)"
   }
  ],
  "chats": [
@@ -1257,9 +1257,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3743.98999,
+  "price": 3744.189941,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-03 21:00:45",
+    "decision": "NO TRADE",
+    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
+   },
    {
     "ts": "2026-12-03 20:45:44",
     "decision": "NO TRADE",
@@ -1282,11 +1287,6 @@
    },
    {
     "ts": "2026-12-03 19:45:44",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-03 19:30:44",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1377,7 +1377,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-03 20:45:44",
+   "ts": "2026-12-03 21:00:45",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1398,13 +1398,10 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3749.36 di bawah tengah band (3735.9–3767.0) · RSI 50 · Stoch 38 · MACD -1.71 · H1 bullish"
+    "note": "M15 3747.68 di bawah tengah band (3735.2–3766.2) · RSI 49 · Stoch 29 · MACD -2.11 · H1 bullish"
    }
   },
-  "fund": {
-   "bias": -0.2,
-   "note": "Bias bearish ringan: pasar price hike 25bp FOMC 8–9 Des, emas sempat rebound 2% 23 Nov. Berita 24 jam minim; NFP 4 Des jadi kunci."
-  },
+  "fund": null,
   "calendar": [
    {
     "title": "Average Hourly Earnings m/m",
@@ -1458,53 +1455,53 @@
    "M10": {
     "bias": "sideways",
     "score": 1,
-    "price": 3750.09,
-    "ema20": 3753.46,
-    "ema50": 3745.49,
-    "rsi": 47.4,
+    "price": 3745.3,
+    "ema20": 3752.69,
+    "ema50": 3745.48,
+    "rsi": 43.1,
     "n": 299,
-    "slot": 2993885,
-    "at": 1796331044067
+    "slot": 2993886,
+    "at": 1796331644041
    },
    "M15": {
     "bias": "sideways",
     "score": 1,
-    "price": 3749.78,
-    "ema20": 3752.43,
-    "ema50": 3735.42,
-    "rsi": 50.3,
+    "price": 3745.3,
+    "ema20": 3751.75,
+    "ema50": 3735.81,
+    "rsi": 46.9,
     "n": 299,
-    "slot": 1995923,
-    "at": 1796330743877
+    "slot": 1995924,
+    "at": 1796331644059
    },
    "M30": {
     "bias": "bullish",
     "score": 2,
-    "price": 3749.47,
-    "ema20": 3741.15,
-    "ema50": 3708.56,
-    "rsi": 58.5,
+    "price": 3745.3,
+    "ema20": 3741.54,
+    "ema50": 3710,
+    "rsi": 56.2,
     "n": 299,
-    "slot": 997961,
-    "at": 1796329843875
+    "slot": 997962,
+    "at": 1796331644071
    },
    "H1": {
     "bias": "bullish",
     "score": 3,
-    "price": 3761.86,
-    "ema20": 3717.62,
-    "ema50": 3682,
-    "rsi": 68.6,
+    "price": 3745.3,
+    "ema20": 3720.26,
+    "ema50": 3684.48,
+    "rsi": 61.9,
     "n": 299,
-    "slot": 498980,
-    "at": 1796328043884
+    "slot": 498981,
+    "at": 1796331644093
    }
   },
   "currency": "USC",
   "usd_idr": 18350.060494
  },
  "control": {
-  "at": "2026-12-03T20:58:44.757Z",
+  "at": "2026-12-03T21:08:44.756Z",
   "videos": [
    {
     "id": 277,
