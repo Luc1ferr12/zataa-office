@@ -33,11 +33,22 @@ export function upcoming(now = Date.now(), hours = 24) {
   return kv('calendar', []).filter((e) => e.at >= now && e.at <= now + hours * 3600000).sort((a, b) => a.at - b.at);
 }
 
+// "bahaya" dari AI cuma dipakai kalau itu kejadian nyata (perang, krisis, rapat darurat). Bukan:
+//  - AI gagal ngecek berita ("belum terverifikasi", "berita basi") → itu bukan bahaya pasar
+//  - rilis kalender (NFP, CPI, FOMC…) → sudah diurus jendela blackout() per jam rilis, jangan blok seharian
+const NOT_DANGER = /verifi|(tak|tidak) terkonfirmasi|berita basi|cek ulang|tidak (ada|tersedia|ditemukan)|belum ada|gagal|data (kosong|basi)/i;
+export function realDanger(s) {
+  if (!s) return null;
+  const parts = String(s).split(/[;,]/).map((x) => x.trim()).filter(Boolean)
+    .filter((x) => !NOT_DANGER.test(x) && !KEY_WORDS.test(x) && !/volatil|rilis|tunggu/i.test(x));
+  return parts.length ? parts.join('; ') : null;
+}
+
 // bias fundamental emas −1 (bearish) … +1 (bullish); berlaku sampai `until`
 export function fundamental(now = Date.now(), p = { newsBlackoutMin: 45 }) {
   const f = kv('fund', null);
   const valid = f && f.until > now;
-  return { bias: valid ? f.bias : 0, note: valid ? f.note : 'netral (belum ada ringkasan hari ini)', danger: valid && f.danger ? f.danger : null, blackout: blackout(now, p) };
+  return { bias: valid ? f.bias : 0, note: valid ? f.note : 'netral (belum ada ringkasan hari ini)', danger: valid ? realDanger(f.danger) : null, blackout: blackout(now, p) };
 }
 
 // ringkasan sentimen lewat Claude CLI (WebSearch) — dipanggil maks 2×/hari oleh supervisor
@@ -48,6 +59,7 @@ export function aiSentiment({ bin = process.env.CLAUDE_BIN || 'claude', model = 
 politik/perang/geopolitik, The Fed & suku bunga, data inflasi (CPI/PCE), tenaga kerja (NFP), dan kekuatan USD (DXY).
 Kalender USD 36 jam ke depan:\n${cal}
 Simpulkan sentimen untuk EMAS hari ini, dan nilai apakah kondisinya TERLALU BAHAYA buat entry (mis. perang pecah/eskalasi besar, rapat darurat Fed, krisis bank, harga emas gerak liar ratusan dolar).
+"danger" HANYA untuk kejadian nyata seperti itu. Rilis kalender (NFP/CPI/FOMC dll) BUKAN danger, sistem sudah libur otomatis di jam rilis. Kalau pencarian gagal / berita nggak bisa dicek, isi danger null dan tulis di note.
 Balas HANYA satu baris JSON: {"bias": angka -1..1 (positif = emas naik), "danger": null atau "alasan singkat ≤80 karakter", "note": "ringkasan ≤140 karakter bahasa Indonesia", "sources": ["url", "url"]}`;
   return new Promise((resolve) => {
     const p = spawn(bin, ['-p', '--model', model, '--allowedTools', 'WebSearch', 'WebFetch'], { cwd: ROOT, shell: process.platform === 'win32', windowsHide: true });

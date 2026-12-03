@@ -13,9 +13,10 @@ export function saveBars(tf, rows, src) {
 // candle terakhir (urut lama → baru): EA kalau tersambung; kalau tidak, candle spot (dirakit dari harga gold-api)
 // disambung riwayat Yahoo (emas berjangka) yang digeser ke level spot (selisih basis)
 export function bars(tf, n = 400) {
-  const q = (src) => all('SELECT t, o, h, l, c, v FROM trd_bars WHERE tf = ? AND src = ? ORDER BY t DESC LIMIT ?', tf, src, n).reverse();
+  const q = (src, lim = n) => all('SELECT t, o, h, l, c, v FROM trd_bars WHERE tf = ? AND src = ? ORDER BY t DESC LIMIT ?', tf, src, lim).reverse();
   if (eaFresh()) { const ea = q('ea'); if (ea.length >= 50) return ea; }
-  const spot = q('spot'), yh = q('yahoo');
+  // candle spot saat pasar tutup (akhir pekan, jeda harian) = garis datar dari harga beku → dibuang, biar ATR/BB/Stokastik nggak rusak
+  const spot = q('spot', n * 3).filter((b) => openBar(b.t, tf)).slice(-n), yh = q('yahoo');
   if (!spot.length) return yh;
   if (!yh.length) return spot;
   const sp = kv('spot', null), basis = sp && spotFresh() ? sp.price - (yh.at(-1)?.c ?? sp.price) : 0;
@@ -23,6 +24,8 @@ export function bars(tf, n = 400) {
   const hist = (kv('spotBasis', null) != null ? yh.map((b) => shift(b, kv('spotBasis'))) : yh.map((b) => shift(b, basis))).filter((b) => b.t < t0);
   return [...hist, ...spot].slice(-n);
 }
+// candle dianggap "pasar buka" kalau pasar buka di salah satu titik dalam rentang candle-nya
+const openBar = (t, tf) => { const sec = TF_SEC[tf] ?? 900; for (let k = 0; k < sec; k += 900) if (marketOpen(new Date((t + k + 60) * 1000))) return true; return false; };
 const shift = (b, d) => ({ ...b, o: b.o + d, h: b.h + d, l: b.l + d, c: b.c + d });
 export const eaFresh = () => (Date.now() / 1000 - (kv('ea', {})?.at ?? 0)) < 180;
 export const spotFresh = () => (Date.now() / 1000 - (kv('spot', {})?.at ?? 0)) < 300;

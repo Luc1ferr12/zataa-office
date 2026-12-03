@@ -112,9 +112,25 @@ export async function weeklyEvaluation() {
     const id = Number(pr.lastInsertRowid);
     msg += `\nUsulan #${id}: ${Object.entries(change).map(([k, v]) => `${k}=${v}`).join(', ')}\nHasil uji: ${fmt(best.s)}\nAryaputra siap pasang setelah forward test. Balas <b>trading terapkan ${id}</b> / <b>trading tolak ${id}</b>.`;
     talk('teval', 'trisk', `Ada usulan #${id} dari backtest, nunggu ACC Bos dulu ya`);
-  } else msg += '\nBelum ada varian yang jelas lebih bagus. Setelan tetap.';
+  } else msg += `\nBelum ada varian yang jelas lebih bagus, setelan tetap.${best?.s.trades ? `\nTerbaik di uji: ${GRID_KEYS.map((k) => `${k}=${best.q[k]}`).join(', ')} → ${fmt(best.s)}` : ''}`;
+  msg += quietReport();
   note('teval', 'Evaluasi + backtest mingguan selesai');
   await sayAs('teval', msg);
+}
+
+// "kenapa sepi": rekap siklus live N hari → jumlah entry, alasan NO TRADE terbanyak, setup yang ada tapi ditolak (peluang terlewat)
+const reasonKey = (r) => String(r ?? '').replace(/^BLOCK gerbang risiko: /, 'BLOCK: ').split(/ \(|: | · /)[0].slice(0, 60);
+export function quietReport(days = 7) {
+  const rows = all("SELECT decision, reason, tech FROM trd_signals WHERE ts >= datetime('now', ?)", `-${days} days`);
+  if (!rows.length) return '';
+  const entries = rows.filter((r) => r.decision === 'BUY' || r.decision === 'SELL').length;
+  const tally = (list) => Object.entries(list.reduce((o, r) => { const k = reasonKey(r.reason); o[k] = (o[k] ?? 0) + 1; return o; }, {}))
+    .sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, n]) => `  • ${esc(k)}: ${n}×`).join('\n');
+  const no = rows.filter((r) => r.decision === 'NO TRADE' || r.decision === 'BLOCK');
+  const missed = no.filter((r) => { try { return !!JSON.parse(r.tech ?? '{}').trigger; } catch { return false; } });
+  let out = `\n\n🔎 <b>Kenapa sepi</b> (${days} hari): ${rows.length} siklus, ${entries} entry.\nAlasan NO TRADE terbanyak:\n${tally(no)}`;
+  out += missed.length ? `\nSetup ada tapi ditolak: <b>${missed.length}×</b>\n${tally(missed)}` : '\nNggak ada setup yang ditolak, memang belum ada pantulan band.';
+  return out;
 }
 
 // ---------------------------------------------------------------- arah per timeframe (Keira)
@@ -149,7 +165,7 @@ async function tick() {
   if (busy) return;
   busy = true;
   try {
-    if (!eaFresh()) { try { await tickSpot(); } catch (e) { if (kvAge('spotErr') > 30) { setKv('spotErr', 1); log(`harga spot: ${e.message}`); } } }
+    if (!eaFresh() && marketOpen()) { try { await tickSpot(); } catch (e) { if (kvAge('spotErr') > 30) { setKv('spotErr', 1); log(`harga spot: ${e.message}`); } } }
     await monitorPaper();
     if (marketOpen()) checkTrends();
     const w = wita(), hm = `${w.hour}:${w.minute}`, slot = Math.floor(Date.now() / 900000);

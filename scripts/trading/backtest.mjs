@@ -2,7 +2,7 @@
 //   node scripts/trading/backtest.mjs            → backtest parameter sekarang
 //   node scripts/trading/backtest.mjs --grid     → cari varian lebih baik (hasil masuk proposal, butuh ACC Owner)
 import { technical, decide, M15_MIN_BARS } from './strategy.mjs';
-import { TF_SEC } from './market.mjs';
+import { TF_SEC, bars } from './market.mjs';
 import { all, params } from './store.mjs';
 
 // simulasi bar demi bar: sinyal di penutupan M15, isi di harga close + spread, keluar saat SL/TP tersentuh (SL duluan kalau dua-duanya)
@@ -49,17 +49,21 @@ export function backtest(m15, h1, p, { spread = 0.3, equity0 = 10000, fund = nul
   };
 }
 
-export function loadHistory(src = 'yahoo') {
+// riwayat buat backtest = sama persis dengan yang dilihat siklus live: Yahoo lama (digeser ke level spot) + candle spot sejak 12 Okt.
+// (Yahoo diblok dari VPS sejak 12 Okt → dulu backtest mingguan muter di data Agustus–Oktober yang sama terus)
+export function loadHistory(src = null) {
+  if (!src) return { m15: bars('M15', 100000), h1: bars('H1', 100000) };
   const m15 = all("SELECT t, o, h, l, c, v FROM trd_bars WHERE tf = 'M15' AND src = ? ORDER BY t", src);
   const h1 = all("SELECT t, o, h, l, c, v FROM trd_bars WHERE tf = 'H1' AND src = ? ORDER BY t", src);
   return { m15, h1 };
 }
 
-// varian parameter yang dicoba (kecil, biar cepat & nggak overfitting): konfirmasi Asia, buffer SL, RR maksimal
-export const GRID_KEYS = ['minConfAsia', 'slBufAtr', 'maxRr'];
+// varian parameter yang dicoba (kecil, biar cepat & nggak overfitting): lebar band (kecil = lebih sering nyentuh),
+// konfirmasi Asia, buffer SL, RR maksimal
+export const GRID_KEYS = ['bbDev', 'minConfAsia', 'slBufAtr', 'maxRr'];
 export function grid(base) {
   const out = [];
-  for (const minConfAsia of [2, 3]) for (const slBufAtr of [0.3, 0.6, 1.0]) for (const maxRr of [1.5, 2, 2.5]) out.push({ ...base, minConfAsia, slBufAtr, maxRr });
+  for (const bbDev of [2.0, 2.2]) for (const minConfAsia of [2, 3]) for (const slBufAtr of [0.3, 0.6, 1.0]) for (const maxRr of [1.5, 2, 2.5]) out.push({ ...base, bbDev, minConfAsia, slBufAtr, maxRr });
   return out;
 }
 export const score = (s) => (s.trades < 8 ? -99 : s.profitFactor * 2 + s.netPct / 5 - s.maxDdPct / 2);
