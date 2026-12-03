@@ -114,6 +114,15 @@ export async function costsTick({ force = false } = {}) {
   if (!force && prev?.at && Date.now() - Date.parse(prev.at) < H) return null;
   const out = { at: new Date().toISOString(), eleven: null, claude: null };
   try { const { quota } = await import('./eleven.mjs'); out.eleven = await quota(); } catch (e) { out.eleven = { error: e.message.slice(0, 120) }; }
+  // rincian per divisi sejak reset terakhir (jam reset persis dikurangi 1 bulan kalender → jumlahnya = karakter terpakai)
+  if (out.eleven && !out.eleven.error) {
+    try {
+      const { usageByBrand } = await import('./eleven.mjs');
+      const r = new Date(out.eleven.resetAt ?? `${out.eleven.reset}T00:00:00Z`);
+      r.setUTCMonth(r.getUTCMonth() - 1);
+      out.eleven.usage = await usageByBrand(r.getTime());
+    } catch (e) { out.eleven.usage = { error: e.message.slice(0, 120) }; }
+  }
   try { const { usage } = await import('./limits.mjs'); const u = await usage(); out.claude = u ?? prev?.claude ?? null; } catch (e) { out.claude = prev?.claude ?? { error: e.message.slice(0, 120) }; }
   mkdirSync(dirname(COSTS), { recursive: true });
   writeFileSync(COSTS, `${JSON.stringify(out, null, 1)}\n`);

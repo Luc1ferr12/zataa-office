@@ -172,7 +172,15 @@ export function costsHtml(m) {
   if (!m) return '';
   const c = m.costs, e = c.eleven;
   const bar = (pct, cls) => `<div class="ctl-bar"><u class="${cls}" style="width:${Math.max(0, Math.min(100, pct))}%"></u></div>`;
-  const eleven = e ? `<li><b>ElevenLabs</b><span>${num(e.left)} / ${num(e.limit)} karakter sisa · reset ${tgl(e.reset)}</span>${bar(e.pct_left, e.pct_left < 15 ? 'bad' : e.pct_left < 35 ? 'warn' : 'ok')}<small>${e.runOut ? `⚠️ laju ${num(e.rate)}/hari → habis ±${tgl(e.runOut)}, sebelum reset` : `laju ${num(e.rate)}/hari, cukup sampai reset`}</small></li>`
+  const BR = { cowo: 'Cowo Bingung', story: 'Zaa Story', marvel: 'Marvel Talk' };
+  const u = e?.usage && !e.usage.error ? e.usage : null;
+  const parts = u ? [...Object.entries(u.byBrand).map(([k, n]) => ({ n: BR[k] ?? k, c: NAME[k]?.c ?? 'var(--muted)', v: n })), ...(u.other ? [{ n: 'Lainnya (tes)', c: 'var(--muted)', v: u.other }] : [])].sort((a, b) => b.v - a.v) : [];
+  const sum = parts.reduce((a, x) => a + x.v, 0) || 1;
+  const split = u ? `<div class="ctl-split" role="img" aria-label="Pemakaian ElevenLabs per divisi: ${parts.map((x) => `${x.n} ${num(x.v)}`).join(', ')}">${parts.map((x) => `<u style="width:${(x.v / sum) * 100}%;background:${x.c}"></u>`).join('')}</div>
+    <ul class="ctl-split-leg">${parts.map((x) => `<li><i style="background:${x.c}"></i><span>${esc(x.n)}</span><b>${num(x.v)}</b><small>${num((x.v / sum) * 100)}%</small></li>`).join('')}</ul>
+    <small>Dipakai sejak ${tgl(u.from)} per divisi · History & About Esports pakai VoxCPM (gratis)</small>`
+    : e?.usage?.error ? `<small>Rincian per divisi gagal dicek: ${esc(e.usage.error)}</small>` : '';
+  const eleven = e ? `<li class="wide"><b>ElevenLabs</b><span>${num(e.left)} / ${num(e.limit)} karakter sisa · reset ${tgl(e.reset)}</span>${bar(e.pct_left, e.pct_left < 15 ? 'bad' : e.pct_left < 35 ? 'warn' : 'ok')}<small>${e.runOut ? `⚠️ laju ${num(e.rate)}/hari → habis ±${tgl(e.runOut)}, sebelum reset` : `laju ${num(e.rate)}/hari, cukup sampai reset`}</small>${split}</li>`
     : `<li><b>ElevenLabs</b><span>${c.elevenError ? `gagal dicek: ${esc(c.elevenError)}` : 'belum ada data'}</span></li>`;
   const claude = c.claude?.length ? c.claude.map((x) => `<li><b>Claude · ${esc(x.label)}</b><span>${x.pct}% terpakai · reset ${x.resetsAt ? `${tgl(new Date(Date.parse(x.resetsAt) + 8 * H).toISOString().slice(0, 10))} ${jam(x.resetsAt)}` : '—'}</span>${bar(x.pct, x.pct >= 95 ? 'bad' : x.pct >= 80 ? 'warn' : 'ok')}</li>`).join('')
     : '<li><b>Claude</b><span>belum ada data (token login VPS belum kebaca)</span></li>';

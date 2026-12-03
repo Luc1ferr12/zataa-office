@@ -42,7 +42,24 @@ async function call(path, init = {}) {
 export async function quota() {
   const s = await (await call('/v1/user/subscription')).json();
   const left = s.character_limit - s.character_count;
-  return { tier: s.tier, used: s.character_count, limit: s.character_limit, left, pct_left: Math.round((100 * left) / Math.max(1, s.character_limit)), reset: new Date(s.next_character_count_reset_unix * 1000).toISOString().slice(0, 10) };
+  return { tier: s.tier, used: s.character_count, limit: s.character_limit, left, pct_left: Math.round((100 * left) / Math.max(1, s.character_limit)), reset: new Date(s.next_character_count_reset_unix * 1000).toISOString().slice(0, 10), resetAt: new Date(s.next_character_count_reset_unix * 1000).toISOString() };
+}
+
+// pemakaian karakter per divisi (suara tiap divisi beda) antara dua waktu (ms). Suara lain (tes/lama) masuk "lainnya".
+export async function usageByBrand(startMs, endMs = Date.now()) {
+  const q = `start_unix=${Math.floor(startMs)}&end_unix=${Math.floor(endMs)}&breakdown_type=voice&aggregation_interval=day`;
+  const s = await (await call(`/v1/usage/character-stats?${q}`)).json();
+  const names = {};
+  for (const b of Object.keys(DEFAULT_VOICE)) {
+    try { names[(await (await call(`/v1/voices/${voiceFor(b)}`)).json()).name] = b; } catch { /* suara dihapus dari akun */ }
+  }
+  const byBrand = Object.fromEntries(Object.keys(DEFAULT_VOICE).map((b) => [b, 0]));
+  let other = 0;
+  for (const [name, arr] of Object.entries(s.usage ?? {})) {
+    const n = Math.round((arr ?? []).reduce((a, x) => a + (+x || 0), 0));
+    if (names[name]) byBrand[names[name]] += n; else other += n;
+  }
+  return { from: new Date(startMs).toISOString().slice(0, 10), byBrand, other };
 }
 
 // satu baris → mp3 (Buffer). Tag ekspresi ([curious], [whispers], …) ikut dihitung karakter.
