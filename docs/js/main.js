@@ -706,7 +706,7 @@ function showTab(name) {
   $('sheet-body').scrollTop = 0;
   const bar = on.parentElement;   // HP: tab aktif digeser kelihatan
   bar.scrollLeft = on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2;
-  if (name === 'ringkasan') for (const box of [$('chat'), $('chat-work')]) box.scrollTop = box.scrollHeight;
+  if (name === 'aktivitas') for (const box of [$('chat'), $('chat-work')]) box.scrollTop = box.scrollHeight;
 }
 function openTab(name) {
   showTab(name);

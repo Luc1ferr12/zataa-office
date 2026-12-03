@@ -34,6 +34,7 @@
 
   <nav class="hud tabs" role="tablist" aria-label="Menu dashboard">
     <button type="button" role="tab" aria-selected="false" data-tab="ringkasan" style="--acc:var(--c-teal)"><i aria-hidden="true">⚡</i><span>Ringkasan</span></button>
+    <button type="button" role="tab" aria-selected="false" data-tab="aktivitas" style="--acc:var(--c-pink)"><i aria-hidden="true">💬</i><span>Aktivitas</span></button>
     <button type="button" role="tab" aria-selected="false" data-tab="jadwal" style="--acc:var(--c-mkt)"><i aria-hidden="true">🗓️</i><span>Jadwal</span></button>
     <button type="button" role="tab" aria-selected="false" data-tab="progress" style="--acc:var(--c-clip)"><i aria-hidden="true">📶</i><span>Progress</span></button>
     <button type="button" role="tab" aria-selected="false" data-tab="analytics" style="--acc:var(--c-pink)"><i aria-hidden="true">📊</i><span>Analytics</span></button>
@@ -105,13 +106,14 @@
         <details class="chart-table"><summary>Lihat tabel</summary><div id="chart-table"></div></details>
       </div>
     </section>
-    <section class="panel" data-panel="ringkasan" hidden>
+    <!-- tab 💬 Aktivitas (3 Des 2026): kesehatan kantor + log + obrolan; Ringkasan cuma angka performa -->
+    <section class="panel" data-panel="aktivitas" hidden>
       <div class="card health">
         <div class="card-head"><h2>Kesehatan kantor</h2><span class="muted" id="health-updated"></span></div>
         <ul class="health-grid" id="health-grid"><li class="muted">Memuat…</li></ul>
       </div>
     </section>
-    <section class="panel three" data-panel="ringkasan" hidden>
+    <section class="panel three" data-panel="aktivitas" hidden>
       <div class="card activity">
         <div class="card-head"><h2>Aktivitas</h2><span class="muted" id="updated-at"></span></div>
         <ol id="activity" class="activity-list"></ol>
