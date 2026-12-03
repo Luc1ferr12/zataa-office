@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T16:28:44.432Z",
+ "generated_at": "2026-12-03T16:38:44.441Z",
  "today": "2026-12-04",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-03 16:15:44"
+   "updated_at": "2026-12-03 16:30:44"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Bias bearish ringan: pasar price hike 25bp FOMC 8–9 Des, emas sempat rebound 2% 23 Nov. Berita 24 jam minim; NFP 4 Des jadi kunci.",
-   "updated_at": "2026-12-03 16:15:44"
+   "updated_at": "2026-12-03 16:30:44"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bullish",
-   "updated_at": "2026-12-03 16:15:44"
+   "updated_at": "2026-12-03 16:30:44"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-03 16:15:44"
+   "updated_at": "2026-12-03 16:30:44"
   },
   {
    "id": "texec",
@@ -731,6 +731,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-03 16:30:43",
+   "agent_id": "ttech",
+   "message": "M10 berubah arah: bullish → sideways"
+  },
+  {
    "ts": "2026-12-03 16:10:43",
    "agent_id": "ttech",
    "message": "M10 berubah arah: sideways → bullish"
@@ -849,11 +854,6 @@
    "ts": "2026-12-03 10:33:20",
    "agent_id": "dir",
    "message": "Kode kantor diperbarui, restart otomatis: scripts/golink.mjs, scripts/trading/run.mjs, scripts/watch.mjs"
-  },
-  {
-   "ts": "2026-12-03 10:30:50",
-   "agent_id": "trisk",
-   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
   }
  ],
  "chats": [
@@ -1149,8 +1149,8 @@
    "yt_posted": 16,
    "yt_pending": 0,
    "yt_scheduled": 2,
-   "views": 11276,
-   "likes": 120,
+   "views": 11647,
+   "likes": 123,
    "comments": 3,
    "shares": 0,
    "saves": 0,
@@ -1160,13 +1160,13 @@
      "title": "Free Fire Jadi Anime! Trailer Kedua Free Fire: Daybreak Muncul di FFWS",
      "format": "video",
      "pillar": "news",
-     "views": 1612
+     "views": 1613
     },
     {
      "title": "Free Fire x Ben 10 Resmi Rilis! Tampilan Heatblast & Alien X, Hadiah Gratis sampai 29 Desember",
      "format": "video",
      "pillar": "news",
-     "views": 1534
+     "views": 1540
     },
     {
      "title": "Benteng Segi Delapan Ini Disebut Satu-satunya di Indonesia",
@@ -1196,7 +1196,7 @@
    "yt_posted": 27,
    "yt_pending": 0,
    "yt_scheduled": 0,
-   "views": 24702,
+   "views": 24707,
    "likes": 387,
    "comments": 9,
    "shares": 0,
@@ -1219,7 +1219,7 @@
      "title": "Poin Tertinggi Tapi Nggak Juara: Fluxo W7M Juara FFWS 2026 Lewat Champion Rush",
      "format": "video",
      "pillar": "news",
-     "views": 1714
+     "views": 1715
     }
    ],
    "clicks": 0,
@@ -1257,9 +1257,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3751.590088,
+  "price": 3744.860107,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-03 16:30:44",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-03 16:15:44",
     "decision": "NO TRADE",
@@ -1282,11 +1287,6 @@
    },
    {
     "ts": "2026-12-03 15:15:44",
-    "decision": "NO TRADE",
-    "reason": "berita berdampak tinggi: ISM Services PMI (23.00 WITA)"
-   },
-   {
-    "ts": "2026-12-03 15:00:44",
     "decision": "NO TRADE",
     "reason": "berita berdampak tinggi: ISM Services PMI (23.00 WITA)"
    }
@@ -1377,7 +1377,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-03 16:15:44",
+   "ts": "2026-12-03 16:30:44",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1398,7 +1398,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3762.00 di atas tengah band (3726.8–3782.7) · RSI 60 · Stoch 54 · MACD -2.94 · H1 bullish"
+    "note": "M15 3751.59 di bawah tengah band (3730.1–3780.5) · RSI 55 · Stoch 45 · MACD -3.89 · H1 bullish"
    }
   },
   "fund": {
@@ -1465,37 +1465,37 @@
   "proposals": [],
   "tf": {
    "M10": {
-    "bias": "bullish",
-    "score": 3,
-    "price": 3760.03,
-    "ema20": 3754.52,
-    "ema50": 3732.39,
-    "rsi": 57.2,
+    "bias": "sideways",
+    "score": 1,
+    "price": 3753.06,
+    "ema20": 3754.38,
+    "ema50": 3733.2,
+    "rsi": 52.2,
     "n": 299,
-    "slot": 2993858,
-    "at": 1796314843656
+    "slot": 2993859,
+    "at": 1796315443680
    },
    "M15": {
     "bias": "bullish",
     "score": 3,
-    "price": 3758.19,
-    "ema20": 3747.78,
-    "ema50": 3717.78,
-    "rsi": 58.8,
+    "price": 3753.06,
+    "ema20": 3748.29,
+    "ema50": 3719.17,
+    "rsi": 56.1,
     "n": 299,
-    "slot": 1995905,
-    "at": 1796314543663
+    "slot": 1995906,
+    "at": 1796315443693
    },
    "M30": {
     "bias": "bullish",
-    "score": 3,
-    "price": 3750.84,
-    "ema20": 3725.01,
-    "ema50": 3689.9,
-    "rsi": 64.8,
+    "score": 2,
+    "price": 3753.06,
+    "ema20": 3727.68,
+    "ema50": 3692.38,
+    "rsi": 65.4,
     "n": 299,
-    "slot": 997952,
-    "at": 1796313643672
+    "slot": 997953,
+    "at": 1796315443700
    },
    "H1": {
     "bias": "bullish",
@@ -1513,7 +1513,7 @@
   "usd_idr": 18350.060494
  },
  "control": {
-  "at": "2026-12-03T16:28:44.615Z",
+  "at": "2026-12-03T16:38:44.624Z",
   "videos": [
    {
     "id": 277,
@@ -1580,10 +1580,10 @@
     "key": "esports",
     "title": "RUMOR: Kiboy Pengen Rehat di MPL ID S19? Hampir 7 Tahun di ONIC",
     "posted_at": "2026-12-03T05:42:10.000Z",
-    "yt": 693,
-    "tt": 270,
-    "total": 963,
-    "likeRate": 2.2,
+    "yt": 974,
+    "tt": 297,
+    "total": 1271,
+    "likeRate": 1.9,
     "apv": null,
     "v24": null,
     "median": 389.5,
@@ -1595,10 +1595,10 @@
     "key": "esports",
     "title": "Undian Kickoff VCT 2027 live di LA 12-13 Des: RRQ bakal ketemu siapa?",
     "posted_at": "2026-12-03T02:22:10.000Z",
-    "yt": 100,
-    "tt": 113,
-    "total": 213,
-    "likeRate": 0.9,
+    "yt": 143,
+    "tt": 126,
+    "total": 269,
+    "likeRate": 0.7,
     "apv": null,
     "v24": null,
     "median": 389.5,
@@ -1730,9 +1730,9 @@
     "key": "esports",
     "title": "Free Fire x Ben 10 Resmi Rilis! Tampilan Heatblast & Alien X, Hadiah Gratis sampai 29 Desember",
     "posted_at": "2026-12-01T07:31:22.000Z",
-    "yt": 1082,
+    "yt": 1088,
     "tt": 452,
-    "total": 1534,
+    "total": 1540,
     "likeRate": 0.9,
     "apv": null,
     "v24": 1117,
@@ -1806,8 +1806,8 @@
     "title": "Free Fire Jadi Anime! Trailer Kedua Free Fire: Daybreak Muncul di FFWS",
     "posted_at": "2026-11-30T06:05:16.000Z",
     "yt": 1174,
-    "tt": 438,
-    "total": 1612,
+    "tt": 439,
+    "total": 1613,
     "likeRate": 0.9,
     "apv": null,
     "v24": 1151,
@@ -1896,8 +1896,8 @@
     "title": "Poin Tertinggi Tapi Nggak Juara: Fluxo W7M Juara FFWS 2026 Lewat Champion Rush",
     "posted_at": "2026-11-29T03:19:33.000Z",
     "yt": 1026,
-    "tt": 688,
-    "total": 1714,
+    "tt": 689,
+    "total": 1715,
     "likeRate": 1.5,
     "apv": null,
     "v24": 1457,
@@ -2046,8 +2046,8 @@
     "title": "Juara FFWS Nggak Ditentukan Poin Terbanyak? Ini Cara Kerja Champion Rush",
     "posted_at": "2026-11-27T03:26:58.000Z",
     "yt": 446,
-    "tt": 1063,
-    "total": 1509,
+    "tt": 1067,
+    "total": 1513,
     "likeRate": 1.9,
     "apv": null,
     "v24": 743,
