@@ -88,6 +88,7 @@
     </section>
 
     <section class="panel" data-panel="ringkasan" hidden>
+      <div class="period-bar"><div class="seg" id="period-seg" role="group" aria-label="Periode ringkasan"></div><span class="muted" id="period-note"></span></div>
       <div class="kpis" aria-label="Rincian audiens">
       <!-- baris 2: rincian per divisi (semua akun) -->
       <article class="kpi pie detail"><span>Views TikTok</span><strong id="k-tt-views">—</strong><small class="kpi-delta" id="k-tt-views-delta"></small><div class="kpi-pie" id="k-tt-views-pie" role="img"></div><ul class="kpi-leg" id="k-tt-views-leg"></ul></article>
@@ -95,6 +96,13 @@
       <article class="kpi goals detail"><span>Subscribers YouTube</span><strong id="k-yt-subs">—</strong><small class="kpi-delta" id="k-yt-subs-delta"></small><ul class="kpi-leg" id="k-yt-subs-leg"></ul><small class="goal-note">Target 500 per channel Shorts → mulai video panjang</small></article>
       <article class="kpi pie detail"><span>Followers TikTok</span><strong id="k-tt-fol">—</strong><small class="kpi-delta" id="k-tt-fol-delta"></small><div class="kpi-pie" id="k-tt-fol-pie" role="img"></div><ul class="kpi-leg" id="k-tt-fol-leg"></ul></article>
       <!-- toko zataa.my.id dimatiin 15 Nov 2026: kartu disembunyikan, hapus hidden kalau nyala lagi --><article class="kpi" hidden><span>Kunjungan zataa.my.id</span><strong id="k-clicks">0</strong><small id="k-clicks-sub">lewat link pelacak</small></article>
+      </div>
+      <!-- grafik kenaikan harian per divisi, ikut filter periode di atas (docs/js/period.js) -->
+      <div class="card trend-chart">
+        <div class="card-head"><h2>Grafik kenaikan harian</h2><div class="seg" id="chart-metric" role="group" aria-label="Angka di grafik"></div></div>
+        <ul class="chart-leg" id="chart-leg"></ul>
+        <div class="chart-box" id="chart-box"></div>
+        <details class="chart-table"><summary>Lihat tabel</summary><div id="chart-table"></div></details>
       </div>
     </section>
     <section class="panel" data-panel="ringkasan" hidden>

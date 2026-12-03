@@ -581,3 +581,37 @@ button.ap-media.vid { aspect-ratio: 9 / 16; max-height: 300px; width: auto; heig
   .pg-tiles b { font-size: 17px; }
   .pg-tiles span { font-size: 10.5px; line-height: 1.3; }
 }
+
+/* Ringkasan: filter periode + grafik kenaikan harian (docs/js/period.js, 3 Des 2026) */
+.period-bar { display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; min-width: 0; } /* min-width 0: tombol nowrap jangan melebarkan panel di HP */
+.period-bar .seg, .trend-chart .seg { overflow-x: auto; max-width: 100%; min-width: 0; scrollbar-width: none; }
+.period-bar .seg button, .trend-chart .seg button { white-space: nowrap; }
+.kpi-delta b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.card.trend-chart { --acc: var(--brand); }
+.trend-chart .card-head { flex-wrap: wrap; align-items: center; }
+.chart-leg { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 6px; padding: 0; font-size: 12px; color: var(--muted); }
+.chart-leg li { display: flex; align-items: center; gap: 6px; }
+.chart-leg li i, .chart-tip li i { width: 8px; height: 8px; border-radius: 2px; flex: none; }
+.chart-leg b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.chart-box { position: relative; min-height: 220px; }
+.chart-box svg { display: block; overflow: visible; }
+.chart-box svg text { fill: var(--muted); font: 11px Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.chart-box svg text.dl { fill: var(--text); font-weight: 600; }
+.chart-box .grid line { stroke: var(--line); stroke-width: 1; }
+.chart-box .grid line.zero { stroke: #a8937a80; }
+.chart-box .col { transition: opacity .15s; }
+.chart-box .col.dim { opacity: .35; }
+.chart-box .hover-band { fill: var(--tint-2); }
+.chart-box .hit { fill: transparent; cursor: default; outline: none; }
+.chart-box .hit:focus-visible { stroke: var(--warn); stroke-width: 2; }
+.chart-tip { position: absolute; top: 4px; z-index: 2; pointer-events: none; min-width: 170px; padding: 8px 10px; border-radius: 10px; background: #1a120cf2; border: 1px solid var(--glass-edge); box-shadow: var(--glass-shadow); font-size: 12px; }
+.chart-tip b { display: block; color: var(--text); }
+.chart-tip small { color: var(--muted); }
+.chart-tip ul { list-style: none; margin: 6px 0; padding: 0; display: grid; gap: 2px; }
+.chart-tip li { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+.chart-tip strong { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; min-width: 52px; text-align: right; }
+.chart-tip p { margin: 0; padding-top: 6px; border-top: 1px solid var(--line); color: var(--muted); }
+.chart-table { margin-top: 8px; }
+.chart-table summary { cursor: pointer; color: var(--muted); font-size: 12.5px; }
+.chart-table .compare { max-height: 320px; overflow-y: auto; margin-top: 6px; }
+.chart-table tr.hl > * { background: var(--tint-2); }

@@ -2,6 +2,7 @@ import { AGENTS, wita, activityAt, describe, officeStatus, approvalWaits, pairBi
 import { chatFeed } from './chatter.js';
 import { BIRTHDAYS, birthdaysOn, relationsOn, STAGE_LABEL, dateOf } from './social.js';
 import { change } from './trend.js';
+import { PERIODS, gain, chartDays, daily, sinceLabel } from './period.js';
 import { kpiModel, kpiHtml } from './kpi.js';
 import { skillsHtml, skillGuideHtml } from './skills.js';
 
@@ -154,8 +155,9 @@ function renderSocials() {
 
 // ---------- KPI audiens (socials.json): total semua akun YouTube & TikTok + rincian per divisi (IG dijeda, tidak dihitung)
 // + perubahan 7 hari (trend.json) + progres target subscriber. Zaa Clips libur (nggak ada clip minggu ini) = disembunyikan.
-// warna = identitas divisi, urutan tetap (palet kategorikal tervalidasi utk latar kayu gelap)
-const KPI_DIV = [['esports', 'About Esports', '#6f9bc2'], ['history', 'Zaa History', '#c8613a'], ['story', 'Zaa Story', '#7fa35a'], ['marvel', 'Marvel Talk', '#d9a441'], ['cowo', 'Cowo Bingung', '#a585c4'], ['clip', 'Zaa Clips', '#c9768a']];
+// warna = identitas divisi, urutan tetap. Palet kategorikal lolos validate_palette (skill dataviz) di permukaan
+// kartu #241911: lightness/chroma, buta warna antar tetangga ΔE ≥ 9, mata normal ΔE ≥ 18, kontras ≥ 3:1 (3 Des 2026).
+const KPI_DIV = [['esports', 'About Esports', '#3f8ce0'], ['history', 'Zaa History', '#d9682c'], ['story', 'Zaa Story', '#2fa87a'], ['marvel', 'Marvel Talk', '#c8900e'], ['cowo', 'Cowo Bingung', '#9a83ec'], ['clip', 'Zaa Clips', '#e2588e']];
 const SUB_TARGET = 500;                                        // ±500 subscriber → divisi Shorts tambah video panjang
 const SUB_TARGET_DIV = ['history', 'story', 'marvel', 'cowo'];
 const YT = /youtube$/, TT = /^(.+_)?tiktok$/;
@@ -181,38 +183,145 @@ function donut(all, label) {
   }).join('');
   return `<svg viewBox="0 0 42 42" aria-label="${esc(label)}"><g transform="rotate(-90 21 21)">${arcs || `<circle cx="21" cy="21" r="${R}" fill="none" stroke="var(--line)" stroke-width="8"/>`}</g></svg>`;
 }
-// satu baris per divisi yang punya akun di platform itu (nilai 0 tetap tampil)
-function divRows(re, f, tf) {
-  return activeDivs().flatMap(([d, n, c]) => {
-    const keys = keysOf(re, d);
-    return keys.length ? [{ d, n, c, v: total(keys, f), change: change(trend, socials, keys, tf) }] : [];
-  });
+// ---------- filter periode Ringkasan (period.js): kartu = kenaikan dalam periode, Semua = total ----------
+const CARDS = [ // id kartu, regex akun, field socials, field trend, nama angka
+  ['k-tt-views', TT, 'views', 'v', 'Views TikTok'], ['k-yt-views', YT, 'views', 'v', 'Views YouTube'],
+  ['k-yt-subs', YT, 'subscribers', 'a', 'Subscribers YouTube'], ['k-tt-fol', TT, 'followers', 'a', 'Followers TikTok'],
+];
+// pilihan filter diingat per browser (store() di bawah; dipanggil sebelum deklarasinya, jadi baca langsung di sini)
+const savedPref = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+let period = PERIODS.some((p) => p.id === savedPref('ringkasan-period')) ? savedPref('ringkasan-period') : '7d';
+let chartMetric = CARDS.some(([id]) => id === savedPref('ringkasan-chart')) ? savedPref('ringkasan-chart') : 'k-tt-views';
+const periodOf = () => PERIODS.find((p) => p.id === period);
+const signedNum = (n) => (n == null ? '—' : n > 0 ? `+${num(n)}` : n < 0 ? `−${num(-n)}` : '±0');
+const gainEl = (g) => (g == null ? '<em></em>' : `<em class="${g > 0 ? 'up' : g < 0 ? 'down' : ''}" title="${esc(periodOf().label)}">${signed(g)}</em>`);
+
+function renderPeriodBar() {
+  const html = PERIODS.map((p) => `<button type="button" data-period="${p.id}" aria-pressed="${p.id === period}">${esc(p.label)}</button>`).join('');
+  if ($('period-seg').innerHTML !== html) $('period-seg').innerHTML = html;
+  $('period-note').textContent = !socials?.generated_at ? ''
+    : period === 'all' ? `Angka besar = total sekarang (riwayat ${sinceLabel(trend)})`
+    : `Angka besar = kenaikan ${periodOf().span}; total sekarang di bawahnya`;
 }
+document.addEventListener('click', (e) => {
+  const b = e.target.closest?.('#period-seg button[data-period]');
+  if (b) { period = b.dataset.period; store('ringkasan-period', period); renderPeriodBar(); renderAudienceKpis(); renderChart(); return; }
+  const m = e.target.closest?.('#chart-metric button[data-metric]');
+  if (m) { chartMetric = m.dataset.metric; store('ringkasan-chart', chartMetric); renderChart(); }
+});
+
 function renderAudienceKpis() {
+  renderPeriodBar();
+  const all = period === 'all', P = periodOf();
   const head = (id, keys, f, tf) => {
-    const v = total(keys, f);
-    $(id).textContent = v == null ? '—' : num(v);
-    $(`${id}-delta`).innerHTML = deltaLine(change(trend, socials, keys, tf));
+    const v = total(keys, f), g = gain(trend, socials, keys, tf, period);
+    $(id).textContent = all ? (v == null ? '—' : num(v)) : signedNum(g);
+    $(`${id}-delta`).innerHTML = all ? `${gainEl(g)} ${sinceLabel(trend)}` : `${esc(P.label)} · total <b>${v == null ? '—' : num(v)}</b>`;
   };
-  const pie = (id, rows, label) => {
-    $(`${id}-pie`).innerHTML = donut(rows, label);
-    $(`${id}-pie`).setAttribute('aria-label', `${label}: ${rows.map((x) => `${x.n} ${num(x.v)}`).join(', ') || 'belum ada data'}`);
-    $(`${id}-leg`).innerHTML = rows.length ? rows.map((x) => `<li><i style="background:${x.c}"></i><span>${esc(x.n)}</span><b>${compact(x.v)}</b>${x.change === undefined ? '' : deltaEl(x.change)}</li>`).join('') : '<li>belum ada data</li>';
-  };
-  for (const [id, re, f, tf, label] of [['k-tt-views', TT, 'views', 'v', 'Views TikTok per divisi'], ['k-yt-views', YT, 'views', 'v', 'Views YouTube per divisi'], ['k-tt-fol', TT, 'followers', 'a', 'Followers TikTok per divisi']]) {
+  // baris per divisi: b = total sekarang, em = kenaikan dalam periode; donut = porsi kenaikan (Semua: porsi total)
+  const rows = (re, f, tf) => activeDivs().flatMap(([d, n, c]) => {
+    const keys = keysOf(re, d);
+    return keys.length ? [{ d, n, c, total: total(keys, f), g: gain(trend, socials, keys, tf, period) }] : [];
+  });
+  for (const [id, re, f, tf, name] of CARDS) {
     head(id, keysOf(re), f, tf);
-    pie(id, divRows(re, f, tf), label);
+    const rs = rows(re, f, tf);
+    if (id === 'k-yt-subs') {
+      $('k-yt-subs-leg').innerHTML = rs.length ? rs.map((x) => {
+        const goal = SUB_TARGET_DIV.includes(x.d);
+        const pct = goal && x.total != null ? Math.min(100, (x.total / SUB_TARGET) * 100) : 0;
+        return `<li><i style="background:${x.c}"></i><span>${esc(x.n)}</span><b>${num(x.total)}${goal ? `<small>/${SUB_TARGET}</small>` : ''}</b>${gainEl(x.g)}${goal ? `<div class="goal" role="progressbar" aria-label="Target subscriber ${esc(x.n)}" aria-valuemin="0" aria-valuemax="${SUB_TARGET}" aria-valuenow="${Math.min(x.total ?? 0, SUB_TARGET)}"><u style="width:${pct}%;background:${x.c}"></u></div>` : ''}</li>`;
+      }).join('') : '<li>belum ada data</li>';
+      continue;
+    }
+    const label = `${name} per divisi${all ? '' : `, porsi kenaikan ${P.span}`}`;
+    const slices = rs.map((x) => ({ n: x.n, c: x.c, v: all ? x.total : x.g }));
+    $(`${id}-pie`).innerHTML = donut(slices, label);
+    $(`${id}-pie`).setAttribute('aria-label', `${label}: ${slices.map((x) => `${x.n} ${num(x.v)}`).join(', ') || 'belum ada data'}`);
+    $(`${id}-leg`).innerHTML = rs.length ? rs.map((x) => `<li><i style="background:${x.c}"></i><span>${esc(x.n)}</span><b>${compact(x.total)}</b>${gainEl(x.g)}</li>`).join('') : '<li>belum ada data</li>';
   }
+  // kartu HUD (pojok kanan atas): total views semua akun, tetap 7 hari
   const both = [...keysOf(YT), ...keysOf(TT)];
-  head('k-views', both, 'views', 'v');
-  pie('k-views', [['YouTube', '#c8613a', YT], ['TikTok', '#74aeb0', TT]].flatMap(([n, c, re]) => { const v = total(keysOf(re), 'views'); return v == null ? [] : [{ n, c, v }]; }), 'Total views per platform');
-  head('k-yt-subs', keysOf(YT), 'subscribers', 'a');
-  const subs = divRows(YT, 'subscribers', 'a');
-  $('k-yt-subs-leg').innerHTML = subs.length ? subs.map((x) => {
-    const goal = SUB_TARGET_DIV.includes(x.d);
-    const pct = goal && x.v != null ? Math.min(100, (x.v / SUB_TARGET) * 100) : 0;
-    return `<li><i style="background:${x.c}"></i><span>${esc(x.n)}</span><b>${num(x.v)}${goal ? `<small>/${SUB_TARGET}</small>` : ''}</b>${deltaEl(x.change)}${goal ? `<div class="goal" role="progressbar" aria-label="Target subscriber ${esc(x.n)}" aria-valuemin="0" aria-valuemax="${SUB_TARGET}" aria-valuenow="${Math.min(x.v ?? 0, SUB_TARGET)}"><u style="width:${pct}%;background:${x.c}"></u></div>` : ''}</li>`;
-  }).join('') : '<li>belum ada data</li>';
+  const v = total(both, 'views');
+  $('k-views').textContent = v == null ? '—' : num(v);
+  $('k-views-delta').innerHTML = deltaLine(change(trend, socials, both, 'v'));
+  const plat = [['YouTube', '#c8613a', YT], ['TikTok', '#74aeb0', TT]].flatMap(([n, c, re]) => { const t = total(keysOf(re), 'views'); return t == null ? [] : [{ n, c, v: t }]; });
+  $('k-views-pie').innerHTML = donut(plat, 'Total views per platform');
+  $('k-views-leg').innerHTML = plat.map((x) => `<li><i style="background:${x.c}"></i><span>${esc(x.n)}</span><b>${compact(x.v)}</b></li>`).join('');
+}
+
+// ---------- grafik kenaikan harian per divisi (batang bertumpuk), ikut filter periode ----------
+const niceStep = (span) => { const raw = span / 4, p = 10 ** Math.floor(Math.log10(raw || 1)), m = raw / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p; };
+const dayLabel = (d, opt) => new Date(`${d}T00:00:00Z`).toLocaleDateString('id-ID', { timeZone: 'UTC', ...opt });
+const topRound = (x, y, w, h, r) => { r = Math.min(r, w / 2, h); return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`; };
+const botRound = (x, y, w, h, r) => { r = Math.min(r, w / 2, h); return `M${x},${y}H${x + w}V${y + h - r}Q${x + w},${y + h} ${x + w - r},${y + h}H${x + r}Q${x},${y + h} ${x},${y + h - r}Z`; };
+let chartModel = null;
+
+function renderChart() {
+  const box = $('chart-box');
+  if (!box) return;
+  const metric = CARDS.find(([id]) => id === chartMetric);
+  const segHtml = CARDS.map(([id, , , , name]) => `<button type="button" data-metric="${id}" aria-pressed="${id === chartMetric}">${esc(name)}</button>`).join('');
+  if ($('chart-metric').innerHTML !== segHtml) $('chart-metric').innerHTML = segHtml;
+  const [, re, , tf, name] = metric;
+  const { days, focus } = chartDays(trend, socials, period);
+  const series = activeDivs().flatMap(([d, n, c]) => { const keys = keysOf(re, d); return keys.length ? [{ n, c, vals: daily(trend, socials, keys, tf, days) }] : []; });
+  const totals = days.map((_, i) => series.reduce((a, s) => a + (s.vals[i] ?? 0), 0));
+  chartModel = { days, focus, series, totals, name };
+  const inFocus = (i) => focus.includes(days[i]);
+  const sum = (s) => s.vals.reduce((a, v, i) => a + (inFocus(i) ? v ?? 0 : 0), 0);
+  $('chart-leg').innerHTML = series.map((s) => `<li><i style="background:${s.c}"></i>${esc(s.n)} <b>${signed(sum(s))}</b></li>`).join('');
+  $('chart-table').innerHTML = days.length ? `<div class="compare compare-scroll"><table><thead><tr><th scope="col">Tanggal</th>${series.map((s) => `<th scope="col">${esc(s.n)}</th>`).join('')}<th scope="col">Total</th></tr></thead><tbody>${
+    days.map((d, i) => `<tr${inFocus(i) && focus.length === 1 ? ' class="hl"' : ''}><th scope="row">${dayLabel(d, { day: 'numeric', month: 'short' })}</th>${series.map((s) => `<td>${s.vals[i] == null ? '—' : signedNum(s.vals[i])}</td>`).join('')}<td><b>${signedNum(totals[i])}</b></td></tr>`).reverse().join('')}</tbody></table></div>` : '';
+  const W = box.clientWidth;
+  if (!W) return; // panel tersembunyi: digambar ulang ResizeObserver begitu kelihatan
+  if (!days.length || !series.length) { box.innerHTML = '<p class="muted">Belum ada riwayat harian. Dicatat otomatis tiap tarik data sosmed.</p>'; return; }
+  const H = 220, L = 52, R = 8, T = 18, B = 26, iw = W - L - R, ih = H - T - B;
+  const pos = days.map((_, i) => series.reduce((a, s) => a + Math.max(0, s.vals[i] ?? 0), 0));
+  const neg = days.map((_, i) => series.reduce((a, s) => a + Math.min(0, s.vals[i] ?? 0), 0));
+  const step = niceStep(Math.max(...pos, 1) - Math.min(...neg, 0));
+  const yMax = Math.ceil(Math.max(...pos, 1) / step) * step, yMin = Math.min(...neg, 0) * 1.15; // sisi minus secukupnya, tanpa dibulatkan
+  const y = (v) => T + ih - ((v - yMin) / (yMax - yMin)) * ih;
+  const band = iw / days.length, bw = Math.max(2, Math.min(28, band * 0.68));
+  const grid = [];
+  for (let v = Math.ceil(yMin / step) * step || 0; v <= yMax + 1e-9; v += step) grid.push(`<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="${v === 0 ? 'zero' : ''}"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${compact(v)}</text>`);
+  const every = Math.ceil(48 / band);
+  let lastMonth = null; // nama bulan cuma di label pertama & tiap ganti bulan
+  const bars = days.map((d, i) => {
+    const x = L + band * i + (band - bw) / 2;
+    const segs = [];
+    let up = 0, down = 0;
+    const ups = series.filter((s) => (s.vals[i] ?? 0) > 0), downs = series.filter((s) => (s.vals[i] ?? 0) < 0);
+    ups.forEach((s, k) => { const y0 = y(up), y1 = y(up + s.vals[i]); up += s.vals[i]; const h = Math.max(0, y0 - y1 - (k ? 2 : 0)); if (h > 0) segs.push(k === ups.length - 1 ? `<path d="${topRound(x, y1, bw, h, 4)}" fill="${s.c}"/>` : `<rect x="${x}" y="${y1}" width="${bw}" height="${h}" fill="${s.c}"/>`); });
+    downs.forEach((s, k) => { const y0 = y(down), y1 = y(down + s.vals[i]); down += s.vals[i]; const top = y0 + (k ? 2 : 0), h = Math.max(0, y1 - top); if (h > 0) segs.push(k === downs.length - 1 ? `<path d="${botRound(x, top, bw, h, 4)}" fill="${s.c}"/>` : `<rect x="${x}" y="${top}" width="${bw}" height="${h}" fill="${s.c}"/>`); });
+    const shown = i % every === (days.length - 1) % every, newMonth = shown && d.slice(0, 7) !== lastMonth;
+    if (shown) lastMonth = d.slice(0, 7);
+    const lab = shown ? `<text class="xl" x="${L + band * (i + 0.5)}" y="${H - 8}" text-anchor="middle">${dayLabel(d, { day: 'numeric', ...(newMonth ? { month: 'short' } : {}) })}</text>` : '';
+    const direct = (focus.length === 1 ? inFocus(i) : i === days.length - 1) && totals[i] ? `<text class="dl" x="${x + bw / 2}" y="${y(Math.max(0, up)) - 6}" text-anchor="middle">${signed(totals[i])}</text>` : '';
+    return `<g class="col${inFocus(i) ? '' : ' dim'}" data-i="${i}">${segs.join('')}${direct}</g>${lab}`;
+  }).join('');
+  const hits = days.map((d, i) => `<rect class="hit" data-i="${i}" x="${L + band * i}" y="${T}" width="${band}" height="${ih}" tabindex="0" aria-label="${esc(dayLabel(d, { weekday: 'long', day: 'numeric', month: 'long' }))}: ${esc(name)} ${signedNum(totals[i])}"/>`).join('');
+  box.innerHTML = `<svg width="${W}" height="${H}" role="img" aria-label="${esc(name)}: kenaikan harian per divisi, ${esc(periodOf().label)}"><g class="grid">${grid.join('')}</g><rect class="hover-band" x="0" y="${T}" width="${band}" height="${ih}" visibility="hidden"/>${bars}${hits}</svg><div class="chart-tip" hidden></div>`;
+}
+function chartTip(e) {
+  const hit = e.target.closest?.('#chart-box .hit');
+  const box = $('chart-box'), tip = box?.querySelector('.chart-tip'), hb = box?.querySelector('.hover-band');
+  if (!tip) return;
+  if (!hit || !chartModel) { tip.hidden = true; hb?.setAttribute('visibility', 'hidden'); return; }
+  const i = +hit.dataset.i, { days, series, totals, name } = chartModel;
+  hb.setAttribute('x', hit.getAttribute('x')); hb.setAttribute('width', hit.getAttribute('width')); hb.setAttribute('visibility', 'visible');
+  tip.innerHTML = `<b>${dayLabel(days[i], { weekday: 'short', day: 'numeric', month: 'short' })}</b><small>${esc(name)}</small><ul>${
+    series.map((s) => `<li><i style="background:${s.c}"></i><strong>${s.vals[i] == null ? '—' : signedNum(s.vals[i])}</strong><span>${esc(s.n)}</span></li>`).join('')}</ul><p><strong>${signedNum(totals[i])}</strong> total</p>`;
+  tip.hidden = false;
+  const bx = +hit.getAttribute('x') + +hit.getAttribute('width') / 2, tw = tip.offsetWidth;
+  tip.style.left = `${Math.max(0, Math.min(box.clientWidth - tw, bx + 14 > box.clientWidth - tw ? bx - tw - 14 : bx + 14))}px`;
+}
+document.addEventListener('pointerover', chartTip);
+document.addEventListener('focusin', chartTip);
+if ('ResizeObserver' in window) {
+  let lastW = 0;
+  const ro = new ResizeObserver(() => { const w = $('chart-box')?.clientWidth ?? 0; if (w && w !== lastW) { lastW = w; renderChart(); } });
+  if ($('chart-box')) ro.observe($('chart-box'));
 }
 // tabel Analytics: views per divisi + rata-rata per video (total views ÷ jumlah post sejak awal)
 function renderCompare() {
@@ -246,6 +355,7 @@ function renderDashboard() {
   $('k-posted').textContent = st.posted ?? 0;
   $('k-sched').textContent = `${split(st.posted, st.yt_posted)} · ${st.scheduled ?? 0} terjadwal`;
   renderAudienceKpis();
+  renderChart();
   renderCompare();
   $('kpi-panel').innerHTML = kpiHtml(kpiModel(kpi, { socials, trend, state }));
   // klik link pelacak (golink.mjs) → toko (scripts/golink.mjs); nama sumber sama dengan SOURCES di sana
