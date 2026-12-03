@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T11:26:10.193Z",
+ "generated_at": "2026-12-03T11:36:10.851Z",
  "today": "2026-12-03",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-03 11:15:54"
+   "updated_at": "2026-12-03 11:31:11"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Bias bearish ringan: pasar price hike 25bp FOMC 8–9 Des, emas sempat rebound 2% 23 Nov. Berita 24 jam minim; NFP 4 Des jadi kunci.",
-   "updated_at": "2026-12-03 11:15:54"
+   "updated_at": "2026-12-03 11:31:11"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bullish",
-   "updated_at": "2026-12-03 11:15:54"
+   "updated_at": "2026-12-03 11:31:11"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-03 11:15:54"
+   "updated_at": "2026-12-03 11:31:11"
   },
   {
    "id": "texec",
@@ -731,6 +731,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-03 11:31:11",
+   "agent_id": "trisk",
+   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+  },
+  {
    "ts": "2026-12-03 11:25:54",
    "agent_id": "dir",
    "message": "Kode kantor diperbarui, restart otomatis: scripts/golink.mjs, scripts/trading/run.mjs, scripts/watch.mjs"
@@ -849,11 +854,6 @@
    "ts": "2026-12-03 07:30:49",
    "agent_id": "trisk",
    "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-  },
-  {
-   "ts": "2026-12-03 07:30:48",
-   "agent_id": "ttech",
-   "message": "M15 berubah arah: sideways → bullish"
   }
  ],
  "chats": [
@@ -1149,12 +1149,12 @@
    "yt_posted": 15,
    "yt_pending": 0,
    "yt_scheduled": 3,
-   "views": 9317,
-   "likes": 86,
+   "views": 9549,
+   "likes": 87,
    "comments": 3,
    "shares": 0,
    "saves": 0,
-   "yt_views": 5170,
+   "yt_views": 5402,
    "top": [
     {
      "title": "Free Fire Jadi Anime! Trailer Kedua Free Fire: Daybreak Muncul di FFWS",
@@ -1166,7 +1166,7 @@
      "title": "Benteng Segi Delapan Ini Disebut Satu-satunya di Indonesia",
      "format": "shorts",
      "pillar": "horor_sejarah",
-     "views": 1283
+     "views": 1304
     },
     {
      "title": "Free Fire x Ben 10 Resmi Rilis! Tampilan Heatblast & Alien X, Hadiah Gratis sampai 29 Desember",
@@ -1196,12 +1196,12 @@
    "yt_posted": 27,
    "yt_pending": 0,
    "yt_scheduled": 0,
-   "views": 24683,
+   "views": 24684,
    "likes": 386,
    "comments": 9,
    "shares": 0,
    "saves": 1,
-   "yt_views": 15535,
+   "yt_views": 15536,
    "top": [
     {
      "title": "Jemkin & something resmi bukan pemain impor lagi di VCT 2027",
@@ -1257,9 +1257,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3739.820068,
+  "price": 3736.110107,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-03 11:31:11",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-03 11:15:54",
     "decision": "NO TRADE",
@@ -1282,11 +1287,6 @@
    },
    {
     "ts": "2026-12-03 10:15:50",
-    "decision": "NO TRADE",
-    "reason": "ada candle spike di M15 (kemungkinan berita dadakan), tunggu tenang"
-   },
-   {
-    "ts": "2026-12-03 10:01:05",
     "decision": "NO TRADE",
     "reason": "ada candle spike di M15 (kemungkinan berita dadakan), tunggu tenang"
    }
@@ -1377,7 +1377,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-03 11:15:54",
+   "ts": "2026-12-03 11:31:11",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1398,7 +1398,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3743.59 di atas tengah band (3619.1–3751.9) · RSI 80 · Stoch 96 · MACD +7.92 · H1 bullish"
+    "note": "M15 3737.63 di atas tengah band (3617.8–3758.3) · RSI 77 · Stoch 92 · MACD +6.98 · H1 bullish"
    }
   },
   "fund": {
@@ -1467,35 +1467,35 @@
    "M10": {
     "bias": "bullish",
     "score": 3,
-    "price": 3743.52,
-    "ema20": 3700.59,
-    "ema50": 3680.14,
-    "rsi": 80.1,
+    "price": 3740.14,
+    "ema20": 3704.36,
+    "ema50": 3682.5,
+    "rsi": 77,
     "n": 299,
-    "slot": 2993828,
-    "at": 1796296853367
+    "slot": 2993829,
+    "at": 1796297470139
    },
    "M15": {
     "bias": "bullish",
     "score": 3,
-    "price": 3733.22,
-    "ema20": 3689.17,
-    "ema50": 3672.19,
-    "rsi": 78.1,
+    "price": 3740.14,
+    "ema20": 3694.03,
+    "ema50": 3674.85,
+    "rsi": 79.6,
     "n": 299,
-    "slot": 1995885,
-    "at": 1796296553362
+    "slot": 1995886,
+    "at": 1796297470149
    },
    "M30": {
     "bias": "bullish",
     "score": 3,
-    "price": 3736.25,
-    "ema20": 3675.04,
-    "ema50": 3659.2,
-    "rsi": 75,
+    "price": 3740.14,
+    "ema20": 3681.24,
+    "ema50": 3662.37,
+    "rsi": 75.7,
     "n": 299,
-    "slot": 997942,
-    "at": 1796295666765
+    "slot": 997943,
+    "at": 1796297470152
    },
    "H1": {
     "bias": "bullish",
@@ -1513,7 +1513,7 @@
   "usd_idr": 18350.060494
  },
  "control": {
-  "at": "2026-12-03T11:26:10.368Z",
+  "at": "2026-12-03T11:36:11.037Z",
   "videos": [
    {
     "id": 278,
