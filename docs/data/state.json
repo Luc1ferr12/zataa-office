@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T09:13:48.749Z",
+ "generated_at": "2026-12-03T09:23:48.784Z",
  "today": "2026-12-03",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -98,15 +98,15 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-03 09:00:49"
+   "updated_at": "2026-12-03 09:15:49"
   },
   {
    "id": "tresearch",
    "name": "Davina",
    "title": "Research & Fundamental",
    "status": "done",
-   "current_task": "Fundamental: Berita 24 jam & data Des 2026 tak ditemukan (hasil pencarian cuma 2025–2026 awal). Bias netral; cek ulang harga & berita sebelum entry.",
-   "updated_at": "2026-12-03 09:00:49"
+   "current_task": "Fundamental: netral (belum ada ringkasan hari ini)",
+   "updated_at": "2026-12-03 09:15:49"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bullish",
-   "updated_at": "2026-12-03 09:00:49"
+   "updated_at": "2026-12-03 09:15:49"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-03 09:00:49"
+   "updated_at": "2026-12-03 09:15:49"
   },
   {
    "id": "texec",
@@ -1257,9 +1257,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3656.199951,
+  "price": 3657.300049,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-03 09:15:49",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-03 09:00:49",
     "decision": "NO TRADE",
@@ -1282,11 +1287,6 @@
    },
    {
     "ts": "2026-12-03 08:00:49",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-03 07:45:48",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1377,7 +1377,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-03 09:00:49",
+   "ts": "2026-12-03 09:15:49",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1389,7 +1389,7 @@
    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
    "fund": {
     "bias": 0,
-    "note": "Berita 24 jam & data Des 2026 tak ditemukan (hasil pencarian cuma 2025–2026 awal). Bias netral; cek ulang harga & berita sebelum entry.",
+    "note": "netral (belum ada ringkasan hari ini)",
     "danger": null,
     "blackout": null
    },
@@ -1398,7 +1398,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3656.08 di bawah tengah band (3640.4–3681.4) · RSI 46 · Stoch 18 · MACD -1.53 · H1 bullish"
+    "note": "M15 3655.05 di bawah tengah band (3639.9–3681.1) · RSI 45 · Stoch 20 · MACD -1.48 · H1 bullish"
    }
   },
   "fund": null,
@@ -1464,24 +1464,24 @@
    "M10": {
     "bias": "sideways",
     "score": 1,
-    "price": 3655.05,
-    "ema20": 3659.78,
-    "ema50": 3659.64,
-    "rsi": 44.6,
+    "price": 3659.14,
+    "ema20": 3659.72,
+    "ema50": 3659.62,
+    "rsi": 49,
     "n": 299,
-    "slot": 2993815,
-    "at": 1796289048772
+    "slot": 2993816,
+    "at": 1796289648775
    },
    "M15": {
     "bias": "sideways",
-    "score": 0,
-    "price": 3656.65,
-    "ema20": 3661.25,
-    "ema50": 3658.33,
-    "rsi": 46.5,
+    "score": 1,
+    "price": 3656.78,
+    "ema20": 3660.83,
+    "ema50": 3658.27,
+    "rsi": 46.6,
     "n": 299,
-    "slot": 1995876,
-    "at": 1796288448775
+    "slot": 1995877,
+    "at": 1796289348953
    },
    "M30": {
     "bias": "sideways",
