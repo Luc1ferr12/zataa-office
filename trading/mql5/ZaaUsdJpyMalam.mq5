@@ -162,7 +162,7 @@ int OnInit() {
    trade.SetExpertMagicNumber(Magic);
    trade.SetDeviationInPoints(30);
    EventSetTimer(10);
-   Print("ZaaUsdJpyMalam siap di ", _Symbol, " · lot ", DoubleToString(Lot, 2), " · selisih server−GMT ", (TimeTradeServer() - TimeGMT()) / 3600, " jam");
+   Print("ZaaUsdJpyMalam siap di ", _Symbol, " · lot ", DoubleToString(Lot, 2), " · selisih server−GMT ", (long)(TimeTradeServer() - TimeGMT()) / 3600, " jam");
    if (!MQLInfoInteger(MQL_TESTER))
       Telegram(StringFormat("🔌 EA nyala di %s (%s %s) · lot %.2f · saldo %.2f %s. Masuk tiap Senin–Jumat %02d:00 WIB.",
          _Symbol, AccountInfoString(ACCOUNT_SERVER), AccountInfoInteger(ACCOUNT_TRADE_MODE) == ACCOUNT_TRADE_MODE_REAL ? "REAL" : "DEMO",
