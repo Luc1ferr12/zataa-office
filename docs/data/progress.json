@@ -1,8 +1,8 @@
 {
- "at": "2026-12-04T23:08:45.885Z",
+ "at": "2026-12-04T23:18:45.869Z",
  "today": "2026-12-05",
  "laptop": {
-  "at": "2026-12-04T23:01:38.399Z",
+  "at": "2026-12-04T23:11:38.384Z",
   "renderFrom": "09:45"
  },
  "queue": [
@@ -17,6 +17,30 @@
    "startAt": "2026-12-05T01:45:00.000Z",
    "etaAt": "2026-12-05T02:05:00.000Z",
    "waitingWindow": true
+  },
+  {
+   "id": 284,
+   "channel": "story",
+   "title": "Kota Ini Konon Dinamai dari Nama Hantu",
+   "style": "archive-lighttable",
+   "estMin": 25,
+   "pos": 2,
+   "state": "antre",
+   "startAt": "2026-12-05T02:05:00.000Z",
+   "etaAt": "2026-12-05T02:30:00.000Z",
+   "waitingWindow": true
+  },
+  {
+   "id": 285,
+   "channel": "marvel",
+   "title": "Avenger Ini Kekuatannya Disebut Setara Sejuta Matahari",
+   "style": "cel-anime-80s",
+   "estMin": 15,
+   "pos": 3,
+   "state": "antre",
+   "startAt": "2026-12-05T02:30:00.000Z",
+   "etaAt": "2026-12-05T02:45:00.000Z",
+   "waitingWindow": true
   }
  ],
  "divisions": [
@@ -30,28 +54,78 @@
   {
    "key": "history",
    "name": "Zaa History",
-   "working": null,
+   "working": {
+    "id": "yvisual",
+    "name": "Galih",
+    "task": "Film woodcut mogok Firaun",
+    "stage": "editing",
+    "at": "2026-12-04T23:17:33.000Z"
+   },
    "items": [],
    "nextSession": "besok 07:00"
   },
   {
    "key": "story",
    "name": "Zaa Story",
-   "working": {
-    "id": "svisual",
-    "name": "Arga",
-    "task": "Film archive-lighttable Pontianak",
-    "stage": "editing",
-    "at": "2026-12-04T23:08:24.000Z"
-   },
-   "items": [],
+   "working": null,
+   "items": [
+    {
+     "id": 284,
+     "day": "2026-12-05",
+     "title": "Kota Ini Konon Dinamai dari Nama Hantu",
+     "revisions": 0,
+     "airAt": "2026-12-05T12:00:00.000Z",
+     "stage": "antre",
+     "render": {
+      "id": 284,
+      "channel": "story",
+      "title": "Kota Ini Konon Dinamai dari Nama Hantu",
+      "style": "archive-lighttable",
+      "estMin": 25,
+      "pos": 2,
+      "state": "antre",
+      "startAt": "2026-12-05T02:05:00.000Z",
+      "etaAt": "2026-12-05T02:30:00.000Z",
+      "waitingWindow": true
+     },
+     "note": ""
+    }
+   ],
    "nextSession": "besok 07:00"
   },
   {
    "key": "marvel",
    "name": "Marvel Talk",
-   "working": null,
-   "items": [],
+   "working": {
+    "id": "vvisual",
+    "name": "Intan",
+    "task": "Film cel-anime-80s Sentry",
+    "stage": "editing",
+    "at": "2026-12-04T23:13:31.000Z"
+   },
+   "items": [
+    {
+     "id": 285,
+     "day": "2026-12-05",
+     "title": "Avenger Ini Kekuatannya Disebut Setara Sejuta Matahari",
+     "revisions": 0,
+     "airAt": "2026-12-05T12:00:00.000Z",
+     "stage": "antre",
+     "render": {
+      "id": 285,
+      "channel": "marvel",
+      "title": "Avenger Ini Kekuatannya Disebut Setara Sejuta Matahari",
+      "style": "cel-anime-80s",
+      "estMin": 15,
+      "pos": 3,
+      "state": "antre",
+      "startAt": "2026-12-05T02:30:00.000Z",
+      "etaAt": "2026-12-05T02:45:00.000Z",
+      "waitingWindow": true
+     },
+     "note": ""
+    }
+   ],
    "nextSession": "besok 07:00"
   },
   {
