@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T16:28:45.083Z",
+ "generated_at": "2026-12-04T16:38:45.078Z",
  "today": "2026-12-05",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-04 16:15:45"
+   "updated_at": "2026-12-04 16:30:45"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Tak ada berita 24 jam terakhir yang bisa dicek (data terbaru Agustus 2026, DXY ~99 melemah). Bias netral; cek manual sebelum entry.",
-   "updated_at": "2026-12-04 16:15:45"
+   "updated_at": "2026-12-04 16:30:45"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bullish",
-   "updated_at": "2026-12-04 16:15:45"
+   "updated_at": "2026-12-04 16:30:45"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-04 16:15:45"
+   "updated_at": "2026-12-04 16:30:45"
   },
   {
    "id": "texec",
@@ -759,6 +759,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-04 16:30:44",
+   "agent_id": "ttech",
+   "message": "M30 berubah arah: sideways → bullish"
+  },
+  {
    "ts": "2026-12-04 16:00:45",
    "agent_id": "trisk",
    "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
@@ -877,11 +882,6 @@
    "ts": "2026-12-04 11:01:13",
    "agent_id": "ypublish",
    "message": "Upload Shorts #276 ke Zaa History (Publik via Zernio)"
-  },
-  {
-   "ts": "2026-12-04 11:01:00",
-   "agent_id": "bpublish",
-   "message": "Upload Shorts #274 ke Cowo Bingung (Publik via Zernio)"
   }
  ],
  "chats": [
@@ -1285,9 +1285,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3759.540039,
+  "price": 3754.620117,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-04 16:30:45",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-04 16:15:45",
     "decision": "NO TRADE",
@@ -1310,11 +1315,6 @@
    },
    {
     "ts": "2026-12-04 15:15:44",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-04 15:00:45",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1405,7 +1405,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-04 16:15:45",
+   "ts": "2026-12-04 16:30:45",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1426,42 +1426,14 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3753.71 di atas tengah band (3605.9–3786.5) · RSI 74 · Stoch 97 · MACD +5.90 · H1 bullish"
+    "note": "M15 3754.44 di atas tengah band (3608.8–3793.5) · RSI 73 · Stoch 97 · MACD +5.40 · H1 bullish"
    }
   },
   "fund": {
    "bias": 0,
    "note": "Tak ada berita 24 jam terakhir yang bisa dicek (data terbaru Agustus 2026, DXY ~99 melemah). Bias netral; cek manual sebelum entry."
   },
-  "calendar": [
-   {
-    "title": "Average Hourly Earnings m/m",
-    "impact": "High",
-    "at": 1796391000000,
-    "forecast": "0.3%",
-    "previous": "0.4%",
-    "wb": 60,
-    "wa": 45
-   },
-   {
-    "title": "Non-Farm Employment Change",
-    "impact": "High",
-    "at": 1796391000000,
-    "forecast": "92K",
-    "previous": "165K",
-    "wb": 120,
-    "wa": 90
-   },
-   {
-    "title": "Unemployment Rate",
-    "impact": "High",
-    "at": 1796391000000,
-    "forecast": "4.1%",
-    "previous": "4.1%",
-    "wb": 60,
-    "wa": 45
-   }
-  ],
+  "calendar": [],
   "ea": {
    "connected": false,
    "demo": null
@@ -1486,35 +1458,35 @@
    "M10": {
     "bias": "bullish",
     "score": 3,
-    "price": 3758.91,
-    "ema20": 3713.95,
-    "ema50": 3689.15,
-    "rsi": 79,
+    "price": 3755.22,
+    "ema20": 3717.88,
+    "ema50": 3691.74,
+    "rsi": 76,
     "n": 299,
-    "slot": 2994002,
-    "at": 1796401244714
+    "slot": 2994003,
+    "at": 1796401844716
    },
    "M15": {
     "bias": "bullish",
     "score": 3,
-    "price": 3752.15,
-    "ema20": 3701.87,
-    "ema50": 3687.06,
-    "rsi": 73.3,
+    "price": 3755.22,
+    "ema20": 3706.95,
+    "ema50": 3689.74,
+    "rsi": 73.9,
     "n": 299,
-    "slot": 1996001,
-    "at": 1796400944711
+    "slot": 1996002,
+    "at": 1796401844732
    },
    "M30": {
-    "bias": "sideways",
-    "score": 0,
-    "price": 3735.43,
-    "ema20": 3683.89,
-    "ema50": 3687,
-    "rsi": 66.4,
+    "bias": "bullish",
+    "score": 2,
+    "price": 3755.22,
+    "ema20": 3690.68,
+    "ema50": 3689.67,
+    "rsi": 70.1,
     "n": 299,
-    "slot": 998000,
-    "at": 1796400044732
+    "slot": 998001,
+    "at": 1796401844746
    },
    "H1": {
     "bias": "bullish",
@@ -1532,7 +1504,7 @@
   "usd_idr": 18350.060494
  },
  "control": {
-  "at": "2026-12-04T16:28:45.279Z",
+  "at": "2026-12-04T16:38:45.277Z",
   "videos": [
    {
     "id": 281,
