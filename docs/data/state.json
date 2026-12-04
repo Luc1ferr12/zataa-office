@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T13:58:45.007Z",
+ "generated_at": "2026-12-04T14:08:45.012Z",
  "today": "2026-12-04",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-04 13:45:44"
+   "updated_at": "2026-12-04 14:00:45"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Waspada rilis Average Hourly Earnings m/m (21.30 WITA)",
-   "updated_at": "2026-12-04 13:45:44"
+   "updated_at": "2026-12-04 14:00:45"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-04 13:45:44"
+   "updated_at": "2026-12-04 14:00:45"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: berita berdampak tinggi: Average Hourly Earnings m/m (21.30 WITA)",
-   "updated_at": "2026-12-04 13:45:44"
+   "updated_at": "2026-12-04 14:00:45"
   },
   {
    "id": "texec",
@@ -759,6 +759,16 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-04 14:00:45",
+   "agent_id": "trisk",
+   "message": "NO TRADE · berita berdampak tinggi: Average Hourly Earnings m/m (21.30 WITA)"
+  },
+  {
+   "ts": "2026-12-04 14:00:44",
+   "agent_id": "ttech",
+   "message": "M60 berubah arah: bearish → sideways"
+  },
+  {
    "ts": "2026-12-04 13:50:44",
    "agent_id": "ttech",
    "message": "M10 berubah arah: bearish → sideways"
@@ -872,16 +882,6 @@
    "ts": "2026-12-04 08:00:42",
    "agent_id": "dir",
    "message": "Sore 4 Des: pilih 0 ide, tidak ada berita hangat terverifikasi"
-  },
-  {
-   "ts": "2026-12-04 08:00:42",
-   "agent_id": "researcher",
-   "message": "Sore 4 Des: RSS basi (re-index VOD), 3 pencarian web nihil berita hangat"
-  },
-  {
-   "ts": "2026-12-04 08:00:42",
-   "agent_id": "researcher",
-   "message": "Nemu 1 topik baru"
   }
  ],
  "chats": [
@@ -1285,9 +1285,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3714.409912,
+  "price": 3723.080078,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-04 14:00:45",
+    "decision": "NO TRADE",
+    "reason": "berita berdampak tinggi: Average Hourly Earnings m/m (21.30 WITA)"
+   },
    {
     "ts": "2026-12-04 13:45:44",
     "decision": "NO TRADE",
@@ -1310,11 +1315,6 @@
    },
    {
     "ts": "2026-12-04 12:45:45",
-    "decision": "NO TRADE",
-    "reason": "berita berdampak tinggi: Average Hourly Earnings m/m (21.30 WITA)"
-   },
-   {
-    "ts": "2026-12-04 12:30:45",
     "decision": "NO TRADE",
     "reason": "berita berdampak tinggi: Average Hourly Earnings m/m (21.30 WITA)"
    }
@@ -1405,7 +1405,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-04 13:45:44",
+   "ts": "2026-12-04 14:00:45",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1426,7 +1426,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3709.83 di atas band atas (3606.5–3696.3) · RSI 73 · Stoch 73 · MACD +7.62 · H1 sideways"
+    "note": "M15 3712.95 di atas band atas (3602.2–3708.2) · RSI 73 · Stoch 96 · MACD +8.94 · H1 sideways"
    }
   },
   "fund": {
@@ -1486,53 +1486,53 @@
    "M10": {
     "bias": "sideways",
     "score": -1,
-    "price": 3708.72,
-    "ema20": 3651.13,
-    "ema50": 3656.32,
-    "rsi": 78.1,
+    "price": 3709.64,
+    "ema20": 3656.7,
+    "ema50": 3658.41,
+    "rsi": 78.3,
     "n": 299,
-    "slot": 2993987,
-    "at": 1796392244822
+    "slot": 2993988,
+    "at": 1796392844602
    },
    "M15": {
     "bias": "sideways",
-    "score": 1,
-    "price": 3709.5,
-    "ema20": 3653.46,
-    "ema50": 3666.62,
+    "score": 0,
+    "price": 3709.64,
+    "ema20": 3658.81,
+    "ema50": 3668.31,
     "rsi": 72.5,
     "n": 299,
-    "slot": 1995991,
-    "at": 1796391944617
+    "slot": 1995992,
+    "at": 1796392844621
    },
    "M30": {
     "bias": "sideways",
-    "score": -1,
-    "price": 3638.98,
-    "ema20": 3658.43,
-    "ema50": 3679.14,
-    "rsi": 34.7,
+    "score": 1,
+    "price": 3709.64,
+    "ema20": 3663.3,
+    "ema50": 3680.33,
+    "rsi": 63.6,
     "n": 299,
-    "slot": 997995,
-    "at": 1796391044813
+    "slot": 997996,
+    "at": 1796392844633
    },
    "H1": {
-    "bias": "bearish",
-    "score": -3,
-    "price": 3649.04,
-    "ema20": 3676.58,
-    "ema50": 3678.64,
-    "rsi": 39,
+    "bias": "sideways",
+    "score": -1,
+    "price": 3709.64,
+    "ema20": 3679.73,
+    "ema50": 3679.85,
+    "rsi": 57.1,
     "n": 299,
-    "slot": 498997,
-    "at": 1796389244815
+    "slot": 498998,
+    "at": 1796392844661
    }
   },
   "currency": "USC",
   "usd_idr": 18350.060494
  },
  "control": {
-  "at": "2026-12-04T13:58:45.201Z",
+  "at": "2026-12-04T14:08:45.195Z",
   "videos": [
    {
     "id": 281,
