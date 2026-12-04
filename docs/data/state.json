@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T11:28:44.964Z",
+ "generated_at": "2026-12-04T11:38:44.961Z",
  "today": "2026-12-04",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -98,15 +98,15 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-04 11:15:45"
+   "updated_at": "2026-12-04 11:30:45"
   },
   {
    "id": "tresearch",
    "name": "Davina",
    "title": "Research & Fundamental",
    "status": "done",
-   "current_task": "Fundamental: Tak ada berita 24 jam terakhir yang bisa dicek (data terbaru Agustus 2026, DXY ~99 melemah). Bias netral; cek manual sebelum entry.",
-   "updated_at": "2026-12-04 11:15:45"
+   "current_task": "Waspada rilis Non-Farm Employment Change (21.30 WITA)",
+   "updated_at": "2026-12-04 11:30:45"
   },
   {
    "id": "ttech",
@@ -114,15 +114,15 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-04 11:15:45"
+   "updated_at": "2026-12-04 11:30:45"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-04 11:15:45"
+   "current_task": "NO TRADE: berita berdampak tinggi: Non-Farm Employment Change (21.30 WITA)",
+   "updated_at": "2026-12-04 11:30:45"
   },
   {
    "id": "texec",
@@ -1285,9 +1285,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3651.419922,
+  "price": 3654.429932,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-04 11:30:45",
+    "decision": "NO TRADE",
+    "reason": "berita berdampak tinggi: Non-Farm Employment Change (21.30 WITA)"
+   },
    {
     "ts": "2026-12-04 11:15:45",
     "decision": "NO TRADE",
@@ -1310,11 +1315,6 @@
    },
    {
     "ts": "2026-12-04 10:15:44",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-04 10:00:47",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1405,7 +1405,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-04 11:15:45",
+   "ts": "2026-12-04 11:30:45",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1414,19 +1414,19 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
+   "reason": "berita berdampak tinggi: Non-Farm Employment Change (21.30 WITA)",
    "fund": {
     "bias": 0,
     "note": "Tak ada berita 24 jam terakhir yang bisa dicek (data terbaru Agustus 2026, DXY ~99 melemah). Bias netral; cek manual sebelum entry.",
     "danger": null,
-    "blackout": null
+    "blackout": "Non-Farm Employment Change (21.30 WITA)"
    },
    "tech": {
     "bias": "sideways",
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3649.26 di atas tengah band (3631.6–3653.0) · RSI 45 · Stoch 88 · MACD +3.94 · H1 sideways"
+    "note": "M15 3654.12 di atas tengah band (3630.5–3654.9) · RSI 50 · Stoch 96 · MACD +4.38 · H1 sideways"
    }
   },
   "fund": {
@@ -1486,35 +1486,35 @@
    "M10": {
     "bias": "sideways",
     "score": 0,
-    "price": 3650.99,
-    "ema20": 3644.61,
-    "ema50": 3659.76,
-    "rsi": 55.3,
+    "price": 3652.83,
+    "ema20": 3645.39,
+    "ema50": 3659.49,
+    "rsi": 57.4,
     "n": 299,
-    "slot": 2993972,
-    "at": 1796383244491
+    "slot": 2993973,
+    "at": 1796383844512
    },
    "M15": {
     "bias": "sideways",
     "score": 0,
-    "price": 3648.97,
-    "ema20": 3648.41,
-    "ema50": 3672.23,
-    "rsi": 44.7,
+    "price": 3652.83,
+    "ema20": 3648.83,
+    "ema50": 3671.47,
+    "rsi": 48.6,
     "n": 299,
-    "slot": 1995981,
-    "at": 1796382944668
+    "slot": 1995982,
+    "at": 1796383844529
    },
    "M30": {
     "bias": "bearish",
     "score": -2,
-    "price": 3644.93,
-    "ema20": 3665.58,
-    "ema50": 3686.07,
-    "rsi": 33.1,
+    "price": 3652.83,
+    "ema20": 3664.37,
+    "ema50": 3684.77,
+    "rsi": 38.6,
     "n": 299,
-    "slot": 997990,
-    "at": 1796382044510
+    "slot": 997991,
+    "at": 1796383844542
    },
    "H1": {
     "bias": "sideways",
@@ -1532,7 +1532,7 @@
   "usd_idr": 18350.060494
  },
  "control": {
-  "at": "2026-12-04T11:28:45.163Z",
+  "at": "2026-12-04T11:38:45.161Z",
   "videos": [
    {
     "id": 276,
