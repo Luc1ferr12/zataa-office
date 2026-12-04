@@ -14,7 +14,7 @@
 //| Jam dihitung dari waktu GMT (jam Windows harus benar).           |
 //+------------------------------------------------------------------+
 #property copyright "Zaa Office"
-#property version   "1.10"
+#property version   "1.11"
 #property strict
 #include <Trade/Trade.mqh>
 
@@ -78,7 +78,8 @@ string UrlEnc(string s) {
 bool Telegram(string html) {
    if (!LaporTelegram || MQLInfoInteger(MQL_TESTER)) return false;
    int f = FileOpen(FileTelegram, FILE_READ | FILE_TXT | FILE_COMMON | FILE_ANSI);
-   if (f == INVALID_HANDLE) { Print("Telegram: file ", FileTelegram, " nggak ada di Common\\Files"); return false; }
+   if (f == INVALID_HANDLE) f = FileOpen(FileTelegram, FILE_READ | FILE_TXT | FILE_ANSI);   // cadangan: MQL5\Files terminal ini
+   if (f == INVALID_HANDLE) { Print("Telegram: file ", FileTelegram, " nggak kebaca (err ", GetLastError(), ") di Common\\Files maupun MQL5\\Files"); return false; }
    string token = FileReadString(f), chat = FileReadString(f); FileClose(f);
    StringTrimLeft(token); StringTrimRight(token); StringTrimLeft(chat); StringTrimRight(chat);
    string body = "chat_id=" + chat + "&parse_mode=HTML&disable_web_page_preview=true&text=" + UrlEnc("<b>Selena</b> (EA USDJPY): " + html);
@@ -107,12 +108,18 @@ void Rekap(datetime dari, datetime sampai, int &n, int &win, double &tot, double
    double pip = (_Digits == 3 || _Digits == 5) ? _Point * 10 : _Point;
    for (int i = 0; i < HistoryDealsTotal(); i++) {
       ulong d = HistoryDealGetTicket(i);
-      if ((ulong)HistoryDealGetInteger(d, DEAL_MAGIC) != Magic || HistoryDealGetString(d, DEAL_SYMBOL) != _Symbol) continue;
-      if (HistoryDealGetInteger(d, DEAL_ENTRY) != DEAL_ENTRY_OUT) continue;
-      double p = HistoryDealGetDouble(d, DEAL_PROFIT) + HistoryDealGetDouble(d, DEAL_SWAP) + HistoryDealGetDouble(d, DEAL_COMMISSION);
-      // harga masuk dari deal IN posisi yang sama
+      if (HistoryDealGetString(d, DEAL_SYMBOL) != _Symbol || HistoryDealGetInteger(d, DEAL_ENTRY) != DEAL_ENTRY_OUT) continue;
+      // posisi EA ini = deal tutup ber-magic EA, ATAU deal masuknya ber-magic EA (Owner nutup manual → deal tutup magic 0)
       long pos = HistoryDealGetInteger(d, DEAL_POSITION_ID); double in = 0;
-      for (int j = 0; j < HistoryDealsTotal(); j++) { ulong e = HistoryDealGetTicket(j); if (HistoryDealGetInteger(e, DEAL_POSITION_ID) == pos && HistoryDealGetInteger(e, DEAL_ENTRY) == DEAL_ENTRY_IN) in = HistoryDealGetDouble(e, DEAL_PRICE); }
+      bool kita = (ulong)HistoryDealGetInteger(d, DEAL_MAGIC) == Magic;
+      for (int j = 0; j < HistoryDealsTotal(); j++) {
+         ulong e = HistoryDealGetTicket(j);
+         if (HistoryDealGetInteger(e, DEAL_POSITION_ID) != pos || HistoryDealGetInteger(e, DEAL_ENTRY) != DEAL_ENTRY_IN) continue;
+         in = HistoryDealGetDouble(e, DEAL_PRICE);
+         if ((ulong)HistoryDealGetInteger(e, DEAL_MAGIC) == Magic) kita = true;
+      }
+      if (!kita) continue;
+      double p = HistoryDealGetDouble(d, DEAL_PROFIT) + HistoryDealGetDouble(d, DEAL_SWAP) + HistoryDealGetDouble(d, DEAL_COMMISSION);
       if (in > 0) pips += (HistoryDealGetDouble(d, DEAL_PRICE) - in) / pip;
       n++; tot += p; if (p > 0) win++;
    }
