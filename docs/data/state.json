@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T12:28:44.987Z",
+ "generated_at": "2026-12-04T12:38:44.983Z",
  "today": "2026-12-04",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -98,31 +98,31 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-04 12:15:45"
+   "updated_at": "2026-12-04 12:30:45"
   },
   {
    "id": "tresearch",
    "name": "Davina",
    "title": "Research & Fundamental",
    "status": "done",
-   "current_task": "Waspada rilis Non-Farm Employment Change (21.30 WITA)",
-   "updated_at": "2026-12-04 12:15:45"
+   "current_task": "Waspada rilis Average Hourly Earnings m/m (21.30 WITA)",
+   "updated_at": "2026-12-04 12:30:45"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Setup SELL di band (Stokastik+MACD)",
-   "updated_at": "2026-12-04 12:15:45"
+   "current_task": "Belum ada pantulan band · H1 sideways",
+   "updated_at": "2026-12-04 12:30:45"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: berita berdampak tinggi: Non-Farm Employment Change (21.30 WITA)",
-   "updated_at": "2026-12-04 12:15:45"
+   "current_task": "NO TRADE: berita berdampak tinggi: Average Hourly Earnings m/m (21.30 WITA)",
+   "updated_at": "2026-12-04 12:30:45"
   },
   {
    "id": "texec",
@@ -759,6 +759,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-04 12:30:44",
+   "agent_id": "ttech",
+   "message": "M15 berubah arah: sideways → bearish"
+  },
+  {
    "ts": "2026-12-04 12:01:15",
    "agent_id": "spublish",
    "message": "Cross-post Shorts #281 ke TikTok Zaa Story"
@@ -877,11 +882,6 @@
    "ts": "2026-12-04 05:02:02",
    "agent_id": "vpublish",
    "message": "Cross-post Shorts #282 ke TikTok Marvel Talk"
-  },
-  {
-   "ts": "2026-12-04 05:01:20",
-   "agent_id": "vpublish",
-   "message": "Upload Shorts #282 ke Marvel Talk (Publik via Zernio)"
   }
  ],
  "chats": [
@@ -1285,9 +1285,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3644.629883,
+  "price": 3647.98999,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-04 12:30:45",
+    "decision": "NO TRADE",
+    "reason": "berita berdampak tinggi: Average Hourly Earnings m/m (21.30 WITA)"
+   },
    {
     "ts": "2026-12-04 12:15:45",
     "decision": "NO TRADE",
@@ -1310,11 +1315,6 @@
    },
    {
     "ts": "2026-12-04 11:15:45",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-04 11:01:01",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1405,7 +1405,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-04 12:15:45",
+   "ts": "2026-12-04 12:30:45",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1414,22 +1414,19 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "berita berdampak tinggi: Non-Farm Employment Change (21.30 WITA)",
+   "reason": "berita berdampak tinggi: Average Hourly Earnings m/m (21.30 WITA)",
    "fund": {
     "bias": 0,
     "note": "Tak ada berita 24 jam terakhir yang bisa dicek (data terbaru Agustus 2026, DXY ~99 melemah). Bias netral; cek manual sebelum entry.",
     "danger": null,
-    "blackout": "Non-Farm Employment Change (21.30 WITA)"
+    "blackout": "Average Hourly Earnings m/m (21.30 WITA)"
    },
    "tech": {
     "bias": "sideways",
-    "score": 2,
-    "trigger": "sell",
-    "confirm": [
-     "Stokastik",
-     "MACD"
-    ],
-    "note": "M15 3651.55 di atas tengah band (3629.4–3659.4) · RSI 47 · Stoch 79 · MACD +3.83 · H1 sideways · setup SELL (Stokastik+MACD)"
+    "score": 0,
+    "trigger": null,
+    "confirm": [],
+    "note": "M15 3645.66 di atas tengah band (3630.1–3658.7) · RSI 42 · Stoch 54 · MACD +2.82 · H1 sideways"
    }
   },
   "fund": {
@@ -1488,36 +1485,36 @@
   "tf": {
    "M10": {
     "bias": "sideways",
-    "score": 0,
-    "price": 3650.03,
-    "ema20": 3649.12,
-    "ema50": 3658.67,
-    "rsi": 50.3,
+    "score": -1,
+    "price": 3644.67,
+    "ema20": 3648.7,
+    "ema50": 3658.12,
+    "rsi": 44.4,
     "n": 299,
-    "slot": 2993978,
-    "at": 1796386844699
+    "slot": 2993979,
+    "at": 1796387444542
    },
    "M15": {
-    "bias": "sideways",
-    "score": 0,
-    "price": 3652.72,
-    "ema20": 3650.37,
-    "ema50": 3669.59,
-    "rsi": 48.3,
+    "bias": "bearish",
+    "score": -2,
+    "price": 3644.67,
+    "ema20": 3649.83,
+    "ema50": 3668.61,
+    "rsi": 41.4,
     "n": 299,
-    "slot": 1995985,
-    "at": 1796386544534
+    "slot": 1995986,
+    "at": 1796387444559
    },
    "M30": {
     "bias": "bearish",
     "score": -2,
-    "price": 3654.93,
-    "ema20": 3663.47,
-    "ema50": 3683.6,
-    "rsi": 40,
+    "price": 3644.67,
+    "ema20": 3661.68,
+    "ema50": 3682.07,
+    "rsi": 35.7,
     "n": 299,
-    "slot": 997992,
-    "at": 1796385644542
+    "slot": 997993,
+    "at": 1796387444574
    },
    "H1": {
     "bias": "bearish",
@@ -1535,7 +1532,7 @@
   "usd_idr": 18350.060494
  },
  "control": {
-  "at": "2026-12-04T12:28:45.184Z",
+  "at": "2026-12-04T12:38:45.184Z",
   "videos": [
    {
     "id": 281,
