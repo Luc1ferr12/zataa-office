@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T11:08:44.951Z",
+ "generated_at": "2026-12-04T11:18:44.966Z",
  "today": "2026-12-04",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-04 11:01:01"
+   "updated_at": "2026-12-04 11:15:45"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Tak ada berita 24 jam terakhir yang bisa dicek (data terbaru Agustus 2026, DXY ~99 melemah). Bias netral; cek manual sebelum entry.",
-   "updated_at": "2026-12-04 11:01:01"
+   "updated_at": "2026-12-04 11:15:45"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-04 11:01:01"
+   "updated_at": "2026-12-04 11:15:45"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-04 11:01:01"
+   "updated_at": "2026-12-04 11:15:45"
   },
   {
    "id": "texec",
@@ -759,6 +759,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-04 11:15:44",
+   "agent_id": "ttech",
+   "message": "M15 berubah arah: bearish → sideways"
+  },
+  {
    "ts": "2026-12-04 11:01:55",
    "agent_id": "ypublish",
    "message": "Cross-post Shorts #276 ke TikTok Zaa History"
@@ -877,11 +882,6 @@
    "ts": "2026-12-04 02:28:59",
    "agent_id": "owner",
    "message": "Approve Shorts #282 ✅"
-  },
-  {
-   "ts": "2026-12-04 02:28:58",
-   "agent_id": "owner",
-   "message": "Approve Shorts #281 ✅"
   }
  ],
  "chats": [
@@ -1285,9 +1285,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3645.870117,
+  "price": 3649.959961,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-04 11:15:45",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-04 11:01:01",
     "decision": "NO TRADE",
@@ -1310,11 +1315,6 @@
    },
    {
     "ts": "2026-12-04 10:00:47",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-04 09:45:45",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1405,7 +1405,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-04 11:01:01",
+   "ts": "2026-12-04 11:15:45",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1426,7 +1426,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3645.68 di atas tengah band (3632.1–3651.8) · RSI 41 · Stoch 73 · MACD +3.58 · H1 sideways"
+    "note": "M15 3649.26 di atas tengah band (3631.6–3653.0) · RSI 45 · Stoch 88 · MACD +3.94 · H1 sideways"
    }
   },
   "fund": {
@@ -1486,24 +1486,24 @@
    "M10": {
     "bias": "sideways",
     "score": 0,
-    "price": 3644.93,
-    "ema20": 3643.83,
-    "ema50": 3660.74,
-    "rsi": 47.4,
+    "price": 3644.91,
+    "ema20": 3643.94,
+    "ema50": 3660.12,
+    "rsi": 47.3,
     "n": 299,
-    "slot": 2993970,
-    "at": 1796382044480
+    "slot": 2993971,
+    "at": 1796382644482
    },
    "M15": {
-    "bias": "bearish",
-    "score": -2,
-    "price": 3644.93,
-    "ema20": 3648.35,
-    "ema50": 3673.18,
-    "rsi": 40.3,
+    "bias": "sideways",
+    "score": 0,
+    "price": 3648.97,
+    "ema20": 3648.41,
+    "ema50": 3672.23,
+    "rsi": 44.7,
     "n": 299,
-    "slot": 1995980,
-    "at": 1796382044496
+    "slot": 1995981,
+    "at": 1796382944668
    },
    "M30": {
     "bias": "bearish",
@@ -1532,7 +1532,7 @@
   "usd_idr": 18350.060494
  },
  "control": {
-  "at": "2026-12-04T11:08:45.139Z",
+  "at": "2026-12-04T11:18:45.168Z",
   "videos": [
    {
     "id": 276,
