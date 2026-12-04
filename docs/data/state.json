@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-04T15:58:45.077Z",
- "today": "2026-12-04",
+ "generated_at": "2026-12-04T16:08:45.076Z",
+ "today": "2026-12-05",
  "week_start": "2026-11-30",
  "campaign": null,
  "agents": [
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-04 15:45:44"
+   "updated_at": "2026-12-04 16:00:45"
   },
   {
    "id": "tresearch",
@@ -106,15 +106,15 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Tak ada berita 24 jam terakhir yang bisa dicek (data terbaru Agustus 2026, DXY ~99 melemah). Bias netral; cek manual sebelum entry.",
-   "updated_at": "2026-12-04 15:45:44"
+   "updated_at": "2026-12-04 16:00:45"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-04 15:45:44"
+   "current_task": "Belum ada pantulan band · H1 bullish",
+   "updated_at": "2026-12-04 16:00:45"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-04 15:45:44"
+   "updated_at": "2026-12-04 16:00:45"
   },
   {
    "id": "texec",
@@ -759,6 +759,16 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-04 16:00:45",
+   "agent_id": "trisk",
+   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+  },
+  {
+   "ts": "2026-12-04 16:00:44",
+   "agent_id": "ttech",
+   "message": "M60 berubah arah: sideways → bullish"
+  },
+  {
    "ts": "2026-12-04 15:00:45",
    "agent_id": "trisk",
    "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
@@ -872,16 +882,6 @@
    "ts": "2026-12-04 11:01:00",
    "agent_id": "bpublish",
    "message": "Upload Shorts #274 ke Cowo Bingung (Publik via Zernio)"
-  },
-  {
-   "ts": "2026-12-04 10:45:45",
-   "agent_id": "trisk",
-   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-  },
-  {
-   "ts": "2026-12-04 10:30:44",
-   "agent_id": "ttech",
-   "message": "M10 berubah arah: bearish → sideways"
   }
  ],
  "chats": [
@@ -1177,12 +1177,12 @@
    "yt_posted": 20,
    "yt_pending": 0,
    "yt_scheduled": 0,
-   "views": 13316,
-   "likes": 145,
+   "views": 14286,
+   "likes": 157,
    "comments": 3,
    "shares": 0,
    "saves": 0,
-   "yt_views": 7461,
+   "yt_views": 8431,
    "top": [
     {
      "title": "RUMOR: Kiboy Pengen Rehat di MPL ID S19? Hampir 7 Tahun di ONIC",
@@ -1268,16 +1268,16 @@
    "n": 8
   },
   "history": {
-   "apv": 30.3,
-   "n": 12
-  },
-  "marvel": {
-   "apv": 47.8,
+   "apv": 33,
    "n": 11
   },
+  "marvel": {
+   "apv": 52.6,
+   "n": 10
+  },
   "story": {
-   "apv": 33.1,
-   "n": 12
+   "apv": 36.1,
+   "n": 11
   }
  },
  "trading": {
@@ -1285,9 +1285,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3736.610107,
+  "price": 3749.679932,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-04 16:00:45",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-04 15:45:44",
     "decision": "NO TRADE",
@@ -1310,11 +1315,6 @@
    },
    {
     "ts": "2026-12-04 14:45:45",
-    "decision": "NO TRADE",
-    "reason": "berita berdampak tinggi: Non-Farm Employment Change (21.30 WITA)"
-   },
-   {
-    "ts": "2026-12-04 14:30:45",
     "decision": "NO TRADE",
     "reason": "berita berdampak tinggi: Non-Farm Employment Change (21.30 WITA)"
    }
@@ -1405,7 +1405,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-04 15:45:44",
+   "ts": "2026-12-04 16:00:45",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1422,11 +1422,11 @@
     "blackout": null
    },
    "tech": {
-    "bias": "sideways",
+    "bias": "bullish",
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3730.22 di atas tengah band (3602.2–3769.2) · RSI 68 · Stoch 92 · MACD +5.56 · H1 sideways"
+    "note": "M15 3737.68 di atas tengah band (3604.9–3775.9) · RSI 70 · Stoch 97 · MACD +5.20 · H1 bullish"
    }
   },
   "fund": {
@@ -1486,53 +1486,53 @@
    "M10": {
     "bias": "bullish",
     "score": 3,
-    "price": 3731.55,
-    "ema20": 3701.93,
-    "ema50": 3681.67,
-    "rsi": 71.7,
+    "price": 3735.43,
+    "ema20": 3705.12,
+    "ema50": 3683.78,
+    "rsi": 72.9,
     "n": 299,
-    "slot": 2993999,
-    "at": 1796399444880
+    "slot": 2994000,
+    "at": 1796400044703
    },
    "M15": {
     "bias": "bullish",
-    "score": 2,
-    "price": 3730.78,
-    "ema20": 3692.49,
-    "ema50": 3682.32,
-    "rsi": 68.3,
+    "score": 3,
+    "price": 3735.43,
+    "ema20": 3696.58,
+    "ema50": 3684.41,
+    "rsi": 69.5,
     "n": 299,
-    "slot": 1995999,
-    "at": 1796399144684
+    "slot": 1996000,
+    "at": 1796400044720
    },
    "M30": {
     "bias": "sideways",
     "score": 0,
-    "price": 3716.65,
-    "ema20": 3678.46,
-    "ema50": 3685.02,
-    "rsi": 62.2,
+    "price": 3735.43,
+    "ema20": 3683.89,
+    "ema50": 3687,
+    "rsi": 66.4,
     "n": 299,
-    "slot": 997999,
-    "at": 1796398244715
+    "slot": 998000,
+    "at": 1796400044732
    },
    "H1": {
-    "bias": "sideways",
-    "score": 1,
-    "price": 3731.58,
-    "ema20": 3684.67,
-    "ema50": 3681.88,
-    "rsi": 61.6,
+    "bias": "bullish",
+    "score": 2,
+    "price": 3735.43,
+    "ema20": 3689.5,
+    "ema50": 3683.98,
+    "rsi": 62.3,
     "n": 299,
-    "slot": 498999,
-    "at": 1796396444719
+    "slot": 499000,
+    "at": 1796400044754
    }
   },
   "currency": "USC",
   "usd_idr": 18350.060494
  },
  "control": {
-  "at": "2026-12-04T15:58:45.260Z",
+  "at": "2026-12-04T16:08:45.263Z",
   "videos": [
    {
     "id": 281,
