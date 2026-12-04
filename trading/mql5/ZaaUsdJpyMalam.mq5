@@ -14,7 +14,7 @@
 //| Jam dihitung dari waktu GMT (jam Windows harus benar).           |
 //+------------------------------------------------------------------+
 #property copyright "Zaa Office"
-#property version   "1.00"
+#property version   "1.10"
 #property strict
 #include <Trade/Trade.mqh>
 
@@ -32,6 +32,10 @@ input int    DaruratSLpip     = 0;      // 0 = tanpa SL (aturan Owner). Isi mis.
 input int    MaxSpreadPip     = 3;      // jangan masuk kalau spread > X pip (0 = abaikan)
 input bool   NotifHP          = true;   // push notif ke MetaTrader HP (isi MetaQuotes ID di Options → Notifications)
 input ulong  Magic            = 20261207;
+input bool   LaporTelegram    = true;   // laporan pagi ke bot trading (habis posisi ditutup)
+input string FileTelegram     = "zaa_tg.txt"; // di folder Common\Files: baris 1 token bot, baris 2 chat id
+input double KursUSDIDR       = 18400;  // buat nampilin ≈ rupiah (akun USD; akun cent USC dibagi 100)
+// Telegram butuh izin: Tools → Options → Expert Advisors → centang "Allow WebRequest" + tambah https://api.telegram.org
 
 CTrade trade;
 const int WIB = 7 * 3600;
@@ -60,6 +64,86 @@ void Lapor(string pesan) {
    if (NotifHP && !MQLInfoInteger(MQL_TESTER)) SendNotification("Zaa USDJPY: " + pesan);
 }
 
+// ---------------------------------------------------------------- Telegram (bot trading, Selena)
+string UrlEnc(string s) {
+   uchar b[]; int n = StringToCharArray(s, b, 0, WHOLE_ARRAY, CP_UTF8) - 1;
+   string o = "";
+   for (int i = 0; i < n; i++) {
+      uchar c = b[i];
+      if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '-' || c == '_' || c == '.' || c == '~') o += CharToString(c);
+      else o += StringFormat("%%%02X", c);
+   }
+   return o;
+}
+bool Telegram(string html) {
+   if (!LaporTelegram || MQLInfoInteger(MQL_TESTER)) return false;
+   int f = FileOpen(FileTelegram, FILE_READ | FILE_TXT | FILE_COMMON | FILE_ANSI);
+   if (f == INVALID_HANDLE) { Print("Telegram: file ", FileTelegram, " nggak ada di Common\\Files"); return false; }
+   string token = FileReadString(f), chat = FileReadString(f); FileClose(f);
+   StringTrimLeft(token); StringTrimRight(token); StringTrimLeft(chat); StringTrimRight(chat);
+   string body = "chat_id=" + chat + "&parse_mode=HTML&disable_web_page_preview=true&text=" + UrlEnc("<b>Selena</b> (EA USDJPY): " + html);
+   char data[], res[]; string hdr;
+   StringToCharArray(body, data, 0, StringLen(body), CP_UTF8);
+   ResetLastError();
+   int code = WebRequest("POST", "https://api.telegram.org/bot" + token + "/sendMessage", "Content-Type: application/x-www-form-urlencoded\r\n", 10000, data, res, hdr);
+   if (code != 200) { Print("Telegram gagal (", code, ", err ", GetLastError(), "): cek izin WebRequest https://api.telegram.org"); return false; }
+   return true;
+}
+string Uang(double v) {
+   string cur = AccountInfoString(ACCOUNT_CURRENCY);
+   double usd = (cur == "USC") ? v / 100 : (cur == "USD" ? v : 0);
+   string rp = usd != 0 && KursUSDIDR > 0 ? StringFormat(" (≈Rp%s)", FormatRibu(usd * KursUSDIDR)) : "";
+   return StringFormat("%s%.2f %s%s", v >= 0 ? "+" : "", v, cur, rp);
+}
+string FormatRibu(double v) {
+   string s = IntegerToString((long)MathRound(MathAbs(v))), o = "";
+   for (int i = StringLen(s) - 1, k = 0; i >= 0; i--, k++) { if (k && k % 3 == 0) o = "." + o; o = StringSubstr(s, i, 1) + o; }
+   return (v < 0 ? "-" : "") + o;
+}
+// rekap deal penutupan EA ini: [dari, sampai) → jumlah trade, menang, total profit (profit+swap+komisi)
+void Rekap(datetime dari, datetime sampai, int &n, int &win, double &tot, double &pips) {
+   n = 0; win = 0; tot = 0; pips = 0;
+   if (!HistorySelect(dari, sampai)) return;
+   double pip = (_Digits == 3 || _Digits == 5) ? _Point * 10 : _Point;
+   for (int i = 0; i < HistoryDealsTotal(); i++) {
+      ulong d = HistoryDealGetTicket(i);
+      if ((ulong)HistoryDealGetInteger(d, DEAL_MAGIC) != Magic || HistoryDealGetString(d, DEAL_SYMBOL) != _Symbol) continue;
+      if (HistoryDealGetInteger(d, DEAL_ENTRY) != DEAL_ENTRY_OUT) continue;
+      double p = HistoryDealGetDouble(d, DEAL_PROFIT) + HistoryDealGetDouble(d, DEAL_SWAP) + HistoryDealGetDouble(d, DEAL_COMMISSION);
+      // harga masuk dari deal IN posisi yang sama
+      long pos = HistoryDealGetInteger(d, DEAL_POSITION_ID); double in = 0;
+      for (int j = 0; j < HistoryDealsTotal(); j++) { ulong e = HistoryDealGetTicket(j); if (HistoryDealGetInteger(e, DEAL_POSITION_ID) == pos && HistoryDealGetInteger(e, DEAL_ENTRY) == DEAL_ENTRY_IN) in = HistoryDealGetDouble(e, DEAL_PRICE); }
+      if (in > 0) pips += (HistoryDealGetDouble(d, DEAL_PRICE) - in) / pip;
+      n++; tot += p; if (p > 0) win++;
+   }
+}
+// laporan pagi: dikirim sekali per malam, setelah jam tutup & posisi sudah nggak ada
+void LaporanPagi(datetime now) {
+   datetime d0 = now - 12 * 3600;                // tanggal malam masuk (WIB)
+   MqlDateTime t; TimeToStruct(d0, t);
+   datetime masuk = StringToTime(StringFormat("%04d.%02d.%02d %02d:00", t.year, t.mon, t.day, JamMasuk(d0)));
+   datetime tutup = masuk + LamaMenit * 60;
+   if (!HariAktif(d0) || now < tutup + 60 || now > tutup + 4 * 3600) return;
+   string k = Kunci() + "_lapor";
+   if (GlobalVariableCheck(k) && (long)GlobalVariableGet(k) == TanggalKey(d0)) return;
+   static datetime coba = 0;
+   if (now - coba < 600) return;                // gagal kirim → coba lagi tiap 10 menit
+   coba = now;
+   long off = (long)(TimeTradeServer() - TimeGMT()) - WIB;   // WIB → waktu server
+   int n, w, nm, wm, na, wa; double p, pp, pm, ppm, pa, ppa;
+   Rekap((datetime)(masuk + off - 600), (datetime)(tutup + off + 4 * 3600), n, w, p, pp);
+   Rekap((datetime)(StringToTime(StringFormat("%04d.%02d.01", t.year, t.mon)) + off), TimeTradeServer() + 60, nm, wm, pm, ppm);
+   Rekap(0, TimeTradeServer() + 60, na, wa, pa, ppa);
+   string hari[] = {"Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"};
+   string msg = StringFormat("☀️ <b>Laporan pagi</b> · malam %s %02d/%02d\n", hari[t.day_of_week], t.day, t.mon);
+   if (n > 0) msg += StringFormat("%s BUY %.2f lot %02d:00→%s WIB: <b>%s%.1f pip · %s</b>\n", p > 0 ? "✅" : "🔻", Lot, JamMasuk(d0), TimeToString(tutup, TIME_MINUTES), pp >= 0 ? "+" : "", pp, Uang(p));
+   else msg += "⚪ Semalam <b>nggak masuk</b> (MT5 mati / telat nyala / spread kelebaran / pasar libur). Cek tab Experts di MT5.\n";
+   msg += StringFormat("Bulan ini: %d trade, %d menang · %s%.1f pip · %s\n", nm, wm, ppm >= 0 ? "+" : "", ppm, Uang(pm));
+   msg += StringFormat("Sejak mulai: %d trade, winrate %s · %s\n", na, na ? StringFormat("%.0f%%", 100.0 * wa / na) : "-", Uang(pa));
+   msg += StringFormat("Saldo %s · ekuitas %.2f %s", StringFormat("%.2f", AccountInfoDouble(ACCOUNT_BALANCE)), AccountInfoDouble(ACCOUNT_EQUITY), AccountInfoString(ACCOUNT_CURRENCY));
+   if (Telegram(msg) || !LaporTelegram) GlobalVariableSet(k, (double)TanggalKey(d0));
+}
+
 bool PosisiKita(ulong &ticket, datetime &bukaWib) {
    for (int i = PositionsTotal() - 1; i >= 0; i--) {
       ulong tk = PositionGetTicket(i);
@@ -79,6 +163,10 @@ int OnInit() {
    trade.SetDeviationInPoints(30);
    EventSetTimer(10);
    Print("ZaaUsdJpyMalam siap di ", _Symbol, " · lot ", DoubleToString(Lot, 2), " · selisih server−GMT ", (TimeTradeServer() - TimeGMT()) / 3600, " jam");
+   if (!MQLInfoInteger(MQL_TESTER))
+      Telegram(StringFormat("🔌 EA nyala di %s (%s %s) · lot %.2f · saldo %.2f %s. Masuk tiap Senin–Jumat %02d:00 WIB.",
+         _Symbol, AccountInfoString(ACCOUNT_SERVER), AccountInfoInteger(ACCOUNT_TRADE_MODE) == ACCOUNT_TRADE_MODE_REAL ? "REAL" : "DEMO",
+         Lot, AccountInfoDouble(ACCOUNT_BALANCE), AccountInfoString(ACCOUNT_CURRENCY), JamMasuk(NowWib())));
    Cek();
    return INIT_SUCCEEDED;
 }
@@ -105,6 +193,8 @@ void Cek() {
       }
       return;
    }
+
+   LaporanPagi(now);
 
    // ---- belum ada posisi → masuk tepat di jam masuk (cuma dalam jendela beberapa menit)
    MqlDateTime t; TimeToStruct(now, t);
