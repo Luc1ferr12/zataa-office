@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T11:58:44.960Z",
+ "generated_at": "2026-12-04T12:00:50.182Z",
  "today": "2026-12-04",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -17,16 +17,16 @@
    "name": "Andre",
    "title": "Marketing Director",
    "status": "done",
-   "current_task": "Sesi sore: pilih 0, tidak ada berita layak",
-   "updated_at": "2026-12-04 08:00:42"
+   "current_task": "Sesi malam: pilih 0, nggak maksa berita basi",
+   "updated_at": "2026-12-04 12:00:49"
   },
   {
    "id": "researcher",
    "name": "Salsa",
    "title": "Researcher",
    "status": "done",
-   "current_task": "Riset sore: nihil berita hangat",
-   "updated_at": "2026-12-04 08:00:42"
+   "current_task": "Riset sesi malam: nihil berita hangat terverifikasi",
+   "updated_at": "2026-12-04 12:00:49"
   },
   {
    "id": "copywriter",
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-04 11:45:44"
+   "updated_at": "2026-12-04 12:00:45"
   },
   {
    "id": "tresearch",
@@ -106,15 +106,15 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Waspada rilis Non-Farm Employment Change (21.30 WITA)",
-   "updated_at": "2026-12-04 11:45:44"
+   "updated_at": "2026-12-04 12:00:45"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-04 11:45:44"
+   "current_task": "Setup SELL di band (Stokastik+MACD)",
+   "updated_at": "2026-12-04 12:00:45"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: berita berdampak tinggi: Non-Farm Employment Change (21.30 WITA)",
-   "updated_at": "2026-12-04 11:45:44"
+   "updated_at": "2026-12-04 12:00:45"
   },
   {
    "id": "texec",
@@ -734,7 +734,7 @@
    "game": "sejarah",
    "pillar": "sejarah_kelam",
    "title": "Karung Beras Ini Bawa Wabah yang Membunuh 2.000 Orang",
-   "status": "approved",
+   "status": "uploading",
    "asset_url": null,
    "scheduled_at": null,
    "posted_at": null,
@@ -758,6 +758,31 @@
  "clip_jobs": [],
  "today_tasks": [],
  "activity": [
+  {
+   "ts": "2026-12-04 12:00:49",
+   "agent_id": "dir",
+   "message": "Sesi malam 4 Des: pilih 0 (hadiah FFWS cuma 1 sumber & FFWS basi; MPL S19/VALORANT nihil)"
+  },
+  {
+   "ts": "2026-12-04 12:00:49",
+   "agent_id": "researcher",
+   "message": "Sesi malam: RSS basi, 3 pencarian web nihil berita hangat ≥2 sumber"
+  },
+  {
+   "ts": "2026-12-04 12:00:49",
+   "agent_id": "researcher",
+   "message": "Nemu 1 topik baru"
+  },
+  {
+   "ts": "2026-12-04 12:00:45",
+   "agent_id": "trisk",
+   "message": "NO TRADE · berita berdampak tinggi: Non-Farm Employment Change (21.30 WITA)"
+  },
+  {
+   "ts": "2026-12-04 12:00:44",
+   "agent_id": "ttech",
+   "message": "M60 berubah arah: sideways → bearish"
+  },
   {
    "ts": "2026-12-04 11:15:44",
    "agent_id": "ttech",
@@ -857,34 +882,30 @@
    "ts": "2026-12-04 04:00:54",
    "agent_id": "researcher",
    "message": "Sesi siang: RSS + 3 pencarian web, nihil berita hangat terverifikasi"
-  },
-  {
-   "ts": "2026-12-04 04:00:53",
-   "agent_id": "researcher",
-   "message": "Nemu 1 topik baru"
-  },
-  {
-   "ts": "2026-12-04 03:15:45",
-   "agent_id": "trisk",
-   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-  },
-  {
-   "ts": "2026-12-04 03:01:13",
-   "agent_id": "ypublish",
-   "message": "Cross-post Shorts #131 ke TikTok Zaa History"
-  },
-  {
-   "ts": "2026-12-04 03:00:44",
-   "agent_id": "ttech",
-   "message": "M15 berubah arah: sideways → bearish"
-  },
-  {
-   "ts": "2026-12-04 02:28:59",
-   "agent_id": "owner",
-   "message": "Approve Shorts #282 ✅"
   }
  ],
  "chats": [
+  {
+   "ts": "2026-12-04 12:00:50",
+   "agent_id": "dir",
+   "to_id": "researcher",
+   "kind": "santai",
+   "message": "Sehari full nihil, Sal. Off-season emang sepi, besok pagi kita pantengin RBHG sama drawing M8."
+  },
+  {
+   "ts": "2026-12-04 12:00:49",
+   "agent_id": "dir",
+   "to_id": "researcher",
+   "kind": "oper",
+   "message": "Brief \"Sesi malam: pilih 0, nggak maksa berita basi\" udah jadi. Salsa, gas riset ya!"
+  },
+  {
+   "ts": "2026-12-04 12:00:49",
+   "agent_id": "researcher",
+   "to_id": "copywriter",
+   "kind": "oper",
+   "message": "Riset \"Riset sesi malam: nihil berita hangat terverifikasi\" beres, udah dicek 2 sumber. Tiara, lanjut ya~"
+  },
   {
    "ts": "2026-12-04 11:00:47",
    "agent_id": "analyst",
@@ -1143,27 +1164,6 @@
    "to_id": "researcher",
    "kind": "oper",
    "message": "Salsa, plan minggu ini udah aku taruh ya. Fokus \"Pilih ide sesi pagi: #305\". Tolong cariin bahan beritanya 🙏"
-  },
-  {
-   "ts": "2026-12-02 23:01:11",
-   "agent_id": "researcher",
-   "to_id": "copywriter",
-   "kind": "oper",
-   "message": "Riset \"Riset berita hangat sesi pagi\" beres, udah dicek 2 sumber. Tiara, lanjut ya~"
-  },
-  {
-   "ts": "2026-12-02 13:49:22",
-   "agent_id": "sec",
-   "to_id": "owner",
-   "kind": "santai",
-   "message": "⚠️ Bos, limit sesi (5 jam) Claude udah 100%. Reset Rabu, 2 Des, 22.00 WITA.\nKalau penuh, kerjaan AI ketunda sebentar sampai reset."
-  },
-  {
-   "ts": "2026-12-02 13:39:22",
-   "agent_id": "sec",
-   "to_id": "owner",
-   "kind": "santai",
-   "message": "⚠️ Bos, limit sesi (5 jam) Claude udah 100%. Reset Rabu, 2 Des, 22.00 WITA.\nKalau penuh, kerjaan AI ketunda sebentar sampai reset."
   }
  ],
  "stats": {
@@ -1285,9 +1285,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3656.179932,
+  "price": 3656.129883,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-04 12:00:45",
+    "decision": "NO TRADE",
+    "reason": "berita berdampak tinggi: Non-Farm Employment Change (21.30 WITA)"
+   },
    {
     "ts": "2026-12-04 11:45:44",
     "decision": "NO TRADE",
@@ -1310,11 +1315,6 @@
    },
    {
     "ts": "2026-12-04 10:45:45",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-04 10:30:45",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1405,7 +1405,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-04 11:45:44",
+   "ts": "2026-12-04 12:00:45",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1423,10 +1423,13 @@
    },
    "tech": {
     "bias": "sideways",
-    "score": 0,
-    "trigger": null,
-    "confirm": [],
-    "note": "M15 3657.17 di atas tengah band (3628.8–3657.9) · RSI 53 · Stoch 98 · MACD +4.68 · H1 sideways"
+    "score": 2,
+    "trigger": "sell",
+    "confirm": [
+     "Stokastik",
+     "MACD"
+    ],
+    "note": "M15 3656.13 di atas tengah band (3629.0–3659.2) · RSI 52 · Stoch 95 · MACD +4.46 · H1 sideways · setup SELL (Stokastik+MACD)"
    }
   },
   "fund": {
@@ -1486,53 +1489,53 @@
    "M10": {
     "bias": "sideways",
     "score": 0,
-    "price": 3656.81,
-    "ema20": 3647.31,
-    "ema50": 3659.22,
-    "rsi": 61.8,
+    "price": 3654.93,
+    "ema20": 3648.04,
+    "ema50": 3659.05,
+    "rsi": 58.6,
     "n": 299,
-    "slot": 2993975,
-    "at": 1796385044501
+    "slot": 2993976,
+    "at": 1796385644511
    },
    "M15": {
     "bias": "sideways",
     "score": 0,
-    "price": 3657.1,
-    "ema20": 3649.62,
-    "ema50": 3670.91,
-    "rsi": 52.6,
+    "price": 3654.93,
+    "ema20": 3650.13,
+    "ema50": 3670.28,
+    "rsi": 50.4,
     "n": 299,
-    "slot": 1995983,
-    "at": 1796384744503
+    "slot": 1995984,
+    "at": 1796385644529
    },
    "M30": {
     "bias": "bearish",
     "score": -2,
-    "price": 3652.83,
-    "ema20": 3664.37,
-    "ema50": 3684.77,
-    "rsi": 38.6,
+    "price": 3654.93,
+    "ema20": 3663.47,
+    "ema50": 3683.6,
+    "rsi": 40,
     "n": 299,
-    "slot": 997991,
-    "at": 1796383844542
+    "slot": 997992,
+    "at": 1796385644542
    },
    "H1": {
-    "bias": "sideways",
-    "score": -1,
-    "price": 3644.93,
-    "ema20": 3682.06,
-    "ema50": 3680.86,
-    "rsi": 36.6,
+    "bias": "bearish",
+    "score": -3,
+    "price": 3654.93,
+    "ema20": 3679.48,
+    "ema50": 3679.85,
+    "rsi": 40.6,
     "n": 299,
-    "slot": 498995,
-    "at": 1796382044532
+    "slot": 498996,
+    "at": 1796385644563
    }
   },
   "currency": "USC",
   "usd_idr": 18350.060494
  },
  "control": {
-  "at": "2026-12-04T11:58:45.154Z",
+  "at": "2026-12-04T12:00:50.382Z",
   "videos": [
    {
     "id": 276,
