@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T13:28:44.983Z",
+ "generated_at": "2026-12-04T13:38:45.014Z",
  "today": "2026-12-04",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-04 13:15:44"
+   "updated_at": "2026-12-04 13:30:45"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Waspada rilis Average Hourly Earnings m/m (21.30 WITA)",
-   "updated_at": "2026-12-04 13:15:44"
+   "updated_at": "2026-12-04 13:30:45"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-04 13:15:44"
+   "updated_at": "2026-12-04 13:30:45"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: berita berdampak tinggi: Average Hourly Earnings m/m (21.30 WITA)",
-   "updated_at": "2026-12-04 13:15:44"
+   "updated_at": "2026-12-04 13:30:45"
   },
   {
    "id": "texec",
@@ -759,6 +759,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-04 13:30:44",
+   "agent_id": "ttech",
+   "message": "M30 berubah arah: bearish → sideways"
+  },
+  {
    "ts": "2026-12-04 13:20:44",
    "agent_id": "ttech",
    "message": "M10 berubah arah: sideways → bearish"
@@ -877,11 +882,6 @@
    "ts": "2026-12-04 07:30:46",
    "agent_id": "trisk",
    "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-  },
-  {
-   "ts": "2026-12-04 06:30:45",
-   "agent_id": "trisk",
-   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (sesi Asia)"
   }
  ],
  "chats": [
@@ -1285,9 +1285,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3637.72998,
+  "price": 3692.879883,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-04 13:30:45",
+    "decision": "NO TRADE",
+    "reason": "berita berdampak tinggi: Average Hourly Earnings m/m (21.30 WITA)"
+   },
    {
     "ts": "2026-12-04 13:15:44",
     "decision": "NO TRADE",
@@ -1310,11 +1315,6 @@
    },
    {
     "ts": "2026-12-04 12:15:45",
-    "decision": "NO TRADE",
-    "reason": "berita berdampak tinggi: Non-Farm Employment Change (21.30 WITA)"
-   },
-   {
-    "ts": "2026-12-04 12:00:45",
     "decision": "NO TRADE",
     "reason": "berita berdampak tinggi: Non-Farm Employment Change (21.30 WITA)"
    }
@@ -1405,7 +1405,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-04 13:15:44",
+   "ts": "2026-12-04 13:30:45",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1426,7 +1426,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3632.63 di bawah tengah band (3629.3–3659.7) · RSI 35 · Stoch 22 · MACD +0.66 · H1 sideways"
+    "note": "M15 3636.13 di bawah tengah band (3629.5–3659.0) · RSI 38 · Stoch 15 · MACD +0.55 · H1 sideways"
    }
   },
   "fund": {
@@ -1486,35 +1486,35 @@
    "M10": {
     "bias": "bearish",
     "score": -2,
-    "price": 3638.02,
-    "ema20": 3646.62,
-    "ema50": 3655.52,
-    "rsi": 38.9,
+    "price": 3638.98,
+    "ema20": 3645.89,
+    "ema50": 3654.88,
+    "rsi": 40.2,
     "n": 299,
-    "slot": 2993984,
-    "at": 1796390444581
+    "slot": 2993985,
+    "at": 1796391044784
    },
    "M15": {
     "bias": "sideways",
     "score": -1,
-    "price": 3635.52,
-    "ema20": 3648.46,
-    "ema50": 3665.93,
-    "rsi": 36.5,
+    "price": 3638.98,
+    "ema20": 3647.56,
+    "ema50": 3664.87,
+    "rsi": 39.9,
     "n": 299,
-    "slot": 1995989,
-    "at": 1796390144568
+    "slot": 1995990,
+    "at": 1796391044799
    },
    "M30": {
-    "bias": "bearish",
-    "score": -2,
-    "price": 3649.04,
-    "ema20": 3660.47,
-    "ema50": 3680.78,
-    "rsi": 38.7,
+    "bias": "sideways",
+    "score": -1,
+    "price": 3638.98,
+    "ema20": 3658.43,
+    "ema50": 3679.14,
+    "rsi": 34.7,
     "n": 299,
-    "slot": 997994,
-    "at": 1796389244766
+    "slot": 997995,
+    "at": 1796391044813
    },
    "H1": {
     "bias": "bearish",
@@ -1532,7 +1532,7 @@
   "usd_idr": 18350.060494
  },
  "control": {
-  "at": "2026-12-04T13:28:45.176Z",
+  "at": "2026-12-04T13:38:45.216Z",
   "videos": [
    {
     "id": 281,
