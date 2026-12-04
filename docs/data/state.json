@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T01:58:44.732Z",
+ "generated_at": "2026-12-04T02:08:44.730Z",
  "today": "2026-12-04",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-04 01:45:44"
+   "updated_at": "2026-12-04 02:00:46"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Berita 24 jam tak terverifikasi (sumber terbaru Okt–Nov 2026). Fokus NFP hari ini (cons 92K, UR 4.1%); Fed condong hawkish, USD kuat.",
-   "updated_at": "2026-12-04 01:45:44"
+   "updated_at": "2026-12-04 02:00:46"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bullish",
-   "updated_at": "2026-12-04 01:45:44"
+   "updated_at": "2026-12-04 02:00:46"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (sesi Asia)",
-   "updated_at": "2026-12-04 01:45:44"
+   "updated_at": "2026-12-04 02:00:46"
   },
   {
    "id": "texec",
@@ -748,7 +748,7 @@
    "game": "sejarah",
    "pillar": "lore_teori",
    "title": "Infinity Stones Ternyata Lebih Tua dari Alam Semesta",
-   "status": "draft",
+   "status": "pending_approval",
    "asset_url": null,
    "scheduled_at": null,
    "posted_at": null,
@@ -758,6 +758,21 @@
  "clip_jobs": [],
  "today_tasks": [],
  "activity": [
+  {
+   "ts": "2026-12-04 02:01:26",
+   "agent_id": "yvideo",
+   "message": "Shorts #282 dirender di laptop & dikirim ke Owner"
+  },
+  {
+   "ts": "2026-12-04 02:01:25",
+   "agent_id": "vpublish",
+   "message": "Kirim Shorts #282 ke Owner buat approval"
+  },
+  {
+   "ts": "2026-12-04 02:00:44",
+   "agent_id": "ttech",
+   "message": "M60 berubah arah: bullish → sideways"
+  },
   {
    "ts": "2026-12-04 01:54:25",
    "agent_id": "yvideo",
@@ -867,21 +882,6 @@
    "ts": "2026-12-03 23:00:52",
    "agent_id": "researcher",
    "message": "Nemu 1 topik baru"
-  },
-  {
-   "ts": "2026-12-03 21:30:43",
-   "agent_id": "ttech",
-   "message": "M30 berubah arah: bullish → sideways"
-  },
-  {
-   "ts": "2026-12-03 21:00:45",
-   "agent_id": "trisk",
-   "message": "NO TRADE · jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
-  },
-  {
-   "ts": "2026-12-03 20:30:43",
-   "agent_id": "ttech",
-   "message": "M15 berubah arah: bullish → sideways"
   }
  ],
  "chats": [
@@ -1171,11 +1171,11 @@
    "week": "2026-11-30",
    "total": 26,
    "posted": 21,
-   "pending": 1,
+   "pending": 2,
    "scheduled": 2,
    "yt_total": 20,
    "yt_posted": 16,
-   "yt_pending": 1,
+   "yt_pending": 2,
    "yt_scheduled": 2,
    "views": 12638,
    "likes": 129,
@@ -1285,9 +1285,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3731.360107,
+  "price": 3723.959961,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-04 02:00:46",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+   },
    {
     "ts": "2026-12-04 01:45:44",
     "decision": "NO TRADE",
@@ -1310,11 +1315,6 @@
    },
    {
     "ts": "2026-12-04 00:45:45",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-   },
-   {
-    "ts": "2026-12-04 00:30:45",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
    }
@@ -1405,7 +1405,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-04 01:45:44",
+   "ts": "2026-12-04 02:00:46",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1426,7 +1426,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3734.97 di bawah tengah band (3720.6–3757.0) · RSI 46 · Stoch 43 · MACD +0.41 · H1 bullish"
+    "note": "M15 3732.95 di bawah tengah band (3722.3–3752.2) · RSI 45 · Stoch 33 · MACD -0.05 · H1 bullish"
    }
   },
   "fund": {
@@ -1486,53 +1486,53 @@
    "M10": {
     "bias": "bearish",
     "score": -2,
-    "price": 3728.73,
-    "ema20": 3737.67,
-    "ema50": 3739.5,
-    "rsi": 41.9,
+    "price": 3731.49,
+    "ema20": 3737.08,
+    "ema50": 3739.18,
+    "rsi": 44.4,
     "n": 299,
-    "slot": 2993915,
-    "at": 1796349044268
+    "slot": 2993916,
+    "at": 1796349644133
    },
    "M15": {
     "bias": "sideways",
-    "score": 1,
-    "price": 3741.5,
-    "ema20": 3740.27,
-    "ema50": 3735.97,
-    "rsi": 50.7,
+    "score": -1,
+    "price": 3731.49,
+    "ema20": 3739.43,
+    "ema50": 3735.8,
+    "rsi": 43.3,
     "n": 299,
-    "slot": 1995943,
-    "at": 1796348744104
+    "slot": 1995944,
+    "at": 1796349644175
    },
    "M30": {
     "bias": "sideways",
     "score": -1,
-    "price": 3737.57,
-    "ema20": 3738.43,
-    "ema50": 3716.15,
-    "rsi": 52,
+    "price": 3731.49,
+    "ema20": 3737.77,
+    "ema50": 3716.75,
+    "rsi": 48.6,
     "n": 299,
-    "slot": 997971,
-    "at": 1796347844111
+    "slot": 997972,
+    "at": 1796349644208
    },
    "H1": {
-    "bias": "bullish",
-    "score": 2,
-    "price": 3743.61,
-    "ema20": 3724.08,
-    "ema50": 3690.16,
-    "rsi": 59.8,
+    "bias": "sideways",
+    "score": 1,
+    "price": 3731.49,
+    "ema20": 3724.78,
+    "ema50": 3691.78,
+    "rsi": 55.4,
     "n": 299,
-    "slot": 498985,
-    "at": 1796346044141
+    "slot": 498986,
+    "at": 1796349644254
    }
   },
   "currency": "USC",
   "usd_idr": 18350.060494
  },
  "control": {
-  "at": "2026-12-04T01:58:44.928Z",
+  "at": "2026-12-04T02:08:44.920Z",
   "videos": [
    {
     "id": 277,
