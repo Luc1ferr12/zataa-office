@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T22:58:45.889Z",
+ "generated_at": "2026-12-05T23:08:45.900Z",
  "today": "2026-12-06",
  "week_start": "2026-11-30",
  "campaign": null,
@@ -17,16 +17,16 @@
    "name": "Andre",
    "title": "Marketing Director",
    "status": "done",
-   "current_task": "Pilih ide sesi malam",
-   "updated_at": "2026-12-05 12:01:32"
+   "current_task": "Sesi pagi: 0 ide (nihil berita hangat)",
+   "updated_at": "2026-12-05 23:01:13"
   },
   {
    "id": "researcher",
    "name": "Salsa",
    "title": "Researcher",
    "status": "done",
-   "current_task": "Riset sesi malam: VCT Pacific 2027",
-   "updated_at": "2026-12-05 12:01:27"
+   "current_task": "Riset pagi: nihil berita hangat terverifikasi",
+   "updated_at": "2026-12-05 23:01:05"
   },
   {
    "id": "copywriter",
@@ -353,16 +353,16 @@
    "name": "Keisha",
    "title": "Riset Fakta Unik",
    "status": "done",
-   "current_task": "Sumber KG-008 QWERTY dicek, approved",
-   "updated_at": "2026-12-04 23:01:21"
+   "current_task": "Riset TA-002 bawang (4 sumber)",
+   "updated_at": "2026-12-05 23:04:06"
   },
   {
    "id": "bscript",
    "name": "Naura",
    "title": "Scriptwriter & Fact Checker",
-   "status": "done",
-   "current_task": "Naskah lubang gembok",
-   "updated_at": "2026-11-30 23:06:00"
+   "status": "working",
+   "current_task": "Naskah bawang bikin nangis",
+   "updated_at": "2026-12-05 23:04:06"
   },
   {
    "id": "bvisual",
@@ -829,6 +829,16 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-05 23:01:13",
+   "agent_id": "dir",
+   "message": "Sesi pagi: pilih 0 ide, nihil berita hangat terverifikasi"
+  },
+  {
+   "ts": "2026-12-05 23:01:05",
+   "agent_id": "researcher",
+   "message": "Nemu 1 topik baru"
+  },
+  {
    "ts": "2026-12-05 12:02:16",
    "agent_id": "spublish",
    "message": "Cross-post Shorts #284 ke TikTok Zaa Story"
@@ -942,19 +952,30 @@
    "ts": "2026-12-05 04:01:45",
    "agent_id": "dir",
    "message": "Kirim 1 ide briefing ke Owner"
-  },
-  {
-   "ts": "2026-12-05 04:01:44",
-   "agent_id": "dir",
-   "message": "Pilih 1 berita hangat dari sesi riset siang"
-  },
-  {
-   "ts": "2026-12-05 04:01:37",
-   "agent_id": "researcher",
-   "message": "Nemu 2 topik baru"
   }
  ],
  "chats": [
+  {
+   "ts": "2026-12-05 23:04:06",
+   "agent_id": "bresearch",
+   "to_id": "bscript",
+   "kind": "oper",
+   "message": "Naura, fakta \"Riset TA-002 bawang (4 sumber)\" udah aku cek ke 2 sumber. Mitosnya udah aku tandain 📚"
+  },
+  {
+   "ts": "2026-12-05 23:01:13",
+   "agent_id": "dir",
+   "to_id": "researcher",
+   "kind": "oper",
+   "message": "Salsa, plan minggu ini udah aku taruh ya. Fokus \"Sesi pagi: 0 ide (nihil berita hangat)\". Tolong cariin bahan beritanya 🙏"
+  },
+  {
+   "ts": "2026-12-05 23:01:05",
+   "agent_id": "researcher",
+   "to_id": "copywriter",
+   "kind": "oper",
+   "message": "Riset \"Riset pagi: nihil berita hangat terverifikasi\" beres, udah dicek 2 sumber. Tiara, lanjut ya~"
+  },
   {
    "ts": "2026-12-05 12:01:32",
    "agent_id": "dir",
@@ -1213,27 +1234,6 @@
    "to_id": "owner",
    "kind": "santai",
    "message": "Habis render aku QA otomatis. Kalau lolos langsung tayang TikTok + YouTube, nanti Bos dikabarin."
-  },
-  {
-   "ts": "2026-12-03 05:09:03",
-   "agent_id": "video",
-   "to_id": "owner",
-   "kind": "santai",
-   "message": "Film caption-news Kiboy (logo ONIC & RRQ + foto Kiboy) udah masuk antrean render laptop, konten #280."
-  },
-  {
-   "ts": "2026-12-03 05:09:03",
-   "agent_id": "researcher",
-   "to_id": "owner",
-   "kind": "santai",
-   "message": "Rumor Kiboy udah aku cek, Bos. Yang kebaca cuma judul Harian Terbit, jadi labelnya tetap RUMOR. Klaim \"RRQ dibantah\" aku buang, sumbernya nggak ketemu."
-  },
-  {
-   "ts": "2026-12-03 05:08:47",
-   "agent_id": "researcher",
-   "to_id": "copywriter",
-   "kind": "santai",
-   "message": "Tiara, judul Harian Terbitnya doang yang kebaca, jadi kita pegang label RUMOR ketat ya. Fans ONIC bakal rame nih"
   }
  ],
  "stats": {
@@ -1571,7 +1571,7 @@
   "usd_idr": 18438.224926
  },
  "control": {
-  "at": "2026-12-05T22:58:46.087Z",
+  "at": "2026-12-05T23:08:46.102Z",
   "videos": [
    {
     "id": 284,
