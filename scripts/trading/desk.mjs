@@ -5,6 +5,7 @@ import { all, get, run, kv, setKv, params, mode, ROOT, money, currency, usdIdr, 
 import { quote, bars, eaFresh, marketOpen } from './market.mjs';
 import { upcoming } from './research.mjs';
 import { riskGate } from './strategy.mjs';
+import { eaSection } from './ea-report.mjs';
 import { chat } from '../chatter.mjs';
 import { tradingBotOn, sendTrading } from './tgbot.mjs';
 import { db as officeDb } from './store.mjs';
@@ -160,7 +161,9 @@ export async function summary(days = 1, { dry = false } = {}) {
   const news = upcoming(Date.now(), 24).filter((e) => e.impact === 'High');
   const hm = (at) => new Date(at).toLocaleString('id-ID', { timeZone: 'Asia/Makassar', weekday: 'short', hour: '2-digit', minute: '2-digit' });
   const msg = [
-    `📊 <b>Laporan ${label} XAUUSD</b> · mode ${acc.mode}${kv('paused', false) ? ' · ⏸️ dijeda' : ''} · pasar ${marketOpen() ? 'buka' : 'tutup'}`, '',
+    `📊 <b>Laporan ${label} Trading</b> · pasar ${marketOpen() ? 'buka' : 'tutup'}`, '',
+    ...eaSection(days, undefined, kv('usdIdr', 16500)), '',
+    `🧪 <b>Tim XAU</b> · mode ${acc.mode}${acc.mode === 'paper' ? ' (simulasi)' : ''}${kv('paused', false) ? ' · ⏸️ dijeda' : ''}`,
     `<b>Mahendra/Keira</b> analisa: ${sigs?.n ?? 0} siklus (NO TRADE ${sigs?.skip ?? 0}×)`,
     ...why.map((w) => `  • ${esc(w.reason)} (${w.n}×)`),
     `<b>Wiratama</b> trade ditutup: ${rows.length} (menang ${wins}, kalah ${rows.length - wins})`,
@@ -206,7 +209,9 @@ export async function paperReport(days = 7) {
   ];
   const ready = checks.every(([ok]) => ok);
   const msg = [
-    `📋 <b>Laporan lengkap paper XAUUSD</b> (${days} hari terakhir)`,
+    `📋 <b>Laporan mingguan Trading</b> (${days} hari terakhir)`, '',
+    ...eaSection(days, undefined, rate), '',
+    `🧪 <b>Tim XAU simulasi (paper)</b>`,
     `Modal: ${money(start)} ≈ ${rp(toIdr(start, rate))} (kurs ${rp(rate)}/USD), sama dengan modal akun real`,
     '',
     `<b>Analisa</b>: ${sigs?.n ?? 0} siklus, NO TRADE ${sigs?.skip ?? 0}×`,
