@@ -188,7 +188,14 @@
     </section>
     <section class="panel" data-panel="trading" hidden>
       <div class="card trading">
-        <div class="card-head"><h2>Trading XAU</h2><span class="muted" id="trd-mode"></span></div>
+        <div class="card-head"><h2>Trading</h2>
+          <div class="seg" id="trd-sub" role="tablist" aria-label="Sub menu trading">
+            <button type="button" data-sub="ea" aria-pressed="true">⚙️ EA MT5 (akun real)</button>
+            <button type="button" data-sub="team" aria-pressed="false">🤖 Tim XAU (simulasi)</button>
+          </div>
+          <span class="muted" id="trd-mode"></span></div>
+        <div id="trd-ea"></div>
+        <div id="trd-team" hidden>
         <div class="trd-kpi" id="trd-kpi"></div>
         <div class="trd-tf" id="trd-tf" aria-label="Arah per timeframe"></div>
         <div class="trd-cols">
@@ -199,6 +206,7 @@
         <div class="trd-cols two">
           <section class="trd-box"><h3>Posisi &amp; riwayat trade</h3><ol id="trd-trades" class="activity-list"></ol></section>
           <section class="trd-box"><h3>Log keputusan</h3><ol id="trd-list" class="activity-list"></ol></section>
+        </div>
         </div>
       </div>
     </section>

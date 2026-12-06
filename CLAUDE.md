@@ -85,7 +85,8 @@ Skill `.claude/skills/yt-*` (MIT): manajer `/yt-plan` + `/yt-audit` bulanan, ris
 ## Tim Trading (XAUUSD saja)
 Jalan otomatis 0 token di VPS: service `zataa-trading` (`scripts/trading/run.mjs`), siklus tiap candle M15: Mahendra → Davina → Keira → Aryaputra → Wiratama → Jihan → Selena. Laporan Selena di bot trading: harian 19:00 WITA, mingguan Sabtu 07:00 WITA.
 Mode `paper` (default, simulasi) → `demo` → `live` (hanya Owner, konfirmasi dua langkah). Owner kontrol lewat Telegram: `trading status|jeda|lanjut|mode …|terapkan <id>|tutup semua`.
-Data: `node scripts/trading/cli.mjs status` — jangan ngarang angka trading. EA: `trading/mql5/ZataaBridge.mq5`. Tes lokal pakai `TRD_SILENT=1` (`.env` laptop kirim Telegram asli).
+Data: `node scripts/trading/cli.mjs status` — jangan ngarang angka trading.
+**EA MT5 akun real (Des 2026)**: 7 EA (`trading/mql5/Zaa*.mq5`, magic 20261204–20261215) jalan di MT5 laptop Owner (Exness, lot 0,01). Tab Trading web punya sub menu **⚙️ EA MT5** (`docs/js/trading-ea.js`): EA `ZaaMonitor` nulis `Common\Files\zaa_ea_live.json` tiap 60 dtk → `trading/ea-sync/ea-sync.mjs` (Task Scheduler laptop "Zaa EA Sync", salinan di `C:\Users\<user>\zaa-ea-sync\`) kirim via SSH ke VPS `tmp/ea-live.json` → `state.json.trading_ea`. EA: `trading/mql5/ZataaBridge.mq5`. Tes lokal pakai `TRD_SILENT=1` (`.env` laptop kirim Telegram asli).
 
 Sebelum memerankan pegawai, baca **hanya** playbook-nya: `office/roles/<id>.md` (keahlian Marketing & Trading diadaptasi dari agency-agents, MIT).
 

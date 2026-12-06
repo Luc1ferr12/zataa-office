@@ -280,6 +280,8 @@ const commands = {
         WHERE v.platform = 'youtube' AND v.apv IS NOT NULL AND c.day >= ? AND v.day = (SELECT MAX(w.day) FROM video_stats w WHERE w.content_id = v.content_id AND w.platform = 'youtube' AND w.apv IS NOT NULL)
         GROUP BY v.brand`, addDays(t, -14)).map((r) => [r.brand, { apv: r.apv, n: r.n }])); } catch { return {}; } })(),
       trading: tradingState(),
+      // tab Trading → EA MT5: akun real Exness di laptop (EA ZaaMonitor → trading/ea-sync/ea-sync.mjs → tmp/ea-live.json)
+      trading_ea: (() => { try { return JSON.parse(readFileSync(join(ROOT, 'tmp', 'ea-live.json'), 'utf8')); } catch { return null; } })(),
       // tab ⚡ Ringkasan: performa per video 7 hari + alarm (scripts/control.mjs → docs/js/control.js)
       control: (() => { try { return controlState(db); } catch (e) { return { error: e.message }; } })(),
     };

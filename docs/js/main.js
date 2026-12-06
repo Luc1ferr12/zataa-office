@@ -6,9 +6,21 @@ import { PERIODS, gain, chartDays, daily, sinceLabel } from './period.js';
 import { kpiModel, kpiHtml } from './kpi.js';
 import { controlModel, alarmsHtml, targetsHtml, videosHtml, costsHtml, ctlCall, confirmText } from './control.js';
 import { skillsHtml, skillGuideHtml } from './skills.js';
+import { renderEa } from './trading-ea.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+// sub menu Trading: EA MT5 (akun real) / Tim XAU (simulasi); pilihan diingat di browser
+{
+  const pick = (sub) => {
+    for (const b of document.querySelectorAll('#trd-sub button')) b.setAttribute('aria-pressed', String(b.dataset.sub === sub));
+    $('trd-ea').hidden = sub !== 'ea'; $('trd-team').hidden = sub !== 'team'; $('trd-mode').hidden = sub !== 'team';
+    try { localStorage.setItem('trdSub', sub); } catch { /* mode privat */ }
+  };
+  document.getElementById('trd-sub')?.addEventListener('click', (e) => { const b = e.target.closest('button[data-sub]'); if (b) pick(b.dataset.sub); });
+  let saved = 'ea'; try { saved = localStorage.getItem('trdSub') || 'ea'; } catch { /* mode privat */ }
+  pick(saved);
+}
 const GAME = { mlbb: 'ML', valorant: 'Valorant', freefire: 'Free Fire', other: 'Gaming' };
 const STATUS = {
   draft: 'Draft', pending_approval: 'Nunggu approval', revision: 'Revisi', approved: 'Approved',
@@ -471,6 +483,7 @@ function renderDashboard() {
     : '<li class="muted">Belum ada aktivitas. Kantor jalan 24 jam, kerja tiap hari mulai 07:00 WITA.</li>';
 
   renderTrading(s?.trading);
+  renderEa(s?.trading_ea, s?.trading?.usd_idr ?? 16500);
 
   lastChatKey = null;
   tick(true);
