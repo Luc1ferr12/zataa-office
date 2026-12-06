@@ -15,7 +15,7 @@ Kantor virtual **Zaa Office** (dulu Zataa, ganti nama 15 Nov 2026): divisi **Abo
 | id | Nama | Tugas |
 |---|---|---|
 | dir | Andre | Director About Esports (santai tapi tegas). Pilih 1–3 berita hangat tiap sesi riset (tanpa plan mingguan sejak 22 Nov 2026). Minggu: evaluasi + ide minggu depan |
-| sec | Nabila | Sekretaris pribadi Owner: catat keuangan pribadi Owner lewat bot Telegram sendiri @zataaaccountingbot ke Google Sheet (`scripts/finance-bot.mjs` + `finance.mjs`, haiku, data TIDAK masuk DB/web). Meja sendiri di ruang Bos |
+| sec | Nabila | Sekretaris pribadi Owner: catat keuangan pribadi Owner lewat bot Telegram sendiri @zataaaccountingbot ke Google Sheet (`scripts/finance-bot.mjs` + `finance.mjs`, haiku, data TIDAK masuk DB/web). App HP/tablet **Buku Kas** `docs/uang/` (catat manual + chat Nabila, data live dari `/api/fin`, nggak pernah ditulis ke docs/). Meja sendiri di ruang Bos |
 | researcher | Salsa | Tren & berita ML / Valorant / Free Fire, turnamen, transfer pemain, update patch |
 | copywriter | Tiara | Naskah film `lines.json`, judul, caption, hashtag, CTA |
 | designer | Vania | Aset & desain adegan film (logo tim, foto pemain, `film.js`); feed/carousel cuma kalau `IG_ON=1` |

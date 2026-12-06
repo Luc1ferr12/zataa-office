@@ -4,6 +4,8 @@
 //   Zaa Clips (campaign usulan Hendra + clip jadi) → file tmp/web-inbox/clips/*.json → diambil bot clipper.mjs (webInbox)
 //   Shorts History/Story/Marvel → file tmp/web-inbox/<brand>/*.json → diambil bot brand itu (shorts-bot.mjs webInbox)
 // Aman: wajib header Authorization: Bearer <WEB_APPROVAL_TOKEN> (.env VPS, acak ≥32 karakter), salah 8× per IP / 10 menit = diblok.
+// App keuangan Owner (docs/uang/): /api/fin/* → finance.mjs (Google Sheet) + chat Nabila (finance-bot.mjs handleFinance).
+//   Kunci FINANCE_WEB_TOKEN (kalau kosong pakai WEB_APPROVAL_TOKEN). Data keuangan cuma lewat sini, nggak pernah ditulis ke docs/ atau DB.
 // Satu-satunya yang tanpa kunci: GET /api/ping & GET /api/progress (tab Progress, cuma baca, scripts/progress.mjs).
 // HTTPS lewat Cloudflare quick tunnel (scripts/vps/zataa-tunnel.service, gratis tanpa domain); alamatnya berubah tiap tunnel restart,
 // jadi watcher cek /quicktunnel tiap menit & tulis docs/data/api.json (ikut push GitHub Pages). Punya domain sendiri → isi WEB_API_URL.
@@ -19,6 +21,7 @@ import { webDecision } from './office-bot.mjs';
 import { buildProgress } from './progress.mjs';
 import { BRANDS } from './brand.mjs';
 import { DIVISIONS, getCtl, setPause, setQuota, retryRedo } from './owner-ctl.mjs';
+import * as fin from './finance.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const env = () => ({ ...loadEnv(), ...process.env });
@@ -36,8 +39,7 @@ const progress = () => {
 
 // ---------- keamanan
 const hash = (s) => createHash('sha256').update(String(s)).digest();
-function authed(req) {
-  const tok = env().WEB_APPROVAL_TOKEN ?? '';
+function authed(req, tok = env().WEB_APPROVAL_TOKEN ?? '') {
   const got = String(req.headers.authorization ?? '').replace(/^Bearer\s+/i, '');
   return tok.length >= 24 && got.length > 0 && timingSafeEqual(hash(tok), hash(got));
 }
@@ -194,6 +196,14 @@ async function route(req, res) {
   if (req.method === 'GET' && url.pathname === '/api/progress') return json(res, 200, progress());
   const ip = ipOf(req);
   if (blocked(ip)) return json(res, 429, { error: 'kebanyakan salah token, coba lagi 10 menit' });
+  if (url.pathname.startsWith('/api/fin')) {
+    if (!authed(req, finTok())) { fail(ip); return json(res, 401, { error: 'token salah' }); }
+    if (req.method === 'GET' && url.pathname === '/api/fin') return json(res, 200, await finOverview(url.searchParams.has('fresh')));
+    if (req.method === 'GET' && url.pathname === '/api/fin/chat') return json(res, 200, { history: finHistory() });
+    if (req.method === 'POST' && url.pathname === '/api/fin') return json(res, 200, await finOp(await body(req)));
+    if (req.method === 'POST' && url.pathname === '/api/fin/chat') return json(res, 200, await finChat(await body(req, 6_000_000)));
+    return json(res, 404, { error: 'nggak ada' });
+  }
   if (!authed(req)) { fail(ip); return json(res, 401, { error: 'token salah' }); }
   if (req.method === 'GET' && url.pathname === '/api/pending') return json(res, 200, await pendingItems());
   if (req.method === 'GET' && url.pathname === '/api/media') return media(req, res, url);
@@ -205,6 +215,54 @@ async function route(req, res) {
     return json(res, 200, r);
   }
   json(res, 404, { error: 'nggak ada' });
+}
+
+// ---------- app keuangan (docs/uang/): semua angka dari finance.mjs, Nabila jawab lewat jalur yang sama dengan bot Telegram
+const finTok = () => ((env().FINANCE_WEB_TOKEN ?? '').length >= 24 ? env().FINANCE_WEB_TOKEN : env().WEB_APPROVAL_TOKEN ?? '');
+let finCache = { at: 0, data: null };
+const finOverview = async (fresh) => {
+  if (fresh || !finCache.data || Date.now() - finCache.at > 15_000) finCache = { at: Date.now(), data: await fin.overview() };
+  return finCache.data;
+};
+const bad = (m) => Object.assign(new Error(m), { code: 400 });
+async function finOp(x) {
+  const op = String(x.op ?? '');
+  let text;
+  if (op === 'tx.add') text = (await fin.addTx(x.rows ?? x.row)).join('\n');
+  else if (op === 'tx.edit') text = `diubah #${await fin.editTx(+x.id, x.set ?? {})}`;
+  else if (op === 'tx.del') text = `dihapus #${(await fin.delRows('Transaksi', x.ids ?? [x.id])).join(', #')}`;
+  else if (op === 'bill.add') text = `tagihan #${(await fin.addBill(x.bill ?? {})).id} dicatat`;
+  else if (op === 'bill.pay') text = await fin.payBill(x.id, x.nominal, x.akun, x.tanggal);
+  else if (op === 'bill.edit') text = `tagihan #${await fin.editBill(+x.id, x.set ?? {})} diubah`;
+  else if (op === 'bill.del') text = `tagihan #${(await fin.delRows('Tagihan', [x.id])).join(', #')} dihapus`;
+  else if (op === 'save.add') text = (await fin.addSave(x.rows ?? x.row)).join('\n');
+  else throw bad('op nggak dikenal');
+  return { ok: true, text, data: await finOverview(true) };
+}
+const FIN_HIST = join(ROOT, 'tmp', 'finance-chat.json');
+let finBusy = false;
+async function finChat(x) {
+  const msg = String(x.msg ?? '').trim().slice(0, 2000);
+  const img = typeof x.image === 'string' && /^data:image\/(jpeg|png|webp);base64,/.test(x.image) ? x.image : null;
+  if (!msg && !img) throw bad('pesan kosong');
+  if (finBusy) throw Object.assign(new Error('Nabila masih ngerjain pesan sebelumnya, tunggu bentar ya'), { code: 409 });
+  finBusy = true;
+  const refs = [];
+  try {
+    if (img) { // foto struk/mutasi → file sementara, dihapus handleFinance setelah dibaca
+      const dir = join(ROOT, 'tmp', 'finance');
+      mkdirSync(dir, { recursive: true });
+      const name = `web-${Date.now()}.${img.slice(11, img.indexOf(';')).replace('jpeg', 'jpg')}`;
+      writeFileSync(join(dir, name), Buffer.from(img.slice(img.indexOf(',') + 1), 'base64'));
+      refs.push(`tmp/finance/${name}`);
+    }
+    const { handleFinance } = await import('./finance-bot.mjs');
+    const reply = await handleFinance(msg, refs, (m) => console.log(`[web] ${m}`), '\n(Pesan ini dari app keuangan web, bukan Telegram.)');
+    return { ok: true, reply, data: await finOverview(true).catch(() => null) };
+  } finally { finBusy = false; }
+}
+function finHistory() {
+  try { return JSON.parse(readFileSync(FIN_HIST, 'utf8')).map((h) => ({ t: h.t, owner: h.owner, reply: h.reply })); } catch { return []; }
 }
 
 // ---------- alamat publik (docs/data/api.json) — dibaca web buat tahu server approval di mana

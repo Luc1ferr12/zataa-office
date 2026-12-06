@@ -10,6 +10,7 @@
 // Tabungan/investasi (emas, pasar uang, saham, crypto, deposito…) — di luar uang siap pakai:
 //   save add '[{"jenis":"emas","aset":"Antam","aksi":"setor|tarik|nilai","unit":"2 gram","nominal":2600000,"akun":"BCA","ket":""}]'
 //   save list · save del <id>
+// App web (docs/uang/) pakai fungsi yang sama lewat scripts/web-api.mjs /api/fin (overview, addTx, editTx, delRows, payBill, addBill, editBill, addSave).
 // Rekap: morning (rekap pagi + jatah harian) · remind (tagihan H-5 & H-3) · today (yang kecatet hari ini)
 process.removeAllListeners('warning');
 import { loadEnv } from './approval.mjs';
@@ -166,8 +167,7 @@ export async function portfolio() {
 }
 
 // ---------- rekap pagi: uang siap pakai, tagihan s/d akhir bulan, jatah harian biar cukup sebulan
-export async function morning(t = today()) {
-  const [all, bl, pf] = await Promise.all([txs(), bills(), portfolio().catch(() => ({ list: [], total: 0 }))]);
+function budget(all, bl, t) {
   const saldo = balances(all);
   const cash = Object.values(saldo).reduce((s, v) => s + v, 0);
   const [y, m, d] = t.split('-').map(Number);
@@ -185,10 +185,15 @@ export async function morning(t = today()) {
   const DEF = { makan: 0.5, bensin: 0.2, lain: 0.3 }, K = 500000;
   const tot = part.makan + part.bensin + part.lain + K;
   const share = Object.fromEntries(Object.keys(DEF).map((k) => [k, (part[k] + DEF[k] * K) / tot]));
-  const r1k = (n) => rp(Math.floor(n / 1000) * 1000);
   const kemarin = addDays(t, -1);
   const spentY = all.filter((r) => r.tipe === 'keluar' && r.tanggal === kemarin && !/tagihan|utang|cicil|langgan|penyesuaian/i.test(r.kategori)).reduce((s, r) => s + r.nominal, 0);
   const late = due.filter((x) => x.d.date < t);
+  return { saldo, cash, end, days, due, reserve, daily, share, spentY, late };
+}
+export async function morning(t = today()) {
+  const [all, bl, pf] = await Promise.all([txs(), bills(), portfolio().catch(() => ({ list: [], total: 0 }))]);
+  const { saldo, cash, end, days, due, reserve, daily, share, spentY, late } = budget(all, bl, t);
+  const r1k = (n) => rp(Math.floor(n / 1000) * 1000);
   return [
     `💰 Uang siap pakai: <b>${rp(cash)}</b>${Object.keys(saldo).length > 1 ? `\n   ${Object.entries(saldo).map(([k, v]) => `${k} ${rp(v)}`).join(' · ')}` : ''}`,
     due.length ? `🧾 Tagihan belum dibayar s/d ${end.slice(8)}/${end.slice(5, 7)}: <b>${rp(reserve)}</b>\n${due.map((x) => `   • ${x.b.nama} ${rp(x.b.nominal)} (tgl ${x.d.date.slice(8)}${x.d.date < t ? ', TELAT' : ''})`).join('\n')}` : '🧾 Nggak ada tagihan yang belum dibayar bulan ini',
@@ -200,6 +205,39 @@ export async function morning(t = today()) {
     pf.list.length ? `🏦 Tabungan & investasi: ${rp(pf.total)} (${pf.list.map((p) => p.aset).join(', ')})` : '',
     late.length ? `🚨 ${late.map((x) => x.b.nama).join(', ')} udah lewat jatuh tempo!` : '',
   ].filter(Boolean).join('\n');
+}
+// data mentah buat app keuangan web (docs/uang/, lewat web-api.mjs /api/fin). Angka tetap dihitung di sini.
+export async function overview(t = today()) {
+  const [all, bl, pf] = await Promise.all([txs(), bills(), portfolio().catch(() => ({ list: [], total: 0, modal: 0 }))]);
+  const b = budget(all, bl, t);
+  const r1k = (n) => Math.floor(n / 1000) * 1000;
+  return {
+    today: t,
+    saldo: b.saldo, cash: b.cash, reserve: b.reserve, days: b.days, end: b.end, spentYesterday: b.spentY,
+    jatah: b.cash - b.reserve > 0 ? { total: r1k(b.daily), makan: r1k(b.daily * b.share.makan), bensin: r1k(b.daily * b.share.bensin), lain: r1k(b.daily * b.share.lain) } : null,
+    kurang: b.cash - b.reserve > 0 ? 0 : b.reserve - b.cash,
+    bills: bl.map((x) => { const d = nextDue(x, t); return { ...x, every: every(x), due: d?.date ?? null, period: d?.period ?? null, left: d ? diffDays(t, d.date) : null }; }),
+    portfolio: pf,
+    tx: all.slice(-800),
+  };
+}
+const TXMAP = { tanggal: 'Tanggal', tipe: 'Tipe', nominal: 'Nominal', kategori: 'Kategori', ket: 'Keterangan', akun: 'Akun', ke_akun: 'Ke Akun' };
+export async function editTx(id, x) {
+  if (x.tipe && !TIPE.includes(x.tipe)) throw new Error('tipe salah');
+  if (x.nominal != null && !(num(x.nominal) > 0)) throw new Error('nominal harus > 0');
+  const set = Object.fromEntries(Object.entries(x).filter(([k]) => TXMAP[k]).map(([k, v]) => [TXMAP[k], k === 'nominal' ? num(v) : v]));
+  return (await sheet('edit', 'Transaksi', { id: Number(id), set })).id;
+}
+export const delRows = async (name, ids) => (await sheet('del', name, { ids: [].concat(ids).map(Number) })).ids;
+export async function addBill(x) {
+  if (!x.nama || !(num(x.nominal) > 0) || !(num(x.tgl) >= 1 && num(x.tgl) <= 31)) throw new Error('butuh nama, nominal > 0, tgl 1–31');
+  const { ids } = await sheet('add', 'Tagihan', { rows: [{ Nama: x.nama, Jenis: x.jenis || 'tagihan', Nominal: num(x.nominal), 'Jatuh Tempo': num(x.tgl), Akun: x.akun || '', 'Sisa Kali': x.sisa === '' || x.sisa == null ? '' : num(x.sisa), 'Lunas Periode': x.lunas || '', Aktif: 'ya', Catatan: x.catatan || '' }] });
+  return (await bills()).find((r) => r.id === ids[0]);
+}
+const BILLMAP = { nama: 'Nama', jenis: 'Jenis', nominal: 'Nominal', tgl: 'Jatuh Tempo', akun: 'Akun', sisa: 'Sisa Kali', lunas: 'Lunas Periode', aktif: 'Aktif', catatan: 'Catatan' };
+export async function editBill(id, x) {
+  const set = Object.fromEntries(Object.entries(x).filter(([k]) => BILLMAP[k]).map(([k, v]) => [BILLMAP[k], k === 'aktif' ? (v === false || v === 'tidak' ? 'tidak' : 'ya') : v]));
+  return (await sheet('edit', 'Tagihan', { id: Number(id), set })).id;
 }
 // pengingat tagihan H-5 & H-3 (yang belum dibayar)
 export async function reminders(t = today()) {
@@ -219,25 +257,15 @@ if (process.argv[1]?.endsWith('finance.mjs')) {
     } else if (cmd === 'sum') console.log(await summary(a[0], a[1]));
     else if (cmd === 'del') console.log(`dihapus: ${(await sheet('del', 'Transaksi', { ids: a.map(Number) })).ids.join(', ') || '(tidak ada)'}`);
     else if (cmd === 'edit') {
-      const x = JSON.parse(a[1]);
-      if (x.tipe && !TIPE.includes(x.tipe)) throw new Error('tipe salah');
-      const map = { tanggal: 'Tanggal', tipe: 'Tipe', nominal: 'Nominal', kategori: 'Kategori', ket: 'Keterangan', akun: 'Akun', ke_akun: 'Ke Akun' };
-      const set = Object.fromEntries(Object.entries(x).filter(([k]) => map[k]).map(([k, v]) => [map[k], k === 'nominal' ? num(v) : v]));
-      console.log(`diubah: #${(await sheet('edit', 'Transaksi', { id: Number(a[0]), set })).id}`);
+      console.log(`diubah: #${await editTx(a[0], JSON.parse(a[1]))}`);
     } else if (cmd === 'bill') {
       const [sub, ...b] = a;
       if (sub === 'add') {
-        const x = JSON.parse(b[0]);
-        if (!x.nama || !(num(x.nominal) > 0) || !(num(x.tgl) >= 1 && num(x.tgl) <= 31)) throw new Error('butuh nama, nominal > 0, tgl 1–31');
-        const { ids } = await sheet('add', 'Tagihan', { rows: [{ Nama: x.nama, Jenis: x.jenis || 'tagihan', Nominal: num(x.nominal), 'Jatuh Tempo': num(x.tgl), Akun: x.akun || '', 'Sisa Kali': x.sisa === '' || x.sisa == null ? '' : num(x.sisa), 'Lunas Periode': x.lunas || '', Aktif: 'ya', Catatan: x.catatan || '' }] });
-        console.log(fmtBill((await bills()).find((r) => r.id === ids[0])));
+        console.log(fmtBill(await addBill(JSON.parse(b[0]))));
       } else if (sub === 'list') console.log((await bills()).map((r) => fmtBill(r)).join('\n') || '(belum ada tagihan)');
       else if (sub === 'pay') console.log(await payBill(b[0], b[1], b[2], b[3]));
       else if (sub === 'edit') {
-        const x = JSON.parse(b[1]);
-        const map = { nama: 'Nama', jenis: 'Jenis', nominal: 'Nominal', tgl: 'Jatuh Tempo', akun: 'Akun', sisa: 'Sisa Kali', lunas: 'Lunas Periode', aktif: 'Aktif', catatan: 'Catatan' };
-        const set = Object.fromEntries(Object.entries(x).filter(([k]) => map[k]).map(([k, v]) => [map[k], k === 'aktif' ? (v === false || v === 'tidak' ? 'tidak' : 'ya') : v]));
-        console.log(`diubah: tagihan #${(await sheet('edit', 'Tagihan', { id: Number(b[0]), set })).id}`);
+        console.log(`diubah: tagihan #${await editBill(b[0], JSON.parse(b[1]))}`);
       } else if (sub === 'del') console.log(`dihapus: ${(await sheet('del', 'Tagihan', { ids: b.map(Number) })).ids.join(', ') || '(tidak ada)'}`);
       else console.log('bill add|list|pay|edit|del');
     } else if (cmd === 'save') {
