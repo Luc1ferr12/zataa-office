@@ -39,9 +39,9 @@ const progress = () => {
 
 // ---------- keamanan
 const hash = (s) => createHash('sha256').update(String(s)).digest();
-function authed(req, tok = env().WEB_APPROVAL_TOKEN ?? '') {
+function authed(req, tok = env().WEB_APPROVAL_TOKEN ?? '', min = 24) {
   const got = String(req.headers.authorization ?? '').replace(/^Bearer\s+/i, '');
-  return tok.length >= 24 && got.length > 0 && timingSafeEqual(hash(tok), hash(got));
+  return tok.length >= min && got.length > 0 && timingSafeEqual(hash(tok), hash(got));
 }
 const fails = new Map();   // ip → [timestamp gagal]
 const ipOf = (req) => String(req.headers['cf-connecting-ip'] ?? req.socket.remoteAddress ?? '?');
@@ -197,7 +197,7 @@ async function route(req, res) {
   const ip = ipOf(req);
   if (blocked(ip)) return json(res, 429, { error: 'kebanyakan salah token, coba lagi 10 menit' });
   if (url.pathname.startsWith('/api/fin')) {
-    if (!authed(req, finTok())) { fail(ip); return json(res, 401, { error: 'token salah' }); }
+    if (!authed(req, finTok(), 8)) { fail(ip); return json(res, 401, { error: 'token salah' }); }
     if (req.method === 'GET' && url.pathname === '/api/fin') return json(res, 200, await finOverview(url.searchParams.has('fresh')));
     if (req.method === 'GET' && url.pathname === '/api/fin/chat') return json(res, 200, { history: finHistory() });
     if (req.method === 'POST' && url.pathname === '/api/fin') return json(res, 200, await finOp(await body(req)));
