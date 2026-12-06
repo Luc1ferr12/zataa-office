@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T23:24:04.450Z",
+ "generated_at": "2026-12-06T23:34:04.455Z",
  "today": "2026-12-07",
  "week_start": "2026-12-07",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-06 23:16:04"
+   "updated_at": "2026-12-06 23:31:04"
   },
   {
    "id": "tresearch",
@@ -106,15 +106,15 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Pencarian tak dapat berita 24 jam terakhir (hasil terbaru Okt 2026). Data usang: perang Iran, Fed hawkish, USD kuat. Bias netral.",
-   "updated_at": "2026-12-06 23:16:04"
+   "updated_at": "2026-12-06 23:31:04"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Belum ada pantulan band · H1 bullish",
-   "updated_at": "2026-12-06 23:16:04"
+   "current_task": "Setup SELL di band (RSI+Stokastik)",
+   "updated_at": "2026-12-06 23:31:04"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu",
-   "updated_at": "2026-12-06 23:16:04"
+   "updated_at": "2026-12-06 23:31:04"
   },
   {
    "id": "texec",
@@ -578,6 +578,13 @@
  ],
  "chats": [
   {
+   "ts": "2026-12-06 23:33:05",
+   "agent_id": "sec",
+   "to_id": "owner",
+   "kind": "santai",
+   "message": "⚠️ Bos, limit sesi (5 jam) Claude udah 100%. Reset Senin, 7 Des, 10.49 WITA.\nKalau penuh, kerjaan AI ketunda sebentar sampai reset."
+  },
+  {
    "ts": "2026-12-06 23:22:05",
    "agent_id": "sec",
    "to_id": "owner",
@@ -849,13 +856,6 @@
    "to_id": null,
    "kind": "oper",
    "message": "Bos ACC 2 ide tambahan! \"BTR by Vitality vs Last Chance PMGC 2026: Indonesia bisa kirim 2 tim ke Grand Finals?\" & \"MCT SEA 2026: Bigetron Academy bawa nama Indonesia, Grup D lawan Falcons Academy & SRG Academy\" 🎉"
-  },
-  {
-   "ts": "2026-12-06 04:01:16",
-   "agent_id": "dir",
-   "to_id": "researcher",
-   "kind": "oper",
-   "message": "Salsa, plan minggu ini udah aku taruh ya. Fokus \"Pilih ide sesi siang (#314 PMGC BTR)\". Tolong cariin bahan beritanya 🙏"
   }
  ],
  "stats": {
@@ -958,9 +958,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3808.939941,
+  "price": 3800.459961,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-06 23:31:04",
+    "decision": "NO TRADE",
+    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
+   },
    {
     "ts": "2026-12-06 23:16:04",
     "decision": "NO TRADE",
@@ -983,11 +988,6 @@
    },
    {
     "ts": "2026-12-04 21:15:45",
-    "decision": "NO TRADE",
-    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
-   },
-   {
-    "ts": "2026-12-04 21:00:45",
     "decision": "NO TRADE",
     "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
    }
@@ -1078,7 +1078,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-06 23:16:04",
+   "ts": "2026-12-06 23:31:04",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1096,10 +1096,13 @@
    },
    "tech": {
     "bias": "bullish",
-    "score": 0,
-    "trigger": null,
-    "confirm": [],
-    "note": "M15 3807.60 di atas tengah band (3751.2–3809.7) · RSI 80 · Stoch 94 · MACD -1.02 · H1 bullish"
+    "score": 2,
+    "trigger": "sell",
+    "confirm": [
+     "RSI",
+     "Stokastik"
+    ],
+    "note": "M15 3800.00 di atas tengah band (3753.4–3810.5) · RSI 75 · Stoch 81 · MACD -1.32 · H1 bullish · setup SELL (RSI+Stokastik)"
    }
   },
   "fund": {
@@ -1204,35 +1207,35 @@
    "M10": {
     "bias": "bullish",
     "score": 3,
-    "price": 3807.01,
-    "ema20": 3784.09,
-    "ema50": 3758.64,
-    "rsi": 75.1,
+    "price": 3802.78,
+    "ema20": 3785.87,
+    "ema50": 3760.37,
+    "rsi": 69.9,
     "n": 299,
-    "slot": 2994332,
-    "at": 1796599263637
+    "slot": 2994333,
+    "at": 1796599863620
    },
    "M15": {
     "bias": "bullish",
     "score": 2,
-    "price": 3796.38,
-    "ema20": 3775.53,
-    "ema50": 3743.53,
-    "rsi": 76.3,
+    "price": 3802.78,
+    "ema20": 3778.13,
+    "ema50": 3745.86,
+    "rsi": 78.7,
     "n": 299,
-    "slot": 1996221,
-    "at": 1796598963796
+    "slot": 1996222,
+    "at": 1796599863631
    },
    "M30": {
     "bias": "bullish",
     "score": 3,
-    "price": 3794.74,
-    "ema20": 3750.24,
-    "ema50": 3721.15,
-    "rsi": 74.2,
+    "price": 3802.78,
+    "ema20": 3755.25,
+    "ema50": 3724.35,
+    "rsi": 75.9,
     "n": 299,
-    "slot": 998110,
-    "at": 1796598063673
+    "slot": 998111,
+    "at": 1796599863643
    },
    "H1": {
     "bias": "bullish",
@@ -1250,16 +1253,16 @@
   "usd_idr": 18438.224926
  },
  "trading_ea": {
-  "at": 1796599228,
+  "at": 1796599828,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
   "real": true,
   "currency": "USD",
   "balance": 59.82,
-  "equity": 68.83,
+  "equity": 66.31,
   "margin": 18.99,
-  "margin_level": 362.5,
+  "margin_level": 349.2,
   "leverage": 2000,
   "algo": true,
   "charts": [
@@ -1312,11 +1315,11 @@
     "type": "BUY",
     "lot": 0.01,
     "open": 3797.105,
-    "price": 3806.12,
-    "sl": 3750.519,
+    "price": 3803.595,
+    "sl": 3754.952,
     "tp": 0,
     "t": 1796598584,
-    "profit": 9.01
+    "profit": 6.49
    }
   ],
   "deals": [
@@ -1352,7 +1355,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-06T23:24:04.667Z",
+  "at": "2026-12-06T23:34:04.677Z",
   "videos": [
    {
     "id": 292,
