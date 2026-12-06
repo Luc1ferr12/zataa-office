@@ -193,8 +193,10 @@ function renderHari() {
         <div class="spark">${vals.map((v, i) => `<div class="${days[i] === t ? 'today' : ''} ${v ? '' : 'zero'}" title="${dayName(days[i])}: ${rp(v)}"><i style="height:${(v / vmax) * 100}%"></i></div>`).join('')}</div>
         <div class="spark-x">${days.map((x, i) => `<span>${i % 2 === 1 || x === t ? +x.slice(8) : ''}</span>`).join('')}</div>
       </div>
-    </div>`;
+    </div>
+    ${IN_APP ? '' : '<p class="muted" style="font-size:13px;text-align:center">Pakai Android? <a class="link" href="BukuKas.apk" download>Pasang app Buku Kas (.apk)</a></p>'}`;
 }
+const IN_APP = /BukuKasApp/.test(navigator.userAgent);
 
 function billRow(b) {
   const s = billState(b);
@@ -657,6 +659,13 @@ const demo = {
   },
 };
 const spentOnRaw = (tx, d) => tx.filter((r) => r.tipe === 'keluar' && r.tanggal === d && !NOT_DAILY.test(r.kategori)).reduce((s, r) => s + r.nominal, 0);
+
+// tombol back HP di APK (android/bukukas): tutup lembar isian → balik ke "Hari ini" → baru keluar app
+window.__appBack = () => {
+  if (!$('#sheet-wrap').hidden) { closeSheet(); return true; }
+  if (tab !== 'hari') { go('hari'); return true; }
+  return false;
+};
 
 // ---------- mulai
 go(store.get('fin-tab') && store.get('fin-tab') !== 'nabila' ? store.get('fin-tab') : 'hari');

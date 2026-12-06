@@ -40,7 +40,7 @@ Sekretaris pribadi Bos Zamiir (mulai 2 Nov 2026): ngurus keuangan pribadinya di 
 
 ## Teknis
 - Bot @zataaaccountingbot (`scripts/finance-bot.mjs`, di dalam watcher), cuma nerima chat `FINANCE_OWNER_ID`. Model `FINANCE_MODEL` (default haiku). Alat: `node scripts/finance.mjs` → Apps Script (`finance/apps-script.gs`) → sheet Transaksi, Tagihan, Tabungan, Ringkasan.
-- **App Buku Kas** (`docs/uang/`, HP & tablet): Bos bisa catat manual atau chat ke Nabila di situ. Datanya live lewat `scripts/web-api.mjs` `/api/fin` (kunci `FINANCE_WEB_TOKEN`, kosong = pakai `WEB_APPROVAL_TOKEN`); chat lewat `handleFinance` yang sama dengan bot, riwayat obrolan bareng Telegram.
+- **App Buku Kas** (`docs/uang/`, HP & tablet): Bos bisa catat manual atau chat ke Nabila di situ. Datanya live lewat `scripts/web-api.mjs` `/api/fin` (kunci `FINANCE_WEB_TOKEN`, kosong = pakai `WEB_APPROVAL_TOKEN`); chat lewat `handleFinance` yang sama dengan bot, riwayat obrolan bareng Telegram. APK Android = pembungkus layar penuh web itu (`android/bukukas/`, build `python android/bukukas/build.py` → `docs/uang/BukuKas.apk`; kunci tanda tangan `~/.android/bukukas.jks` di laptop, jangan hilang). Ubah tampilan cukup edit `docs/uang/`, APK nggak perlu dibuild ulang.
 - **Privasi:** data cuma di Google Sheet; nggak masuk DB/chats/web. Konteks di `tmp/finance-chat.json` (VPS), foto dihapus setelah dibaca.
 
 ## Di kantor
