@@ -13,6 +13,7 @@ export const EAS = [
   { magic: 20261211, name: 'GBPJPY malam', sym: 'GBPJPY', files: ['ZaaGbpJpy'], rule: 'BUY Sen–Jum 22:00 → 04:00 WIB, tanpa SL' },
   { magic: 20261214, name: 'XAU Donchian', sym: 'XAUUSD', files: ['ZaaXauDonchian', 'ZaaXauGabung'], rule: 'M30: tembus high/low 45 candle, SL 2,5×ATR, trailing 10 candle' },
   { magic: 20261215, name: 'XAU Asia', sym: 'XAUUSD', files: ['ZaaXauGabung'], rule: 'BUY 16:00 New York (04:00 WIB) → tutup 14:00 WIB, tanpa SL' },
+  { magic: 20261216, name: 'EURJPY London', sym: 'EURJPY', files: ['ZaaEurJpyLondon'], rule: 'Kotak 07:00–13:00 WIB, close M5 tembus 14:00–17:00 → BUY/SELL, SL 35 / TP 70 pip, tutup 04:55 WIB' },
 ];
 const eaOf = (magic) => EAS.find((e) => e.magic === magic) ?? { name: magic ? `Magic ${magic}` : 'Manual', sym: '' };
 
