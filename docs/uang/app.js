@@ -78,6 +78,7 @@ async function call(path, body) {
   }).catch(() => { base = null; throw new Error('Server nggak kejangkau, cek sinyal / coba lagi.'); });
   if (r.status === 401) { store.set('fin-token', null); gate(true, 'Kunci salah.'); throw Object.assign(new Error('Kunci salah'), { auth: true }); }
   const j = r.headers.get('content-type')?.includes('json') ? await r.json() : null;
+  if (r.status === 404 && path.startsWith('/api/fin')) throw new Error('Server kantor belum ke-update (kode Buku Kas belum ada di VPS). Coba lagi ±10 menit.');
   if (!r.ok) throw new Error(j?.error ?? `server ${r.status}`);
   return j;
 }

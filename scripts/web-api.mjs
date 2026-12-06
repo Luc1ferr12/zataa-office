@@ -5,7 +5,7 @@
 //   Shorts History/Story/Marvel → file tmp/web-inbox/<brand>/*.json → diambil bot brand itu (shorts-bot.mjs webInbox)
 // Aman: wajib header Authorization: Bearer <WEB_APPROVAL_TOKEN> (.env VPS, acak ≥32 karakter), salah 8× per IP / 10 menit = diblok.
 // App keuangan Owner (docs/uang/): /api/fin/* → finance.mjs (Google Sheet) + chat Nabila (finance-bot.mjs handleFinance).
-//   Kunci FINANCE_WEB_TOKEN (kalau kosong pakai WEB_APPROVAL_TOKEN). Data keuangan cuma lewat sini, nggak pernah ditulis ke docs/ atau DB.
+//   Kunci FINANCE_WEB_TOKEN (min 8 karakter, pilihan Owner; kosong = pakai WEB_APPROVAL_TOKEN). Data keuangan cuma lewat sini, nggak pernah ditulis ke docs/ atau DB.
 // Satu-satunya yang tanpa kunci: GET /api/ping & GET /api/progress (tab Progress, cuma baca, scripts/progress.mjs).
 // HTTPS lewat Cloudflare quick tunnel (scripts/vps/zataa-tunnel.service, gratis tanpa domain); alamatnya berubah tiap tunnel restart,
 // jadi watcher cek /quicktunnel tiap menit & tulis docs/data/api.json (ikut push GitHub Pages). Punya domain sendiri → isi WEB_API_URL.
@@ -218,7 +218,7 @@ async function route(req, res) {
 }
 
 // ---------- app keuangan (docs/uang/): semua angka dari finance.mjs, Nabila jawab lewat jalur yang sama dengan bot Telegram
-const finTok = () => ((env().FINANCE_WEB_TOKEN ?? '').length >= 24 ? env().FINANCE_WEB_TOKEN : env().WEB_APPROVAL_TOKEN ?? '');
+const finTok = () => ((env().FINANCE_WEB_TOKEN ?? '').length >= 8 ? env().FINANCE_WEB_TOKEN : env().WEB_APPROVAL_TOKEN ?? '');
 let finCache = { at: 0, data: null };
 const finOverview = async (fresh) => {
   if (fresh || !finCache.data || Date.now() - finCache.at > 15_000) finCache = { at: Date.now(), data: await fin.overview() };
