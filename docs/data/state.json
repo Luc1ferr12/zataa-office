@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T18:44:04.932Z",
+ "generated_at": "2026-12-07T18:54:04.945Z",
  "today": "2026-12-08",
  "week_start": "2026-12-07",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-07 18:31:05"
+   "updated_at": "2026-12-07 18:46:04"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Berita 24 jam tidak terverifikasi (hasil terbaru Okt 2026). Fed condong hawkish & DXY kuat = tekanan turun ringan; kalender kosong.",
-   "updated_at": "2026-12-07 18:31:05"
+   "updated_at": "2026-12-07 18:46:04"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-07 18:31:05"
+   "updated_at": "2026-12-07 18:46:04"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-07 18:31:05"
+   "updated_at": "2026-12-07 18:46:04"
   },
   {
    "id": "texec",
@@ -1005,9 +1005,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3767.5,
+  "price": 3761.600098,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-07 18:46:04",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-07 18:31:05",
     "decision": "NO TRADE",
@@ -1030,11 +1035,6 @@
    },
    {
     "ts": "2026-12-07 17:31:05",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-07 17:16:05",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1125,7 +1125,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-07 18:31:05",
+   "ts": "2026-12-07 18:46:04",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1146,7 +1146,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3758.45 di bawah tengah band (3743.9–3779.4) · RSI 47 · Stoch 24 · MACD -0.09 · H1 sideways"
+    "note": "M15 3766.92 di atas tengah band (3744.6–3780.4) · RSI 54 · Stoch 51 · MACD +0.96 · H1 sideways"
    }
   },
   "fund": {
@@ -1251,24 +1251,24 @@
    "M10": {
     "bias": "sideways",
     "score": 1,
-    "price": 3764.81,
-    "ema20": 3759.46,
-    "ema50": 3763.28,
-    "rsi": 54.6,
+    "price": 3764.95,
+    "ema20": 3759.98,
+    "ema50": 3763.34,
+    "rsi": 54.7,
     "n": 299,
-    "slot": 2994448,
-    "at": 1796668864513
+    "slot": 2994449,
+    "at": 1796669464452
    },
    "M15": {
     "bias": "sideways",
     "score": 0,
-    "price": 3761.64,
-    "ema20": 3760.62,
-    "ema50": 3764.43,
-    "rsi": 49.5,
+    "price": 3766.76,
+    "ema20": 3761.21,
+    "ema50": 3764.52,
+    "rsi": 54,
     "n": 299,
-    "slot": 1996298,
-    "at": 1796668264460
+    "slot": 1996299,
+    "at": 1796669164436
    },
    "M30": {
     "bias": "sideways",
@@ -1297,16 +1297,16 @@
   "usd_idr": 18438.224926
  },
  "trading_ea": {
-  "at": 1796668811,
+  "at": 1796669411,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
   "real": true,
   "currency": "USD",
   "balance": 66.63,
-  "equity": 54.17,
+  "equity": 55.84,
   "margin": 3.53,
-  "margin_level": 1534.6,
+  "margin_level": 1581.9,
   "leverage": 2000,
   "algo": true,
   "charts": [
@@ -1359,11 +1359,11 @@
     "type": "BUY",
     "lot": 0.01,
     "open": 208.249,
-    "price": 208.492,
+    "price": 208.46,
     "sl": 0,
     "tp": 0,
     "t": 1796655604,
-    "profit": 1.52
+    "profit": 1.32
    },
    {
     "ticket": 998675185,
@@ -1372,11 +1372,11 @@
     "type": "BUY",
     "lot": 0.01,
     "open": 1.42289,
-    "price": 1.4241,
+    "price": 1.42461,
     "sl": 1.42169,
     "tp": 0,
     "t": 1796656075,
-    "profit": 0.85
+    "profit": 1.21
    },
    {
     "ticket": 998753923,
@@ -1385,11 +1385,11 @@
     "type": "BUY",
     "lot": 0.01,
     "open": 160.35,
-    "price": 160.311,
+    "price": 160.313,
     "sl": 0,
     "tp": 0,
     "t": 1796659204,
-    "profit": -0.24
+    "profit": -0.23
    },
    {
     "ticket": 998801312,
@@ -1398,11 +1398,11 @@
     "type": "SELL",
     "lot": 0.01,
     "open": 3750.506,
-    "price": 3765.097,
+    "price": 3763.596,
     "sl": 3786.074,
     "tp": 0,
     "t": 1796664525,
-    "profit": -14.59
+    "profit": -13.09
    }
   ],
   "deals": [
@@ -1474,20 +1474,20 @@
   ]
  },
  "control": {
-  "at": "2026-12-07T18:44:05.149Z",
+  "at": "2026-12-07T18:54:05.171Z",
   "videos": [
    {
     "id": 296,
     "key": "marvel",
     "title": "Thor: Ragnarok Katanya 80% Improvisasi",
     "posted_at": "2026-12-07T12:00:35.000Z",
-    "yt": null,
+    "yt": 703,
     "tt": null,
-    "total": null,
-    "likeRate": null,
+    "total": 703,
+    "likeRate": 0.7,
     "apv": null,
-    "v24": null,
-    "median": 1152,
+    "v24": 703,
+    "median": 1147,
     "flag": null,
     "url": "https://youtube.com/shorts/qJ_cXsZ6Yj8"
    },
@@ -1526,13 +1526,13 @@
     "key": "cowo",
     "title": "Kenapa Jembatan Ada Celah Bergerigi di Tengah Jalan?",
     "posted_at": "2026-12-07T05:00:22.000Z",
-    "yt": 1274,
+    "yt": 1591,
     "tt": null,
-    "total": 1274,
-    "likeRate": 0.6,
+    "total": 1591,
+    "likeRate": 0.5,
     "apv": null,
-    "v24": null,
-    "median": 1297,
+    "v24": 1591,
+    "median": 1301,
     "flag": null,
     "url": "https://youtube.com/shorts/zMsukGQHKDY"
    },
@@ -1541,13 +1541,13 @@
     "key": "story",
     "title": "Kapal di Novel Hamka Ini Beneran Tenggelam (1936)",
     "posted_at": "2026-12-07T05:00:13.000Z",
-    "yt": 1180,
+    "yt": 1191,
     "tt": null,
-    "total": 1180,
+    "total": 1191,
     "likeRate": 1.2,
     "apv": null,
-    "v24": null,
-    "median": 1206,
+    "v24": 1191,
+    "median": 1198.5,
     "flag": null,
     "url": "https://youtube.com/shorts/iQh_iupYgVU"
    },
@@ -1586,13 +1586,13 @@
     "key": "story",
     "title": "Kenapa Bayi di Toraja Ini Dimakamkan di Pohon?",
     "posted_at": "2026-12-06T12:01:09.000Z",
-    "yt": 1147,
+    "yt": 1151,
     "tt": null,
-    "total": 1147,
+    "total": 1151,
     "likeRate": 0.6,
     "apv": null,
     "v24": 1147,
-    "median": 1206,
+    "median": 1198.5,
     "flag": null,
     "url": "https://youtube.com/shorts/thZRWUsHwb8"
    },
@@ -1601,9 +1601,9 @@
     "key": "history",
     "title": "Ribuan Prajurit Tanah Liat Menjaga Makam yang Belum Dibuka",
     "posted_at": "2026-12-06T11:00:38.000Z",
-    "yt": 1394,
+    "yt": 1396,
     "tt": null,
-    "total": 1394,
+    "total": 1396,
     "likeRate": 1.4,
     "apv": null,
     "v24": 1394,
@@ -1637,7 +1637,7 @@
     "likeRate": 0,
     "apv": null,
     "v24": 9,
-    "median": 1152,
+    "median": 1147,
     "flag": "flop",
     "url": "https://youtube.com/shorts/MwKFAUwULF0"
    },
@@ -1646,13 +1646,13 @@
     "key": "cowo",
     "title": "Kenapa Motong Bawang Bikin Nangis?",
     "posted_at": "2026-12-06T05:00:26.000Z",
-    "yt": 1215,
+    "yt": 1217,
     "tt": null,
-    "total": 1215,
+    "total": 1217,
     "likeRate": 0.5,
     "apv": null,
     "v24": 1215,
-    "median": 1297,
+    "median": 1301,
     "flag": null,
     "url": "https://youtube.com/shorts/J8osp2WGeUI"
    },
@@ -1667,7 +1667,7 @@
     "likeRate": 0.5,
     "apv": null,
     "v24": 1206,
-    "median": 1206,
+    "median": 1198.5,
     "flag": null,
     "url": "https://youtube.com/shorts/uwfkKedTDvY"
    },
@@ -1676,13 +1676,13 @@
     "key": "marvel",
     "title": "Avenger Ini Kekuatannya Disebut Setara Sejuta Matahari",
     "posted_at": "2026-12-05T12:01:18.000Z",
-    "yt": 32,
+    "yt": 33,
     "tt": null,
-    "total": 32,
+    "total": 33,
     "likeRate": 0,
     "apv": null,
     "v24": 31,
-    "median": 1152,
+    "median": 1147,
     "flag": "flop",
     "url": "https://youtube.com/shorts/8jFyknZCRSk"
    },
@@ -1706,13 +1706,13 @@
     "key": "cowo",
     "title": "Kenapa Huruf Keyboard Nggak Urut ABC?",
     "posted_at": "2026-12-05T05:01:00.000Z",
-    "yt": 1634,
+    "yt": 1662,
     "tt": null,
-    "total": 1634,
+    "total": 1662,
     "likeRate": 0.8,
     "apv": 73.83,
     "v24": 1528,
-    "median": 1297,
+    "median": 1301,
     "flag": null,
     "url": "https://youtube.com/shorts/OQRIA3LxEEQ"
    },
@@ -1721,13 +1721,13 @@
     "key": "story",
     "title": "Karung Beras Ini Bawa Wabah yang Membunuh 2.000 Orang",
     "posted_at": "2026-12-04T12:00:57.000Z",
-    "yt": 1249,
+    "yt": 1255,
     "tt": null,
-    "total": 1249,
+    "total": 1255,
     "likeRate": 0.8,
     "apv": 45.85,
     "v24": 1172,
-    "median": 1206,
+    "median": 1198.5,
     "flag": null,
     "url": "https://youtube.com/shorts/Wc_z6AGuGZo"
    },
@@ -1751,13 +1751,13 @@
     "key": "cowo",
     "title": "Kenapa Antre Naik Pesawat Lama Banget?",
     "posted_at": "2026-12-04T11:01:00.000Z",
-    "yt": 1490,
+    "yt": 1527,
     "tt": null,
-    "total": 1490,
+    "total": 1527,
     "likeRate": 0.7,
     "apv": 65.79,
     "v24": 1321,
-    "median": 1297,
+    "median": 1301,
     "flag": null,
     "url": "https://youtube.com/shorts/qZEKBKuLw98"
    },
@@ -1766,13 +1766,13 @@
     "key": "marvel",
     "title": "Infinity Stones Ternyata Lebih Tua dari Alam Semesta",
     "posted_at": "2026-12-04T05:01:20.000Z",
-    "yt": 1209,
+    "yt": 1210,
     "tt": null,
-    "total": 1209,
+    "total": 1210,
     "likeRate": 1.2,
     "apv": 56.24,
     "v24": 1152,
-    "median": 1152,
+    "median": 1147,
     "flag": null,
     "url": "https://youtube.com/shorts/ghUoBvRezYo"
    },
@@ -1781,13 +1781,13 @@
     "key": "marvel",
     "title": "Ghost Rider: Kenapa Kepalanya Api?",
     "posted_at": "2026-12-03T12:00:55.000Z",
-    "yt": 1225,
+    "yt": 1231,
     "tt": null,
-    "total": 1225,
+    "total": 1231,
     "likeRate": 2.2,
     "apv": 53.16,
     "v24": 1174,
-    "median": 1152,
+    "median": 1147,
     "flag": null,
     "url": "https://youtube.com/shorts/vnE_B5KYEO8"
    },
@@ -1802,7 +1802,7 @@
     "likeRate": 1.2,
     "apv": 101.62,
     "v24": 2,
-    "median": 1206,
+    "median": 1198.5,
     "flag": "flop",
     "url": "https://youtube.com/shorts/P_xXEhRIuCA"
    },
@@ -1811,13 +1811,13 @@
     "key": "cowo",
     "title": "Kenapa Cacing Naik ke Permukaan Habis Hujan?",
     "posted_at": "2026-12-03T11:01:35.000Z",
-    "yt": 1621,
+    "yt": 1640,
     "tt": null,
-    "total": 1621,
+    "total": 1640,
     "likeRate": 1.1,
     "apv": 58.89,
     "v24": 1374,
-    "median": 1297,
+    "median": 1301,
     "flag": null,
     "url": "https://youtube.com/shorts/3gAfUcgZAic"
    },
@@ -1877,7 +1877,7 @@
     "likeRate": 0.6,
     "apv": 54.90999999999999,
     "v24": 1162,
-    "median": 1206,
+    "median": 1198.5,
     "flag": null,
     "url": "https://youtube.com/shorts/NAbeJMUazv4"
    },
@@ -1922,7 +1922,7 @@
     "likeRate": 1.2,
     "apv": 60.39,
     "v24": 642,
-    "median": 1152,
+    "median": 1147,
     "flag": null,
     "url": "https://youtube.com/shorts/ZBxJ7noCUNY"
    },
@@ -1937,7 +1937,7 @@
     "likeRate": 0,
     "apv": 0,
     "v24": 3,
-    "median": 1297,
+    "median": 1301,
     "flag": "flop",
     "url": "https://youtube.com/shorts/cRqBV4ArNwM"
    },
@@ -1946,13 +1946,13 @@
     "key": "marvel",
     "title": "RDJ Jadi Doctor Doom: Dia Tony Stark dari Semesta Lain?",
     "posted_at": "2026-12-01T12:00:36.000Z",
-    "yt": 606,
+    "yt": 607,
     "tt": null,
-    "total": 606,
+    "total": 607,
     "likeRate": 1,
     "apv": 56.11999999999999,
     "v24": 340,
-    "median": 1152,
+    "median": 1147,
     "flag": "flop",
     "url": "https://youtube.com/shorts/jcFjSmI9Vd8"
    },
@@ -1967,7 +1967,7 @@
     "likeRate": 0.6,
     "apv": 31.48999999999999,
     "v24": 1105,
-    "median": 1206,
+    "median": 1198.5,
     "flag": null,
     "url": "https://youtube.com/shorts/4bLOYgwiNIA"
    },
@@ -2006,13 +2006,13 @@
     "key": "cowo",
     "title": "Kenapa Gembok Ada Lubang Kecil di Bawahnya?",
     "posted_at": "2026-12-01T06:57:03.000Z",
-    "yt": 1677,
+    "yt": 1678,
     "tt": null,
-    "total": 1677,
+    "total": 1678,
     "likeRate": 0.8,
     "apv": 18.52,
     "v24": 1449,
-    "median": 1297,
+    "median": 1301,
     "flag": null,
     "url": "https://youtube.com/shorts/PcvQQj9mBa8"
    }
