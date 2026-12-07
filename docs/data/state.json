@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T09:44:04.759Z",
+ "generated_at": "2026-12-07T09:54:04.760Z",
  "today": "2026-12-07",
  "week_start": "2026-12-07",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-07 09:31:05"
+   "updated_at": "2026-12-07 09:46:04"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: netral (belum ada ringkasan hari ini)",
-   "updated_at": "2026-12-07 09:31:05"
+   "updated_at": "2026-12-07 09:46:04"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bullish",
-   "updated_at": "2026-12-07 09:31:05"
+   "updated_at": "2026-12-07 09:46:04"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-07 09:31:05"
+   "updated_at": "2026-12-07 09:46:04"
   },
   {
    "id": "texec",
@@ -465,6 +465,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-07 09:51:04",
+   "agent_id": "ttech",
+   "message": "M10 berubah arah: bullish → sideways"
+  },
+  {
    "ts": "2026-12-07 09:31:05",
    "agent_id": "trisk",
    "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
@@ -583,11 +588,6 @@
    "ts": "2026-12-07 05:00:43",
    "agent_id": "bpublish",
    "message": "Cross-post Shorts #294 ke TikTok Cowo Bingung"
-  },
-  {
-   "ts": "2026-12-07 05:00:34",
-   "agent_id": "spublish",
-   "message": "Cross-post Shorts #295 ke TikTok Zaa Story"
   }
  ],
  "chats": [
@@ -991,9 +991,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3783.75,
+  "price": 3773.820068,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-07 09:46:04",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-07 09:31:05",
     "decision": "NO TRADE",
@@ -1016,11 +1021,6 @@
    },
    {
     "ts": "2026-12-07 08:31:05",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-07 08:16:05",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1111,7 +1111,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-07 09:31:05",
+   "ts": "2026-12-07 09:46:04",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1132,7 +1132,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3792.90 di atas tengah band (3746.1–3802.4) · RSI 64 · Stoch 88 · MACD +3.01 · H1 bullish"
+    "note": "M15 3783.07 di atas tengah band (3747.5–3801.7) · RSI 55 · Stoch 70 · MACD +1.72 · H1 bullish"
    }
   },
   "fund": null,
@@ -1232,26 +1232,26 @@
   "proposals": [],
   "tf": {
    "M10": {
-    "bias": "bullish",
-    "score": 3,
-    "price": 3786.55,
-    "ema20": 3781.87,
-    "ema50": 3775.98,
-    "rsi": 56.7,
+    "bias": "sideways",
+    "score": 1,
+    "price": 3780.08,
+    "ema20": 3781.7,
+    "ema50": 3776.14,
+    "rsi": 50.3,
     "n": 299,
-    "slot": 2994394,
-    "at": 1796636464263
+    "slot": 2994395,
+    "at": 1796637064088
    },
    "M15": {
     "bias": "bullish",
     "score": 3,
-    "price": 3790.89,
-    "ema20": 3778.48,
-    "ema50": 3770.54,
-    "rsi": 62.4,
+    "price": 3784.15,
+    "ema20": 3779.02,
+    "ema50": 3771.07,
+    "rsi": 55.7,
     "n": 299,
-    "slot": 1996262,
-    "at": 1796635864259
+    "slot": 1996263,
+    "at": 1796636764099
    },
    "M30": {
     "bias": "sideways",
@@ -1280,16 +1280,16 @@
   "usd_idr": 18438.224926
  },
  "trading_ea": {
-  "at": 1796636461,
+  "at": 1796637061,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
   "real": true,
   "currency": "USD",
   "balance": 70.09,
-  "equity": 69.18,
+  "equity": 68.33,
   "margin": 1.19,
-  "margin_level": 5813.4,
+  "margin_level": 5742,
   "leverage": 2000,
   "algo": true,
   "charts": [
@@ -1342,11 +1342,11 @@
     "type": "BUY",
     "lot": 0.01,
     "open": 174.245,
-    "price": 174.215,
+    "price": 174.155,
     "sl": 173.895,
     "tp": 174.945,
     "t": 1796632204,
-    "profit": -0.19
+    "profit": -0.56
    },
    {
     "ticket": 998288360,
@@ -1355,11 +1355,11 @@
     "type": "BUY",
     "lot": 0.01,
     "open": 208.874,
-    "price": 208.759,
+    "price": 208.682,
     "sl": 0,
     "tp": 0,
     "t": 1796634004,
-    "profit": -0.72
+    "profit": -1.2
    }
   ],
   "deals": [
@@ -1407,7 +1407,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-07T09:44:04.982Z",
+  "at": "2026-12-07T09:54:04.981Z",
   "videos": [
    {
     "id": 297,
