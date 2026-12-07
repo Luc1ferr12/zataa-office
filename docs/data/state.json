@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T01:54:04.521Z",
+ "generated_at": "2026-12-07T02:04:04.519Z",
  "today": "2026-12-07",
  "week_start": "2026-12-07",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-07 01:46:04"
+   "updated_at": "2026-12-07 02:01:05"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Pencarian tak dapat berita 24 jam terakhir (hasil terbaru Okt 2026). Data usang: perang Iran, Fed hawkish, USD kuat. Bias netral.",
-   "updated_at": "2026-12-07 01:46:04"
+   "updated_at": "2026-12-07 02:01:05"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Setup BUY di band (tanpa konfirmasi)",
-   "updated_at": "2026-12-07 01:46:04"
+   "updated_at": "2026-12-07 02:01:05"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: setup BUY di band, konfirmasi baru 0/2 (-) · sesi Asia",
-   "updated_at": "2026-12-07 01:46:04"
+   "updated_at": "2026-12-07 02:01:05"
   },
   {
    "id": "texec",
@@ -451,6 +451,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-07 02:01:03",
+   "agent_id": "ttech",
+   "message": "M30 berubah arah: bullish → sideways"
+  },
+  {
    "ts": "2026-12-07 01:16:04",
    "agent_id": "trisk",
    "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (sesi Asia)"
@@ -569,14 +574,16 @@
    "ts": "2026-12-06 13:35:57",
    "agent_id": "publisher",
    "message": "#292 lolos QA & langsung dijadwalkan tayang (riset di-ACC Owner)"
-  },
-  {
-   "ts": "2026-12-06 13:03:47",
-   "agent_id": "dir",
-   "message": "Kode kantor diperbarui, restart otomatis: scripts/watch.mjs, scripts/golink.mjs, scripts/trading/run.mjs"
   }
  ],
  "chats": [
+  {
+   "ts": "2026-12-07 01:58:05",
+   "agent_id": "sec",
+   "to_id": "owner",
+   "kind": "santai",
+   "message": "⚠️ Bos, limit sesi (5 jam) Claude udah 100%. Reset Senin, 7 Des, 10.49 WITA.\nKalau penuh, kerjaan AI ketunda sebentar sampai reset."
+  },
   {
    "ts": "2026-12-07 01:47:05",
    "agent_id": "sec",
@@ -849,13 +856,6 @@
    "to_id": "dir",
    "kind": "oper",
    "message": "Laporan harian marketing udah aku kirim ke Bos, 1 konten tayang hari ini 📊"
-  },
-  {
-   "ts": "2026-12-06 09:05:41",
-   "agent_id": "publisher",
-   "to_id": null,
-   "kind": "oper",
-   "message": "\"MCT SEA 2026: Bigetron Academy Grup D vs Falcons &\" udah tayang di TikTok + YouTube 🚀 Makasih semua!"
   }
  ],
  "stats": {
@@ -897,8 +897,8 @@
    "yt_posted": 28,
    "yt_pending": 0,
    "yt_scheduled": 0,
-   "views": 23746,
-   "likes": 268,
+   "views": 23872,
+   "likes": 272,
    "comments": 6,
    "shares": 0,
    "saves": 0,
@@ -958,9 +958,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3757.75,
+  "price": 3768.310059,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-07 02:01:05",
+    "decision": "NO TRADE",
+    "reason": "setup BUY di band, konfirmasi baru 0/2 (-) · sesi Asia"
+   },
    {
     "ts": "2026-12-07 01:46:04",
     "decision": "NO TRADE",
@@ -983,11 +988,6 @@
    },
    {
     "ts": "2026-12-07 00:46:03",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-   },
-   {
-    "ts": "2026-12-07 00:31:04",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
    }
@@ -1078,7 +1078,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-07 01:46:04",
+   "ts": "2026-12-07 02:01:05",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1099,7 +1099,7 @@
     "score": 0,
     "trigger": "buy",
     "confirm": [],
-    "note": "M15 3761.78 di bawah tengah band (3757.3–3829.5) · RSI 38 · Stoch 14 · MACD -7.72 · H1 bullish · setup BUY (tanpa konfirmasi)"
+    "note": "M15 3764.00 di bawah tengah band (3754.5–3830.5) · RSI 39 · Stoch 14 · MACD -7.91 · H1 bullish · setup BUY (tanpa konfirmasi)"
    }
   },
   "fund": {
@@ -1204,53 +1204,53 @@
    "M10": {
     "bias": "sideways",
     "score": 0,
-    "price": 3764.36,
-    "ema20": 3790.79,
-    "ema50": 3775.87,
-    "rsi": 34.8,
+    "price": 3764.88,
+    "ema20": 3788.33,
+    "ema50": 3775.44,
+    "rsi": 35.2,
     "n": 299,
-    "slot": 2994347,
-    "at": 1796608263924
+    "slot": 2994348,
+    "at": 1796608863948
    },
    "M15": {
     "bias": "sideways",
     "score": 1,
-    "price": 3766.72,
-    "ema20": 3789.4,
-    "ema50": 3762.14,
-    "rsi": 40,
+    "price": 3764.88,
+    "ema20": 3787.07,
+    "ema50": 3762.24,
+    "rsi": 39.2,
     "n": 299,
-    "slot": 1996231,
-    "at": 1796607963926
+    "slot": 1996232,
+    "at": 1796608863964
    },
    "M30": {
-    "bias": "bullish",
-    "score": 3,
-    "price": 3774.34,
-    "ema20": 3770.64,
-    "ema50": 3735.96,
-    "rsi": 55.7,
+    "bias": "sideways",
+    "score": 1,
+    "price": 3764.88,
+    "ema20": 3770.09,
+    "ema50": 3737.1,
+    "rsi": 52.1,
     "n": 299,
-    "slot": 998115,
-    "at": 1796607063788
+    "slot": 998116,
+    "at": 1796608863976
    },
    "H1": {
     "bias": "bullish",
     "score": 2,
-    "price": 3809.98,
-    "ema20": 3744.44,
-    "ema50": 3712.15,
-    "rsi": 73.5,
+    "price": 3764.88,
+    "ema20": 3746.38,
+    "ema50": 3714.21,
+    "rsi": 57.5,
     "n": 299,
-    "slot": 499057,
-    "at": 1796605263776
+    "slot": 499058,
+    "at": 1796608863999
    }
   },
   "currency": "USC",
   "usd_idr": 18438.224926
  },
  "trading_ea": {
-  "at": 1796608261,
+  "at": 1796608861,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -1350,16 +1350,16 @@
   ]
  },
  "control": {
-  "at": "2026-12-07T01:54:04.750Z",
+  "at": "2026-12-07T02:04:04.748Z",
   "videos": [
    {
     "id": 292,
     "key": "esports",
     "title": "Kuis: Tebak Finals MVP MPL ID dari Season ke Season, kamu hafal berapa?",
     "posted_at": "2026-12-06T13:36:29.000Z",
-    "yt": 636,
-    "tt": 60,
-    "total": 696,
+    "yt": 656,
+    "tt": 85,
+    "total": 741,
     "likeRate": 0.3,
     "apv": null,
     "v24": null,
@@ -1403,9 +1403,9 @@
     "title": "MCT SEA 2026: Bigetron Academy Grup D vs Falcons & SRG",
     "posted_at": "2026-12-06T09:05:41.000Z",
     "yt": 511,
-    "tt": 230,
-    "total": 741,
-    "likeRate": 1.5,
+    "tt": 311,
+    "total": 822,
+    "likeRate": 1.8,
     "apv": null,
     "v24": null,
     "median": 353,
@@ -1878,7 +1878,13 @@
     "url": "https://youtube.com/shorts/Y0fNwjKtUSU"
    }
   ],
-  "alarms": [],
+  "alarms": [
+   {
+    "level": "warn",
+    "key": "history",
+    "text": "Zaa History: belum ada Shorts buat hari ini"
+   }
+  ],
   "ctl": {
    "pause": {
     "esports": false,
