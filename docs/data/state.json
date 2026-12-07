@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T10:54:04.759Z",
+ "generated_at": "2026-12-07T11:04:04.760Z",
  "today": "2026-12-07",
  "week_start": "2026-12-07",
  "campaign": null,
@@ -98,23 +98,23 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-07 10:46:05"
+   "updated_at": "2026-12-07 11:01:21"
   },
   {
    "id": "tresearch",
    "name": "Davina",
    "title": "Research & Fundamental",
    "status": "done",
-   "current_task": "Fundamental: netral (belum ada ringkasan hari ini)",
-   "updated_at": "2026-12-07 10:46:05"
+   "current_task": "Fundamental: Berita 24 jam tidak terverifikasi (hasil terbaru Okt 2026). Fed condong hawkish & DXY kuat = tekanan turun ringan; kalender kosong.",
+   "updated_at": "2026-12-07 11:01:20"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Belum ada pantulan band · H1 bullish",
-   "updated_at": "2026-12-07 10:46:05"
+   "current_task": "Belum ada pantulan band · H1 sideways",
+   "updated_at": "2026-12-07 11:01:20"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-07 10:46:05"
+   "updated_at": "2026-12-07 11:01:20"
   },
   {
    "id": "texec",
@@ -479,6 +479,16 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-07 11:01:04",
+   "agent_id": "ttech",
+   "message": "M60 berubah arah: bullish → sideways"
+  },
+  {
+   "ts": "2026-12-07 11:01:04",
+   "agent_id": "ttech",
+   "message": "M30 berubah arah: bullish → sideways"
+  },
+  {
    "ts": "2026-12-07 10:46:04",
    "agent_id": "ttech",
    "message": "M15 berubah arah: bullish → sideways"
@@ -592,19 +602,16 @@
    "ts": "2026-12-07 06:41:03",
    "agent_id": "ttech",
    "message": "M10 berubah arah: bearish → sideways"
-  },
-  {
-   "ts": "2026-12-07 06:31:05",
-   "agent_id": "trisk",
-   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-  },
-  {
-   "ts": "2026-12-07 06:31:04",
-   "agent_id": "ttech",
-   "message": "M10 berubah arah: sideways → bearish"
   }
  ],
  "chats": [
+  {
+   "ts": "2026-12-07 11:00:07",
+   "agent_id": "analyst",
+   "to_id": "dir",
+   "kind": "oper",
+   "message": "Laporan harian marketing udah aku kirim ke Bos, 2 konten tayang hari ini 📊"
+  },
   {
    "ts": "2026-12-07 10:32:58",
    "agent_id": "publisher",
@@ -877,13 +884,6 @@
    "to_id": "owner",
    "kind": "santai",
    "message": "⚠️ Bos, limit sesi (5 jam) Claude udah 100%. Reset Senin, 7 Des, 10.49 WITA.\nKalau penuh, kerjaan AI ketunda sebentar sampai reset."
-  },
-  {
-   "ts": "2026-12-07 01:16:06",
-   "agent_id": "sec",
-   "to_id": "owner",
-   "kind": "santai",
-   "message": "⚠️ Bos, limit sesi (5 jam) Claude udah 100%. Reset Senin, 7 Des, 10.50 WITA.\nKalau penuh, kerjaan AI ketunda sebentar sampai reset."
   }
  ],
  "stats": {
@@ -1005,9 +1005,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3767.679932,
+  "price": 3771.040039,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-07 11:01:20",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-07 10:46:05",
     "decision": "NO TRADE",
@@ -1030,11 +1035,6 @@
    },
    {
     "ts": "2026-12-07 09:46:04",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-07 09:31:05",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1125,7 +1125,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-07 10:46:05",
+   "ts": "2026-12-07 11:01:20",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1136,20 +1136,23 @@
    "risk_usd": null,
    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
    "fund": {
-    "bias": 0,
-    "note": "netral (belum ada ringkasan hari ini)",
+    "bias": -0.2,
+    "note": "Berita 24 jam tidak terverifikasi (hasil terbaru Okt 2026). Fed condong hawkish & DXY kuat = tekanan turun ringan; kalender kosong.",
     "danger": null,
     "blackout": null
    },
    "tech": {
-    "bias": "bullish",
+    "bias": "sideways",
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3768.42 di bawah tengah band (3753.8–3800.1) · RSI 44 · Stoch 25 · MACD -1.36 · H1 bullish"
+    "note": "M15 3768.45 di bawah tengah band (3754.2–3800.0) · RSI 44 · Stoch 14 · MACD -1.61 · H1 sideways"
    }
   },
-  "fund": null,
+  "fund": {
+   "bias": -0.2,
+   "note": "Berita 24 jam tidak terverifikasi (hasil terbaru Okt 2026). Fed condong hawkish & DXY kuat = tekanan turun ringan; kalender kosong."
+  },
   "calendar": [
    {
     "title": "Federal Funds Rate",
@@ -1248,53 +1251,53 @@
    "M10": {
     "bias": "sideways",
     "score": 1,
-    "price": 3771.25,
-    "ema20": 3778.71,
-    "ema50": 3775.98,
-    "rsi": 43.6,
+    "price": 3772.02,
+    "ema20": 3778.07,
+    "ema50": 3775.82,
+    "rsi": 44.4,
     "n": 299,
-    "slot": 2994401,
-    "at": 1796640664141
+    "slot": 2994402,
+    "at": 1796641264146
    },
    "M15": {
     "bias": "sideways",
     "score": 1,
-    "price": 3769.49,
-    "ema20": 3778.19,
-    "ema50": 3771.9,
-    "rsi": 44.3,
+    "price": 3772.02,
+    "ema20": 3777.6,
+    "ema50": 3771.91,
+    "rsi": 46.3,
     "n": 299,
-    "slot": 1996267,
-    "at": 1796640364141
+    "slot": 1996268,
+    "at": 1796641264161
    },
    "M30": {
-    "bias": "bullish",
-    "score": 2,
-    "price": 3779.79,
-    "ema20": 3774.16,
-    "ema50": 3754.89,
-    "rsi": 55,
+    "bias": "sideways",
+    "score": 0,
+    "price": 3772.02,
+    "ema20": 3773.96,
+    "ema50": 3755.56,
+    "rsi": 51,
     "n": 299,
-    "slot": 998133,
-    "at": 1796639464330
+    "slot": 998134,
+    "at": 1796641264174
    },
    "H1": {
-    "bias": "bullish",
-    "score": 2,
-    "price": 3775.32,
-    "ema20": 3759.85,
-    "ema50": 3729.51,
-    "rsi": 57.2,
+    "bias": "sideways",
+    "score": 1,
+    "price": 3772.02,
+    "ema20": 3761.01,
+    "ema50": 3731.18,
+    "rsi": 56.1,
     "n": 299,
-    "slot": 499066,
-    "at": 1796637664185
+    "slot": 499067,
+    "at": 1796641264196
    }
   },
   "currency": "USC",
   "usd_idr": 18438.224926
  },
  "trading_ea": {
-  "at": 1796640661,
+  "at": 1796641261,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -1418,7 +1421,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-07T10:54:04.983Z",
+  "at": "2026-12-07T11:04:04.982Z",
   "videos": [
    {
     "id": 297,
@@ -1521,7 +1524,7 @@
     "likeRate": 1.4,
     "apv": null,
     "v24": 1392,
-    "median": 1218,
+    "median": 1216,
     "flag": null,
     "url": "https://youtube.com/shorts/2m3cJKEx7vk"
    },
@@ -1611,7 +1614,7 @@
     "likeRate": 1.1,
     "apv": null,
     "v24": 1218,
-    "median": 1218,
+    "median": 1216,
     "flag": null,
     "url": "https://youtube.com/shorts/3UZ99n--jLo"
    },
@@ -1656,7 +1659,7 @@
     "likeRate": 1.2,
     "apv": null,
     "v24": 1195,
-    "median": 1218,
+    "median": 1216,
     "flag": null,
     "url": "https://youtube.com/shorts/p8ndze3uwoc"
    },
@@ -1746,7 +1749,7 @@
     "likeRate": 1.7,
     "apv": 56.06,
     "v24": 1214,
-    "median": 1218,
+    "median": 1216,
     "flag": null,
     "url": "https://youtube.com/shorts/9-rkiiSThjg"
    },
@@ -1806,7 +1809,7 @@
     "likeRate": 0.2,
     "apv": 21.56,
     "v24": 434,
-    "median": 1218,
+    "median": 1216,
     "flag": "flop",
     "url": "https://youtube.com/shorts/C01Sd70GMG8"
    },
@@ -1896,7 +1899,7 @@
     "likeRate": 0.6,
     "apv": 46.08,
     "v24": 1083,
-    "median": 1218,
+    "median": 1216,
     "flag": null,
     "url": "https://youtube.com/shorts/c2uYcPQdm3s"
    },
@@ -1929,51 +1932,6 @@
     "median": 1297,
     "flag": null,
     "url": "https://youtube.com/shorts/PcvQQj9mBa8"
-   },
-   {
-    "id": 260,
-    "key": "history",
-    "title": "Peta Bintang Tertua di Dunia Ini Pernah Dijual di Pasar Gelap",
-    "posted_at": "2026-11-30T11:01:29.000Z",
-    "yt": 1262,
-    "tt": null,
-    "total": 1262,
-    "likeRate": 0.6,
-    "apv": 39.66,
-    "v24": 1161,
-    "median": 1218,
-    "flag": null,
-    "url": "https://youtube.com/shorts/IwcxKDyDvvA"
-   },
-   {
-    "id": 258,
-    "key": "story",
-    "title": "Tiga Danau di Puncak Kelimutu Ini Warnanya Bisa Berubah Sendiri",
-    "posted_at": "2026-11-30T11:01:12.000Z",
-    "yt": 214,
-    "tt": null,
-    "total": 214,
-    "likeRate": 0,
-    "apv": 28.370000000000005,
-    "v24": 212,
-    "median": 1220.5,
-    "flag": "flop",
-    "url": "https://youtube.com/shorts/HzlMa9GS8X8"
-   },
-   {
-    "id": 257,
-    "key": "cowo",
-    "title": "Kenapa Jari Keriput Kalau Lama di Air?",
-    "posted_at": "2026-11-30T11:00:59.000Z",
-    "yt": 1403,
-    "tt": null,
-    "total": 1403,
-    "likeRate": 0.5,
-    "apv": 48.23,
-    "v24": 1260,
-    "median": 1297,
-    "flag": null,
-    "url": "https://youtube.com/shorts/LSxglNcbZ4w"
    }
   ],
   "alarms": [
