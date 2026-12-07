@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T06:44:04.753Z",
+ "generated_at": "2026-12-07T06:54:04.757Z",
  "today": "2026-12-07",
  "week_start": "2026-12-07",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-07 06:31:05"
+   "updated_at": "2026-12-07 06:46:04"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Pencarian tak dapat berita 24 jam terakhir (hasil terbaru Okt 2026). Data usang: perang Iran, Fed hawkish, USD kuat. Bias netral.",
-   "updated_at": "2026-12-07 06:31:05"
+   "updated_at": "2026-12-07 06:46:03"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bullish",
-   "updated_at": "2026-12-07 06:31:05"
+   "updated_at": "2026-12-07 06:46:04"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (sesi Asia)",
-   "updated_at": "2026-12-07 06:31:05"
+   "updated_at": "2026-12-07 06:46:04"
   },
   {
    "id": "texec",
@@ -465,6 +465,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-07 06:51:03",
+   "agent_id": "ttech",
+   "message": "M10 berubah arah: sideways → bearish"
+  },
+  {
    "ts": "2026-12-07 06:41:03",
    "agent_id": "ttech",
    "message": "M10 berubah arah: bearish → sideways"
@@ -583,11 +588,6 @@
    "ts": "2026-12-07 03:01:18",
    "agent_id": "owner",
    "message": "Approve Shorts #296 ✅"
-  },
-  {
-   "ts": "2026-12-07 03:01:18",
-   "agent_id": "owner",
-   "message": "Approve Shorts #294 ✅"
   }
  ],
  "chats": [
@@ -991,9 +991,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3768.790039,
+  "price": 3766.360107,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-07 06:46:04",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+   },
    {
     "ts": "2026-12-07 06:31:05",
     "decision": "NO TRADE",
@@ -1016,11 +1021,6 @@
    },
    {
     "ts": "2026-12-07 05:31:05",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-   },
-   {
-    "ts": "2026-12-07 05:16:05",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
    }
@@ -1111,7 +1111,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-07 06:31:05",
+   "ts": "2026-12-07 06:46:04",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1132,7 +1132,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3768.64 di atas tengah band (3757.0–3777.8) · RSI 48 · Stoch 54 · MACD -0.11 · H1 bullish"
+    "note": "M15 3767.99 di atas tengah band (3757.1–3777.8) · RSI 48 · Stoch 53 · MACD +0.12 · H1 bullish"
    }
   },
   "fund": {
@@ -1235,26 +1235,26 @@
   "proposals": [],
   "tf": {
    "M10": {
-    "bias": "sideways",
-    "score": 0,
-    "price": 3768.59,
-    "ema20": 3767.24,
-    "ema50": 3769.7,
-    "rsi": 49.7,
+    "bias": "bearish",
+    "score": -2,
+    "price": 3765.78,
+    "ema20": 3767.1,
+    "ema50": 3769.54,
+    "rsi": 47.3,
     "n": 299,
-    "slot": 2994376,
-    "at": 1796625663952
+    "slot": 2994377,
+    "at": 1796626263962
    },
    "M15": {
     "bias": "sideways",
     "score": -1,
-    "price": 3766.99,
-    "ema20": 3769.47,
-    "ema50": 3764.6,
-    "rsi": 47,
+    "price": 3766.62,
+    "ema20": 3769.2,
+    "ema50": 3764.68,
+    "rsi": 46.7,
     "n": 299,
-    "slot": 1996250,
-    "at": 1796625064206
+    "slot": 1996251,
+    "at": 1796625963953
    },
    "M30": {
     "bias": "sideways",
@@ -1283,7 +1283,7 @@
   "usd_idr": 18438.224926
  },
  "trading_ea": {
-  "at": 1796625661,
+  "at": 1796626261,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -1383,7 +1383,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-07T06:44:04.972Z",
+  "at": "2026-12-07T06:54:04.981Z",
   "videos": [
    {
     "id": 297,
@@ -1405,9 +1405,9 @@
     "key": "cowo",
     "title": "Kenapa Jembatan Ada Celah Bergerigi di Tengah Jalan?",
     "posted_at": "2026-12-07T05:00:22.000Z",
-    "yt": null,
+    "yt": 0,
     "tt": null,
-    "total": null,
+    "total": 0,
     "likeRate": null,
     "apv": null,
     "v24": null,
@@ -1420,9 +1420,9 @@
     "key": "story",
     "title": "Kapal di Novel Hamka Ini Beneran Tenggelam (1936)",
     "posted_at": "2026-12-07T05:00:13.000Z",
-    "yt": null,
+    "yt": 0,
     "tt": null,
-    "total": null,
+    "total": 0,
     "likeRate": null,
     "apv": null,
     "v24": null,
@@ -1465,12 +1465,12 @@
     "key": "story",
     "title": "Kenapa Bayi di Toraja Ini Dimakamkan di Pohon?",
     "posted_at": "2026-12-06T12:01:09.000Z",
-    "yt": 1131,
+    "yt": 1137,
     "tt": null,
-    "total": 1131,
+    "total": 1137,
     "likeRate": 0.6,
     "apv": null,
-    "v24": 1131,
+    "v24": 1137,
     "median": 1220.5,
     "flag": null,
     "url": "https://youtube.com/shorts/thZRWUsHwb8"
@@ -1480,12 +1480,12 @@
     "key": "history",
     "title": "Ribuan Prajurit Tanah Liat Menjaga Makam yang Belum Dibuka",
     "posted_at": "2026-12-06T11:00:38.000Z",
-    "yt": 1385,
+    "yt": 1392,
     "tt": null,
-    "total": 1385,
+    "total": 1392,
     "likeRate": 1.4,
     "apv": null,
-    "v24": 1385,
+    "v24": 1392,
     "median": 1218,
     "flag": null,
     "url": "https://youtube.com/shorts/2m3cJKEx7vk"
@@ -1525,12 +1525,12 @@
     "key": "cowo",
     "title": "Kenapa Motong Bawang Bikin Nangis?",
     "posted_at": "2026-12-06T05:00:26.000Z",
-    "yt": 1214,
+    "yt": 1215,
     "tt": null,
-    "total": 1214,
+    "total": 1215,
     "likeRate": 0.5,
     "apv": null,
-    "v24": 1214,
+    "v24": 1215,
     "median": 1297,
     "flag": null,
     "url": "https://youtube.com/shorts/J8osp2WGeUI"
@@ -1585,9 +1585,9 @@
     "key": "cowo",
     "title": "Kenapa Huruf Keyboard Nggak Urut ABC?",
     "posted_at": "2026-12-05T05:01:00.000Z",
-    "yt": 1625,
+    "yt": 1627,
     "tt": null,
-    "total": 1625,
+    "total": 1627,
     "likeRate": 0.8,
     "apv": null,
     "v24": 1528,
@@ -1603,7 +1603,7 @@
     "yt": 1247,
     "tt": null,
     "total": 1247,
-    "likeRate": 0.9,
+    "likeRate": 0.8,
     "apv": null,
     "v24": 1172,
     "median": 1220.5,
@@ -1630,9 +1630,9 @@
     "key": "cowo",
     "title": "Kenapa Antre Naik Pesawat Lama Banget?",
     "posted_at": "2026-12-04T11:01:00.000Z",
-    "yt": 1472,
+    "yt": 1476,
     "tt": null,
-    "total": 1472,
+    "total": 1476,
     "likeRate": 0.7,
     "apv": null,
     "v24": 1321,
@@ -1645,10 +1645,10 @@
     "key": "marvel",
     "title": "Infinity Stones Ternyata Lebih Tua dari Alam Semesta",
     "posted_at": "2026-12-04T05:01:20.000Z",
-    "yt": 1195,
+    "yt": 1206,
     "tt": null,
-    "total": 1195,
-    "likeRate": 1.3,
+    "total": 1206,
+    "likeRate": 1.2,
     "apv": 56.24,
     "v24": 1152,
     "median": 1152,
@@ -1690,9 +1690,9 @@
     "key": "cowo",
     "title": "Kenapa Cacing Naik ke Permukaan Habis Hujan?",
     "posted_at": "2026-12-03T11:01:35.000Z",
-    "yt": 1604,
+    "yt": 1608,
     "tt": null,
-    "total": 1604,
+    "total": 1608,
     "likeRate": 1.1,
     "apv": 58.89,
     "v24": 1374,
@@ -1885,9 +1885,9 @@
     "key": "cowo",
     "title": "Kenapa Gembok Ada Lubang Kecil di Bawahnya?",
     "posted_at": "2026-12-01T06:57:03.000Z",
-    "yt": 1676,
+    "yt": 1677,
     "tt": null,
-    "total": 1676,
+    "total": 1677,
     "likeRate": 0.8,
     "apv": 18.52,
     "v24": 1449,
