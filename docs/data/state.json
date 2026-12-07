@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T08:54:04.757Z",
+ "generated_at": "2026-12-07T09:04:04.761Z",
  "today": "2026-12-07",
  "week_start": "2026-12-07",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-07 08:46:05"
+   "updated_at": "2026-12-07 09:01:05"
   },
   {
    "id": "tresearch",
@@ -106,23 +106,23 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Pencarian tak dapat berita 24 jam terakhir (hasil terbaru Okt 2026). Data usang: perang Iran, Fed hawkish, USD kuat. Bias netral.",
-   "updated_at": "2026-12-07 08:46:05"
+   "updated_at": "2026-12-07 09:01:05"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Setup SELL di band (Stokastik)",
-   "updated_at": "2026-12-07 08:46:05"
+   "current_task": "Belum ada pantulan band · H1 bullish",
+   "updated_at": "2026-12-07 09:01:05"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: setup SELL di band, konfirmasi baru 1/3 (Stokastik) · London–NY (mode aman)",
-   "updated_at": "2026-12-07 08:46:05"
+   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
+   "updated_at": "2026-12-07 09:01:05"
   },
   {
    "id": "texec",
@@ -991,9 +991,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3796.100098,
+  "price": 3792.25,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-07 09:01:05",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-07 08:46:05",
     "decision": "NO TRADE",
@@ -1016,11 +1021,6 @@
    },
    {
     "ts": "2026-12-07 07:46:05",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-07 07:31:05",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1111,7 +1111,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-07 08:46:05",
+   "ts": "2026-12-07 09:01:05",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1120,7 +1120,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "setup SELL di band, konfirmasi baru 1/3 (Stokastik) · London–NY (mode aman)",
+   "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
    "fund": {
     "bias": 0,
     "note": "Pencarian tak dapat berita 24 jam terakhir (hasil terbaru Okt 2026). Data usang: perang Iran, Fed hawkish, USD kuat. Bias netral.",
@@ -1129,18 +1129,13 @@
    },
    "tech": {
     "bias": "bullish",
-    "score": 1,
-    "trigger": "sell",
-    "confirm": [
-     "Stokastik"
-    ],
-    "note": "M15 3789.87 di atas tengah band (3748.0–3792.6) · RSI 63 · Stoch 87 · MACD +3.38 · H1 bullish · setup SELL (Stokastik)"
+    "score": 0,
+    "trigger": null,
+    "confirm": [],
+    "note": "M15 3792.00 di atas tengah band (3746.6–3796.8) · RSI 64 · Stoch 87 · MACD +3.52 · H1 bullish"
    }
   },
-  "fund": {
-   "bias": 0,
-   "note": "Pencarian tak dapat berita 24 jam terakhir (hasil terbaru Okt 2026). Data usang: perang Iran, Fed hawkish, USD kuat. Bias netral."
-  },
+  "fund": null,
   "calendar": [
    {
     "title": "Federal Funds Rate",
@@ -1239,62 +1234,62 @@
    "M10": {
     "bias": "bullish",
     "score": 3,
-    "price": 3796.29,
-    "ema20": 3776.1,
-    "ema50": 3772.68,
-    "rsi": 68.1,
+    "price": 3792.89,
+    "ema20": 3777.7,
+    "ema50": 3773.47,
+    "rsi": 64.4,
     "n": 299,
-    "slot": 2994389,
-    "at": 1796633464037
+    "slot": 2994390,
+    "at": 1796634064052
    },
    "M15": {
     "bias": "bullish",
     "score": 3,
-    "price": 3787.11,
-    "ema20": 3773.68,
-    "ema50": 3767.77,
-    "rsi": 61.3,
+    "price": 3792.89,
+    "ema20": 3775.51,
+    "ema50": 3768.76,
+    "rsi": 64.6,
     "n": 299,
-    "slot": 1996259,
-    "at": 1796633164045
+    "slot": 1996260,
+    "at": 1796634064068
    },
    "M30": {
     "bias": "sideways",
     "score": 1,
-    "price": 3791.11,
-    "ema20": 3769.29,
-    "ema50": 3749.76,
-    "rsi": 62.6,
+    "price": 3792.89,
+    "ema20": 3771.54,
+    "ema50": 3751.45,
+    "rsi": 63.3,
     "n": 299,
-    "slot": 998129,
-    "at": 1796632264066
+    "slot": 998130,
+    "at": 1796634064098
    },
    "H1": {
     "bias": "bullish",
     "score": 2,
-    "price": 3767.51,
-    "ema20": 3754.57,
-    "ema50": 3724.98,
-    "rsi": 57.2,
+    "price": 3792.89,
+    "ema20": 3758.22,
+    "ema50": 3727.64,
+    "rsi": 63.4,
     "n": 299,
-    "slot": 499064,
-    "at": 1796630464091
+    "slot": 499065,
+    "at": 1796634064131
    }
   },
   "currency": "USC",
   "usd_idr": 18438.224926
  },
  "trading_ea": {
-  "at": 1796633461,
+  "at": 1796634061,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
   "real": true,
   "currency": "USD",
   "balance": 70.09,
-  "equity": 69.65,
-  "margin": 0.54,
-  "margin_level": 12898.1,
+  "equity": 70,
+  "margin": 1.19,
+  "margin_level": 5882.4,
   "leverage": 2000,
   "algo": true,
   "charts": [
@@ -1347,11 +1342,24 @@
     "type": "BUY",
     "lot": 0.01,
     "open": 174.245,
-    "price": 174.175,
+    "price": 174.22,
     "sl": 173.895,
     "tp": 174.945,
     "t": 1796632204,
-    "profit": -0.44
+    "profit": -0.16
+   },
+   {
+    "ticket": 998288360,
+    "symbol": "GBPJPYm",
+    "magic": 20261210,
+    "type": "BUY",
+    "lot": 0.01,
+    "open": 208.874,
+    "price": 208.886,
+    "sl": 0,
+    "tp": 0,
+    "t": 1796634004,
+    "profit": 0.07
    }
   ],
   "deals": [
@@ -1399,7 +1407,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-07T08:54:04.978Z",
+  "at": "2026-12-07T09:04:04.984Z",
   "videos": [
    {
     "id": 297,
