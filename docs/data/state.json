@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T01:14:04.505Z",
+ "generated_at": "2026-12-07T01:24:04.506Z",
  "today": "2026-12-07",
  "week_start": "2026-12-07",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-07 01:01:04"
+   "updated_at": "2026-12-07 01:16:04"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Pencarian tak dapat berita 24 jam terakhir (hasil terbaru Okt 2026). Data usang: perang Iran, Fed hawkish, USD kuat. Bias netral.",
-   "updated_at": "2026-12-07 01:01:04"
+   "updated_at": "2026-12-07 01:16:04"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bullish",
-   "updated_at": "2026-12-07 01:01:04"
+   "updated_at": "2026-12-07 01:16:04"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (sesi Asia)",
-   "updated_at": "2026-12-07 01:01:04"
+   "updated_at": "2026-12-07 01:16:04"
   },
   {
    "id": "texec",
@@ -451,6 +451,16 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-07 01:16:04",
+   "agent_id": "trisk",
+   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+  },
+  {
+   "ts": "2026-12-07 01:16:03",
+   "agent_id": "ttech",
+   "message": "M15 berubah arah: bullish → sideways"
+  },
+  {
    "ts": "2026-12-07 01:11:03",
    "agent_id": "ttech",
    "message": "M10 berubah arah: bullish → sideways"
@@ -564,19 +574,16 @@
    "ts": "2026-12-06 13:03:47",
    "agent_id": "dir",
    "message": "Kode kantor diperbarui, restart otomatis: scripts/watch.mjs, scripts/golink.mjs, scripts/trading/run.mjs"
-  },
-  {
-   "ts": "2026-12-06 13:00:54",
-   "agent_id": "video",
-   "message": "Konten 292 kuis Finals MVP MPL ID: film game-show, antre render laptop (mulai 09:45 WITA)"
-  },
-  {
-   "ts": "2026-12-06 12:52:47",
-   "agent_id": "owner",
-   "message": "Approve 1 ide konten tambahan 💡"
   }
  ],
  "chats": [
+  {
+   "ts": "2026-12-07 01:16:06",
+   "agent_id": "sec",
+   "to_id": "owner",
+   "kind": "santai",
+   "message": "⚠️ Bos, limit sesi (5 jam) Claude udah 100%. Reset Senin, 7 Des, 10.50 WITA.\nKalau penuh, kerjaan AI ketunda sebentar sampai reset."
+  },
   {
    "ts": "2026-12-07 01:06:05",
    "agent_id": "sec",
@@ -849,13 +856,6 @@
    "to_id": "owner",
    "kind": "santai",
    "message": "Dua berita udah dicek Bos. Jadwal MCT SEA aman, hasil akhir PMGC hari 2 belum keluar."
-  },
-  {
-   "ts": "2026-12-06 08:33:27",
-   "agent_id": "researcher",
-   "to_id": "copywriter",
-   "kind": "santai",
-   "message": "Tiara, PMGC hari 2 baru main nanti malem, naskah BTR udah kusiapin 2 versi ya, tinggal pilih lolos atau gagal 🤞"
   }
  ],
  "stats": {
@@ -958,9 +958,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3795.23999,
+  "price": 3777.27002,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-07 01:16:04",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+   },
    {
     "ts": "2026-12-07 01:01:04",
     "decision": "NO TRADE",
@@ -985,11 +990,6 @@
     "ts": "2026-12-07 00:01:12",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-   },
-   {
-    "ts": "2026-12-06 23:46:04",
-    "decision": "NO TRADE",
-    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
    }
   ],
   "trades": [
@@ -1078,7 +1078,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-07 01:01:04",
+   "ts": "2026-12-07 01:16:04",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1099,7 +1099,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3794.38 di bawah tengah band (3768.1–3824.7) · RSI 56 · Stoch 64 · MACD -2.18 · H1 bullish"
+    "note": "M15 3782.34 di bawah tengah band (3766.4–3825.0) · RSI 48 · Stoch 39 · MACD -4.33 · H1 bullish"
    }
   },
   "fund": {
@@ -1204,24 +1204,24 @@
    "M10": {
     "bias": "sideways",
     "score": 1,
-    "price": 3796.27,
-    "ema20": 3801.3,
-    "ema50": 3776.96,
-    "rsi": 50.2,
+    "price": 3767.27,
+    "ema20": 3798.06,
+    "ema50": 3776.58,
+    "rsi": 34.1,
     "n": 299,
-    "slot": 2994343,
-    "at": 1796605863714
+    "slot": 2994344,
+    "at": 1796606463908
    },
    "M15": {
-    "bias": "bullish",
-    "score": 2,
-    "price": 3809.98,
-    "ema20": 3794.48,
-    "ema50": 3760.46,
-    "rsi": 71.2,
+    "bias": "sideways",
+    "score": 1,
+    "price": 3785.5,
+    "ema20": 3793.63,
+    "ema50": 3761.44,
+    "rsi": 50.1,
     "n": 299,
-    "slot": 1996228,
-    "at": 1796605263734
+    "slot": 1996229,
+    "at": 1796606163730
    },
    "M30": {
     "bias": "bullish",
@@ -1250,7 +1250,7 @@
   "usd_idr": 18438.224926
  },
  "trading_ea": {
-  "at": 1796605861,
+  "at": 1796606461,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -1350,7 +1350,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-07T01:14:04.721Z",
+  "at": "2026-12-07T01:24:04.728Z",
   "videos": [
    {
     "id": 292,
