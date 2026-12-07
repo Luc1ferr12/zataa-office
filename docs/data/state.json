@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T23:54:04.457Z",
+ "generated_at": "2026-12-07T00:04:04.490Z",
  "today": "2026-12-07",
  "week_start": "2026-12-07",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-06 23:46:04"
+   "updated_at": "2026-12-07 00:01:12"
   },
   {
    "id": "tresearch",
@@ -106,23 +106,23 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Pencarian tak dapat berita 24 jam terakhir (hasil terbaru Okt 2026). Data usang: perang Iran, Fed hawkish, USD kuat. Bias netral.",
-   "updated_at": "2026-12-06 23:46:04"
+   "updated_at": "2026-12-07 00:01:12"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Setup SELL di band (RSI)",
-   "updated_at": "2026-12-06 23:46:04"
+   "current_task": "Belum ada pantulan band · H1 bullish",
+   "updated_at": "2026-12-07 00:01:12"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu",
-   "updated_at": "2026-12-06 23:46:04"
+   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (sesi Asia)",
+   "updated_at": "2026-12-07 00:01:12"
   },
   {
    "id": "texec",
@@ -897,12 +897,12 @@
    "yt_posted": 28,
    "yt_pending": 0,
    "yt_scheduled": 0,
-   "views": 23702,
-   "likes": 266,
+   "views": 23730,
+   "likes": 268,
    "comments": 6,
    "shares": 0,
    "saves": 0,
-   "yt_views": 16048,
+   "yt_views": 16055,
    "top": [
     {
      "title": "RUMOR: Kiboy Pengen Rehat di MPL ID S19? Hampir 7 Tahun di ONIC",
@@ -914,7 +914,7 @@
      "title": "Karung Beras Ini Bawa Wabah yang Membunuh 2.000 Orang",
      "format": "shorts",
      "pillar": "sejarah_kelam",
-     "views": 1690
+     "views": 1691
     },
     {
      "title": "Kota Ini Konon Dinamai dari Nama Hantu",
@@ -958,9 +958,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3813.639893,
+  "price": 3812.22998,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-07 00:01:12",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+   },
    {
     "ts": "2026-12-06 23:46:04",
     "decision": "NO TRADE",
@@ -983,11 +988,6 @@
    },
    {
     "ts": "2026-12-04 21:45:45",
-    "decision": "NO TRADE",
-    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
-   },
-   {
-    "ts": "2026-12-04 21:30:45",
     "decision": "NO TRADE",
     "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
    }
@@ -1078,7 +1078,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-06 23:46:04",
+   "ts": "2026-12-07 00:01:12",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1087,7 +1087,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu",
+   "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)",
    "fund": {
     "bias": 0,
     "note": "Pencarian tak dapat berita 24 jam terakhir (hasil terbaru Okt 2026). Data usang: perang Iran, Fed hawkish, USD kuat. Bias netral.",
@@ -1096,12 +1096,10 @@
    },
    "tech": {
     "bias": "bullish",
-    "score": 1,
-    "trigger": "sell",
-    "confirm": [
-     "RSI"
-    ],
-    "note": "M15 3806.82 di atas tengah band (3754.1–3815.2) · RSI 78 · Stoch 88 · MACD -0.67 · H1 bullish · setup SELL (RSI)"
+    "score": 0,
+    "trigger": null,
+    "confirm": [],
+    "note": "M15 3812.65 di atas tengah band (3755.8–3819.2) · RSI 82 · Stoch 88 · MACD -0.17 · H1 bullish"
    }
   },
   "fund": {
@@ -1206,62 +1204,62 @@
    "M10": {
     "bias": "bullish",
     "score": 3,
-    "price": 3810.41,
-    "ema20": 3789.55,
-    "ema50": 3763.89,
-    "rsi": 72.9,
+    "price": 3812.16,
+    "ema20": 3791.7,
+    "ema50": 3765.78,
+    "rsi": 73.6,
     "n": 299,
-    "slot": 2994335,
-    "at": 1796601063814
+    "slot": 2994336,
+    "at": 1796601671865
    },
    "M15": {
     "bias": "bullish",
     "score": 2,
-    "price": 3808.72,
-    "ema20": 3781.04,
-    "ema50": 3748.32,
-    "rsi": 80.6,
+    "price": 3812.16,
+    "ema20": 3784,
+    "ema50": 3750.83,
+    "rsi": 81.7,
     "n": 299,
-    "slot": 1996223,
-    "at": 1796600763852
+    "slot": 1996224,
+    "at": 1796601671875
    },
    "M30": {
     "bias": "bullish",
     "score": 3,
-    "price": 3802.78,
-    "ema20": 3755.25,
-    "ema50": 3724.35,
-    "rsi": 75.9,
+    "price": 3812.16,
+    "ema20": 3760.67,
+    "ema50": 3727.79,
+    "rsi": 77.8,
     "n": 299,
-    "slot": 998111,
-    "at": 1796599863643
+    "slot": 998112,
+    "at": 1796601671883
    },
    "H1": {
     "bias": "bullish",
     "score": 2,
-    "price": 3794.74,
-    "ema20": 3729.68,
-    "ema50": 3703.91,
-    "rsi": 71.8,
+    "price": 3812.16,
+    "ema20": 3737.54,
+    "ema50": 3708.15,
+    "rsi": 74.4,
     "n": 299,
-    "slot": 499055,
-    "at": 1796598063699
+    "slot": 499056,
+    "at": 1796601671895
    }
   },
   "currency": "USC",
   "usd_idr": 18438.224926
  },
  "trading_ea": {
-  "at": 1796601028,
+  "at": 1796601628,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
   "real": true,
   "currency": "USD",
   "balance": 59.82,
-  "equity": 71.06,
+  "equity": 72.9,
   "margin": 1.9,
-  "margin_level": 3740,
+  "margin_level": 3836.8,
   "leverage": 2000,
   "algo": true,
   "charts": [
@@ -1314,11 +1312,11 @@
     "type": "BUY",
     "lot": 0.01,
     "open": 3797.105,
-    "price": 3808.354,
+    "price": 3810.19,
     "sl": 3754.952,
     "tp": 0,
     "t": 1796598584,
-    "profit": 11.24
+    "profit": 13.08
    }
   ],
   "deals": [
@@ -1354,16 +1352,16 @@
   ]
  },
  "control": {
-  "at": "2026-12-06T23:54:04.671Z",
+  "at": "2026-12-07T00:04:04.708Z",
   "videos": [
    {
     "id": 292,
     "key": "esports",
     "title": "Kuis: Tebak Finals MVP MPL ID dari Season ke Season, kamu hafal berapa?",
     "posted_at": "2026-12-06T13:36:29.000Z",
-    "yt": 635,
-    "tt": 58,
-    "total": 693,
+    "yt": 636,
+    "tt": 60,
+    "total": 696,
     "likeRate": 0.3,
     "apv": null,
     "v24": null,
@@ -1406,10 +1404,10 @@
     "key": "esports",
     "title": "MCT SEA 2026: Bigetron Academy Grup D vs Falcons & SRG",
     "posted_at": "2026-12-06T09:05:41.000Z",
-    "yt": 510,
-    "tt": 214,
-    "total": 724,
-    "likeRate": 1.2,
+    "yt": 511,
+    "tt": 230,
+    "total": 741,
+    "likeRate": 1.5,
     "apv": null,
     "v24": null,
     "median": 353,
@@ -1782,8 +1780,8 @@
     "title": "Free Fire x Ben 10 Resmi Rilis! Tampilan Heatblast & Alien X, Hadiah Gratis sampai 29 Desember",
     "posted_at": "2026-12-01T07:31:22.000Z",
     "yt": 1073,
-    "tt": 457,
-    "total": 1530,
+    "tt": 458,
+    "total": 1531,
     "likeRate": 0.9,
     "apv": null,
     "v24": 1117,
