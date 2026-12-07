@@ -1,11 +1,36 @@
 {
- "at": "2026-12-07T23:04:05.630Z",
+ "at": "2026-12-07T23:14:05.635Z",
  "today": "2026-12-08",
  "laptop": {
   "at": "2026-12-07T22:51:38.069Z",
   "renderFrom": "09:45"
  },
- "queue": [],
+ "queue": [
+  {
+   "id": 299,
+   "channel": "cowo",
+   "title": "Kenapa Tutup Gorong-gorong Selalu Bundar?",
+   "style": "brick-toy",
+   "estMin": 20,
+   "pos": 1,
+   "state": "antre",
+   "startAt": "2026-12-08T01:45:00.000Z",
+   "etaAt": "2026-12-08T02:05:00.000Z",
+   "waitingWindow": true
+  },
+  {
+   "id": 300,
+   "channel": "story",
+   "title": "Darah di Lapangan Ini Dipercaya Menyuburkan Sawah",
+   "style": "shadow-puppet",
+   "estMin": 5,
+   "pos": 2,
+   "state": "antre",
+   "startAt": "2026-12-08T02:05:00.000Z",
+   "etaAt": "2026-12-08T02:10:00.000Z",
+   "waitingWindow": true
+  }
+ ],
  "divisions": [
   {
    "key": "esports",
@@ -34,27 +59,71 @@
    "key": "story",
    "name": "Zaa Story",
    "working": null,
-   "items": [],
+   "items": [
+    {
+     "id": 300,
+     "day": "2026-12-08",
+     "title": "Darah di Lapangan Ini Dipercaya Menyuburkan Sawah",
+     "revisions": 0,
+     "airAt": "2026-12-08T12:00:00.000Z",
+     "stage": "antre",
+     "render": {
+      "id": 300,
+      "channel": "story",
+      "title": "Darah di Lapangan Ini Dipercaya Menyuburkan Sawah",
+      "style": "shadow-puppet",
+      "estMin": 5,
+      "pos": 2,
+      "state": "antre",
+      "startAt": "2026-12-08T02:05:00.000Z",
+      "etaAt": "2026-12-08T02:10:00.000Z",
+      "waitingWindow": true
+     },
+     "note": ""
+    }
+   ],
    "nextSession": "besok 07:00"
   },
   {
    "key": "marvel",
    "name": "Marvel Talk",
-   "working": null,
+   "working": {
+    "id": "vresearch",
+    "name": "Citra",
+    "task": "Riset LT Incursion",
+    "stage": "riset",
+    "at": "2026-12-07T23:11:12.000Z"
+   },
    "items": [],
    "nextSession": "besok 07:00"
   },
   {
    "key": "cowo",
    "name": "Cowo Bingung",
-   "working": {
-    "id": "bscript",
-    "name": "Naura",
-    "task": "Naskah CB-002 gorong-gorong",
-    "stage": "naskah",
-    "at": "2026-12-07T23:02:05.000Z"
-   },
-   "items": [],
+   "working": null,
+   "items": [
+    {
+     "id": 299,
+     "day": "2026-12-08",
+     "title": "Kenapa Tutup Gorong-gorong Selalu Bundar?",
+     "revisions": 0,
+     "airAt": "2026-12-08T05:00:00.000Z",
+     "stage": "antre",
+     "render": {
+      "id": 299,
+      "channel": "cowo",
+      "title": "Kenapa Tutup Gorong-gorong Selalu Bundar?",
+      "style": "brick-toy",
+      "estMin": 20,
+      "pos": 1,
+      "state": "antre",
+      "startAt": "2026-12-08T01:45:00.000Z",
+      "etaAt": "2026-12-08T02:05:00.000Z",
+      "waitingWindow": true
+     },
+     "note": ""
+    }
+   ],
    "nextSession": "besok 07:00"
   }
  ]
