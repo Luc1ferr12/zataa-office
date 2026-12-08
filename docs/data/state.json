@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T20:14:06.013Z",
+ "generated_at": "2026-12-08T20:24:06.012Z",
  "today": "2026-12-09",
  "week_start": "2026-12-07",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-08 20:01:06"
+   "updated_at": "2026-12-08 20:16:05"
   },
   {
    "id": "tresearch",
@@ -106,15 +106,15 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed condong hawkish, core PCE Okt 3,3% y/y, DXY dekat 20 bulan tertinggi: tekanan turun emas. Berita 24 jam belum terverifikasi.",
-   "updated_at": "2026-12-08 20:01:06"
+   "updated_at": "2026-12-08 20:16:05"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Setup BUY di band (tanpa konfirmasi)",
-   "updated_at": "2026-12-08 20:01:06"
+   "current_task": "Setup BUY di band (MACD)",
+   "updated_at": "2026-12-08 20:16:05"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu",
-   "updated_at": "2026-12-08 20:01:06"
+   "updated_at": "2026-12-08 20:16:05"
   },
   {
    "id": "texec",
@@ -1089,9 +1089,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3765.01001,
+  "price": 3763.929932,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-08 20:16:05",
+    "decision": "NO TRADE",
+    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
+   },
    {
     "ts": "2026-12-08 20:01:06",
     "decision": "NO TRADE",
@@ -1114,11 +1119,6 @@
    },
    {
     "ts": "2026-12-08 19:01:06",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-08 18:46:06",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1209,7 +1209,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-08 20:01:06",
+   "ts": "2026-12-08 20:16:05",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1227,10 +1227,12 @@
    },
    "tech": {
     "bias": "bullish",
-    "score": 0,
+    "score": 1,
     "trigger": "buy",
-    "confirm": [],
-    "note": "M15 3765.30 di bawah tengah band (3762.5–3781.1) · RSI 42 · Stoch 18 · MACD -0.63 · H1 bullish · setup BUY (tanpa konfirmasi)"
+    "confirm": [
+     "MACD"
+    ],
+    "note": "M15 3765.16 di bawah tengah band (3761.3–3781.2) · RSI 42 · Stoch 17 · MACD -0.67 · H1 bullish · setup BUY (MACD)"
    }
   },
   "fund": {
@@ -1335,24 +1337,24 @@
    "M10": {
     "bias": "bearish",
     "score": -3,
-    "price": 3764.64,
-    "ema20": 3770.18,
-    "ema50": 3773.23,
-    "rsi": 40.6,
+    "price": 3765.2,
+    "ema20": 3769.7,
+    "ema50": 3772.92,
+    "rsi": 41.5,
     "n": 299,
-    "slot": 2994601,
-    "at": 1796760665619
+    "slot": 2994602,
+    "at": 1796761265449
    },
    "M15": {
     "bias": "bearish",
-    "score": -2,
-    "price": 3763.79,
-    "ema20": 3771.56,
-    "ema50": 3774.27,
-    "rsi": 40.6,
+    "score": -3,
+    "price": 3763.75,
+    "ema20": 3770.82,
+    "ema50": 3773.86,
+    "rsi": 40.5,
     "n": 299,
-    "slot": 1996400,
-    "at": 1796760065494
+    "slot": 1996401,
+    "at": 1796760965449
    },
    "M30": {
     "bias": "sideways",
@@ -1381,7 +1383,7 @@
   "usd_idr": 18438.224926
  },
  "trading_ea": {
-  "at": 1796760648,
+  "at": 1796761248,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -1577,7 +1579,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-08T20:14:06.236Z",
+  "at": "2026-12-08T20:24:06.234Z",
   "videos": [
    {
     "id": 304,
