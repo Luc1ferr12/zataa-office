@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T05:44:05.243Z",
+ "generated_at": "2026-12-08T05:54:05.234Z",
  "today": "2026-12-08",
  "week_start": "2026-12-07",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-08 05:31:05"
+   "updated_at": "2026-12-08 05:46:05"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed hawkish (pasar price hike s.d. 2027), DXY dekat 21-bln high, NFP Nov minus. Emas tertekan; geopolitik tak terverifikasi.",
-   "updated_at": "2026-12-08 05:31:05"
+   "updated_at": "2026-12-08 05:46:05"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bullish",
-   "updated_at": "2026-12-08 05:31:05"
+   "updated_at": "2026-12-08 05:46:05"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (sesi Asia)",
-   "updated_at": "2026-12-08 05:31:05"
+   "updated_at": "2026-12-08 05:46:05"
   },
   {
    "id": "texec",
@@ -549,6 +549,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-08 05:51:04",
+   "agent_id": "ttech",
+   "message": "M10 berubah arah: sideways → bullish"
+  },
+  {
    "ts": "2026-12-08 05:31:05",
    "agent_id": "trisk",
    "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (sesi Asia)"
@@ -667,11 +672,6 @@
    "ts": "2026-12-08 01:01:04",
    "agent_id": "ttech",
    "message": "M30 berubah arah: bullish → sideways"
-  },
-  {
-   "ts": "2026-12-08 00:46:04",
-   "agent_id": "ttech",
-   "message": "M15 berubah arah: bullish → sideways"
   }
  ],
  "chats": [
@@ -1075,9 +1075,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3772.51001,
+  "price": 3779.969971,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-08 05:46:05",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+   },
    {
     "ts": "2026-12-08 05:31:05",
     "decision": "NO TRADE",
@@ -1100,11 +1105,6 @@
    },
    {
     "ts": "2026-12-08 04:31:05",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-   },
-   {
-    "ts": "2026-12-08 04:16:05",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
    }
@@ -1195,7 +1195,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-08 05:31:05",
+   "ts": "2026-12-08 05:46:05",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1216,7 +1216,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3772.20 di bawah tengah band (3764.5–3791.9) · RSI 46 · Stoch 22 · MACD -1.69 · H1 bullish"
+    "note": "M15 3777.90 di bawah tengah band (3767.1–3791.1) · RSI 51 · Stoch 37 · MACD -0.94 · H1 bullish"
    }
   },
   "fund": {
@@ -1319,26 +1319,26 @@
   "proposals": [],
   "tf": {
    "M10": {
-    "bias": "sideways",
-    "score": 1,
-    "price": 3778.24,
-    "ema20": 3777.03,
-    "ema50": 3776.41,
-    "rsi": 50.8,
+    "bias": "bullish",
+    "score": 2,
+    "price": 3778.38,
+    "ema20": 3777.16,
+    "ema50": 3776.49,
+    "rsi": 50.9,
     "n": 299,
-    "slot": 2994514,
-    "at": 1796708464934
+    "slot": 2994515,
+    "at": 1796709064933
    },
    "M15": {
     "bias": "sideways",
-    "score": -1,
-    "price": 3769.48,
-    "ema20": 3777.24,
-    "ema50": 3774.96,
-    "rsi": 43.9,
+    "score": 1,
+    "price": 3778.64,
+    "ema20": 3777.38,
+    "ema50": 3775.1,
+    "rsi": 51.2,
     "n": 299,
-    "slot": 1996342,
-    "at": 1796707864953
+    "slot": 1996343,
+    "at": 1796708764939
    },
    "M30": {
     "bias": "sideways",
@@ -1553,7 +1553,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-08T05:44:05.478Z",
+  "at": "2026-12-08T05:54:05.471Z",
   "videos": [
    {
     "id": 296,
