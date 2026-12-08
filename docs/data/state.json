@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T10:54:05.997Z",
+ "generated_at": "2026-12-08T11:04:05.997Z",
  "today": "2026-12-08",
  "week_start": "2026-12-07",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-08 10:46:05"
+   "updated_at": "2026-12-08 11:01:08"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: netral (belum ada ringkasan hari ini)",
-   "updated_at": "2026-12-08 10:46:05"
+   "updated_at": "2026-12-08 11:01:08"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bullish",
-   "updated_at": "2026-12-08 10:46:05"
+   "updated_at": "2026-12-08 11:01:08"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-08 10:46:05"
+   "updated_at": "2026-12-08 11:01:08"
   },
   {
    "id": "texec",
@@ -563,6 +563,16 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-08 11:01:08",
+   "agent_id": "trisk",
+   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+  },
+  {
+   "ts": "2026-12-08 11:01:05",
+   "agent_id": "ttech",
+   "message": "M30 berubah arah: bullish → sideways"
+  },
+  {
    "ts": "2026-12-08 10:46:05",
    "agent_id": "ttech",
    "message": "M15 berubah arah: bullish → sideways"
@@ -676,19 +686,16 @@
    "ts": "2026-12-08 07:35:37",
    "agent_id": "yvideo",
    "message": "Shorts #302 dirender di laptop & dikirim ke Owner"
-  },
-  {
-   "ts": "2026-12-08 07:35:36",
-   "agent_id": "ypublish",
-   "message": "Kirim Shorts #302 ke Owner buat approval"
-  },
-  {
-   "ts": "2026-12-08 07:31:05",
-   "agent_id": "trisk",
-   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
   }
  ],
  "chats": [
+  {
+   "ts": "2026-12-08 11:00:07",
+   "agent_id": "analyst",
+   "to_id": "dir",
+   "kind": "oper",
+   "message": "Laporan harian marketing udah aku kirim ke Bos, 2 konten tayang hari ini 📊"
+  },
   {
    "ts": "2026-12-08 08:43:28",
    "agent_id": "publisher",
@@ -961,13 +968,6 @@
    "to_id": "owner",
    "kind": "santai",
    "message": "Habis render, QA jalan otomatis, lolos langsung tayang TikTok + YouTube, nanti Bos dikabarin."
-  },
-  {
-   "ts": "2026-12-07 10:32:58",
-   "agent_id": "video",
-   "to_id": "owner",
-   "kind": "santai",
-   "message": "Film caption-news T1 lengkap logo + foto pemain udah lolos cek dan masuk antrean render laptop (konten 298), tapi belum dirender."
   }
  ],
  "stats": {
@@ -1089,9 +1089,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3777.22998,
+  "price": 3780.610107,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-08 11:01:08",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-08 10:46:05",
     "decision": "NO TRADE",
@@ -1114,11 +1119,6 @@
    },
    {
     "ts": "2026-12-08 09:46:06",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-08 09:31:05",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1209,7 +1209,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-08 10:46:05",
+   "ts": "2026-12-08 11:01:08",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1230,7 +1230,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3778.90 di bawah tengah band (3772.7–3789.5) · RSI 49 · Stoch 45 · MACD -0.15 · H1 bullish"
+    "note": "M15 3778.64 di bawah tengah band (3772.3–3789.4) · RSI 49 · Stoch 39 · MACD -0.26 · H1 bullish"
    }
   },
   "fund": null,
@@ -1332,53 +1332,53 @@
    "M10": {
     "bias": "sideways",
     "score": 0,
-    "price": 3777.9,
-    "ema20": 3780.37,
-    "ema50": 3779.45,
-    "rsi": 46.6,
+    "price": 3777.87,
+    "ema20": 3780.13,
+    "ema50": 3779.39,
+    "rsi": 46.5,
     "n": 299,
-    "slot": 2994545,
-    "at": 1796727065167
+    "slot": 2994546,
+    "at": 1796727665155
    },
    "M15": {
     "bias": "sideways",
-    "score": 0,
-    "price": 3778.34,
-    "ema20": 3780.05,
-    "ema50": 3778.22,
-    "rsi": 48.4,
+    "score": -1,
+    "price": 3777.87,
+    "ema20": 3779.84,
+    "ema50": 3778.21,
+    "rsi": 47.9,
     "n": 299,
-    "slot": 1996363,
-    "at": 1796726765156
+    "slot": 1996364,
+    "at": 1796727665171
    },
    "M30": {
-    "bias": "bullish",
-    "score": 3,
-    "price": 3782.75,
-    "ema20": 3779.09,
-    "ema50": 3772.8,
-    "rsi": 53.6,
+    "bias": "sideways",
+    "score": 1,
+    "price": 3777.87,
+    "ema20": 3778.97,
+    "ema50": 3773,
+    "rsi": 50,
     "n": 299,
-    "slot": 998181,
-    "at": 1796725865176
+    "slot": 998182,
+    "at": 1796727665183
    },
    "H1": {
     "bias": "bullish",
     "score": 2,
-    "price": 3779.59,
-    "ema20": 3774.05,
-    "ema50": 3755.97,
-    "rsi": 54,
+    "price": 3777.87,
+    "ema20": 3774.41,
+    "ema50": 3756.83,
+    "rsi": 53.2,
     "n": 299,
-    "slot": 499090,
-    "at": 1796724065176
+    "slot": 499091,
+    "at": 1796727665206
    }
   },
   "currency": "USC",
   "usd_idr": 18438.224926
  },
  "trading_ea": {
-  "at": 1796727046,
+  "at": 1796727646,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -1562,7 +1562,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-08T10:54:06.220Z",
+  "at": "2026-12-08T11:04:06.218Z",
   "videos": [
    {
     "id": 304,
@@ -1725,7 +1725,7 @@
     "likeRate": 1.4,
     "apv": null,
     "v24": 1394,
-    "median": 1216,
+    "median": 1214,
     "flag": null,
     "url": "https://youtube.com/shorts/2m3cJKEx7vk"
    },
@@ -1815,7 +1815,7 @@
     "likeRate": 1.1,
     "apv": null,
     "v24": 1218,
-    "median": 1216,
+    "median": 1214,
     "flag": null,
     "url": "https://youtube.com/shorts/3UZ99n--jLo"
    },
@@ -1860,7 +1860,7 @@
     "likeRate": 1.2,
     "apv": 57.04,
     "v24": 1195,
-    "median": 1216,
+    "median": 1214,
     "flag": null,
     "url": "https://youtube.com/shorts/p8ndze3uwoc"
    },
@@ -1950,7 +1950,7 @@
     "likeRate": 1.7,
     "apv": 56.06,
     "v24": 1214,
-    "median": 1216,
+    "median": 1214,
     "flag": null,
     "url": "https://youtube.com/shorts/9-rkiiSThjg"
    },
@@ -2010,7 +2010,7 @@
     "likeRate": 0.2,
     "apv": 21.56,
     "v24": 434,
-    "median": 1216,
+    "median": 1214,
     "flag": "flop",
     "url": "https://youtube.com/shorts/C01Sd70GMG8"
    },
@@ -2088,21 +2088,6 @@
     "median": 1198,
     "flag": null,
     "url": "https://youtube.com/shorts/4bLOYgwiNIA"
-   },
-   {
-    "id": 265,
-    "key": "history",
-    "title": "1859: Amerika dan Inggris Hampir Perang Gara-gara Seekor Babi",
-    "posted_at": "2026-12-01T11:00:46.000Z",
-    "yt": 1255,
-    "tt": null,
-    "total": 1255,
-    "likeRate": 0.6,
-    "apv": 46.08,
-    "v24": 1083,
-    "median": 1216,
-    "flag": null,
-    "url": "https://youtube.com/shorts/c2uYcPQdm3s"
    }
   ],
   "alarms": [
@@ -2120,7 +2105,7 @@
    {
     "level": "warn",
     "key": "marvel",
-    "text": "Marvel Talk: nunggu ✅ Bos 3 jam — #301 Incursion: Kalau Dua Bumi Tabrakan, Satu Harus Hancur",
+    "text": "Marvel Talk: nunggu ✅ Bos 4 jam — #301 Incursion: Kalau Dua Bumi Tabrakan, Satu Harus Hancur",
     "link": "#approval"
    },
    {
