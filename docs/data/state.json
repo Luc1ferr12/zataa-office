@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T09:54:05.992Z",
+ "generated_at": "2026-12-08T10:04:05.994Z",
  "today": "2026-12-08",
  "week_start": "2026-12-07",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-08 09:46:06"
+   "updated_at": "2026-12-08 10:01:05"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: netral (belum ada ringkasan hari ini)",
-   "updated_at": "2026-12-08 09:46:06"
+   "updated_at": "2026-12-08 10:01:05"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bullish",
-   "updated_at": "2026-12-08 09:46:06"
+   "updated_at": "2026-12-08 10:01:05"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-08 09:46:06"
+   "updated_at": "2026-12-08 10:01:05"
   },
   {
    "id": "texec",
@@ -1089,9 +1089,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3779.870117,
+  "price": 3783.25,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-08 10:01:05",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-08 09:46:06",
     "decision": "NO TRADE",
@@ -1114,11 +1119,6 @@
    },
    {
     "ts": "2026-12-08 08:46:06",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-08 08:31:06",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1209,7 +1209,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-08 09:46:06",
+   "ts": "2026-12-08 10:01:05",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1230,7 +1230,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3782.24 di atas tengah band (3769.7–3790.4) · RSI 53 · Stoch 48 · MACD -0.19 · H1 bullish"
+    "note": "M15 3779.59 di bawah tengah band (3770.3–3790.0) · RSI 50 · Stoch 40 · MACD -0.28 · H1 bullish"
    }
   },
   "fund": null,
@@ -1331,54 +1331,54 @@
   "tf": {
    "M10": {
     "bias": "sideways",
-    "score": 1,
-    "price": 3780.31,
-    "ema20": 3779.88,
-    "ema50": 3779.03,
-    "rsi": 50.7,
+    "score": -1,
+    "price": 3779.59,
+    "ema20": 3779.86,
+    "ema50": 3779.06,
+    "rsi": 49.6,
     "n": 299,
-    "slot": 2994539,
-    "at": 1796723465098
+    "slot": 2994540,
+    "at": 1796724065124
    },
    "M15": {
     "bias": "bullish",
     "score": 2,
-    "price": 3779.67,
+    "price": 3779.59,
     "ema20": 3779.54,
-    "ema50": 3777.72,
-    "rsi": 50.4,
+    "ema50": 3777.79,
+    "rsi": 50.3,
     "n": 299,
-    "slot": 1996359,
-    "at": 1796723165275
+    "slot": 1996360,
+    "at": 1796724065140
    },
    "M30": {
     "bias": "bullish",
-    "score": 2,
-    "price": 3780.78,
-    "ema20": 3778.61,
-    "ema50": 3772.1,
-    "rsi": 52.3,
+    "score": 3,
+    "price": 3779.59,
+    "ema20": 3778.7,
+    "ema50": 3772.39,
+    "rsi": 51.5,
     "n": 299,
-    "slot": 998179,
-    "at": 1796722265135
+    "slot": 998180,
+    "at": 1796724065153
    },
    "H1": {
     "bias": "bullish",
     "score": 2,
-    "price": 3775.16,
-    "ema20": 3773.46,
-    "ema50": 3755.01,
-    "rsi": 52.2,
+    "price": 3779.59,
+    "ema20": 3774.05,
+    "ema50": 3755.97,
+    "rsi": 54,
     "n": 299,
-    "slot": 499089,
-    "at": 1796720465158
+    "slot": 499090,
+    "at": 1796724065176
    }
   },
   "currency": "USC",
   "usd_idr": 18438.224926
  },
  "trading_ea": {
-  "at": 1796723446,
+  "at": 1796724046,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -1562,7 +1562,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-08T09:54:06.210Z",
+  "at": "2026-12-08T10:04:06.218Z",
   "videos": [
    {
     "id": 304,
@@ -2116,6 +2116,12 @@
     "level": "bad",
     "key": "story",
     "text": "Zaa Story: render gagal di laptop — #300 Darah di Lapangan Ini Dipercaya Menyuburkan Sawah"
+   },
+   {
+    "level": "warn",
+    "key": "marvel",
+    "text": "Marvel Talk: nunggu ✅ Bos 3 jam — #301 Incursion: Kalau Dua Bumi Tabrakan, Satu Harus Hancur",
+    "link": "#approval"
    }
   ],
   "ctl": {
