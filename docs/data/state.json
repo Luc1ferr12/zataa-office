@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T00:44:05.051Z",
+ "generated_at": "2026-12-08T00:54:05.052Z",
  "today": "2026-12-08",
  "week_start": "2026-12-07",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-08 00:31:05"
+   "updated_at": "2026-12-08 00:46:04"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed hawkish (pasar price hike s.d. 2027), DXY dekat 21-bln high, NFP Nov minus. Emas tertekan; geopolitik tak terverifikasi.",
-   "updated_at": "2026-12-08 00:31:05"
+   "updated_at": "2026-12-08 00:46:04"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-08 00:31:05"
+   "updated_at": "2026-12-08 00:46:04"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (sesi Asia)",
-   "updated_at": "2026-12-08 00:31:05"
+   "updated_at": "2026-12-08 00:46:04"
   },
   {
    "id": "texec",
@@ -535,6 +535,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-08 00:46:04",
+   "agent_id": "ttech",
+   "message": "M15 berubah arah: bullish → sideways"
+  },
+  {
    "ts": "2026-12-08 00:41:04",
    "agent_id": "ttech",
    "message": "M10 berubah arah: bullish → sideways"
@@ -653,11 +658,6 @@
    "ts": "2026-12-07 17:41:04",
    "agent_id": "ttech",
    "message": "M10 berubah arah: bearish → sideways"
-  },
-  {
-   "ts": "2026-12-07 17:31:05",
-   "agent_id": "trisk",
-   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
   }
  ],
  "chats": [
@@ -1061,9 +1061,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3768.449951,
+  "price": 3765.290039,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-08 00:46:04",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+   },
    {
     "ts": "2026-12-08 00:31:05",
     "decision": "NO TRADE",
@@ -1086,11 +1091,6 @@
    },
    {
     "ts": "2026-12-07 23:31:05",
-    "decision": "NO TRADE",
-    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
-   },
-   {
-    "ts": "2026-12-07 23:16:05",
     "decision": "NO TRADE",
     "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
    }
@@ -1181,7 +1181,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-08 00:31:05",
+   "ts": "2026-12-08 00:46:04",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1202,7 +1202,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3779.40 di atas tengah band (3757.5–3794.3) · RSI 55 · Stoch 44 · MACD -0.08 · H1 sideways"
+    "note": "M15 3773.20 di bawah tengah band (3759.4–3792.8) · RSI 49 · Stoch 24 · MACD -1.03 · H1 sideways"
    }
   },
   "fund": {
@@ -1306,25 +1306,25 @@
   "tf": {
    "M10": {
     "bias": "sideways",
-    "score": 0,
-    "price": 3771.19,
-    "ema20": 3778.13,
-    "ema50": 3773.08,
-    "rsi": 43.7,
+    "score": -1,
+    "price": 3769.83,
+    "ema20": 3777.34,
+    "ema50": 3772.96,
+    "rsi": 42.4,
     "n": 299,
-    "slot": 2994484,
-    "at": 1796690464900
+    "slot": 2994485,
+    "at": 1796691064719
    },
    "M15": {
-    "bias": "bullish",
-    "score": 2,
-    "price": 3780.25,
-    "ema20": 3776.17,
-    "ema50": 3771.22,
-    "rsi": 55.5,
+    "bias": "sideways",
+    "score": 0,
+    "price": 3770.3,
+    "ema20": 3775.61,
+    "ema50": 3771.18,
+    "rsi": 46.9,
     "n": 299,
-    "slot": 1996322,
-    "at": 1796689864725
+    "slot": 1996323,
+    "at": 1796690764716
    },
    "M30": {
     "bias": "bullish",
@@ -1539,19 +1539,19 @@
   ]
  },
  "control": {
-  "at": "2026-12-08T00:44:05.263Z",
+  "at": "2026-12-08T00:54:05.267Z",
   "videos": [
    {
     "id": 296,
     "key": "marvel",
     "title": "Thor: Ragnarok Katanya 80% Improvisasi",
     "posted_at": "2026-12-07T12:00:35.000Z",
-    "yt": 703,
+    "yt": 722,
     "tt": null,
-    "total": 703,
+    "total": 722,
     "likeRate": 0.7,
     "apv": null,
-    "v24": 703,
+    "v24": 722,
     "median": 1147,
     "flag": null,
     "url": "https://youtube.com/shorts/qJ_cXsZ6Yj8"
@@ -1591,12 +1591,12 @@
     "key": "cowo",
     "title": "Kenapa Jembatan Ada Celah Bergerigi di Tengah Jalan?",
     "posted_at": "2026-12-07T05:00:22.000Z",
-    "yt": 1591,
+    "yt": 1610,
     "tt": null,
-    "total": 1591,
+    "total": 1610,
     "likeRate": 0.5,
     "apv": null,
-    "v24": 1591,
+    "v24": 1610,
     "median": 1301,
     "flag": null,
     "url": "https://youtube.com/shorts/zMsukGQHKDY"
@@ -1606,13 +1606,13 @@
     "key": "story",
     "title": "Kapal di Novel Hamka Ini Beneran Tenggelam (1936)",
     "posted_at": "2026-12-07T05:00:13.000Z",
-    "yt": 1191,
+    "yt": 1187,
     "tt": null,
-    "total": 1191,
+    "total": 1187,
     "likeRate": 1.2,
     "apv": null,
-    "v24": 1191,
-    "median": 1198.5,
+    "v24": 1187,
+    "median": 1196.5,
     "flag": null,
     "url": "https://youtube.com/shorts/iQh_iupYgVU"
    },
@@ -1651,13 +1651,13 @@
     "key": "story",
     "title": "Kenapa Bayi di Toraja Ini Dimakamkan di Pohon?",
     "posted_at": "2026-12-06T12:01:09.000Z",
-    "yt": 1151,
+    "yt": 1149,
     "tt": null,
-    "total": 1151,
+    "total": 1149,
     "likeRate": 0.6,
     "apv": null,
     "v24": 1147,
-    "median": 1198.5,
+    "median": 1196.5,
     "flag": null,
     "url": "https://youtube.com/shorts/thZRWUsHwb8"
    },
@@ -1666,9 +1666,9 @@
     "key": "history",
     "title": "Ribuan Prajurit Tanah Liat Menjaga Makam yang Belum Dibuka",
     "posted_at": "2026-12-06T11:00:38.000Z",
-    "yt": 1396,
+    "yt": 1399,
     "tt": null,
-    "total": 1396,
+    "total": 1399,
     "likeRate": 1.4,
     "apv": null,
     "v24": 1394,
@@ -1732,7 +1732,7 @@
     "likeRate": 0.5,
     "apv": null,
     "v24": 1206,
-    "median": 1198.5,
+    "median": 1196.5,
     "flag": null,
     "url": "https://youtube.com/shorts/uwfkKedTDvY"
    },
@@ -1756,9 +1756,9 @@
     "key": "history",
     "title": "Mogok Kerja Pertama di Dunia: Tukang Makam Firaun",
     "posted_at": "2026-12-05T11:01:21.000Z",
-    "yt": 1217,
+    "yt": 1218,
     "tt": null,
-    "total": 1217,
+    "total": 1218,
     "likeRate": 1.1,
     "apv": null,
     "v24": 1218,
@@ -1771,9 +1771,9 @@
     "key": "cowo",
     "title": "Kenapa Huruf Keyboard Nggak Urut ABC?",
     "posted_at": "2026-12-05T05:01:00.000Z",
-    "yt": 1662,
+    "yt": 1665,
     "tt": null,
-    "total": 1662,
+    "total": 1665,
     "likeRate": 0.8,
     "apv": 73.83,
     "v24": 1528,
@@ -1786,13 +1786,13 @@
     "key": "story",
     "title": "Karung Beras Ini Bawa Wabah yang Membunuh 2.000 Orang",
     "posted_at": "2026-12-04T12:00:57.000Z",
-    "yt": 1255,
+    "yt": 1257,
     "tt": null,
-    "total": 1255,
+    "total": 1257,
     "likeRate": 0.8,
     "apv": 45.85,
     "v24": 1172,
-    "median": 1198.5,
+    "median": 1196.5,
     "flag": null,
     "url": "https://youtube.com/shorts/Wc_z6AGuGZo"
    },
@@ -1801,9 +1801,9 @@
     "key": "history",
     "title": "Kota Ini Konon Dibangun Prajurit dari Gigi Naga",
     "posted_at": "2026-12-04T11:01:13.000Z",
-    "yt": 1230,
+    "yt": 1231,
     "tt": null,
-    "total": 1230,
+    "total": 1231,
     "likeRate": 1.2,
     "apv": 57.04,
     "v24": 1195,
@@ -1816,9 +1816,9 @@
     "key": "cowo",
     "title": "Kenapa Antre Naik Pesawat Lama Banget?",
     "posted_at": "2026-12-04T11:01:00.000Z",
-    "yt": 1527,
+    "yt": 1528,
     "tt": null,
-    "total": 1527,
+    "total": 1528,
     "likeRate": 0.7,
     "apv": 65.79,
     "v24": 1321,
@@ -1831,9 +1831,9 @@
     "key": "marvel",
     "title": "Infinity Stones Ternyata Lebih Tua dari Alam Semesta",
     "posted_at": "2026-12-04T05:01:20.000Z",
-    "yt": 1210,
+    "yt": 1211,
     "tt": null,
-    "total": 1210,
+    "total": 1211,
     "likeRate": 1.2,
     "apv": 56.24,
     "v24": 1152,
@@ -1867,7 +1867,7 @@
     "likeRate": 1.2,
     "apv": 101.62,
     "v24": 2,
-    "median": 1198.5,
+    "median": 1196.5,
     "flag": "flop",
     "url": "https://youtube.com/shorts/P_xXEhRIuCA"
    },
@@ -1876,9 +1876,9 @@
     "key": "cowo",
     "title": "Kenapa Cacing Naik ke Permukaan Habis Hujan?",
     "posted_at": "2026-12-03T11:01:35.000Z",
-    "yt": 1640,
+    "yt": 1638,
     "tt": null,
-    "total": 1640,
+    "total": 1638,
     "likeRate": 1.1,
     "apv": 58.89,
     "v24": 1374,
@@ -1942,7 +1942,7 @@
     "likeRate": 0.6,
     "apv": 54.90999999999999,
     "v24": 1162,
-    "median": 1198.5,
+    "median": 1196.5,
     "flag": null,
     "url": "https://youtube.com/shorts/NAbeJMUazv4"
    },
@@ -2032,7 +2032,7 @@
     "likeRate": 0.6,
     "apv": 31.48999999999999,
     "v24": 1105,
-    "median": 1198.5,
+    "median": 1196.5,
     "flag": null,
     "url": "https://youtube.com/shorts/4bLOYgwiNIA"
    },
