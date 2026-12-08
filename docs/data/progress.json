@@ -1,8 +1,8 @@
 {
- "at": "2026-12-08T23:07:10.628Z",
+ "at": "2026-12-08T23:17:10.640Z",
  "today": "2026-12-09",
  "laptop": {
-  "at": "2026-12-08T23:01:38.149Z",
+  "at": "2026-12-08T23:11:38.319Z",
   "renderFrom": "09:45"
  },
  "queue": [
@@ -12,7 +12,35 @@
    "title": "Darah di Lapangan Ini Dipercaya Menyuburkan Sawah",
    "style": "shadow-puppet",
    "estMin": 5,
-   "state": "gagal"
+   "pos": 1,
+   "state": "antre",
+   "startAt": "2026-12-09T01:45:00.000Z",
+   "etaAt": "2026-12-09T01:50:00.000Z",
+   "waitingWindow": true
+  },
+  {
+   "id": 305,
+   "channel": "cowo",
+   "title": "Kenapa Bawah Kaleng Soda Cekung ke Dalam?",
+   "style": "brick-toy",
+   "estMin": 20,
+   "pos": 2,
+   "state": "antre",
+   "startAt": "2026-12-09T01:50:00.000Z",
+   "etaAt": "2026-12-09T02:10:00.000Z",
+   "waitingWindow": true
+  },
+  {
+   "id": 306,
+   "channel": "story",
+   "title": "Kapal Perang Ini Dibom Pemerintahnya Sendiri (1933)",
+   "style": "newsreel",
+   "estMin": 3,
+   "pos": 3,
+   "state": "antre",
+   "startAt": "2026-12-09T02:10:00.000Z",
+   "etaAt": "2026-12-09T02:13:00.000Z",
+   "waitingWindow": true
   }
  ],
  "divisions": [
@@ -60,9 +88,41 @@
      "title": "Darah di Lapangan Ini Dipercaya Menyuburkan Sawah",
      "revisions": 0,
      "airAt": "2026-12-08T12:00:00.000Z",
-     "stage": "render",
-     "bad": true,
-     "note": "Render gagal, nunggu dibenerin tim"
+     "stage": "antre",
+     "render": {
+      "id": 300,
+      "channel": "story",
+      "title": "Darah di Lapangan Ini Dipercaya Menyuburkan Sawah",
+      "style": "shadow-puppet",
+      "estMin": 5,
+      "pos": 1,
+      "state": "antre",
+      "startAt": "2026-12-09T01:45:00.000Z",
+      "etaAt": "2026-12-09T01:50:00.000Z",
+      "waitingWindow": true
+     },
+     "note": ""
+    },
+    {
+     "id": 306,
+     "day": "2026-12-09",
+     "title": "Kapal Perang Ini Dibom Pemerintahnya Sendiri (1933)",
+     "revisions": 0,
+     "airAt": "2026-12-09T05:00:00.000Z",
+     "stage": "antre",
+     "render": {
+      "id": 306,
+      "channel": "story",
+      "title": "Kapal Perang Ini Dibom Pemerintahnya Sendiri (1933)",
+      "style": "newsreel",
+      "estMin": 3,
+      "pos": 3,
+      "state": "antre",
+      "startAt": "2026-12-09T02:10:00.000Z",
+      "etaAt": "2026-12-09T02:13:00.000Z",
+      "waitingWindow": true
+     },
+     "note": ""
     }
    ],
    "nextSession": "besok 07:00"
@@ -97,6 +157,27 @@
      "airAt": "2026-12-08T05:00:00.000Z",
      "stage": "approval",
      "note": "Nunggu ✅ Bos"
+    },
+    {
+     "id": 305,
+     "day": "2026-12-09",
+     "title": "Kenapa Bawah Kaleng Soda Cekung ke Dalam?",
+     "revisions": 0,
+     "airAt": "2026-12-09T05:00:00.000Z",
+     "stage": "antre",
+     "render": {
+      "id": 305,
+      "channel": "cowo",
+      "title": "Kenapa Bawah Kaleng Soda Cekung ke Dalam?",
+      "style": "brick-toy",
+      "estMin": 20,
+      "pos": 2,
+      "state": "antre",
+      "startAt": "2026-12-09T01:50:00.000Z",
+      "etaAt": "2026-12-09T02:10:00.000Z",
+      "waitingWindow": true
+     },
+     "note": ""
     }
    ],
    "nextSession": "besok 07:00"
