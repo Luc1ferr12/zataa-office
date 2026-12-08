@@ -21,6 +21,9 @@
 //| Jam pakai jam GMT PC (TimeGMT) → jam PC harus benar. MT5 harus    |
 //| nyala terus (Asia nggak punya SL, tutupnya dari EA).              |
 //| JANGAN pasang bareng ZaaXauDonchian di akun yang sama (dobel).    |
+//| Pengaman (9 Des 2026): Donchian jeda kalau rugi SL > MaxRugiPersen |
+//| saldo; Asia lewat kalau saldo < AsiaMinSaldo; Donchian OFF / EA   |
+//| berhenti → order pending di server dihapus.                       |
 //+------------------------------------------------------------------+
 #property copyright "Zaa Office"
 #property version   "1.00"
@@ -34,6 +37,7 @@ input bool            NotifHP        = true;
 input bool            LaporTelegram  = true;
 input string          FileTelegram   = "zaa_tg.txt"; // Common\Files: baris 1 token bot, baris 2 chat id
 input double          KursUSDIDR     = 18400;
+input double          MaxRugiPersen  = 30;     // Donchian: nggak pasang order kalau rugi kena SL > X% saldo (0 = abaikan)
 input group "A. Donchian"
 input bool            PakaiDonchian  = true;
 input ENUM_TIMEFRAMES TF             = PERIOD_M30;
@@ -48,6 +52,7 @@ input int             AsiaMasukNY    = 16;     // jam masuk, waktu New York (16 
 input int             AsiaJendelaMnt = 30;     // MT5 baru nyala telat → masih boleh masuk sampai X menit
 input int             AsiaTutupUTC   = 7;      // jam tutup UTC (7 = 14:00 WIB)
 input double          AsiaSLDarurat  = 0;      // SL darurat $ di bawah harga masuk (0 = nggak pakai, sesuai backtest)
+input double          AsiaMinSaldo   = 150;    // Asia: nggak BUY kalau saldo < $ ini (Asia tanpa SL; 0 = abaikan)
 input ulong           MagicAsia      = 20261215;
 // Telegram butuh izin: Tools → Options → Expert Advisors → "Allow WebRequest" + https://api.telegram.org
 
@@ -159,6 +164,11 @@ bool Posisi(ulong magic, ulong &tk) {
    }
    return false;
 }
+double RugiUSD(double jarak) {               // rugi $ kalau harga gerak sejauh `jarak` dengan lot EA
+   double ts = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_SIZE), tv = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_VALUE_LOSS);
+   if (tv <= 0) tv = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_VALUE);
+   return ts > 0 ? jarak / ts * tv * Lot : 0;
+}
 int HapusOrderDonchian() {
    int n = 0;
    for (int i = OrdersTotal() - 1; i >= 0; i--) {
@@ -194,7 +204,10 @@ int OnInit() {
    Cek();
    return INIT_SUCCEEDED;
 }
-void OnDeinit(const int reason) { EventKillTimer(); if (hAtr != INVALID_HANDLE) IndicatorRelease(hAtr); Comment(""); }
+void OnDeinit(const int reason) {
+   // MT5/laptop ditutup → order buy/sell stop jangan ditinggal di server (kepicu tanpa ada yang ngurus)
+   if (!MQLInfoInteger(MQL_TESTER) && HapusOrderDonchian() > 0) Print("[Donchian] EA berhenti (alasan ", reason, ") → order pending dihapus, dipasang lagi begitu EA nyala");
+   EventKillTimer(); if (hAtr != INVALID_HANDLE) IndicatorRelease(hAtr); Comment(""); }
 void OnTimer() { Cek(); }
 void OnTick()  { if (MQLInfoInteger(MQL_TESTER)) Cek(); }
 
@@ -246,6 +259,12 @@ string CekAsia() {
       double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK), bid = SymbolInfoDouble(_Symbol, SYMBOL_BID);
       if (ask <= 0) return "Asia: nunggu harga";
       if (MaxSpreadUSD > 0 && ask - bid > MaxSpreadUSD) { Print("[Asia] spread $", DoubleToString(ask - bid, 2), " kelebaran, tunggu"); return "Asia: spread kelebaran"; }
+      double saldo = AccountInfoDouble(ACCOUNT_BALANCE);
+      if (AsiaMinSaldo > 0 && saldo < AsiaMinSaldo) {
+         GlobalVariableSet(KunciAsia(), (double)StringToInteger(tgl));   // lewati hari ini, lapor sekali
+         Lapor(StringFormat("[Asia] lewat: saldo $%.2f < minimal $%.0f (Asia nggak pakai SL)", saldo, AsiaMinSaldo));
+         return "Asia: lewat (saldo kurang)";
+      }
       double sl = AsiaSLDarurat > 0 ? NormalizeDouble(ask - AsiaSLDarurat, _Digits) : 0;
       if (tA.Buy(Lot, _Symbol, 0, sl, 0, "Zaa Asia")) GlobalVariableSet(KunciAsia(), (double)StringToInteger(tgl));
       else Print("[Asia] gagal BUY: ", tA.ResultRetcodeDescription());
@@ -295,6 +314,12 @@ string CekDonchian() {
    if (ask <= 0) return s;
    if (MaxSpreadUSD > 0 && ask - bid > MaxSpreadUSD) { Print("[Donchian] spread $", DoubleToString(ask - bid, 2), " kelebaran, tunggu"); return s; }
    HapusOrderDonchian();
+   double rugi = RugiUSD(AtrKali * atr), saldo = AccountInfoDouble(ACCOUNT_BALANCE);
+   if (MaxRugiPersen > 0 && rugi > saldo * MaxRugiPersen / 100) {
+      barTerakhir = bar0;
+      Print(StringFormat("[Donchian] jeda: kena SL = rugi $%.2f > %.0f%% saldo $%.2f → nggak pasang order", rugi, MaxRugiPersen, saldo));
+      return StringFormat("Donchian: JEDA (SL $%.2f > %.0f%% saldo $%.2f)", rugi, MaxRugiPersen, saldo);
+   }
    up = NormalizeDouble(up, _Digits); dn = NormalizeDouble(dn, _Digits);
    double slB = NormalizeDouble(up - AtrKali * atr, _Digits), slS = NormalizeDouble(dn + AtrKali * atr, _Digits);
    bool ok = true;
