@@ -77,8 +77,8 @@ string UrlEnc(string s) {
 }
 bool Telegram(string html) {
    if (!LaporTelegram || MQLInfoInteger(MQL_TESTER)) return false;
-   int f = FileOpen(FileTelegram, FILE_READ | FILE_TXT | FILE_COMMON | FILE_ANSI);
-   if (f == INVALID_HANDLE) f = FileOpen(FileTelegram, FILE_READ | FILE_TXT | FILE_ANSI);   // cadangan: MQL5\Files terminal ini
+   int f = FileOpen(FileTelegram, FILE_READ | FILE_SHARE_READ | FILE_TXT | FILE_COMMON | FILE_ANSI);
+   if (f == INVALID_HANDLE) f = FileOpen(FileTelegram, FILE_READ | FILE_SHARE_READ | FILE_TXT | FILE_ANSI);   // cadangan: MQL5\Files terminal ini
    if (f == INVALID_HANDLE) { Print("Telegram: file ", FileTelegram, " nggak kebaca (err ", GetLastError(), ") di Common\\Files maupun MQL5\\Files"); return false; }
    string token = FileReadString(f), chat = FileReadString(f); FileClose(f);
    StringTrimLeft(token); StringTrimRight(token); StringTrimLeft(chat); StringTrimRight(chat);

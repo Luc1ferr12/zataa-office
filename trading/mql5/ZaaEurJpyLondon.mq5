@@ -69,8 +69,8 @@ string UrlEnc(string s) {
 }
 bool Telegram(string html) {
    if (!LaporTelegram || MQLInfoInteger(MQL_TESTER)) return false;
-   int f = FileOpen(FileTelegram, FILE_READ | FILE_TXT | FILE_COMMON | FILE_ANSI);
-   if (f == INVALID_HANDLE) f = FileOpen(FileTelegram, FILE_READ | FILE_TXT | FILE_ANSI);
+   int f = FileOpen(FileTelegram, FILE_READ | FILE_SHARE_READ | FILE_TXT | FILE_COMMON | FILE_ANSI);
+   if (f == INVALID_HANDLE) f = FileOpen(FileTelegram, FILE_READ | FILE_SHARE_READ | FILE_TXT | FILE_ANSI);
    if (f == INVALID_HANDLE) { Print("Telegram: file ", FileTelegram, " nggak kebaca (err ", GetLastError(), ")"); return false; }
    string token = FileReadString(f), chat = FileReadString(f); FileClose(f);
    StringTrimLeft(token); StringTrimRight(token); StringTrimLeft(chat); StringTrimRight(chat);
