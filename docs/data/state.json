@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T13:44:06.003Z",
+ "generated_at": "2026-12-08T13:54:06.003Z",
  "today": "2026-12-08",
  "week_start": "2026-12-07",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-08 13:31:06"
+   "updated_at": "2026-12-08 13:46:06"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed condong hawkish, core PCE Okt 3,3% y/y, DXY dekat 20 bulan tertinggi: tekanan turun emas. Berita 24 jam belum terverifikasi.",
-   "updated_at": "2026-12-08 13:31:06"
+   "updated_at": "2026-12-08 13:46:06"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bullish",
-   "updated_at": "2026-12-08 13:31:06"
+   "updated_at": "2026-12-08 13:46:06"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-08 13:31:06"
+   "updated_at": "2026-12-08 13:46:06"
   },
   {
    "id": "texec",
@@ -563,6 +563,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-08 13:46:05",
+   "agent_id": "ttech",
+   "message": "M15 berubah arah: sideways → bearish"
+  },
+  {
    "ts": "2026-12-08 13:31:05",
    "agent_id": "ttech",
    "message": "M10 berubah arah: sideways → bearish"
@@ -681,11 +686,6 @@
    "ts": "2026-12-08 08:43:28",
    "agent_id": "publisher",
    "message": "Posting #304 ke TikTok + YouTube ✅"
-  },
-  {
-   "ts": "2026-12-08 08:42:25",
-   "agent_id": "video",
-   "message": "video #304 dirender di laptop & dikirim ke Owner"
   }
  ],
  "chats": [
@@ -1089,9 +1089,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3767.139893,
+  "price": 3771.320068,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-08 13:46:06",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-08 13:31:06",
     "decision": "NO TRADE",
@@ -1116,11 +1121,6 @@
     "ts": "2026-12-08 12:31:05",
     "decision": "NO TRADE",
     "reason": "setup BUY di band, konfirmasi baru 0/3 (-) · London–NY (mode aman)"
-   },
-   {
-    "ts": "2026-12-08 12:16:05",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
   ],
   "trades": [
@@ -1209,7 +1209,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-08 13:31:06",
+   "ts": "2026-12-08 13:46:06",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1230,7 +1230,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3760.48 di bawah band bawah (3761.4–3792.7) · RSI 33 · Stoch 6 · MACD -2.35 · H1 bullish"
+    "note": "M15 3764.98 di bawah tengah band (3759.9–3793.2) · RSI 39 · Stoch 11 · MACD -2.13 · H1 bullish"
    }
   },
   "fund": {
@@ -1335,24 +1335,24 @@
    "M10": {
     "bias": "bearish",
     "score": -2,
-    "price": 3761.01,
-    "ema20": 3773.92,
-    "ema50": 3776.99,
-    "rsi": 29.6,
+    "price": 3763.78,
+    "ema20": 3772.95,
+    "ema50": 3776.47,
+    "rsi": 34.7,
     "n": 299,
-    "slot": 2994562,
-    "at": 1796737265253
+    "slot": 2994563,
+    "at": 1796737865271
    },
    "M15": {
-    "bias": "sideways",
-    "score": -1,
-    "price": 3761.34,
-    "ema20": 3776.51,
-    "ema50": 3777.44,
-    "rsi": 33.1,
+    "bias": "bearish",
+    "score": -2,
+    "price": 3760.54,
+    "ema20": 3774.99,
+    "ema50": 3776.78,
+    "rsi": 32.6,
     "n": 299,
-    "slot": 1996374,
-    "at": 1796736665269
+    "slot": 1996375,
+    "at": 1796737565423
    },
    "M30": {
     "bias": "sideways",
@@ -1565,7 +1565,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-08T13:44:06.223Z",
+  "at": "2026-12-08T13:54:06.233Z",
   "videos": [
    {
     "id": 304,
@@ -2067,7 +2067,7 @@
    {
     "level": "warn",
     "key": "cowo",
-    "text": "Cowo Bingung: nunggu ✅ Bos 6 jam — #299 Kenapa Tutup Gorong-gorong Selalu Bundar?",
+    "text": "Cowo Bingung: nunggu ✅ Bos 7 jam — #299 Kenapa Tutup Gorong-gorong Selalu Bundar?",
     "link": "#approval"
    },
    {
