@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T21:14:06.017Z",
+ "generated_at": "2026-12-08T21:24:06.013Z",
  "today": "2026-12-09",
  "week_start": "2026-12-07",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-08 21:01:07"
+   "updated_at": "2026-12-08 21:16:05"
   },
   {
    "id": "tresearch",
@@ -106,15 +106,15 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed condong hawkish, core PCE Okt 3,3% y/y, DXY dekat 20 bulan tertinggi: tekanan turun emas. Berita 24 jam belum terverifikasi.",
-   "updated_at": "2026-12-08 21:01:07"
+   "updated_at": "2026-12-08 21:16:05"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Belum ada pantulan band · H1 bullish",
-   "updated_at": "2026-12-08 21:01:07"
+   "current_task": "Setup BUY di band (tanpa konfirmasi)",
+   "updated_at": "2026-12-08 21:16:05"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu",
-   "updated_at": "2026-12-08 21:01:07"
+   "updated_at": "2026-12-08 21:16:05"
   },
   {
    "id": "texec",
@@ -1089,9 +1089,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3759.080078,
+  "price": 3757.110107,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-08 21:16:05",
+    "decision": "NO TRADE",
+    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
+   },
    {
     "ts": "2026-12-08 21:01:07",
     "decision": "NO TRADE",
@@ -1116,11 +1121,6 @@
     "ts": "2026-12-08 20:01:06",
     "decision": "NO TRADE",
     "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
-   },
-   {
-    "ts": "2026-12-08 19:46:06",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
   ],
   "trades": [
@@ -1209,7 +1209,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-08 21:01:07",
+   "ts": "2026-12-08 21:16:05",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1226,17 +1226,14 @@
     "blackout": null
    },
    "tech": {
-    "bias": "bullish",
+    "bias": "sideways",
     "score": 0,
-    "trigger": null,
+    "trigger": "buy",
     "confirm": [],
-    "note": "M15 3762.84 di bawah tengah band (3759.6–3779.2) · RSI 40 · Stoch 25 · MACD -0.48 · H1 bullish"
+    "note": "M15 3759.89 di bawah tengah band (3758.6–3777.9) · RSI 37 · Stoch 16 · MACD -0.74 · H1 sideways · setup BUY (tanpa konfirmasi)"
    }
   },
-  "fund": {
-   "bias": -0.4,
-   "note": "Fed condong hawkish, core PCE Okt 3,3% y/y, DXY dekat 20 bulan tertinggi: tekanan turun emas. Berita 24 jam belum terverifikasi."
-  },
+  "fund": null,
   "calendar": [
    {
     "title": "Federal Funds Rate",
@@ -1335,24 +1332,24 @@
    "M10": {
     "bias": "bearish",
     "score": -3,
-    "price": 3758.99,
-    "ema20": 3767.37,
-    "ema50": 3771.29,
-    "rsi": 35.6,
+    "price": 3759.07,
+    "ema20": 3766.58,
+    "ema50": 3770.81,
+    "rsi": 35.8,
     "n": 299,
-    "slot": 2994607,
-    "at": 1796764265492
+    "slot": 2994608,
+    "at": 1796764865498
    },
    "M15": {
     "bias": "bearish",
     "score": -3,
-    "price": 3765.57,
-    "ema20": 3769.3,
-    "ema50": 3772.85,
-    "rsi": 43.3,
+    "price": 3759.89,
+    "ema20": 3768.4,
+    "ema50": 3772.34,
+    "rsi": 37.5,
     "n": 299,
-    "slot": 1996404,
-    "at": 1796763666618
+    "slot": 1996405,
+    "at": 1796764565488
    },
    "M30": {
     "bias": "bearish",
@@ -1381,16 +1378,16 @@
   "usd_idr": 18438.224926
  },
  "trading_ea": {
-  "at": 1796764248,
+  "at": 1796764848,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
   "real": true,
   "currency": "USD",
   "balance": 17.9,
-  "equity": 15.34,
-  "margin": 1.88,
-  "margin_level": 816,
+  "equity": 13.45,
+  "margin": 0,
+  "margin_level": 0,
   "leverage": 2000,
   "algo": true,
   "charts": [
@@ -1437,17 +1434,30 @@
   ],
   "positions": [
    {
+    "ticket": 999857836,
+    "symbol": "XAUUSDm",
+    "magic": 20261214,
+    "type": "SELL",
+    "lot": 0.01,
+    "open": 3756.889,
+    "price": 3756.822,
+    "sl": 3786.708,
+    "tp": 0,
+    "t": 1796764801,
+    "profit": 0.07
+   },
+   {
     "ticket": 999857929,
     "symbol": "XAUUSDm",
     "magic": 20261215,
     "type": "BUY",
     "lot": 0.01,
     "open": 3761.141,
-    "price": 3758.584,
+    "price": 3756.622,
     "sl": 0,
     "tp": 0,
     "t": 1796763611,
-    "profit": -2.56
+    "profit": -4.52
    }
   ],
   "deals": [
@@ -1591,7 +1601,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-08T21:14:06.262Z",
+  "at": "2026-12-08T21:24:06.228Z",
   "videos": [
    {
     "id": 304,
