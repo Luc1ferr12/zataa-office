@@ -1,0 +1,11 @@
+[Unit]
+Description=Zaa window manager MT5
+After=zaa-xvfb.service
+Requires=zaa-xvfb.service
+[Service]
+User=ubuntu
+Environment=DISPLAY=:99
+ExecStart=/usr/bin/openbox
+Restart=always
+[Install]
+WantedBy=multi-user.target

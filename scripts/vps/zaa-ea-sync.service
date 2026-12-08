@@ -1,0 +1,7 @@
+[Unit]
+Description=Zaa salin data EA MT5 VPS ke web
+[Service]
+Type=oneshot
+User=ubuntu
+Environment=HOME=/home/ubuntu USER=ubuntu
+ExecStart=/usr/bin/node /home/ubuntu/zataa-office/trading/ea-sync/ea-sync-vps.mjs

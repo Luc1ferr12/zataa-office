@@ -1,0 +1,15 @@
+[Unit]
+Description=Zaa MetaTrader 5 (EA 24 jam, Wine)
+After=network-online.target zaa-openbox.service
+Requires=zaa-xvfb.service
+[Service]
+User=ubuntu
+Environment=DISPLAY=:99 WINEPREFIX=/home/ubuntu/.mt5 WINEDEBUG=-all
+WorkingDirectory=/home/ubuntu/.mt5/drive_c/Program Files/MetaTrader 5
+ExecStart=/usr/bin/wine terminal64.exe /portable
+ExecStop=/usr/bin/wineserver -k
+Restart=always
+RestartSec=20
+TimeoutStopSec=30
+[Install]
+WantedBy=multi-user.target

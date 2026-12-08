@@ -1,0 +1,10 @@
+[Unit]
+Description=Zaa VNC ke layar MT5 (cuma localhost)
+After=zaa-xvfb.service
+Requires=zaa-xvfb.service
+[Service]
+User=ubuntu
+ExecStart=/usr/bin/x11vnc -display :99 -localhost -nopw -forever -shared -rfbport 5900 -noxdamage -quiet
+Restart=always
+[Install]
+WantedBy=multi-user.target

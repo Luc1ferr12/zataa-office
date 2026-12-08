@@ -1,0 +1,9 @@
+[Unit]
+Description=Zaa noVNC (browser ke layar MT5, cuma localhost)
+After=zaa-vnc.service
+[Service]
+User=ubuntu
+ExecStart=/usr/bin/websockify --web /usr/share/novnc 127.0.0.1:6080 127.0.0.1:5900
+Restart=always
+[Install]
+WantedBy=multi-user.target
