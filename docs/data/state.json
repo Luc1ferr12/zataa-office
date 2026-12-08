@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T14:54:06.001Z",
+ "generated_at": "2026-12-08T15:04:06.002Z",
  "today": "2026-12-08",
  "week_start": "2026-12-07",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-08 14:46:05"
+   "updated_at": "2026-12-08 15:01:06"
   },
   {
    "id": "tresearch",
@@ -106,23 +106,23 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed condong hawkish, core PCE Okt 3,3% y/y, DXY dekat 20 bulan tertinggi: tekanan turun emas. Berita 24 jam belum terverifikasi.",
-   "updated_at": "2026-12-08 14:46:05"
+   "updated_at": "2026-12-08 15:01:06"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Setup SELL di band (tanpa konfirmasi)",
-   "updated_at": "2026-12-08 14:46:05"
+   "current_task": "Belum ada pantulan band · H1 bullish",
+   "updated_at": "2026-12-08 15:01:06"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: setup SELL di band, konfirmasi baru 0/3 (-) · London–NY (mode aman)",
-   "updated_at": "2026-12-08 14:46:05"
+   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
+   "updated_at": "2026-12-08 15:01:06"
   },
   {
    "id": "texec",
@@ -563,6 +563,16 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-08 15:01:05",
+   "agent_id": "ttech",
+   "message": "M60 berubah arah: sideways → bullish"
+  },
+  {
+   "ts": "2026-12-08 15:01:05",
+   "agent_id": "ttech",
+   "message": "M30 berubah arah: bullish → sideways"
+  },
+  {
    "ts": "2026-12-08 14:31:05",
    "agent_id": "ttech",
    "message": "M30 berubah arah: sideways → bullish"
@@ -676,16 +686,6 @@
    "ts": "2026-12-08 09:46:06",
    "agent_id": "trisk",
    "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-  },
-  {
-   "ts": "2026-12-08 09:31:05",
-   "agent_id": "ttech",
-   "message": "M30 berubah arah: sideways → bullish"
-  },
-  {
-   "ts": "2026-12-08 09:31:05",
-   "agent_id": "ttech",
-   "message": "M15 berubah arah: sideways → bullish"
   }
  ],
  "chats": [
@@ -1089,9 +1089,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3778.209961,
+  "price": 3787.77002,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-08 15:01:06",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-08 14:46:05",
     "decision": "NO TRADE",
@@ -1114,11 +1119,6 @@
    },
    {
     "ts": "2026-12-08 13:46:06",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-08 13:31:06",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1209,7 +1209,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-08 14:46:05",
+   "ts": "2026-12-08 15:01:06",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1218,7 +1218,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "setup SELL di band, konfirmasi baru 0/3 (-) · London–NY (mode aman)",
+   "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
    "fund": {
     "bias": -0.4,
     "note": "Fed condong hawkish, core PCE Okt 3,3% y/y, DXY dekat 20 bulan tertinggi: tekanan turun emas. Berita 24 jam belum terverifikasi.",
@@ -1228,9 +1228,9 @@
    "tech": {
     "bias": "bullish",
     "score": 0,
-    "trigger": "sell",
+    "trigger": null,
     "confirm": [],
-    "note": "M15 3780.62 di atas tengah band (3760.9–3793.1) · RSI 54 · Stoch 64 · MACD +0.89 · H1 bullish · setup SELL (tanpa konfirmasi)"
+    "note": "M15 3787.23 di atas tengah band (3760.3–3794.7) · RSI 59 · Stoch 65 · MACD +1.74 · H1 bullish"
    }
   },
   "fund": {
@@ -1335,46 +1335,46 @@
    "M10": {
     "bias": "sideways",
     "score": -1,
-    "price": 3777.2,
-    "ema20": 3776.5,
-    "ema50": 3777.28,
-    "rsi": 50.4,
+    "price": 3787.78,
+    "ema20": 3777.58,
+    "ema50": 3777.69,
+    "rsi": 56.6,
     "n": 299,
-    "slot": 2994569,
-    "at": 1796741465291
+    "slot": 2994570,
+    "at": 1796742065300
    },
    "M15": {
     "bias": "sideways",
     "score": -1,
-    "price": 3781.6,
-    "ema20": 3775.84,
-    "ema50": 3776.85,
-    "rsi": 55.1,
+    "price": 3787.78,
+    "ema20": 3776.98,
+    "ema50": 3777.28,
+    "rsi": 60,
     "n": 299,
-    "slot": 1996379,
-    "at": 1796741165303
+    "slot": 1996380,
+    "at": 1796742065310
    },
    "M30": {
-    "bias": "bullish",
-    "score": 2,
-    "price": 3782.03,
-    "ema20": 3777.02,
-    "ema50": 3773.59,
-    "rsi": 53.2,
+    "bias": "sideways",
+    "score": 1,
+    "price": 3787.78,
+    "ema20": 3778.04,
+    "ema50": 3774.14,
+    "rsi": 56.3,
     "n": 299,
-    "slot": 998189,
-    "at": 1796740265298
+    "slot": 998190,
+    "at": 1796742065317
    },
    "H1": {
-    "bias": "sideways",
-    "score": 0,
-    "price": 3771.77,
-    "ema20": 3774.6,
-    "ema50": 3758.93,
-    "rsi": 49.9,
+    "bias": "bullish",
+    "score": 2,
+    "price": 3787.78,
+    "ema20": 3775.85,
+    "ema50": 3760.06,
+    "rsi": 56.6,
     "n": 299,
-    "slot": 499094,
-    "at": 1796738465325
+    "slot": 499095,
+    "at": 1796742065331
    }
   },
   "currency": "USC",
@@ -1565,7 +1565,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-08T14:54:06.213Z",
+  "at": "2026-12-08T15:04:06.218Z",
   "videos": [
    {
     "id": 304,
@@ -2078,7 +2078,7 @@
    {
     "level": "warn",
     "key": "marvel",
-    "text": "Marvel Talk: nunggu ✅ Bos 7 jam — #301 Incursion: Kalau Dua Bumi Tabrakan, Satu Harus Hancur",
+    "text": "Marvel Talk: nunggu ✅ Bos 8 jam — #301 Incursion: Kalau Dua Bumi Tabrakan, Satu Harus Hancur",
     "link": "#approval"
    },
    {
