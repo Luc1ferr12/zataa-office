@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T04:14:05.237Z",
+ "generated_at": "2026-12-08T04:24:05.235Z",
  "today": "2026-12-08",
  "week_start": "2026-12-07",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-08 04:01:05"
+   "updated_at": "2026-12-08 04:16:05"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed hawkish (pasar price hike s.d. 2027), DXY dekat 21-bln high, NFP Nov minus. Emas tertekan; geopolitik tak terverifikasi.",
-   "updated_at": "2026-12-08 04:01:05"
+   "updated_at": "2026-12-08 04:16:05"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bullish",
-   "updated_at": "2026-12-08 04:01:05"
+   "updated_at": "2026-12-08 04:16:05"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (sesi Asia)",
-   "updated_at": "2026-12-08 04:01:05"
+   "updated_at": "2026-12-08 04:16:05"
   },
   {
    "id": "texec",
@@ -549,6 +549,16 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-08 04:21:04",
+   "agent_id": "ttech",
+   "message": "M10 berubah arah: bullish → sideways"
+  },
+  {
+   "ts": "2026-12-08 04:16:04",
+   "agent_id": "ttech",
+   "message": "M15 berubah arah: bullish → sideways"
+  },
+  {
    "ts": "2026-12-08 04:01:35",
    "agent_id": "dir",
    "message": "Sesi siang: ajukan #328 ONIC vs RRQ (telestrator MLBB) ke Owner"
@@ -662,16 +672,6 @@
    "ts": "2026-12-07 23:17:54",
    "agent_id": "dir",
    "message": "Sesi pagi selesai: ide #326 ke Owner, Shorts #299-#302 antre laptop"
-  },
-  {
-   "ts": "2026-12-07 23:17:43",
-   "agent_id": "yvideo",
-   "message": "Shorts #302 \"Perang Tersingkat di Dunia Cuma 38 Menit (Zanzibar 1896)\" masuk antrean render laptop (film lemo-opuscar films/history-perang-zanzibar)"
-  },
-  {
-   "ts": "2026-12-07 23:14:17",
-   "agent_id": "vvideo",
-   "message": "Shorts #301 \"Incursion: Kalau Dua Bumi Tabrakan, Satu Harus Hancur\" masuk antrean render laptop (film lemo-opuscar films/marvel-incursion)"
   }
  ],
  "chats": [
@@ -1075,9 +1075,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3781.379883,
+  "price": 3773.909912,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-08 04:16:05",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+   },
    {
     "ts": "2026-12-08 04:01:05",
     "decision": "NO TRADE",
@@ -1100,11 +1105,6 @@
    },
    {
     "ts": "2026-12-08 03:01:05",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-   },
-   {
-    "ts": "2026-12-08 02:46:05",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
    }
@@ -1195,7 +1195,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-08 04:01:05",
+   "ts": "2026-12-08 04:16:05",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1216,7 +1216,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3788.24 di atas tengah band (3766.9–3795.2) · RSI 57 · Stoch 81 · MACD +0.45 · H1 bullish"
+    "note": "M15 3778.71 di bawah tengah band (3767.9–3791.7) · RSI 50 · Stoch 66 · MACD -0.51 · H1 bullish"
    }
   },
   "fund": {
@@ -1319,26 +1319,26 @@
   "proposals": [],
   "tf": {
    "M10": {
-    "bias": "bullish",
-    "score": 3,
-    "price": 3782.11,
-    "ema20": 3781.59,
-    "ema50": 3777.46,
-    "rsi": 51.4,
+    "bias": "sideways",
+    "score": 1,
+    "price": 3775.16,
+    "ema20": 3780.98,
+    "ema50": 3777.37,
+    "rsi": 45.9,
     "n": 299,
-    "slot": 2994505,
-    "at": 1796703064885
+    "slot": 2994506,
+    "at": 1796703664888
    },
    "M15": {
-    "bias": "bullish",
-    "score": 3,
-    "price": 3788.97,
-    "ema20": 3780.61,
-    "ema50": 3775.39,
-    "rsi": 58,
+    "bias": "sideways",
+    "score": 1,
+    "price": 3778.88,
+    "ema20": 3780.44,
+    "ema50": 3775.52,
+    "rsi": 49.9,
     "n": 299,
-    "slot": 1996336,
-    "at": 1796702465064
+    "slot": 1996337,
+    "at": 1796703364889
    },
    "M30": {
     "bias": "bullish",
@@ -1553,7 +1553,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-08T04:14:05.483Z",
+  "at": "2026-12-08T04:24:05.470Z",
   "videos": [
    {
     "id": 296,
