@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T12:44:06.001Z",
+ "generated_at": "2026-12-08T12:54:06.000Z",
  "today": "2026-12-08",
  "week_start": "2026-12-07",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-08 12:31:05"
+   "updated_at": "2026-12-08 12:46:05"
   },
   {
    "id": "tresearch",
@@ -106,23 +106,23 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed condong hawkish, core PCE Okt 3,3% y/y, DXY dekat 20 bulan tertinggi: tekanan turun emas. Berita 24 jam belum terverifikasi.",
-   "updated_at": "2026-12-08 12:31:05"
+   "updated_at": "2026-12-08 12:46:05"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Setup BUY di band (tanpa konfirmasi)",
-   "updated_at": "2026-12-08 12:31:05"
+   "current_task": "Belum ada pantulan band · H1 bullish",
+   "updated_at": "2026-12-08 12:46:05"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: setup BUY di band, konfirmasi baru 0/3 (-) · London–NY (mode aman)",
-   "updated_at": "2026-12-08 12:31:05"
+   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
+   "updated_at": "2026-12-08 12:46:05"
   },
   {
    "id": "texec",
@@ -1068,20 +1068,20 @@
  },
  "kpi_retention": {
   "cowo": {
-   "apv": 51,
-   "n": 12
+   "apv": 50.7,
+   "n": 13
   },
   "history": {
-   "apv": 45.3,
-   "n": 11
+   "apv": 44.4,
+   "n": 12
   },
   "marvel": {
-   "apv": 57.8,
-   "n": 11
+   "apv": 56.2,
+   "n": 13
   },
   "story": {
-   "apv": 54.5,
-   "n": 11
+   "apv": 53.8,
+   "n": 12
   }
  },
  "trading": {
@@ -1089,9 +1089,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3769.350098,
+  "price": 3769.889893,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-08 12:46:05",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-08 12:31:05",
     "decision": "NO TRADE",
@@ -1114,11 +1119,6 @@
    },
    {
     "ts": "2026-12-08 11:31:05",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-08 11:16:22",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1209,7 +1209,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-08 12:31:05",
+   "ts": "2026-12-08 12:46:05",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1218,7 +1218,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "setup BUY di band, konfirmasi baru 0/3 (-) · London–NY (mode aman)",
+   "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
    "fund": {
     "bias": -0.4,
     "note": "Fed condong hawkish, core PCE Okt 3,3% y/y, DXY dekat 20 bulan tertinggi: tekanan turun emas. Berita 24 jam belum terverifikasi.",
@@ -1228,9 +1228,9 @@
    "tech": {
     "bias": "bullish",
     "score": 0,
-    "trigger": "buy",
+    "trigger": null,
     "confirm": [],
-    "note": "M15 3773.63 di bawah tengah band (3771.4–3788.0) · RSI 43 · Stoch 28 · MACD -0.84 · H1 bullish · setup BUY (tanpa konfirmasi)"
+    "note": "M15 3769.78 di bawah band bawah (3770.0–3788.8) · RSI 40 · Stoch 21 · MACD -1.22 · H1 bullish"
    }
   },
   "fund": {
@@ -1335,24 +1335,24 @@
    "M10": {
     "bias": "sideways",
     "score": -1,
-    "price": 3770.13,
-    "ema20": 3779.35,
-    "ema50": 3779.5,
-    "rsi": 36.6,
+    "price": 3770.03,
+    "ema20": 3778.46,
+    "ema50": 3779.13,
+    "rsi": 36.5,
     "n": 299,
-    "slot": 2994556,
-    "at": 1796733665214
+    "slot": 2994557,
+    "at": 1796734265391
    },
    "M15": {
     "bias": "sideways",
     "score": 1,
-    "price": 3774.15,
-    "ema20": 3780.49,
-    "ema50": 3778.95,
-    "rsi": 43.5,
+    "price": 3774.53,
+    "ema20": 3779.92,
+    "ema50": 3778.78,
+    "rsi": 44,
     "n": 299,
-    "slot": 1996370,
-    "at": 1796733065220
+    "slot": 1996371,
+    "at": 1796733965233
    },
    "M30": {
     "bias": "sideways",
@@ -1565,7 +1565,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-08T12:44:06.218Z",
+  "at": "2026-12-08T12:54:06.216Z",
   "videos": [
    {
     "id": 304,
@@ -1602,12 +1602,12 @@
     "key": "marvel",
     "title": "Thor: Ragnarok Katanya 80% Improvisasi",
     "posted_at": "2026-12-07T12:00:35.000Z",
-    "yt": 747,
+    "yt": 787,
     "tt": null,
-    "total": 747,
+    "total": 787,
     "likeRate": 0.8,
     "apv": null,
-    "v24": 747,
+    "v24": 787,
     "median": 1147,
     "flag": null,
     "url": "https://youtube.com/shorts/qJ_cXsZ6Yj8"
@@ -1647,12 +1647,12 @@
     "key": "cowo",
     "title": "Kenapa Jembatan Ada Celah Bergerigi di Tengah Jalan?",
     "posted_at": "2026-12-07T05:00:22.000Z",
-    "yt": 1616,
+    "yt": 1635,
     "tt": null,
-    "total": 1616,
+    "total": 1635,
     "likeRate": 0.6,
     "apv": null,
-    "v24": 1616,
+    "v24": 1635,
     "median": 1301,
     "flag": null,
     "url": "https://youtube.com/shorts/zMsukGQHKDY"
@@ -1662,13 +1662,13 @@
     "key": "story",
     "title": "Kapal di Novel Hamka Ini Beneran Tenggelam (1936)",
     "posted_at": "2026-12-07T05:00:13.000Z",
-    "yt": 1190,
+    "yt": 1192,
     "tt": null,
-    "total": 1190,
+    "total": 1192,
     "likeRate": 1.2,
     "apv": null,
-    "v24": 1190,
-    "median": 1190,
+    "v24": 1192,
+    "median": 1192,
     "flag": null,
     "url": "https://youtube.com/shorts/iQh_iupYgVU"
    },
@@ -1713,7 +1713,7 @@
     "likeRate": 0.6,
     "apv": null,
     "v24": 1147,
-    "median": 1190,
+    "median": 1192,
     "flag": null,
     "url": "https://youtube.com/shorts/thZRWUsHwb8"
    },
@@ -1756,7 +1756,7 @@
     "tt": null,
     "total": 9,
     "likeRate": 0,
-    "apv": null,
+    "apv": 24.37,
     "v24": 9,
     "median": 1147,
     "flag": "flop",
@@ -1767,11 +1767,11 @@
     "key": "cowo",
     "title": "Kenapa Motong Bawang Bikin Nangis?",
     "posted_at": "2026-12-06T05:00:26.000Z",
-    "yt": 1217,
+    "yt": 1223,
     "tt": null,
-    "total": 1217,
+    "total": 1223,
     "likeRate": 0.5,
-    "apv": null,
+    "apv": 47.94,
     "v24": 1215,
     "median": 1301,
     "flag": null,
@@ -1782,13 +1782,13 @@
     "key": "story",
     "title": "Kota Ini Konon Dinamai dari Nama Hantu",
     "posted_at": "2026-12-05T12:01:25.000Z",
-    "yt": 1207,
+    "yt": 1209,
     "tt": null,
-    "total": 1207,
+    "total": 1209,
     "likeRate": 0.5,
-    "apv": null,
+    "apv": 46.08,
     "v24": 1206,
-    "median": 1190,
+    "median": 1192,
     "flag": null,
     "url": "https://youtube.com/shorts/uwfkKedTDvY"
    },
@@ -1801,7 +1801,7 @@
     "tt": null,
     "total": 33,
     "likeRate": 0,
-    "apv": null,
+    "apv": 70.03,
     "v24": 31,
     "median": 1147,
     "flag": "flop",
@@ -1816,7 +1816,7 @@
     "tt": null,
     "total": 1218,
     "likeRate": 1.1,
-    "apv": null,
+    "apv": 34.98,
     "v24": 1218,
     "median": 1214,
     "flag": null,
@@ -1827,9 +1827,9 @@
     "key": "cowo",
     "title": "Kenapa Huruf Keyboard Nggak Urut ABC?",
     "posted_at": "2026-12-05T05:01:00.000Z",
-    "yt": 1669,
+    "yt": 1678,
     "tt": null,
-    "total": 1669,
+    "total": 1678,
     "likeRate": 0.8,
     "apv": 73.83,
     "v24": 1528,
@@ -1842,13 +1842,13 @@
     "key": "story",
     "title": "Karung Beras Ini Bawa Wabah yang Membunuh 2.000 Orang",
     "posted_at": "2026-12-04T12:00:57.000Z",
-    "yt": 1261,
+    "yt": 1270,
     "tt": null,
-    "total": 1261,
+    "total": 1270,
     "likeRate": 0.8,
     "apv": 45.85,
     "v24": 1172,
-    "median": 1190,
+    "median": 1192,
     "flag": null,
     "url": "https://youtube.com/shorts/Wc_z6AGuGZo"
    },
@@ -1872,10 +1872,10 @@
     "key": "cowo",
     "title": "Kenapa Antre Naik Pesawat Lama Banget?",
     "posted_at": "2026-12-04T11:01:00.000Z",
-    "yt": 1534,
+    "yt": 1550,
     "tt": null,
-    "total": 1534,
-    "likeRate": 0.7,
+    "total": 1550,
+    "likeRate": 0.6,
     "apv": 65.79,
     "v24": 1321,
     "median": 1301,
@@ -1902,9 +1902,9 @@
     "key": "marvel",
     "title": "Ghost Rider: Kenapa Kepalanya Api?",
     "posted_at": "2026-12-03T12:00:55.000Z",
-    "yt": 1233,
+    "yt": 1234,
     "tt": null,
-    "total": 1233,
+    "total": 1234,
     "likeRate": 2.2,
     "apv": 53.16,
     "v24": 1174,
@@ -1923,7 +1923,7 @@
     "likeRate": 1.2,
     "apv": 101.62,
     "v24": 2,
-    "median": 1190,
+    "median": 1192,
     "flag": "flop",
     "url": "https://youtube.com/shorts/P_xXEhRIuCA"
    },
@@ -1998,7 +1998,7 @@
     "likeRate": 0.6,
     "apv": 54.90999999999999,
     "v24": 1162,
-    "median": 1190,
+    "median": 1192,
     "flag": null,
     "url": "https://youtube.com/shorts/NAbeJMUazv4"
    },
@@ -2067,7 +2067,7 @@
    {
     "level": "warn",
     "key": "cowo",
-    "text": "Cowo Bingung: nunggu ✅ Bos 5 jam — #299 Kenapa Tutup Gorong-gorong Selalu Bundar?",
+    "text": "Cowo Bingung: nunggu ✅ Bos 6 jam — #299 Kenapa Tutup Gorong-gorong Selalu Bundar?",
     "link": "#approval"
    },
    {
