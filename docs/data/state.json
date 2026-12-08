@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T09:44:05.994Z",
+ "generated_at": "2026-12-08T09:54:05.992Z",
  "today": "2026-12-08",
  "week_start": "2026-12-07",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-08 09:31:05"
+   "updated_at": "2026-12-08 09:46:06"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: netral (belum ada ringkasan hari ini)",
-   "updated_at": "2026-12-08 09:31:05"
+   "updated_at": "2026-12-08 09:46:06"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bullish",
-   "updated_at": "2026-12-08 09:31:05"
+   "updated_at": "2026-12-08 09:46:06"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-08 09:31:05"
+   "updated_at": "2026-12-08 09:46:06"
   },
   {
    "id": "texec",
@@ -563,6 +563,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-08 09:46:06",
+   "agent_id": "trisk",
+   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+  },
+  {
    "ts": "2026-12-08 09:31:05",
    "agent_id": "ttech",
    "message": "M30 berubah arah: sideways → bullish"
@@ -681,11 +686,6 @@
    "ts": "2026-12-08 07:02:43",
    "agent_id": "yvideo",
    "message": "Shorts #301 dirender di laptop & dikirim ke Owner"
-  },
-  {
-   "ts": "2026-12-08 07:02:42",
-   "agent_id": "vpublish",
-   "message": "Kirim Shorts #301 ke Owner buat approval"
   }
  ],
  "chats": [
@@ -1089,9 +1089,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3779.469971,
+  "price": 3779.870117,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-08 09:46:06",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-08 09:31:05",
     "decision": "NO TRADE",
@@ -1114,11 +1119,6 @@
    },
    {
     "ts": "2026-12-08 08:31:06",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-08 08:16:06",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1209,7 +1209,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-08 09:31:05",
+   "ts": "2026-12-08 09:46:06",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1230,7 +1230,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3773.61 di bawah tengah band (3767.7–3790.7) · RSI 45 · Stoch 21 · MACD -0.85 · H1 bullish"
+    "note": "M15 3782.24 di atas tengah band (3769.7–3790.4) · RSI 53 · Stoch 48 · MACD -0.19 · H1 bullish"
    }
   },
   "fund": null,
@@ -1332,24 +1332,24 @@
    "M10": {
     "bias": "sideways",
     "score": 1,
-    "price": 3783.27,
-    "ema20": 3779.84,
-    "ema50": 3778.98,
-    "rsi": 55.4,
+    "price": 3780.31,
+    "ema20": 3779.88,
+    "ema50": 3779.03,
+    "rsi": 50.7,
     "n": 299,
-    "slot": 2994538,
-    "at": 1796722865145
+    "slot": 2994539,
+    "at": 1796723465098
    },
    "M15": {
     "bias": "bullish",
     "score": 2,
-    "price": 3780.78,
-    "ema20": 3779.52,
-    "ema50": 3777.64,
-    "rsi": 51.5,
+    "price": 3779.67,
+    "ema20": 3779.54,
+    "ema50": 3777.72,
+    "rsi": 50.4,
     "n": 299,
-    "slot": 1996358,
-    "at": 1796722265121
+    "slot": 1996359,
+    "at": 1796723165275
    },
    "M30": {
     "bias": "bullish",
@@ -1378,7 +1378,7 @@
   "usd_idr": 18438.224926
  },
  "trading_ea": {
-  "at": 1796722846,
+  "at": 1796723446,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -1562,7 +1562,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-08T09:44:06.215Z",
+  "at": "2026-12-08T09:54:06.210Z",
   "videos": [
    {
     "id": 304,
@@ -2106,6 +2106,12 @@
    }
   ],
   "alarms": [
+   {
+    "level": "warn",
+    "key": "cowo",
+    "text": "Cowo Bingung: nunggu ✅ Bos 3 jam — #299 Kenapa Tutup Gorong-gorong Selalu Bundar?",
+    "link": "#approval"
+   },
    {
     "level": "bad",
     "key": "story",
