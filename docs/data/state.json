@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T06:44:05.987Z",
+ "generated_at": "2026-12-08T06:54:05.990Z",
  "today": "2026-12-08",
  "week_start": "2026-12-07",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-08 06:31:05"
+   "updated_at": "2026-12-08 06:46:05"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed hawkish (pasar price hike s.d. 2027), DXY dekat 21-bln high, NFP Nov minus. Emas tertekan; geopolitik tak terverifikasi.",
-   "updated_at": "2026-12-08 06:31:05"
+   "updated_at": "2026-12-08 06:46:05"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bullish",
-   "updated_at": "2026-12-08 06:31:05"
+   "updated_at": "2026-12-08 06:46:05"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (sesi Asia)",
-   "updated_at": "2026-12-08 06:31:05"
+   "updated_at": "2026-12-08 06:46:05"
   },
   {
    "id": "texec",
@@ -510,7 +510,7 @@
    "game": "sejarah",
    "pillar": "coba_bikin",
    "title": "Kenapa Tutup Gorong-gorong Selalu Bundar?",
-   "status": "draft",
+   "status": "pending_approval",
    "asset_url": null,
    "scheduled_at": null,
    "posted_at": null,
@@ -562,6 +562,21 @@
  "clip_jobs": [],
  "today_tasks": [],
  "activity": [
+  {
+   "ts": "2026-12-08 06:53:21",
+   "agent_id": "yvideo",
+   "message": "Render laptop Shorts #300 gagal, cek logs/laptop-worker.log di laptop"
+  },
+  {
+   "ts": "2026-12-08 06:52:39",
+   "agent_id": "yvideo",
+   "message": "Shorts #299 dirender di laptop & dikirim ke Owner"
+  },
+  {
+   "ts": "2026-12-08 06:52:38",
+   "agent_id": "bpublish",
+   "message": "Kirim Shorts #299 ke Owner buat approval"
+  },
   {
    "ts": "2026-12-08 06:38:50",
    "agent_id": "researcher",
@@ -669,21 +684,6 @@
   },
   {
    "ts": "2026-12-08 02:31:05",
-   "agent_id": "trisk",
-   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-  },
-  {
-   "ts": "2026-12-08 02:01:04",
-   "agent_id": "ttech",
-   "message": "M60 berubah arah: sideways → bullish"
-  },
-  {
-   "ts": "2026-12-08 02:01:04",
-   "agent_id": "ttech",
-   "message": "M15 berubah arah: sideways → bullish"
-  },
-  {
-   "ts": "2026-12-08 01:31:05",
    "agent_id": "trisk",
    "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (sesi Asia)"
   }
@@ -975,11 +975,11 @@
    "week": "2026-12-07",
    "total": 12,
    "posted": 6,
-   "pending": 0,
+   "pending": 1,
    "scheduled": 0,
    "yt_total": 7,
    "yt_posted": 3,
-   "yt_pending": 0,
+   "yt_pending": 1,
    "yt_scheduled": 0,
    "views": 5420,
    "likes": 76,
@@ -1089,9 +1089,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3783.23999,
+  "price": 3784.840088,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-08 06:46:05",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+   },
    {
     "ts": "2026-12-08 06:31:05",
     "decision": "NO TRADE",
@@ -1114,11 +1119,6 @@
    },
    {
     "ts": "2026-12-08 05:31:05",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-   },
-   {
-    "ts": "2026-12-08 05:16:05",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
    }
@@ -1209,7 +1209,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-08 06:31:05",
+   "ts": "2026-12-08 06:46:05",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1230,7 +1230,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3782.33 di atas tengah band (3768.1–3792.1) · RSI 53 · Stoch 72 · MACD +0.31 · H1 bullish"
+    "note": "M15 3785.79 di atas tengah band (3768.1–3792.8) · RSI 56 · Stoch 79 · MACD +0.60 · H1 bullish"
    }
   },
   "fund": {
@@ -1335,24 +1335,24 @@
    "M10": {
     "bias": "bullish",
     "score": 3,
-    "price": 3783.66,
-    "ema20": 3778.97,
-    "ema50": 3777.4,
-    "rsi": 55.4,
+    "price": 3784.75,
+    "ema20": 3779.52,
+    "ema50": 3777.69,
+    "rsi": 56.4,
     "n": 299,
-    "slot": 2994520,
-    "at": 1796712065146
+    "slot": 2994521,
+    "at": 1796712664976
    },
    "M15": {
     "bias": "sideways",
     "score": 1,
-    "price": 3786.51,
-    "ema20": 3778.66,
-    "ema50": 3775.9,
-    "rsi": 57,
+    "price": 3782.96,
+    "ema20": 3779.07,
+    "ema50": 3776.18,
+    "rsi": 53.8,
     "n": 299,
-    "slot": 1996346,
-    "at": 1796711464974
+    "slot": 1996347,
+    "at": 1796712364976
    },
    "M30": {
     "bias": "sideways",
@@ -1381,7 +1381,7 @@
   "usd_idr": 18438.224926
  },
  "trading_ea": {
-  "at": 1796712046,
+  "at": 1796712646,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -1565,19 +1565,19 @@
   ]
  },
  "control": {
-  "at": "2026-12-08T06:44:06.210Z",
+  "at": "2026-12-08T06:54:06.228Z",
   "videos": [
    {
     "id": 296,
     "key": "marvel",
     "title": "Thor: Ragnarok Katanya 80% Improvisasi",
     "posted_at": "2026-12-07T12:00:35.000Z",
-    "yt": 722,
+    "yt": 747,
     "tt": null,
-    "total": 722,
-    "likeRate": 0.7,
+    "total": 747,
+    "likeRate": 0.8,
     "apv": null,
-    "v24": 722,
+    "v24": 747,
     "median": 1147,
     "flag": null,
     "url": "https://youtube.com/shorts/qJ_cXsZ6Yj8"
@@ -1617,12 +1617,12 @@
     "key": "cowo",
     "title": "Kenapa Jembatan Ada Celah Bergerigi di Tengah Jalan?",
     "posted_at": "2026-12-07T05:00:22.000Z",
-    "yt": 1610,
+    "yt": 1616,
     "tt": null,
-    "total": 1610,
-    "likeRate": 0.5,
+    "total": 1616,
+    "likeRate": 0.6,
     "apv": null,
-    "v24": 1610,
+    "v24": 1616,
     "median": 1301,
     "flag": null,
     "url": "https://youtube.com/shorts/zMsukGQHKDY"
@@ -1632,13 +1632,13 @@
     "key": "story",
     "title": "Kapal di Novel Hamka Ini Beneran Tenggelam (1936)",
     "posted_at": "2026-12-07T05:00:13.000Z",
-    "yt": 1187,
+    "yt": 1190,
     "tt": null,
-    "total": 1187,
+    "total": 1190,
     "likeRate": 1.2,
     "apv": null,
-    "v24": 1187,
-    "median": 1196.5,
+    "v24": 1190,
+    "median": 1198,
     "flag": null,
     "url": "https://youtube.com/shorts/iQh_iupYgVU"
    },
@@ -1683,7 +1683,7 @@
     "likeRate": 0.6,
     "apv": null,
     "v24": 1147,
-    "median": 1196.5,
+    "median": 1198,
     "flag": null,
     "url": "https://youtube.com/shorts/thZRWUsHwb8"
    },
@@ -1692,9 +1692,9 @@
     "key": "history",
     "title": "Ribuan Prajurit Tanah Liat Menjaga Makam yang Belum Dibuka",
     "posted_at": "2026-12-06T11:00:38.000Z",
-    "yt": 1399,
+    "yt": 1397,
     "tt": null,
-    "total": 1399,
+    "total": 1397,
     "likeRate": 1.4,
     "apv": null,
     "v24": 1394,
@@ -1758,7 +1758,7 @@
     "likeRate": 0.5,
     "apv": null,
     "v24": 1206,
-    "median": 1196.5,
+    "median": 1198,
     "flag": null,
     "url": "https://youtube.com/shorts/uwfkKedTDvY"
    },
@@ -1797,9 +1797,9 @@
     "key": "cowo",
     "title": "Kenapa Huruf Keyboard Nggak Urut ABC?",
     "posted_at": "2026-12-05T05:01:00.000Z",
-    "yt": 1665,
+    "yt": 1669,
     "tt": null,
-    "total": 1665,
+    "total": 1669,
     "likeRate": 0.8,
     "apv": 73.83,
     "v24": 1528,
@@ -1812,13 +1812,13 @@
     "key": "story",
     "title": "Karung Beras Ini Bawa Wabah yang Membunuh 2.000 Orang",
     "posted_at": "2026-12-04T12:00:57.000Z",
-    "yt": 1257,
+    "yt": 1261,
     "tt": null,
-    "total": 1257,
+    "total": 1261,
     "likeRate": 0.8,
     "apv": 45.85,
     "v24": 1172,
-    "median": 1196.5,
+    "median": 1198,
     "flag": null,
     "url": "https://youtube.com/shorts/Wc_z6AGuGZo"
    },
@@ -1842,9 +1842,9 @@
     "key": "cowo",
     "title": "Kenapa Antre Naik Pesawat Lama Banget?",
     "posted_at": "2026-12-04T11:01:00.000Z",
-    "yt": 1528,
+    "yt": 1534,
     "tt": null,
-    "total": 1528,
+    "total": 1534,
     "likeRate": 0.7,
     "apv": 65.79,
     "v24": 1321,
@@ -1872,9 +1872,9 @@
     "key": "marvel",
     "title": "Ghost Rider: Kenapa Kepalanya Api?",
     "posted_at": "2026-12-03T12:00:55.000Z",
-    "yt": 1231,
+    "yt": 1233,
     "tt": null,
-    "total": 1231,
+    "total": 1233,
     "likeRate": 2.2,
     "apv": 53.16,
     "v24": 1174,
@@ -1893,7 +1893,7 @@
     "likeRate": 1.2,
     "apv": 101.62,
     "v24": 2,
-    "median": 1196.5,
+    "median": 1198,
     "flag": "flop",
     "url": "https://youtube.com/shorts/P_xXEhRIuCA"
    },
@@ -1968,7 +1968,7 @@
     "likeRate": 0.6,
     "apv": 54.90999999999999,
     "v24": 1162,
-    "median": 1196.5,
+    "median": 1198,
     "flag": null,
     "url": "https://youtube.com/shorts/NAbeJMUazv4"
    },
@@ -2058,7 +2058,7 @@
     "likeRate": 0.6,
     "apv": 31.48999999999999,
     "v24": 1105,
-    "median": 1196.5,
+    "median": 1198,
     "flag": null,
     "url": "https://youtube.com/shorts/4bLOYgwiNIA"
    },
@@ -2108,7 +2108,13 @@
     "url": "https://youtube.com/shorts/PcvQQj9mBa8"
    }
   ],
-  "alarms": [],
+  "alarms": [
+   {
+    "level": "bad",
+    "key": "story",
+    "text": "Zaa Story: render gagal di laptop — #300 Darah di Lapangan Ini Dipercaya Menyuburkan Sawah"
+   }
+  ],
   "ctl": {
    "pause": {
     "esports": false,
