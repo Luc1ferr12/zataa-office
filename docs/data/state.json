@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T18:44:06.011Z",
+ "generated_at": "2026-12-08T18:54:06.011Z",
  "today": "2026-12-09",
  "week_start": "2026-12-07",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-08 18:31:06"
+   "updated_at": "2026-12-08 18:46:06"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed condong hawkish, core PCE Okt 3,3% y/y, DXY dekat 20 bulan tertinggi: tekanan turun emas. Berita 24 jam belum terverifikasi.",
-   "updated_at": "2026-12-08 18:31:06"
+   "updated_at": "2026-12-08 18:46:06"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bullish",
-   "updated_at": "2026-12-08 18:31:06"
+   "updated_at": "2026-12-08 18:46:06"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-08 18:31:06"
+   "updated_at": "2026-12-08 18:46:06"
   },
   {
    "id": "texec",
@@ -563,6 +563,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-08 18:51:05",
+   "agent_id": "ttech",
+   "message": "M10 berubah arah: bearish → sideways"
+  },
+  {
    "ts": "2026-12-08 18:31:06",
    "agent_id": "trisk",
    "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
@@ -681,11 +686,6 @@
    "ts": "2026-12-08 15:16:06",
    "agent_id": "trisk",
    "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-  },
-  {
-   "ts": "2026-12-08 15:11:05",
-   "agent_id": "ttech",
-   "message": "M10 berubah arah: sideways → bullish"
   }
  ],
  "chats": [
@@ -1089,9 +1089,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3768.919922,
+  "price": 3769.100098,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-08 18:46:06",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-08 18:31:06",
     "decision": "NO TRADE",
@@ -1114,11 +1119,6 @@
    },
    {
     "ts": "2026-12-08 17:31:06",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-08 17:16:06",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1209,7 +1209,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-08 18:31:06",
+   "ts": "2026-12-08 18:46:06",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1230,7 +1230,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3773.20 di bawah tengah band (3765.2–3786.1) · RSI 48 · Stoch 26 · MACD -0.17 · H1 bullish"
+    "note": "M15 3770.08 di bawah tengah band (3764.1–3786.5) · RSI 46 · Stoch 13 · MACD -0.48 · H1 bullish"
    }
   },
   "fund": {
@@ -1333,26 +1333,26 @@
   "proposals": [],
   "tf": {
    "M10": {
-    "bias": "bearish",
-    "score": -2,
-    "price": 3770.05,
-    "ema20": 3774.01,
-    "ema50": 3775.6,
-    "rsi": 45.2,
+    "bias": "sideways",
+    "score": -1,
+    "price": 3768.05,
+    "ema20": 3773.44,
+    "ema50": 3775.31,
+    "rsi": 43.4,
     "n": 299,
-    "slot": 2994592,
-    "at": 1796755265402
+    "slot": 2994593,
+    "at": 1796755865398
    },
    "M15": {
     "bias": "bearish",
     "score": -3,
-    "price": 3773.15,
-    "ema20": 3774.56,
-    "ema50": 3775.98,
-    "rsi": 48,
+    "price": 3767.97,
+    "ema20": 3773.94,
+    "ema50": 3775.66,
+    "rsi": 43.3,
     "n": 299,
-    "slot": 1996394,
-    "at": 1796754665405
+    "slot": 1996395,
+    "at": 1796755565413
    },
    "M30": {
     "bias": "sideways",
@@ -1381,16 +1381,16 @@
   "usd_idr": 18438.224926
  },
  "trading_ea": {
-  "at": 1796755248,
+  "at": 1796755848,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
   "real": true,
   "currency": "USD",
   "balance": 46.95,
-  "equity": 21.28,
+  "equity": 19.86,
   "margin": 1.9,
-  "margin_level": 1120,
+  "margin_level": 1045.3,
   "leverage": 2000,
   "algo": true,
   "charts": [
@@ -1443,11 +1443,11 @@
     "type": "BUY",
     "lot": 0.01,
     "open": 3795.501,
-    "price": 3769.827,
+    "price": 3768.413,
     "sl": 3762.139,
     "tp": 3809.752,
     "t": 1796740580,
-    "profit": -25.67
+    "profit": -27.09
    }
   ],
   "deals": [
@@ -1579,7 +1579,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-08T18:44:06.234Z",
+  "at": "2026-12-08T18:54:06.243Z",
   "videos": [
    {
     "id": 304,
@@ -1616,9 +1616,9 @@
     "key": "marvel",
     "title": "Thor: Ragnarok Katanya 80% Improvisasi",
     "posted_at": "2026-12-07T12:00:35.000Z",
-    "yt": 787,
+    "yt": 864,
     "tt": null,
-    "total": 787,
+    "total": 864,
     "likeRate": 0.8,
     "apv": null,
     "v24": 787,
@@ -1661,9 +1661,9 @@
     "key": "cowo",
     "title": "Kenapa Jembatan Ada Celah Bergerigi di Tengah Jalan?",
     "posted_at": "2026-12-07T05:00:22.000Z",
-    "yt": 1635,
+    "yt": 1637,
     "tt": null,
-    "total": 1635,
+    "total": 1637,
     "likeRate": 0.6,
     "apv": null,
     "v24": 1635,
@@ -1676,9 +1676,9 @@
     "key": "story",
     "title": "Kapal di Novel Hamka Ini Beneran Tenggelam (1936)",
     "posted_at": "2026-12-07T05:00:13.000Z",
-    "yt": 1192,
+    "yt": 1194,
     "tt": null,
-    "total": 1192,
+    "total": 1194,
     "likeRate": 1.2,
     "apv": null,
     "v24": 1192,
@@ -1721,9 +1721,9 @@
     "key": "story",
     "title": "Kenapa Bayi di Toraja Ini Dimakamkan di Pohon?",
     "posted_at": "2026-12-06T12:01:09.000Z",
-    "yt": 1149,
+    "yt": 1188,
     "tt": null,
-    "total": 1149,
+    "total": 1188,
     "likeRate": 0.6,
     "apv": null,
     "v24": 1147,
@@ -1796,9 +1796,9 @@
     "key": "story",
     "title": "Kota Ini Konon Dinamai dari Nama Hantu",
     "posted_at": "2026-12-05T12:01:25.000Z",
-    "yt": 1209,
+    "yt": 1282,
     "tt": null,
-    "total": 1209,
+    "total": 1282,
     "likeRate": 0.5,
     "apv": 46.08,
     "v24": 1206,
@@ -1826,9 +1826,9 @@
     "key": "history",
     "title": "Mogok Kerja Pertama di Dunia: Tukang Makam Firaun",
     "posted_at": "2026-12-05T11:01:21.000Z",
-    "yt": 1218,
+    "yt": 1219,
     "tt": null,
-    "total": 1218,
+    "total": 1219,
     "likeRate": 1.1,
     "apv": 34.98,
     "v24": 1218,
@@ -1916,9 +1916,9 @@
     "key": "marvel",
     "title": "Ghost Rider: Kenapa Kepalanya Api?",
     "posted_at": "2026-12-03T12:00:55.000Z",
-    "yt": 1234,
+    "yt": 1240,
     "tt": null,
-    "total": 1234,
+    "total": 1240,
     "likeRate": 2.2,
     "apv": 53.16,
     "v24": 1174,
@@ -2081,7 +2081,7 @@
    {
     "level": "warn",
     "key": "cowo",
-    "text": "Cowo Bingung: nunggu ✅ Bos 11 jam — #299 Kenapa Tutup Gorong-gorong Selalu Bundar?",
+    "text": "Cowo Bingung: nunggu ✅ Bos 12 jam — #299 Kenapa Tutup Gorong-gorong Selalu Bundar?",
     "link": "#approval"
    },
    {
