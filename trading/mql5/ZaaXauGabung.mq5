@@ -199,7 +199,9 @@ void OnTimer() { Cek(); }
 void OnTick()  { if (MQLInfoInteger(MQL_TESTER)) Cek(); }
 
 void Cek() {
-   string sD = PakaiDonchian ? CekDonchian() : "Donchian OFF";
+   string sD = "Donchian OFF";
+   if (PakaiDonchian) sD = CekDonchian();
+   else if (HapusOrderDonchian() > 0) Print("[Donchian] OFF → order buy/sell stop yang nyangkut dihapus");   // biar nggak kepicu sendiri di server
    string sA = CekAsia();
    Comment("Zaa XAU Gabung\n" + sD + "\n" + sA);
 }
