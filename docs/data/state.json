@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T03:27:10.124Z",
+ "generated_at": "2026-12-09T03:37:10.129Z",
  "today": "2026-12-09",
  "week_start": "2026-12-07",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-09 03:16:08"
+   "updated_at": "2026-12-09 03:31:10"
   },
   {
    "id": "tresearch",
@@ -106,23 +106,23 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Berita tak terverifikasi (pencarian basi). DXY 1.75-thn high (bearish), emas safe-haven naik 2-minggu. FOMC 9 Des belum ada preview.",
-   "updated_at": "2026-12-09 03:16:08"
+   "updated_at": "2026-12-09 03:31:10"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Setup BUY di band (MACD+divergensi)",
-   "updated_at": "2026-12-09 03:16:08"
+   "current_task": "Belum ada pantulan band · H1 bullish",
+   "updated_at": "2026-12-09 03:31:10"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: tengah band terlalu dekat buat target (RR 0.0 < 1.2)",
-   "updated_at": "2026-12-09 03:16:08"
+   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (sesi Asia)",
+   "updated_at": "2026-12-09 03:31:10"
   },
   {
    "id": "texec",
@@ -633,6 +633,16 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-09 03:31:10",
+   "agent_id": "trisk",
+   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+  },
+  {
+   "ts": "2026-12-09 03:31:09",
+   "agent_id": "ttech",
+   "message": "M30 berubah arah: bearish → sideways"
+  },
+  {
    "ts": "2026-12-09 03:18:31",
    "agent_id": "publisher",
    "message": "Posting #309 ke TikTok + YouTube ✅"
@@ -746,16 +756,6 @@
    "ts": "2026-12-09 01:01:08",
    "agent_id": "ttech",
    "message": "M60 berubah arah: sideways → bullish"
-  },
-  {
-   "ts": "2026-12-09 00:31:08",
-   "agent_id": "ttech",
-   "message": "M30 berubah arah: bearish → sideways"
-  },
-  {
-   "ts": "2026-12-09 00:31:08",
-   "agent_id": "ttech",
-   "message": "M15 berubah arah: bearish → sideways"
   }
  ],
  "chats": [
@@ -1159,9 +1159,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3765.050049,
+  "price": 3768.129883,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-09 03:31:10",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+   },
    {
     "ts": "2026-12-09 03:16:08",
     "decision": "NO TRADE",
@@ -1186,11 +1191,6 @@
     "ts": "2026-12-09 02:16:08",
     "decision": "NO TRADE",
     "reason": "tengah band terlalu dekat buat target (RR 0.5 < 1.2)"
-   },
-   {
-    "ts": "2026-12-09 02:01:10",
-    "decision": "NO TRADE",
-    "reason": "setup BUY di band, konfirmasi baru 0/2 (-) · sesi Asia"
    }
   ],
   "trades": [
@@ -1279,7 +1279,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-09 03:16:08",
+   "ts": "2026-12-09 03:31:10",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1288,7 +1288,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "tengah band terlalu dekat buat target (RR 0.0 < 1.2)",
+   "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)",
    "fund": {
     "bias": 0,
     "note": "Berita tak terverifikasi (pencarian basi). DXY 1.75-thn high (bearish), emas safe-haven naik 2-minggu. FOMC 9 Des belum ada preview.",
@@ -1296,14 +1296,11 @@
     "blackout": null
    },
    "tech": {
-    "bias": "sideways",
-    "score": 2,
-    "trigger": "buy",
-    "confirm": [
-     "MACD",
-     "divergensi"
-    ],
-    "note": "M15 3768.53 di atas tengah band (3737.8–3775.6) · RSI 56 · Stoch 75 · MACD +1.66 · H1 sideways · setup BUY (MACD+divergensi)"
+    "bias": "bullish",
+    "score": 0,
+    "trigger": null,
+    "confirm": [],
+    "note": "M15 3762.91 di atas tengah band (3738.1–3775.7) · RSI 52 · Stoch 78 · MACD +1.71 · H1 bullish"
    }
   },
   "fund": {
@@ -1408,35 +1405,35 @@
    "M10": {
     "bias": "sideways",
     "score": 0,
-    "price": 3772.21,
-    "ema20": 3756.04,
-    "ema50": 3760.45,
-    "rsi": 62.2,
+    "price": 3765.75,
+    "ema20": 3756.97,
+    "ema50": 3760.66,
+    "rsi": 56.4,
     "n": 299,
-    "slot": 2994644,
-    "at": 1796786468903
+    "slot": 2994645,
+    "at": 1796787069080
    },
    "M15": {
     "bias": "sideways",
     "score": 0,
-    "price": 3768.57,
-    "ema20": 3756.9,
-    "ema50": 3763.19,
-    "rsi": 56.1,
+    "price": 3765.75,
+    "ema20": 3757.74,
+    "ema50": 3763.29,
+    "rsi": 54.2,
     "n": 299,
-    "slot": 1996429,
-    "at": 1796786168921
+    "slot": 1996430,
+    "at": 1796787069091
    },
    "M30": {
-    "bias": "bearish",
-    "score": -2,
-    "price": 3753.46,
-    "ema20": 3762.22,
-    "ema50": 3767.57,
-    "rsi": 42.8,
+    "bias": "sideways",
+    "score": 0,
+    "price": 3765.75,
+    "ema20": 3762.56,
+    "ema50": 3767.5,
+    "rsi": 50.7,
     "n": 299,
-    "slot": 998214,
-    "at": 1796785269091
+    "slot": 998215,
+    "at": 1796787069101
    },
    "H1": {
     "bias": "sideways",
@@ -1454,7 +1451,7 @@
   "usd_idr": 18438.224926
  },
  "trading_ea": {
-  "at": 1796786807,
+  "at": 1796787407,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -1674,7 +1671,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-09T03:27:10.385Z",
+  "at": "2026-12-09T03:37:10.378Z",
   "videos": [
    {
     "id": 309,
