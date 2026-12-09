@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T02:07:10.045Z",
+ "generated_at": "2026-12-09T02:17:10.042Z",
  "today": "2026-12-09",
  "week_start": "2026-12-07",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-09 02:01:10"
+   "updated_at": "2026-12-09 02:16:08"
   },
   {
    "id": "tresearch",
@@ -106,23 +106,23 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Berita tak terverifikasi (pencarian basi). DXY 1.75-thn high (bearish), emas safe-haven naik 2-minggu. FOMC 9 Des belum ada preview.",
-   "updated_at": "2026-12-09 02:01:10"
+   "updated_at": "2026-12-09 02:16:08"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Setup BUY di band (tanpa konfirmasi)",
-   "updated_at": "2026-12-09 02:01:10"
+   "current_task": "Setup BUY di band (Stokastik+MACD)",
+   "updated_at": "2026-12-09 02:16:08"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: setup BUY di band, konfirmasi baru 0/2 (-) · sesi Asia",
-   "updated_at": "2026-12-09 02:01:10"
+   "current_task": "NO TRADE: tengah band terlalu dekat buat target (RR 0.5 < 1.2)",
+   "updated_at": "2026-12-09 02:16:08"
   },
   {
    "id": "texec",
@@ -580,7 +580,7 @@
    "game": "sejarah",
    "pillar": "kenapa_gitu",
    "title": "Kenapa Bawah Kaleng Soda Cekung ke Dalam?",
-   "status": "draft",
+   "status": "pending_approval",
    "asset_url": null,
    "scheduled_at": null,
    "posted_at": null,
@@ -632,6 +632,16 @@
  "clip_jobs": [],
  "today_tasks": [],
  "activity": [
+  {
+   "ts": "2026-12-09 02:15:05",
+   "agent_id": "yvideo",
+   "message": "Shorts #305 dirender di laptop & dikirim ke Owner"
+  },
+  {
+   "ts": "2026-12-09 02:15:04",
+   "agent_id": "bpublish",
+   "message": "Kirim Shorts #305 ke Owner buat approval"
+  },
   {
    "ts": "2026-12-09 02:01:09",
    "agent_id": "ttech",
@@ -746,16 +756,6 @@
    "ts": "2026-12-08 23:41:10",
    "agent_id": "owner",
    "message": "Approve 1 ide konten tambahan 💡"
-  },
-  {
-   "ts": "2026-12-08 23:40:45",
-   "agent_id": "owner",
-   "message": "Keputusan dari web: 💡 1 ide di-approve, gas!"
-  },
-  {
-   "ts": "2026-12-08 23:22:44",
-   "agent_id": "yvideo",
-   "message": "Shorts #308 \"Tes Kehamilan Tertua di Dunia Pakai Gandum (Mesir Kuno)\" masuk antrean render laptop (film lemo-opuscar films/history-tes-gandum)"
   }
  ],
  "chats": [
@@ -1045,11 +1045,11 @@
    "week": "2026-12-07",
    "total": 17,
    "posted": 11,
-   "pending": 1,
+   "pending": 2,
    "scheduled": 0,
    "yt_total": 11,
    "yt_posted": 6,
-   "yt_pending": 1,
+   "yt_pending": 2,
    "yt_scheduled": 0,
    "views": 7630,
    "likes": 98,
@@ -1159,9 +1159,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3746.600098,
+  "price": 3750.879883,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-09 02:16:08",
+    "decision": "NO TRADE",
+    "reason": "tengah band terlalu dekat buat target (RR 0.5 < 1.2)"
+   },
    {
     "ts": "2026-12-09 02:01:10",
     "decision": "NO TRADE",
@@ -1184,11 +1189,6 @@
    },
    {
     "ts": "2026-12-09 01:01:10",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-   },
-   {
-    "ts": "2026-12-09 00:46:10",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
    }
@@ -1279,7 +1279,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-09 02:01:10",
+   "ts": "2026-12-09 02:16:08",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1288,7 +1288,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "setup BUY di band, konfirmasi baru 0/2 (-) · sesi Asia",
+   "reason": "tengah band terlalu dekat buat target (RR 0.5 < 1.2)",
    "fund": {
     "bias": 0,
     "note": "Berita tak terverifikasi (pencarian basi). DXY 1.75-thn high (bearish), emas safe-haven naik 2-minggu. FOMC 9 Des belum ada preview.",
@@ -1297,10 +1297,13 @@
    },
    "tech": {
     "bias": "sideways",
-    "score": 0,
+    "score": 2,
     "trigger": "buy",
-    "confirm": [],
-    "note": "M15 3745.18 di bawah tengah band (3741.7–3774.5) · RSI 38 · Stoch 12 · MACD -1.16 · H1 sideways · setup BUY (tanpa konfirmasi)"
+    "confirm": [
+     "Stokastik",
+     "MACD"
+    ],
+    "note": "M15 3749.93 di bawah tengah band (3741.7–3773.6) · RSI 42 · Stoch 24 · MACD -0.81 · H1 sideways · setup BUY (Stokastik+MACD)"
    }
   },
   "fund": {
@@ -1405,24 +1408,24 @@
    "M10": {
     "bias": "bearish",
     "score": -2,
-    "price": 3744.86,
-    "ema20": 3758.27,
-    "ema50": 3763.21,
-    "rsi": 35.2,
+    "price": 3746.28,
+    "ema20": 3757.13,
+    "ema50": 3762.55,
+    "rsi": 37,
     "n": 299,
-    "slot": 2994636,
-    "at": 1796781669072
+    "slot": 2994637,
+    "at": 1796782268878
    },
    "M15": {
     "bias": "bearish",
     "score": -2,
-    "price": 3744.86,
-    "ema20": 3759.38,
-    "ema50": 3765.55,
-    "rsi": 37.7,
+    "price": 3749.67,
+    "ema20": 3758.45,
+    "ema50": 3764.92,
+    "rsi": 41.9,
     "n": 299,
-    "slot": 1996424,
-    "at": 1796781669082
+    "slot": 1996425,
+    "at": 1796782568871
    },
    "M30": {
     "bias": "bearish",
@@ -1451,7 +1454,7 @@
   "usd_idr": 18438.224926
  },
  "trading_ea": {
-  "at": 1796782007,
+  "at": 1796782547,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -1671,7 +1674,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-09T02:07:10.296Z",
+  "at": "2026-12-09T02:17:10.274Z",
   "videos": [
    {
     "id": 301,
