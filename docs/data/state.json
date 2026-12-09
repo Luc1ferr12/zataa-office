@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T15:07:10.906Z",
+ "generated_at": "2026-12-09T15:17:10.901Z",
  "today": "2026-12-09",
  "week_start": "2026-12-07",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-09 15:01:10"
+   "updated_at": "2026-12-09 15:16:10"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: DXY 105,10 (21 bulan tertinggi) & Fed condong naik (forecast 4,25%) menekan emas; premi risiko Iran/Hormuz menahan. Berita 24 jam minim, tak terverifikasi.",
-   "updated_at": "2026-12-09 15:01:10"
+   "updated_at": "2026-12-09 15:16:10"
   },
   {
    "id": "ttech",
@@ -114,15 +114,15 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bullish",
-   "updated_at": "2026-12-09 15:01:10"
+   "updated_at": "2026-12-09 15:16:10"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-09 15:01:10"
+   "current_task": "NO TRADE: ada candle spike di M15 (kemungkinan berita dadakan), tunggu tenang",
+   "updated_at": "2026-12-09 15:16:10"
   },
   {
    "id": "texec",
@@ -1173,9 +1173,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3795.780029,
+  "price": 3810.379883,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-09 15:16:10",
+    "decision": "NO TRADE",
+    "reason": "ada candle spike di M15 (kemungkinan berita dadakan), tunggu tenang"
+   },
    {
     "ts": "2026-12-09 15:01:10",
     "decision": "NO TRADE",
@@ -1198,11 +1203,6 @@
    },
    {
     "ts": "2026-12-09 14:01:10",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-09 13:46:10",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1293,7 +1293,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-09 15:01:10",
+   "ts": "2026-12-09 15:16:10",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1302,7 +1302,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
+   "reason": "ada candle spike di M15 (kemungkinan berita dadakan), tunggu tenang",
    "fund": {
     "bias": -0.2,
     "note": "DXY 105,10 (21 bulan tertinggi) & Fed condong naik (forecast 4,25%) menekan emas; premi risiko Iran/Hormuz menahan. Berita 24 jam minim, tak terverifikasi.",
@@ -1314,7 +1314,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3794.92 di atas band atas (3766.8–3793.1) · RSI 68 · Stoch 83 · MACD +1.37 · H1 bullish"
+    "note": "M15 3810.94 di atas band atas (3759.1–3805.7) · RSI 76 · Stoch 88 · MACD +3.09 · H1 bullish"
    }
   },
   "fund": {
@@ -1419,24 +1419,24 @@
    "M10": {
     "bias": "bullish",
     "score": 2,
-    "price": 3792.56,
-    "ema20": 3781.68,
-    "ema50": 3776.59,
-    "rsi": 66.9,
+    "price": 3795.11,
+    "ema20": 3782.96,
+    "ema50": 3777.32,
+    "rsi": 69,
     "n": 299,
-    "slot": 2994714,
-    "at": 1796828469291
+    "slot": 2994715,
+    "at": 1796829069250
    },
    "M15": {
     "bias": "sideways",
     "score": 1,
-    "price": 3792.56,
-    "ema20": 3779.59,
-    "ema50": 3774.25,
-    "rsi": 66.1,
+    "price": 3810.37,
+    "ema20": 3782.52,
+    "ema50": 3775.67,
+    "rsi": 75.6,
     "n": 299,
-    "slot": 1996476,
-    "at": 1796828469303
+    "slot": 1996477,
+    "at": 1796829369431
    },
    "M30": {
     "bias": "bullish",
@@ -1465,16 +1465,16 @@
   "usd_idr": 18438.224926
  },
  "trading_ea": {
-  "at": 1796828807,
+  "at": 1796829347,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
   "real": true,
   "currency": "USD",
   "balance": 12.05,
-  "equity": 14.28,
+  "equity": 15.06,
   "margin": 1.69,
-  "margin_level": 845,
+  "margin_level": 891.1,
   "leverage": 2000,
   "algo": true,
   "charts": [
@@ -1527,11 +1527,11 @@
     "type": "BUY",
     "lot": 0.01,
     "open": 175.061,
-    "price": 175.441,
+    "price": 175.523,
     "sl": 174.711,
     "tp": 175.761,
     "t": 1796805007,
-    "profit": 2.36
+    "profit": 2.87
    },
    {
     "ticket": 1000643634,
@@ -1540,11 +1540,11 @@
     "type": "BUY",
     "lot": 0.01,
     "open": 210.366,
-    "price": 210.436,
+    "price": 210.482,
     "sl": 0,
     "tp": 0,
     "t": 1796828407,
-    "profit": 0.43
+    "profit": 0.72
    },
    {
     "ticket": 1000643637,
@@ -1553,11 +1553,11 @@
     "type": "BUY",
     "lot": 0.01,
     "open": 1.42865,
-    "price": 1.42785,
+    "price": 1.42782,
     "sl": 1.42141,
     "tp": 0,
     "t": 1796828407,
-    "profit": -0.56
+    "profit": -0.58
    }
   ],
   "deals": [
@@ -1737,7 +1737,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-09T15:07:11.136Z",
+  "at": "2026-12-09T15:17:11.140Z",
   "videos": [
    {
     "id": 307,
