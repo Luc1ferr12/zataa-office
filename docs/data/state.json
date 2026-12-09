@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T03:07:10.069Z",
+ "generated_at": "2026-12-09T03:17:10.125Z",
  "today": "2026-12-09",
  "week_start": "2026-12-07",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-09 03:01:10"
+   "updated_at": "2026-12-09 03:16:08"
   },
   {
    "id": "tresearch",
@@ -106,23 +106,23 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Berita tak terverifikasi (pencarian basi). DXY 1.75-thn high (bearish), emas safe-haven naik 2-minggu. FOMC 9 Des belum ada preview.",
-   "updated_at": "2026-12-09 03:01:10"
+   "updated_at": "2026-12-09 03:16:08"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Setup BUY di band (Stokastik+MACD+divergensi)",
-   "updated_at": "2026-12-09 03:01:10"
+   "current_task": "Setup BUY di band (MACD+divergensi)",
+   "updated_at": "2026-12-09 03:16:08"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: tengah band terlalu dekat buat target (RR 0.1 < 1.2)",
-   "updated_at": "2026-12-09 03:01:10"
+   "current_task": "NO TRADE: tengah band terlalu dekat buat target (RR 0.0 < 1.2)",
+   "updated_at": "2026-12-09 03:16:08"
   },
   {
    "id": "texec",
@@ -633,6 +633,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-09 03:16:08",
+   "agent_id": "ttech",
+   "message": "M15 berubah arah: bearish → sideways"
+  },
+  {
    "ts": "2026-12-09 03:01:09",
    "agent_id": "ttech",
    "message": "M10 berubah arah: bearish → sideways"
@@ -751,11 +756,6 @@
    "ts": "2026-12-08 23:45:00",
    "agent_id": "publisher",
    "message": "#309 MCT SEA hari ini: antre render laptop, auto tayang setelah QA"
-  },
-  {
-   "ts": "2026-12-08 23:43:42",
-   "agent_id": "vpublish",
-   "message": "Cross-post Shorts #301 ke TikTok Marvel Talk"
   }
  ],
  "chats": [
@@ -1159,9 +1159,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3761.149902,
+  "price": 3767.870117,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-09 03:16:08",
+    "decision": "NO TRADE",
+    "reason": "tengah band terlalu dekat buat target (RR 0.0 < 1.2)"
+   },
    {
     "ts": "2026-12-09 03:01:10",
     "decision": "NO TRADE",
@@ -1186,11 +1191,6 @@
     "ts": "2026-12-09 02:01:10",
     "decision": "NO TRADE",
     "reason": "setup BUY di band, konfirmasi baru 0/2 (-) · sesi Asia"
-   },
-   {
-    "ts": "2026-12-09 01:46:10",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
    }
   ],
   "trades": [
@@ -1279,7 +1279,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-09 03:01:10",
+   "ts": "2026-12-09 03:16:08",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1288,7 +1288,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "tengah band terlalu dekat buat target (RR 0.1 < 1.2)",
+   "reason": "tengah band terlalu dekat buat target (RR 0.0 < 1.2)",
    "fund": {
     "bias": 0,
     "note": "Berita tak terverifikasi (pencarian basi). DXY 1.75-thn high (bearish), emas safe-haven naik 2-minggu. FOMC 9 Des belum ada preview.",
@@ -1297,14 +1297,13 @@
    },
    "tech": {
     "bias": "sideways",
-    "score": 3,
+    "score": 2,
     "trigger": "buy",
     "confirm": [
-     "Stokastik",
      "MACD",
      "divergensi"
     ],
-    "note": "M15 3753.25 di bawah tengah band (3738.5–3772.2) · RSI 47 · Stoch 30 · MACD -0.22 · H1 sideways · setup BUY (Stokastik+MACD+divergensi)"
+    "note": "M15 3768.53 di atas tengah band (3737.8–3775.6) · RSI 56 · Stoch 75 · MACD +1.66 · H1 sideways · setup BUY (MACD+divergensi)"
    }
   },
   "fund": {
@@ -1409,24 +1408,24 @@
    "M10": {
     "bias": "sideways",
     "score": 0,
-    "price": 3753.46,
-    "ema20": 3753.27,
-    "ema50": 3759.78,
-    "rsi": 48.4,
+    "price": 3764.55,
+    "ema20": 3754.34,
+    "ema50": 3759.97,
+    "rsi": 57.3,
     "n": 299,
-    "slot": 2994642,
-    "at": 1796785269070
+    "slot": 2994643,
+    "at": 1796785869073
    },
    "M15": {
-    "bias": "bearish",
-    "score": -2,
-    "price": 3753.46,
-    "ema20": 3755.67,
-    "ema50": 3762.97,
-    "rsi": 47,
+    "bias": "sideways",
+    "score": 0,
+    "price": 3768.57,
+    "ema20": 3756.9,
+    "ema50": 3763.19,
+    "rsi": 56.1,
     "n": 299,
-    "slot": 1996428,
-    "at": 1796785269083
+    "slot": 1996429,
+    "at": 1796786168921
    },
    "M30": {
     "bias": "bearish",
@@ -1455,7 +1454,7 @@
   "usd_idr": 18438.224926
  },
  "trading_ea": {
-  "at": 1796785547,
+  "at": 1796786207,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -1675,7 +1674,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-09T03:07:10.309Z",
+  "at": "2026-12-09T03:17:10.371Z",
   "videos": [
    {
     "id": 301,
