@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T14:57:11.127Z",
+ "generated_at": "2026-12-10T15:07:11.135Z",
  "today": "2026-12-10",
  "week_start": "2026-12-07",
  "campaign": null,
@@ -98,31 +98,31 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-10 14:45:40"
+   "updated_at": "2026-12-10 15:00:41"
   },
   {
    "id": "tresearch",
    "name": "Davina",
    "title": "Research & Fundamental",
    "status": "done",
-   "current_task": "Waspada rilis Core CPI m/m (21.30 WITA)",
-   "updated_at": "2026-12-10 14:45:40"
+   "current_task": "Fundamental: netral (belum ada ringkasan hari ini)",
+   "updated_at": "2026-12-10 15:00:41"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Belum ada pantulan band · H1 bullish",
-   "updated_at": "2026-12-10 14:45:40"
+   "current_task": "Setup SELL di band (RSI+MACD)",
+   "updated_at": "2026-12-10 15:00:41"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: berita berdampak tinggi: Core CPI m/m (21.30 WITA)",
-   "updated_at": "2026-12-10 14:45:40"
+   "current_task": "NO TRADE: ada candle spike di M15 (kemungkinan berita dadakan), tunggu tenang",
+   "updated_at": "2026-12-10 15:00:41"
   },
   {
    "id": "texec",
@@ -647,6 +647,26 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-10 15:00:41",
+   "agent_id": "trisk",
+   "message": "NO TRADE · ada candle spike di M15 (kemungkinan berita dadakan), tunggu tenang"
+  },
+  {
+   "ts": "2026-12-10 15:00:40",
+   "agent_id": "ttech",
+   "message": "M60 berubah arah: sideways → bullish"
+  },
+  {
+   "ts": "2026-12-10 15:00:40",
+   "agent_id": "ttech",
+   "message": "M30 berubah arah: bearish → sideways"
+  },
+  {
+   "ts": "2026-12-10 15:00:40",
+   "agent_id": "ttech",
+   "message": "M10 berubah arah: sideways → bullish"
+  },
+  {
    "ts": "2026-12-10 14:45:40",
    "agent_id": "ttech",
    "message": "M15 berubah arah: bearish → sideways"
@@ -750,26 +770,6 @@
    "ts": "2026-12-10 05:01:09",
    "agent_id": "ttech",
    "message": "M60 berubah arah: sideways → bullish"
-  },
-  {
-   "ts": "2026-12-10 05:01:09",
-   "agent_id": "ttech",
-   "message": "M30 berubah arah: sideways → bullish"
-  },
-  {
-   "ts": "2026-12-10 04:46:09",
-   "agent_id": "ttech",
-   "message": "M15 berubah arah: bearish → sideways"
-  },
-  {
-   "ts": "2026-12-10 04:31:11",
-   "agent_id": "trisk",
-   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-  },
-  {
-   "ts": "2026-12-10 04:21:09",
-   "agent_id": "ttech",
-   "message": "M10 berubah arah: bearish → sideways"
   }
  ],
  "chats": [
@@ -1173,9 +1173,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3795.370117,
+  "price": 3747.649902,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-10 15:00:41",
+    "decision": "NO TRADE",
+    "reason": "ada candle spike di M15 (kemungkinan berita dadakan), tunggu tenang"
+   },
    {
     "ts": "2026-12-10 14:45:40",
     "decision": "NO TRADE",
@@ -1198,11 +1203,6 @@
    },
    {
     "ts": "2026-12-10 13:45:40",
-    "decision": "NO TRADE",
-    "reason": "berita berdampak tinggi: Core CPI m/m (21.30 WITA)"
-   },
-   {
-    "ts": "2026-12-10 13:31:11",
     "decision": "NO TRADE",
     "reason": "berita berdampak tinggi: Core CPI m/m (21.30 WITA)"
    }
@@ -1293,7 +1293,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-10 14:45:40",
+   "ts": "2026-12-10 15:00:41",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1302,19 +1302,22 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "berita berdampak tinggi: Core CPI m/m (21.30 WITA)",
+   "reason": "ada candle spike di M15 (kemungkinan berita dadakan), tunggu tenang",
    "fund": {
     "bias": 0,
     "note": "netral (belum ada ringkasan hari ini)",
     "danger": null,
-    "blackout": "Core CPI m/m (21.30 WITA)"
+    "blackout": null
    },
    "tech": {
-    "bias": "bullish",
-    "score": 0,
-    "trigger": null,
-    "confirm": [],
-    "note": "M15 3789.02 di atas band atas (3777.9–3786.1) · RSI 72 · Stoch 30 · MACD +0.86 · H1 bullish"
+    "bias": "sideways",
+    "score": 2,
+    "trigger": "sell",
+    "confirm": [
+     "RSI",
+     "MACD"
+    ],
+    "note": "M15 3764.95 di bawah band bawah (3770.7–3792.2) · RSI 32 · Stoch 20 · MACD -0.27 · H1 sideways · setup SELL (RSI+MACD)"
    }
   },
   "fund": null,
@@ -1387,64 +1390,64 @@
   "proposals": [],
   "tf": {
    "M10": {
-    "bias": "sideways",
-    "score": 1,
-    "price": 3795.1,
-    "ema20": 3783.52,
-    "ema50": 3783.29,
+    "bias": "bullish",
+    "score": 2,
+    "price": 3795.15,
+    "ema20": 3784.62,
+    "ema50": 3783.76,
     "rsi": 92.9,
     "n": 299,
-    "slot": 2994857,
-    "at": 1796914269933
+    "slot": 2994858,
+    "at": 1796914840340
    },
    "M15": {
     "bias": "sideways",
     "score": -1,
-    "price": 3785.65,
-    "ema20": 3782,
-    "ema50": 3783.65,
-    "rsi": 63.8,
+    "price": 3795.15,
+    "ema20": 3783.25,
+    "ema50": 3784.1,
+    "rsi": 79.7,
     "n": 299,
-    "slot": 1996571,
-    "at": 1796913940100
+    "slot": 1996572,
+    "at": 1796914840382
    },
    "M30": {
-    "bias": "bearish",
-    "score": -3,
-    "price": 3781.38,
-    "ema20": 3783.23,
-    "ema50": 3784.1,
-    "rsi": 47.5,
+    "bias": "sideways",
+    "score": -1,
+    "price": 3795.15,
+    "ema20": 3784.36,
+    "ema50": 3784.54,
+    "rsi": 58.3,
     "n": 299,
-    "slot": 998285,
-    "at": 1796913040119
+    "slot": 998286,
+    "at": 1796914840417
    },
    "H1": {
-    "bias": "sideways",
-    "score": 0,
-    "price": 3781.38,
-    "ema20": 3785.99,
-    "ema50": 3780.73,
-    "rsi": 48.1,
+    "bias": "bullish",
+    "score": 2,
+    "price": 3795.15,
+    "ema20": 3786.86,
+    "ema50": 3781.3,
+    "rsi": 53.8,
     "n": 299,
-    "slot": 499142,
-    "at": 1796911240127
+    "slot": 499143,
+    "at": 1796914840477
    }
   },
   "currency": "USC",
   "usd_idr": 18438.224926
  },
  "trading_ea": {
-  "at": 1796914607,
+  "at": 1796915147,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
   "real": true,
   "currency": "USD",
   "balance": 13.29,
-  "equity": 15.57,
-  "margin": 0.54,
-  "margin_level": 2883.3,
+  "equity": 16.68,
+  "margin": 1.69,
+  "margin_level": 987,
   "leverage": 2000,
   "algo": true,
   "charts": [
@@ -1497,11 +1500,37 @@
     "type": "SELL",
     "lot": 0.01,
     "open": 175.007,
-    "price": 174.639,
+    "price": 174.45,
     "sl": 175.357,
     "tp": 174.307,
     "t": 1796887807,
-    "profit": 2.28
+    "profit": 3.45
+   },
+   {
+    "ticket": 1002009177,
+    "symbol": "GBPJPYm",
+    "magic": 20261211,
+    "type": "BUY",
+    "lot": 0.01,
+    "open": 209.374,
+    "price": 209.347,
+    "sl": 0,
+    "tp": 0,
+    "t": 1796914807,
+    "profit": -0.17
+   },
+   {
+    "ticket": 1002009181,
+    "symbol": "USDCADm",
+    "magic": 20261212,
+    "type": "BUY",
+    "lot": 0.01,
+    "open": 1.43728,
+    "price": 1.43744,
+    "sl": 1.43341,
+    "tp": 0,
+    "t": 1796914917,
+    "profit": 0.11
    }
   ],
   "deals": [
@@ -1741,7 +1770,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-10T14:57:11.387Z",
+  "at": "2026-12-10T15:07:11.414Z",
   "videos": [
    {
     "id": 307,
