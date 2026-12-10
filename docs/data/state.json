@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T00:07:11.113Z",
+ "generated_at": "2026-12-10T00:17:11.119Z",
  "today": "2026-12-10",
  "week_start": "2026-12-07",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-10 00:00:42"
+   "updated_at": "2026-12-10 00:16:10"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: netral (belum ada ringkasan hari ini)",
-   "updated_at": "2026-12-10 00:00:42"
+   "updated_at": "2026-12-10 00:16:10"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bullish",
-   "updated_at": "2026-12-10 00:00:42"
+   "updated_at": "2026-12-10 00:16:10"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (sesi Asia)",
-   "updated_at": "2026-12-10 00:00:42"
+   "updated_at": "2026-12-10 00:16:10"
   },
   {
    "id": "texec",
@@ -647,6 +647,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-10 00:16:10",
+   "agent_id": "trisk",
+   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+  },
+  {
    "ts": "2026-12-09 23:01:12",
    "agent_id": "trisk",
    "message": "NO TRADE · jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
@@ -765,11 +770,6 @@
    "ts": "2026-12-09 16:46:09",
    "agent_id": "ttech",
    "message": "M15 berubah arah: sideways → bullish"
-  },
-  {
-   "ts": "2026-12-09 16:31:10",
-   "agent_id": "trisk",
-   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
   }
  ],
  "chats": [
@@ -1173,9 +1173,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3821.530029,
+  "price": 3813.73999,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-10 00:16:10",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+   },
    {
     "ts": "2026-12-10 00:00:42",
     "decision": "NO TRADE",
@@ -1198,11 +1203,6 @@
    },
    {
     "ts": "2026-12-09 23:01:12",
-    "decision": "NO TRADE",
-    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
-   },
-   {
-    "ts": "2026-12-09 21:46:09",
     "decision": "NO TRADE",
     "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
    }
@@ -1293,7 +1293,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-10 00:00:42",
+   "ts": "2026-12-10 00:16:10",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1314,7 +1314,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3825.66 di atas tengah band (3721.3–3880.8) · RSI 57 · Stoch 82 · MACD +2.51 · H1 bullish"
+    "note": "M15 3820.27 di atas tengah band (3724.0–3882.1) · RSI 55 · Stoch 76 · MACD +1.01 · H1 bullish"
    }
   },
   "fund": null,
@@ -1389,24 +1389,24 @@
    "M10": {
     "bias": "bullish",
     "score": 2,
-    "price": 3834.98,
-    "ema20": 3818.13,
-    "ema50": 3800.49,
-    "rsi": 60.6,
+    "price": 3818.99,
+    "ema20": 3818.22,
+    "ema50": 3801.21,
+    "rsi": 52.8,
     "n": 299,
-    "slot": 2994768,
-    "at": 1796860841989
+    "slot": 2994769,
+    "at": 1796861469497
    },
    "M15": {
     "bias": "bullish",
     "score": 2,
-    "price": 3834.98,
-    "ema20": 3809.92,
-    "ema50": 3793.79,
-    "rsi": 60.6,
+    "price": 3822.14,
+    "ema20": 3811.08,
+    "ema50": 3794.9,
+    "rsi": 55.7,
     "n": 299,
-    "slot": 1996512,
-    "at": 1796860841999
+    "slot": 1996513,
+    "at": 1796861769505
    },
    "M30": {
     "bias": "bullish",
@@ -1435,7 +1435,7 @@
   "usd_idr": 18438.224926
  },
  "trading_ea": {
-  "at": 1796861207,
+  "at": 1796861807,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -1715,7 +1715,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-10T00:07:11.357Z",
+  "at": "2026-12-10T00:17:11.426Z",
   "videos": [
    {
     "id": 307,
