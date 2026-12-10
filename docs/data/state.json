@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T10:57:11.131Z",
+ "generated_at": "2026-12-10T11:07:11.121Z",
  "today": "2026-12-10",
  "week_start": "2026-12-07",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-10 10:46:09"
+   "updated_at": "2026-12-10 11:01:12"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: netral (belum ada ringkasan hari ini)",
-   "updated_at": "2026-12-10 10:46:09"
+   "updated_at": "2026-12-10 11:01:12"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bullish",
-   "updated_at": "2026-12-10 10:46:09"
+   "updated_at": "2026-12-10 11:01:12"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-10 10:46:09"
+   "updated_at": "2026-12-10 11:01:12"
   },
   {
    "id": "texec",
@@ -774,6 +774,13 @@
  ],
  "chats": [
   {
+   "ts": "2026-12-10 11:00:13",
+   "agent_id": "analyst",
+   "to_id": "dir",
+   "kind": "oper",
+   "message": "Laporan harian marketing udah aku kirim ke Bos, 0 konten tayang hari ini 📊"
+  },
+  {
    "ts": "2026-12-09 11:00:15",
    "agent_id": "analyst",
    "to_id": "dir",
@@ -1045,13 +1052,6 @@
    "to_id": "owner",
    "kind": "oper",
    "message": "\"QA konten 304 jalan otomatis setelah render laptop\" udah lolos QA, tinggal nunggu ✅ dari Bos"
-  },
-  {
-   "ts": "2026-12-08 06:40:49",
-   "agent_id": "video",
-   "to_id": "publisher",
-   "kind": "oper",
-   "message": "Render \"Antre render film raja MPL ID (konten 304)\" selesai, Fikri. Cek cover-nya ya"
   }
  ],
  "stats": {
@@ -1177,6 +1177,11 @@
   "open": [],
   "signals": [
    {
+    "ts": "2026-12-10 11:01:12",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
+   {
     "ts": "2026-12-10 10:46:09",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
@@ -1198,11 +1203,6 @@
    },
    {
     "ts": "2026-12-10 09:46:11",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-10 09:31:11",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1293,7 +1293,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-10 10:46:09",
+   "ts": "2026-12-10 11:01:12",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1314,7 +1314,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3781.38 di atas tengah band (3775.6–3785.4) · RSI 46 · Stoch 50 · MACD +0.48 · H1 bullish"
+    "note": "M15 3781.38 di atas tengah band (3778.1–3783.8) · RSI 46 · Stoch 50 · MACD +0.47 · H1 bullish"
    }
   },
   "fund": null,
@@ -1390,61 +1390,61 @@
     "bias": "bearish",
     "score": -3,
     "price": 3781.38,
-    "ema20": 3781.63,
-    "ema50": 3784.05,
+    "ema20": 3781.61,
+    "ema50": 3783.94,
     "rsi": 46.8,
     "n": 299,
-    "slot": 2994833,
-    "at": 1796899869807
+    "slot": 2994834,
+    "at": 1796900469805
    },
    "M15": {
     "bias": "bearish",
     "score": -3,
     "price": 3781.38,
-    "ema20": 3782.43,
-    "ema50": 3785.37,
+    "ema20": 3782.33,
+    "ema50": 3785.21,
     "rsi": 46.2,
     "n": 299,
-    "slot": 1996555,
-    "at": 1796899569804
+    "slot": 1996556,
+    "at": 1796900469827
    },
    "M30": {
     "bias": "sideways",
     "score": -1,
     "price": 3781.38,
-    "ema20": 3785.49,
-    "ema50": 3785.13,
+    "ema20": 3785.1,
+    "ema50": 3784.99,
     "rsi": 47.5,
     "n": 299,
-    "slot": 998277,
-    "at": 1796898669824
+    "slot": 998278,
+    "at": 1796900469839
    },
    "H1": {
     "bias": "sideways",
     "score": 0,
     "price": 3781.38,
-    "ema20": 3788.26,
-    "ema50": 3780.62,
+    "ema20": 3787.6,
+    "ema50": 3780.65,
     "rsi": 48.1,
     "n": 299,
-    "slot": 499138,
-    "at": 1796896869852
+    "slot": 499139,
+    "at": 1796900469858
    }
   },
   "currency": "USC",
   "usd_idr": 18438.224926
  },
  "trading_ea": {
-  "at": 1796900207,
+  "at": 1796900747,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
   "real": true,
   "currency": "USD",
   "balance": 12.18,
-  "equity": 10.48,
+  "equity": 10.09,
   "margin": 1.08,
-  "margin_level": 970.4,
+  "margin_level": 934.3,
   "leverage": 2000,
   "algo": true,
   "charts": [
@@ -1497,11 +1497,11 @@
     "type": "SELL",
     "lot": 0.01,
     "open": 175.007,
-    "price": 175.187,
+    "price": 175.236,
     "sl": 175.357,
     "tp": 174.307,
     "t": 1796887807,
-    "profit": -1.12
+    "profit": -1.42
    },
    {
     "ticket": 1001550823,
@@ -1510,11 +1510,11 @@
     "type": "SELL",
     "lot": 0.01,
     "open": 1.08664,
-    "price": 1.08722,
+    "price": 1.08731,
     "sl": 0,
     "tp": 0,
     "t": 1796896807,
-    "profit": -0.58
+    "profit": -0.67
    }
   ],
   "deals": [
@@ -1742,7 +1742,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-10T10:57:11.422Z",
+  "at": "2026-12-10T11:07:11.383Z",
   "videos": [
    {
     "id": 307,
@@ -1770,7 +1770,7 @@
     "likeRate": 0.5,
     "apv": null,
     "v24": 410,
-    "median": 1195,
+    "median": 1186.5,
     "flag": "flop",
     "url": "https://youtube.com/shorts/9k3hDYbyM28"
    },
@@ -1890,7 +1890,7 @@
     "likeRate": 0.7,
     "apv": null,
     "v24": 1114,
-    "median": 1195,
+    "median": 1186.5,
     "flag": null,
     "url": "https://youtube.com/shorts/BM252hR0Nkw"
    },
@@ -2055,7 +2055,7 @@
     "likeRate": 1.4,
     "apv": 52.37,
     "v24": 1394,
-    "median": 1195,
+    "median": 1186.5,
     "flag": null,
     "url": "https://youtube.com/shorts/2m3cJKEx7vk"
    },
@@ -2145,7 +2145,7 @@
     "likeRate": 1.1,
     "apv": 34.98,
     "v24": 1218,
-    "median": 1195,
+    "median": 1186.5,
     "flag": null,
     "url": "https://youtube.com/shorts/3UZ99n--jLo"
    },
@@ -2190,7 +2190,7 @@
     "likeRate": 1.2,
     "apv": 57.04,
     "v24": 1195,
-    "median": 1195,
+    "median": 1186.5,
     "flag": null,
     "url": "https://youtube.com/shorts/p8ndze3uwoc"
    },
@@ -2238,51 +2238,6 @@
     "median": 1086,
     "flag": null,
     "url": "https://youtube.com/shorts/vnE_B5KYEO8"
-   },
-   {
-    "id": 278,
-    "key": "story",
-    "title": "Lawang Sewu Ternyata Nggak Punya Seribu Pintu",
-    "posted_at": "2026-12-03T11:01:41.000Z",
-    "yt": 329,
-    "tt": null,
-    "total": 329,
-    "likeRate": 1.2,
-    "apv": 101.62,
-    "v24": 2,
-    "median": 1192,
-    "flag": "flop",
-    "url": "https://youtube.com/shorts/P_xXEhRIuCA"
-   },
-   {
-    "id": 273,
-    "key": "cowo",
-    "title": "Kenapa Cacing Naik ke Permukaan Habis Hujan?",
-    "posted_at": "2026-12-03T11:01:35.000Z",
-    "yt": 1639,
-    "tt": null,
-    "total": 1639,
-    "likeRate": 1.1,
-    "apv": 58.89,
-    "v24": 1374,
-    "median": 1301,
-    "flag": null,
-    "url": "https://youtube.com/shorts/3gAfUcgZAic"
-   },
-   {
-    "id": 275,
-    "key": "history",
-    "title": "Kota Hilang Ini Ditemukan dari Luar Angkasa",
-    "posted_at": "2026-12-03T11:01:08.000Z",
-    "yt": 1229,
-    "tt": null,
-    "total": 1229,
-    "likeRate": 1.7,
-    "apv": 56.06,
-    "v24": 1214,
-    "median": 1195,
-    "flag": null,
-    "url": "https://youtube.com/shorts/9-rkiiSThjg"
    }
   ],
   "alarms": [
