@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T05:37:11.119Z",
+ "generated_at": "2026-12-10T05:47:11.114Z",
  "today": "2026-12-10",
  "week_start": "2026-12-07",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-10 05:31:11"
+   "updated_at": "2026-12-10 05:46:09"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: netral (belum ada ringkasan hari ini)",
-   "updated_at": "2026-12-10 05:31:10"
+   "updated_at": "2026-12-10 05:46:09"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bullish",
-   "updated_at": "2026-12-10 05:31:11"
+   "updated_at": "2026-12-10 05:46:09"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (sesi Asia)",
-   "updated_at": "2026-12-10 05:31:11"
+   "updated_at": "2026-12-10 05:46:09"
   },
   {
    "id": "texec",
@@ -647,6 +647,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-10 05:46:09",
+   "agent_id": "ttech",
+   "message": "M15 berubah arah: bullish → sideways"
+  },
+  {
    "ts": "2026-12-10 05:31:11",
    "agent_id": "trisk",
    "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (sesi Asia)"
@@ -765,11 +770,6 @@
    "ts": "2026-12-09 21:01:09",
    "agent_id": "ttech",
    "message": "M15 berubah arah: sideways → bullish"
-  },
-  {
-   "ts": "2026-12-09 21:01:09",
-   "agent_id": "ttech",
-   "message": "M10 berubah arah: sideways → bullish"
   }
  ],
  "chats": [
@@ -1173,9 +1173,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3787.469971,
+  "price": 3784.290039,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-10 05:46:09",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+   },
    {
     "ts": "2026-12-10 05:31:11",
     "decision": "NO TRADE",
@@ -1198,11 +1203,6 @@
    },
    {
     "ts": "2026-12-10 04:31:11",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-   },
-   {
-    "ts": "2026-12-10 04:16:09",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
    }
@@ -1293,7 +1293,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-10 05:31:11",
+   "ts": "2026-12-10 05:46:09",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1314,7 +1314,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3793.17 di atas tengah band (3754.6–3817.9) · RSI 50 · Stoch 92 · MACD +2.00 · H1 bullish"
+    "note": "M15 3783.71 di bawah tengah band (3757.0–3811.2) · RSI 46 · Stoch 71 · MACD +0.71 · H1 bullish"
    }
   },
   "fund": null,
@@ -1388,25 +1388,25 @@
   "tf": {
    "M10": {
     "bias": "sideways",
-    "score": 1,
-    "price": 3801.82,
-    "ema20": 3791.43,
-    "ema50": 3792.02,
-    "rsi": 58,
+    "score": -1,
+    "price": 3787.84,
+    "ema20": 3791.09,
+    "ema50": 3791.85,
+    "rsi": 47.7,
     "n": 299,
-    "slot": 2994801,
-    "at": 1796880669810
+    "slot": 2994802,
+    "at": 1796881269827
    },
    "M15": {
-    "bias": "bullish",
-    "score": 2,
-    "price": 3801.82,
-    "ema20": 3792.23,
-    "ema50": 3791.33,
-    "rsi": 55.6,
+    "bias": "sideways",
+    "score": 0,
+    "price": 3783.8,
+    "ema20": 3791.42,
+    "ema50": 3791.04,
+    "rsi": 45.7,
     "n": 299,
-    "slot": 1996534,
-    "at": 1796880669829
+    "slot": 1996535,
+    "at": 1796881569658
    },
    "M30": {
     "bias": "bullish",
@@ -1435,7 +1435,7 @@
   "usd_idr": 18438.224926
  },
  "trading_ea": {
-  "at": 1796881007,
+  "at": 1796881547,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -1715,7 +1715,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-10T05:37:11.371Z",
+  "at": "2026-12-10T05:47:11.372Z",
   "videos": [
    {
     "id": 307,
@@ -2256,21 +2256,6 @@
     "median": 1195,
     "flag": null,
     "url": "https://youtube.com/shorts/9-rkiiSThjg"
-   },
-   {
-    "id": 280,
-    "key": "esports",
-    "title": "RUMOR: Kiboy Pengen Rehat di MPL ID S19? Hampir 7 Tahun di ONIC",
-    "posted_at": "2026-12-03T05:42:10.000Z",
-    "yt": 1143,
-    "tt": 932,
-    "total": 2075,
-    "likeRate": 1.5,
-    "apv": null,
-    "v24": 1531,
-    "median": 482,
-    "flag": "hot",
-    "url": "https://youtube.com/shorts/afw6YdpJdxU"
    }
   ],
   "alarms": [
