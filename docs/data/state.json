@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T15:37:11.165Z",
+ "generated_at": "2026-12-11T15:47:11.155Z",
  "today": "2026-12-11",
  "week_start": "2026-12-07",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-11 15:30:41"
+   "updated_at": "2026-12-11 15:45:40"
   },
   {
    "id": "tresearch",
@@ -106,23 +106,23 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: netral (belum ada ringkasan hari ini)",
-   "updated_at": "2026-12-11 15:30:41"
+   "updated_at": "2026-12-11 15:45:40"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Setup BUY di band (Stokastik+MACD)",
-   "updated_at": "2026-12-11 15:30:41"
+   "current_task": "Setup BUY di band (Stokastik+MACD+divergensi)",
+   "updated_at": "2026-12-11 15:45:40"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: setup BUY di band, konfirmasi baru 2/3 (Stokastik+MACD) · London–NY (mode aman)",
-   "updated_at": "2026-12-11 15:30:41"
+   "current_task": "NO TRADE: BUY lawan tren H1 (sideways), di luar jam Asia cari aman",
+   "updated_at": "2026-12-11 15:45:40"
   },
   {
    "id": "texec",
@@ -1065,12 +1065,12 @@
    "yt_posted": 11,
    "yt_pending": 0,
    "yt_scheduled": 0,
-   "views": 15266,
-   "likes": 192,
+   "views": 15282,
+   "likes": 193,
    "comments": 9,
    "shares": 0,
    "saves": 0,
-   "yt_views": 6410,
+   "yt_views": 6411,
    "top": [
     {
      "title": "PMGC 2026: Bigetron Gagal di Last Chance, AK Gold Wakil Tunggal RI",
@@ -1082,13 +1082,13 @@
      "title": "ONIC vs RRQ: Siapa Raja MPL ID Sebenarnya? Hitung Gelar S1 sampai S18",
      "format": "video",
      "pillar": "news",
-     "views": 1776
+     "views": 1781
     },
     {
      "title": "Kapal Perang Ini Dibom Pemerintahnya Sendiri (1933)",
      "format": "shorts",
      "pillar": "sejarah_kelam",
-     "views": 1700
+     "views": 1701
     }
    ],
    "clicks": 0,
@@ -1112,12 +1112,12 @@
    "yt_posted": 28,
    "yt_pending": 0,
    "yt_scheduled": 0,
-   "views": 25714,
+   "views": 25719,
    "likes": 296,
    "comments": 6,
    "shares": 0,
    "saves": 0,
-   "yt_views": 16461,
+   "yt_views": 16462,
    "top": [
     {
      "title": "RUMOR: Kiboy Pengen Rehat di MPL ID S19? Hampir 7 Tahun di ONIC",
@@ -1135,7 +1135,7 @@
      "title": "Kota Ini Konon Dinamai dari Nama Hantu",
      "format": "shorts",
      "pillar": "horor_sejarah",
-     "views": 1844
+     "views": 1845
     }
    ],
    "clicks": 0,
@@ -1173,9 +1173,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3695.199951,
+  "price": 3699.179932,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-11 15:45:40",
+    "decision": "NO TRADE",
+    "reason": "BUY lawan tren H1 (sideways), di luar jam Asia cari aman"
+   },
    {
     "ts": "2026-12-11 15:30:41",
     "decision": "NO TRADE",
@@ -1200,11 +1205,6 @@
     "ts": "2026-12-11 14:30:41",
     "decision": "NO TRADE",
     "reason": "setup BUY di band, konfirmasi baru 1/3 (MACD) · London–NY (mode aman)"
-   },
-   {
-    "ts": "2026-12-11 14:15:40",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
   ],
   "trades": [
@@ -1293,7 +1293,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-11 15:30:41",
+   "ts": "2026-12-11 15:45:40",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1302,7 +1302,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "setup BUY di band, konfirmasi baru 2/3 (Stokastik+MACD) · London–NY (mode aman)",
+   "reason": "BUY lawan tren H1 (sideways), di luar jam Asia cari aman",
    "fund": {
     "bias": 0,
     "note": "netral (belum ada ringkasan hari ini)",
@@ -1311,13 +1311,14 @@
    },
    "tech": {
     "bias": "sideways",
-    "score": 2,
+    "score": 3,
     "trigger": "buy",
     "confirm": [
      "Stokastik",
-     "MACD"
+     "MACD",
+     "divergensi"
     ],
-    "note": "M15 3696.68 di bawah tengah band (3688.6–3750.1) · RSI 40 · Stoch 21 · MACD -5.33 · H1 sideways · setup BUY (Stokastik+MACD)"
+    "note": "M15 3696.48 di bawah tengah band (3685.4–3750.0) · RSI 40 · Stoch 25 · MACD -4.91 · H1 sideways · setup BUY (Stokastik+MACD+divergensi)"
    }
   },
   "fund": null,
@@ -1355,25 +1356,25 @@
   "tf": {
    "M10": {
     "bias": "sideways",
-    "score": 1,
-    "price": 3696.1,
-    "ema20": 3712.09,
-    "ema50": 3710.44,
-    "rsi": 37.3,
+    "score": 0,
+    "price": 3700.9,
+    "ema20": 3711.02,
+    "ema50": 3710.06,
+    "rsi": 41.4,
     "n": 299,
-    "slot": 2995005,
-    "at": 1797003040937
+    "slot": 2995006,
+    "at": 1797003640753
    },
    "M15": {
     "bias": "sideways",
     "score": 1,
-    "price": 3696.1,
-    "ema20": 3712.79,
-    "ema50": 3707.06,
-    "rsi": 39.7,
+    "price": 3696.38,
+    "ema20": 3711.22,
+    "ema50": 3706.64,
+    "rsi": 39.9,
     "n": 299,
-    "slot": 1996670,
-    "at": 1797003040948
+    "slot": 1996671,
+    "at": 1797003940743
    },
    "M30": {
     "bias": "bearish",
@@ -1402,16 +1403,16 @@
   "usd_idr": 18438.224926
  },
  "trading_ea": {
-  "at": 1797003347,
+  "at": 1797003947,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
   "real": true,
   "currency": "USD",
   "balance": 12.04,
-  "equity": 13,
+  "equity": 13.19,
   "margin": 0.65,
-  "margin_level": 2000,
+  "margin_level": 2029.2,
   "leverage": 2000,
   "algo": true,
   "charts": [
@@ -1464,11 +1465,11 @@
     "type": "BUY",
     "lot": 0.01,
     "open": 208.305,
-    "price": 208.46,
+    "price": 208.491,
     "sl": 0,
     "tp": 0,
     "t": 1797001207,
-    "profit": 0.96
+    "profit": 1.15
    }
   ],
   "deals": [
@@ -1792,7 +1793,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-11T15:37:11.430Z",
+  "at": "2026-12-11T15:47:11.411Z",
   "videos": [
    {
     "id": 307,
@@ -1829,9 +1830,9 @@
     "key": "esports",
     "title": "Piala Dunia Esports di Rumah Sendiri! IESF WEC 2026 di BSD 15-20 Des, Timnas MLBB Waspadai Siapa?",
     "posted_at": "2026-12-09T08:09:43.000Z",
-    "yt": 554,
+    "yt": 555,
     "tt": 467,
-    "total": 1021,
+    "total": 1022,
     "likeRate": 1.8,
     "apv": null,
     "v24": 902,
@@ -1949,9 +1950,9 @@
     "key": "esports",
     "title": "ONIC vs RRQ: Siapa Raja MPL ID Sebenarnya? Hitung Gelar S1 sampai S18",
     "posted_at": "2026-12-08T08:43:28.000Z",
-    "yt": 1328,
-    "tt": 448,
-    "total": 1776,
+    "yt": 1332,
+    "tt": 449,
+    "total": 1781,
     "likeRate": 1.1,
     "apv": null,
     "v24": 1549,
@@ -1994,9 +1995,9 @@
     "key": "esports",
     "title": "TenZ Main Lagi? T1 Baru Turun di Red Bull Home Ground 10-13 Des",
     "posted_at": "2026-12-07T11:18:27.000Z",
-    "yt": 515,
-    "tt": 368,
-    "total": 883,
+    "yt": 516,
+    "tt": 373,
+    "total": 889,
     "likeRate": 1,
     "apv": null,
     "v24": 800,
@@ -2010,9 +2011,9 @@
     "title": "PMGC 2026: 16 Tim Grand Finals, AK Gold Wakil Tunggal RI",
     "posted_at": "2026-12-07T05:54:25.000Z",
     "yt": 628,
-    "tt": 588,
-    "total": 1216,
-    "likeRate": 1.2,
+    "tt": 591,
+    "total": 1219,
+    "likeRate": 1.1,
     "apv": null,
     "v24": 1120,
     "median": 502,
@@ -2114,9 +2115,9 @@
     "key": "esports",
     "title": "MCT SEA 2026: Bigetron Academy Grup D vs Falcons & SRG",
     "posted_at": "2026-12-06T09:05:41.000Z",
-    "yt": 552,
+    "yt": 556,
     "tt": 509,
-    "total": 1061,
+    "total": 1065,
     "likeRate": 2.3,
     "apv": null,
     "v24": 974,
