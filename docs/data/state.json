@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T19:27:11.167Z",
+ "generated_at": "2026-12-11T19:37:11.161Z",
  "today": "2026-12-12",
  "week_start": "2026-12-07",
  "campaign": null,
@@ -98,15 +98,15 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-11 19:15:41"
+   "updated_at": "2026-12-11 19:30:41"
   },
   {
    "id": "tresearch",
    "name": "Davina",
    "title": "Research & Fundamental",
    "status": "done",
-   "current_task": "Waspada rilis FOMC Member Waller Speaks (03.00 WITA)",
-   "updated_at": "2026-12-11 19:15:41"
+   "current_task": "Fundamental: netral (belum ada ringkasan hari ini)",
+   "updated_at": "2026-12-11 19:30:41"
   },
   {
    "id": "ttech",
@@ -114,15 +114,15 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-11 19:15:41"
+   "updated_at": "2026-12-11 19:30:41"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: berita berdampak tinggi: FOMC Member Waller Speaks (03.00 WITA)",
-   "updated_at": "2026-12-11 19:15:41"
+   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
+   "updated_at": "2026-12-11 19:30:41"
   },
   {
    "id": "texec",
@@ -647,6 +647,16 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-11 19:30:40",
+   "agent_id": "ttech",
+   "message": "M15 berubah arah: bullish → sideways"
+  },
+  {
+   "ts": "2026-12-11 19:30:40",
+   "agent_id": "ttech",
+   "message": "M10 berubah arah: bullish → sideways"
+  },
+  {
    "ts": "2026-12-11 19:00:41",
    "agent_id": "trisk",
    "message": "NO TRADE · berita berdampak tinggi: FOMC Member Waller Speaks (03.00 WITA)"
@@ -760,16 +770,6 @@
    "ts": "2026-12-11 10:30:41",
    "agent_id": "trisk",
    "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-  },
-  {
-   "ts": "2026-12-11 09:30:41",
-   "agent_id": "trisk",
-   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-  },
-  {
-   "ts": "2026-12-11 09:30:40",
-   "agent_id": "ttech",
-   "message": "M15 berubah arah: sideways → bullish"
   }
  ],
  "chats": [
@@ -1173,9 +1173,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3716.580078,
+  "price": 3720.370117,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-11 19:30:41",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-11 19:15:41",
     "decision": "NO TRADE",
@@ -1198,11 +1203,6 @@
    },
    {
     "ts": "2026-12-11 18:15:40",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-11 18:00:41",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1293,7 +1293,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-11 19:15:41",
+   "ts": "2026-12-11 19:30:41",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1302,19 +1302,19 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "berita berdampak tinggi: FOMC Member Waller Speaks (03.00 WITA)",
+   "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
    "fund": {
     "bias": 0,
     "note": "netral (belum ada ringkasan hari ini)",
     "danger": null,
-    "blackout": "FOMC Member Waller Speaks (03.00 WITA)"
+    "blackout": null
    },
    "tech": {
     "bias": "sideways",
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3723.63 di atas tengah band (3686.2–3738.1) · RSI 56 · Stoch 92 · MACD +1.19 · H1 sideways"
+    "note": "M15 3721.89 di atas tengah band (3686.3–3738.0) · RSI 54 · Stoch 79 · MACD +0.64 · H1 sideways"
    }
   },
   "fund": null,
@@ -1351,37 +1351,37 @@
   "proposals": [],
   "tf": {
    "M10": {
-    "bias": "bullish",
-    "score": 3,
-    "price": 3721.06,
-    "ema20": 3718.52,
-    "ema50": 3714.17,
-    "rsi": 54,
+    "bias": "sideways",
+    "score": 1,
+    "price": 3716.85,
+    "ema20": 3718.36,
+    "ema50": 3714.28,
+    "rsi": 49.5,
     "n": 299,
-    "slot": 2995028,
-    "at": 1797016840893
+    "slot": 2995029,
+    "at": 1797017440881
    },
    "M15": {
-    "bias": "bullish",
-    "score": 3,
-    "price": 3723.24,
-    "ema20": 3717,
-    "ema50": 3711.27,
-    "rsi": 56,
+    "bias": "sideways",
+    "score": 1,
+    "price": 3716.85,
+    "ema20": 3716.99,
+    "ema50": 3711.49,
+    "rsi": 50.9,
     "n": 299,
-    "slot": 1996685,
-    "at": 1797016541062
+    "slot": 1996686,
+    "at": 1797017440899
    },
    "M30": {
     "bias": "sideways",
     "score": -1,
-    "price": 3725.41,
-    "ema20": 3712.37,
-    "ema50": 3713.35,
-    "rsi": 57.6,
+    "price": 3716.85,
+    "ema20": 3712.8,
+    "ema50": 3713.49,
+    "rsi": 53,
     "n": 299,
-    "slot": 998342,
-    "at": 1797015640897
+    "slot": 998343,
+    "at": 1797017440909
    },
    "H1": {
     "bias": "sideways",
@@ -1399,16 +1399,16 @@
   "usd_idr": 18438.224926
  },
  "trading_ea": {
-  "at": 1797017147,
+  "at": 1797017747,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
   "real": true,
   "currency": "USD",
   "balance": 12.04,
-  "equity": 12.86,
+  "equity": 13.21,
   "margin": 1.15,
-  "margin_level": 1118.3,
+  "margin_level": 1148.7,
   "leverage": 2000,
   "algo": true,
   "charts": [
@@ -1461,11 +1461,11 @@
     "type": "BUY",
     "lot": 0.01,
     "open": 208.305,
-    "price": 208.369,
+    "price": 208.417,
     "sl": 0,
     "tp": 0,
     "t": 1797001207,
-    "profit": 0.4
+    "profit": 0.69
    },
    {
     "ticket": 1003174522,
@@ -1474,11 +1474,11 @@
     "type": "BUY",
     "lot": 0.01,
     "open": 161.302,
-    "price": 161.369,
+    "price": 161.379,
     "sl": 0,
     "tp": 0,
     "t": 1797004807,
-    "profit": 0.42
+    "profit": 0.48
    }
   ],
   "deals": [
@@ -1802,7 +1802,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-11T19:27:11.460Z",
+  "at": "2026-12-11T19:37:11.430Z",
   "videos": [
    {
     "id": 307,
