@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T20:07:11.166Z",
+ "generated_at": "2026-12-11T20:17:11.171Z",
  "today": "2026-12-12",
  "week_start": "2026-12-07",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-11 20:00:41"
+   "updated_at": "2026-12-11 20:15:41"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: netral (belum ada ringkasan hari ini)",
-   "updated_at": "2026-12-11 20:00:41"
+   "updated_at": "2026-12-11 20:15:41"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-11 20:00:41"
+   "updated_at": "2026-12-11 20:15:41"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu",
-   "updated_at": "2026-12-11 20:00:41"
+   "updated_at": "2026-12-11 20:15:41"
   },
   {
    "id": "texec",
@@ -647,6 +647,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-11 20:10:40",
+   "agent_id": "ttech",
+   "message": "M10 berubah arah: bullish → sideways"
+  },
+  {
    "ts": "2026-12-11 20:00:41",
    "agent_id": "trisk",
    "message": "NO TRADE · jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
@@ -765,11 +770,6 @@
    "ts": "2026-12-11 13:30:40",
    "agent_id": "ttech",
    "message": "M15 berubah arah: sideways → bullish"
-  },
-  {
-   "ts": "2026-12-11 13:20:40",
-   "agent_id": "ttech",
-   "message": "M10 berubah arah: sideways → bullish"
   }
  ],
  "chats": [
@@ -1173,9 +1173,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3718.800049,
+  "price": 3719.860107,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-11 20:15:41",
+    "decision": "NO TRADE",
+    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
+   },
    {
     "ts": "2026-12-11 20:00:41",
     "decision": "NO TRADE",
@@ -1198,11 +1203,6 @@
    },
    {
     "ts": "2026-12-11 19:00:41",
-    "decision": "NO TRADE",
-    "reason": "berita berdampak tinggi: FOMC Member Waller Speaks (03.00 WITA)"
-   },
-   {
-    "ts": "2026-12-11 18:45:41",
     "decision": "NO TRADE",
     "reason": "berita berdampak tinggi: FOMC Member Waller Speaks (03.00 WITA)"
    }
@@ -1293,7 +1293,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-11 20:00:41",
+   "ts": "2026-12-11 20:15:41",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1314,7 +1314,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3721.43 di atas tengah band (3693.9–3735.9) · RSI 54 · Stoch 66 · MACD +0.22 · H1 sideways"
+    "note": "M15 3718.50 di atas tengah band (3697.3–3734.6) · RSI 52 · Stoch 57 · MACD -0.11 · H1 sideways"
    }
   },
   "fund": null,
@@ -1351,26 +1351,26 @@
   "proposals": [],
   "tf": {
    "M10": {
-    "bias": "bullish",
-    "score": 3,
-    "price": 3720.69,
-    "ema20": 3718.56,
-    "ema50": 3714.82,
-    "rsi": 53.4,
+    "bias": "sideways",
+    "score": 1,
+    "price": 3718.32,
+    "ema20": 3718.53,
+    "ema50": 3714.96,
+    "rsi": 50.7,
     "n": 299,
-    "slot": 2995032,
-    "at": 1797019240987
+    "slot": 2995033,
+    "at": 1797019840911
    },
    "M15": {
     "bias": "bullish",
     "score": 3,
-    "price": 3720.69,
-    "ema20": 3717.39,
-    "ema50": 3712.08,
-    "rsi": 53.8,
+    "price": 3719.12,
+    "ema20": 3717.56,
+    "ema50": 3712.36,
+    "rsi": 52.4,
     "n": 299,
-    "slot": 1996688,
-    "at": 1797019241000
+    "slot": 1996689,
+    "at": 1797020140924
    },
    "M30": {
     "bias": "sideways",
@@ -1399,16 +1399,16 @@
   "usd_idr": 18438.224926
  },
  "trading_ea": {
-  "at": 1797019607,
+  "at": 1797020207,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
   "real": true,
   "currency": "USD",
   "balance": 12.04,
-  "equity": 13.22,
+  "equity": 13.31,
   "margin": 1.15,
-  "margin_level": 1149.6,
+  "margin_level": 1157.4,
   "leverage": 2000,
   "algo": true,
   "charts": [
@@ -1461,11 +1461,11 @@
     "type": "BUY",
     "lot": 0.01,
     "open": 208.305,
-    "price": 208.407,
+    "price": 208.419,
     "sl": 0,
     "tp": 0,
     "t": 1797001207,
-    "profit": 0.63
+    "profit": 0.71
    },
    {
     "ticket": 1003174522,
@@ -1474,11 +1474,11 @@
     "type": "BUY",
     "lot": 0.01,
     "open": 161.302,
-    "price": 161.39,
+    "price": 161.392,
     "sl": 0,
     "tp": 0,
     "t": 1797004807,
-    "profit": 0.55
+    "profit": 0.56
    }
   ],
   "deals": [
@@ -1802,7 +1802,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-11T20:07:11.442Z",
+  "at": "2026-12-11T20:17:11.433Z",
   "videos": [
    {
     "id": 307,
