@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T10:57:11.157Z",
+ "generated_at": "2026-12-11T11:07:11.145Z",
  "today": "2026-12-11",
  "week_start": "2026-12-07",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-11 10:45:40"
+   "updated_at": "2026-12-11 11:00:42"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: netral (belum ada ringkasan hari ini)",
-   "updated_at": "2026-12-11 10:45:40"
+   "updated_at": "2026-12-11 11:00:42"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-11 10:45:40"
+   "updated_at": "2026-12-11 11:00:42"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-11 10:45:40"
+   "updated_at": "2026-12-11 11:00:42"
   },
   {
    "id": "texec",
@@ -774,6 +774,13 @@
  ],
  "chats": [
   {
+   "ts": "2026-12-11 11:00:17",
+   "agent_id": "analyst",
+   "to_id": "dir",
+   "kind": "oper",
+   "message": "Laporan harian marketing udah aku kirim ke Bos, 0 konten tayang hari ini 📊"
+  },
+  {
    "ts": "2026-12-10 11:00:13",
    "agent_id": "analyst",
    "to_id": "dir",
@@ -1045,13 +1052,6 @@
    "to_id": "designer",
    "kind": "santai",
    "message": "Liquipedia ngeblok IP kita pakai CAPTCHA, untung Wikipedia sama esports.id masih baik hati"
-  },
-  {
-   "ts": "2026-12-08 06:40:49",
-   "agent_id": "publisher",
-   "to_id": "owner",
-   "kind": "oper",
-   "message": "\"QA konten 304 jalan otomatis setelah render laptop\" udah lolos QA, tinggal nunggu ✅ dari Bos"
   }
  ],
  "stats": {
@@ -1173,9 +1173,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3729.919922,
+  "price": 3735.120117,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-11 11:00:42",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-11 10:45:40",
     "decision": "NO TRADE",
@@ -1198,11 +1203,6 @@
    },
    {
     "ts": "2026-12-11 09:45:40",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-11 09:30:41",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1293,7 +1293,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-11 10:45:40",
+   "ts": "2026-12-11 11:00:42",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1314,7 +1314,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3729.06 di atas tengah band (3640.9–3762.2) · RSI 72 · Stoch 88 · MACD +2.06 · H1 sideways"
+    "note": "M15 3728.38 di atas tengah band (3649.4–3761.6) · RSI 72 · Stoch 90 · MACD +1.36 · H1 sideways"
    }
   },
   "fund": null,
@@ -1353,62 +1353,62 @@
    "M10": {
     "bias": "bullish",
     "score": 2,
-    "price": 3730.05,
-    "ema20": 3713.83,
-    "ema50": 3695.53,
-    "rsi": 68.4,
+    "price": 3728.92,
+    "ema20": 3715.26,
+    "ema50": 3696.84,
+    "rsi": 67.2,
     "n": 299,
-    "slot": 2994977,
-    "at": 1796986240599
+    "slot": 2994978,
+    "at": 1796986840610
    },
    "M15": {
     "bias": "bullish",
     "score": 3,
-    "price": 3727.97,
-    "ema20": 3704.21,
-    "ema50": 3694.52,
-    "rsi": 72,
+    "price": 3728.92,
+    "ema20": 3706.57,
+    "ema50": 3695.87,
+    "rsi": 72.4,
     "n": 299,
-    "slot": 1996651,
-    "at": 1796985940602
+    "slot": 1996652,
+    "at": 1796986840621
    },
    "M30": {
     "bias": "sideways",
     "score": -1,
-    "price": 3721.03,
-    "ema20": 3692.67,
-    "ema50": 3709.42,
-    "rsi": 63.6,
+    "price": 3728.92,
+    "ema20": 3696.12,
+    "ema50": 3710.18,
+    "rsi": 66.4,
     "n": 299,
-    "slot": 998325,
-    "at": 1796985040619
+    "slot": 998326,
+    "at": 1796986840628
    },
    "H1": {
     "bias": "sideways",
     "score": 0,
-    "price": 3728.78,
-    "ema20": 3703.2,
-    "ema50": 3733.32,
+    "price": 3728.92,
+    "ema20": 3705.65,
+    "ema50": 3733.15,
     "rsi": 54.8,
     "n": 299,
-    "slot": 499162,
-    "at": 1796983240909
+    "slot": 499163,
+    "at": 1796986840642
    }
   },
   "currency": "USC",
   "usd_idr": 18438.224926
  },
  "trading_ea": {
-  "at": 1796986607,
+  "at": 1796987207,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
   "real": true,
   "currency": "USD",
   "balance": 14.95,
-  "equity": 17.54,
+  "equity": 17.67,
   "margin": 1.08,
-  "margin_level": 1624.1,
+  "margin_level": 1636.1,
   "leverage": 2000,
   "algo": true,
   "charts": [
@@ -1461,11 +1461,11 @@
     "type": "BUY",
     "lot": 0.01,
     "open": 174.281,
-    "price": 174.648,
+    "price": 174.678,
     "sl": 173.931,
     "tp": 174.981,
     "t": 1796975407,
-    "profit": 2.28
+    "profit": 2.46
    },
    {
     "ticket": 1002827013,
@@ -1474,11 +1474,11 @@
     "type": "SELL",
     "lot": 0.01,
     "open": 1.0837,
-    "price": 1.08339,
+    "price": 1.08344,
     "sl": 0,
     "tp": 0,
     "t": 1796983207,
-    "profit": 0.31
+    "profit": 0.26
    }
   ],
   "deals": [
@@ -1766,7 +1766,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-11T10:57:11.417Z",
+  "at": "2026-12-11T11:07:11.392Z",
   "videos": [
    {
     "id": 307,
@@ -2202,36 +2202,6 @@
     "median": 1183.5,
     "flag": null,
     "url": "https://youtube.com/shorts/Wc_z6AGuGZo"
-   },
-   {
-    "id": 276,
-    "key": "history",
-    "title": "Kota Ini Konon Dibangun Prajurit dari Gigi Naga",
-    "posted_at": "2026-12-04T11:01:13.000Z",
-    "yt": 1231,
-    "tt": null,
-    "total": 1231,
-    "likeRate": 1.2,
-    "apv": 57.04,
-    "v24": 1195,
-    "median": 1186.5,
-    "flag": null,
-    "url": "https://youtube.com/shorts/p8ndze3uwoc"
-   },
-   {
-    "id": 274,
-    "key": "cowo",
-    "title": "Kenapa Antre Naik Pesawat Lama Banget?",
-    "posted_at": "2026-12-04T11:01:00.000Z",
-    "yt": 1549,
-    "tt": null,
-    "total": 1549,
-    "likeRate": 0.7,
-    "apv": 65.79,
-    "v24": 1321,
-    "median": 1301,
-    "flag": null,
-    "url": "https://youtube.com/shorts/qZEKBKuLw98"
    }
   ],
   "alarms": [
