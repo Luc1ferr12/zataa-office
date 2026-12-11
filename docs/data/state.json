@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T12:27:11.147Z",
+ "generated_at": "2026-12-11T12:37:11.147Z",
  "today": "2026-12-11",
  "week_start": "2026-12-07",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-11 12:15:40"
+   "updated_at": "2026-12-11 12:30:41"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: netral (belum ada ringkasan hari ini)",
-   "updated_at": "2026-12-11 12:15:40"
+   "updated_at": "2026-12-11 12:30:41"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-11 12:15:40"
+   "updated_at": "2026-12-11 12:30:41"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-11 12:15:40"
+   "updated_at": "2026-12-11 12:30:41"
   },
   {
    "id": "texec",
@@ -1173,9 +1173,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3728.959961,
+  "price": 3728.47998,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-11 12:30:41",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-11 12:15:40",
     "decision": "NO TRADE",
@@ -1198,11 +1203,6 @@
    },
    {
     "ts": "2026-12-11 11:15:42",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-11 11:00:42",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1293,7 +1293,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-11 12:15:40",
+   "ts": "2026-12-11 12:30:41",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1314,7 +1314,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3731.97 di atas tengah band (3694.7–3750.0) · RSI 67 · Stoch 79 · MACD -0.67 · H1 sideways"
+    "note": "M15 3727.86 di atas tengah band (3704.0–3744.5) · RSI 63 · Stoch 57 · MACD -1.51 · H1 sideways"
    }
   },
   "fund": null,
@@ -1353,35 +1353,35 @@
    "M10": {
     "bias": "bullish",
     "score": 3,
-    "price": 3730.16,
-    "ema20": 3725.31,
-    "ema50": 3706.88,
-    "rsi": 60.1,
+    "price": 3727.73,
+    "ema20": 3725.54,
+    "ema50": 3707.7,
+    "rsi": 57.4,
     "n": 299,
-    "slot": 2994986,
-    "at": 1796991640997
+    "slot": 2994987,
+    "at": 1796992240903
    },
    "M15": {
     "bias": "bullish",
     "score": 3,
-    "price": 3731.45,
-    "ema20": 3717.03,
-    "ema50": 3702.61,
-    "rsi": 66.8,
+    "price": 3727.73,
+    "ema20": 3718.05,
+    "ema50": 3703.6,
+    "rsi": 63,
     "n": 299,
-    "slot": 1996657,
-    "at": 1796991340643
+    "slot": 1996658,
+    "at": 1796992240914
    },
    "M30": {
     "bias": "sideways",
     "score": -1,
-    "price": 3738.01,
-    "ema20": 3702.94,
-    "ema50": 3711.98,
-    "rsi": 69.4,
+    "price": 3727.73,
+    "ema20": 3705.3,
+    "ema50": 3712.6,
+    "rsi": 62.5,
     "n": 299,
-    "slot": 998328,
-    "at": 1796990440815
+    "slot": 998329,
+    "at": 1796992240922
    },
    "H1": {
     "bias": "sideways",
@@ -1399,16 +1399,16 @@
   "usd_idr": 18438.224926
  },
  "trading_ea": {
-  "at": 1796992007,
+  "at": 1796992547,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
   "real": true,
   "currency": "USD",
   "balance": 14.95,
-  "equity": 17.17,
+  "equity": 17.28,
   "margin": 1.08,
-  "margin_level": 1589.8,
+  "margin_level": 1600,
   "leverage": 2000,
   "algo": true,
   "charts": [
@@ -1461,11 +1461,11 @@
     "type": "BUY",
     "lot": 0.01,
     "open": 174.281,
-    "price": 174.493,
+    "price": 174.415,
     "sl": 173.931,
     "tp": 174.981,
     "t": 1796975407,
-    "profit": 1.32
+    "profit": 0.83
    },
    {
     "ticket": 1002827013,
@@ -1474,11 +1474,11 @@
     "type": "SELL",
     "lot": 0.01,
     "open": 1.0837,
-    "price": 1.0828,
+    "price": 1.0822,
     "sl": 0,
     "tp": 0,
     "t": 1796983207,
-    "profit": 0.9
+    "profit": 1.5
    }
   ],
   "deals": [
@@ -1766,7 +1766,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-11T12:27:11.400Z",
+  "at": "2026-12-11T12:37:11.405Z",
   "videos": [
    {
     "id": 307,
