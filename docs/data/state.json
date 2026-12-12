@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T09:47:11.170Z",
+ "generated_at": "2026-12-12T09:57:11.167Z",
  "today": "2026-12-12",
  "week_start": "2026-12-07",
  "campaign": null,
@@ -40,25 +40,25 @@
    "id": "designer",
    "name": "Vania",
    "title": "Graphic Designer",
-   "status": "working",
-   "current_task": "Adegan film Vyn balik RRQ (caption-news, logo RRQ & EVOS)",
-   "updated_at": "2026-12-12 09:46:05"
+   "status": "done",
+   "current_task": "Adegan film Vyn balik RRQ Hoshi (9 adegan, logo RRQ/EVOS, foto tim)",
+   "updated_at": "2026-12-12 09:47:52"
   },
   {
    "id": "video",
    "name": "Dimas",
    "title": "Video Production",
    "status": "done",
-   "current_task": "Film MCT SEA lolos cek, siap render",
-   "updated_at": "2026-12-12 04:13:52"
+   "current_task": "Film Vyn balik RRQ Hoshi lolos check, antre render laptop (#316)",
+   "updated_at": "2026-12-12 09:48:11"
   },
   {
    "id": "publisher",
    "name": "Fikri",
    "title": "Social Media Publisher",
    "status": "done",
-   "current_task": null,
-   "updated_at": "2026-12-12 05:20:33"
+   "current_task": "QA siap untuk film #316 (submit otomatis dari laptop)",
+   "updated_at": "2026-12-12 09:48:11"
   },
   {
    "id": "ads",
@@ -657,6 +657,20 @@
    "channel": null
   },
   {
+   "id": 316,
+   "day": "2026-12-12",
+   "slot": "kilat",
+   "format": "video",
+   "game": "mlbb",
+   "pillar": "news",
+   "title": "Sang Kapten Pulang! Vyn Balik ke RRQ Hoshi Jadi Assistant Coach MPL ID S19",
+   "status": "draft",
+   "asset_url": null,
+   "scheduled_at": null,
+   "posted_at": null,
+   "channel": null
+  },
+  {
    "id": 311,
    "day": "2026-12-12",
    "slot": "shorts",
@@ -716,6 +730,11 @@
  "clip_jobs": [],
  "today_tasks": [],
  "activity": [
+  {
+   "ts": "2026-12-12 09:48:11",
+   "agent_id": "publisher",
+   "message": "Film #316 Vyn Assistant Coach RRQ Hoshi: sumber 4 (skor.id, Harian Terbit x2, Journalarta), nol promo, auto:1 → QA lolos langsung tayang TikTok + YouTube"
+  },
   {
    "ts": "2026-12-12 09:43:10",
    "agent_id": "owner",
@@ -835,14 +854,58 @@
    "ts": "2026-12-12 04:38:29",
    "agent_id": "bpublish",
    "message": "Kirim Shorts #311 ke Owner buat approval"
-  },
-  {
-   "ts": "2026-12-12 04:21:27",
-   "agent_id": "ydir",
-   "message": "Sesi pagi 12 Des mulai 12:02 WITA; 4 Shorts antre render (#311 #312 #314 #315); riset esports pagi dilewati karena sesi siang sudah jalan (#340)."
   }
  ],
  "chats": [
+  {
+   "ts": "2026-12-12 09:54:12",
+   "agent_id": "sec",
+   "to_id": "owner",
+   "kind": "santai",
+   "message": "⚠️ Bos, limit mingguan Claude udah 99%. Reset Minggu, 13 Des, 12.00 WITA.\nKalau sampai 100%, kerjaan AI (sesi harian, tugas Telegram, revisi) berhenti sampai reset. Auto-post, cek harga & data IG tetap jalan."
+  },
+  {
+   "ts": "2026-12-12 09:48:31",
+   "agent_id": "video",
+   "to_id": "owner",
+   "kind": "santai",
+   "message": "Filmnya (caption-news, logo RRQ & EVOS) lagi antre render di laptop. Begitu jadi dan lolos QA, langsung tayang TikTok + YouTube."
+  },
+  {
+   "ts": "2026-12-12 09:48:31",
+   "agent_id": "researcher",
+   "to_id": "owner",
+   "kind": "santai",
+   "message": "Udah dicek Bos, ternyata Vyn balik ke RRQ Hoshi jadi Assistant Coach S19 (diumumkan 11 Des), bukan main lagi. Roster pemainnya masih rumor, jadi ditulis rumor."
+  },
+  {
+   "ts": "2026-12-12 09:48:11",
+   "agent_id": "video",
+   "to_id": null,
+   "kind": "santai",
+   "message": "Antrean render kosong, film Vyn langsung digas laptop 🚀"
+  },
+  {
+   "ts": "2026-12-12 09:48:11",
+   "agent_id": "publisher",
+   "to_id": "owner",
+   "kind": "oper",
+   "message": "Bos, \"QA siap untuk film #316 (submit otomatis dari laptop)\" udah aku kirim ke Telegram. Ditunggu approve-nya 🙏"
+  },
+  {
+   "ts": "2026-12-12 09:48:11",
+   "agent_id": "video",
+   "to_id": "publisher",
+   "kind": "oper",
+   "message": "Render \"Film Vyn balik RRQ Hoshi lolos check, antre render laptop (#\" selesai, Fikri. Cek cover-nya ya"
+  },
+  {
+   "ts": "2026-12-12 09:47:52",
+   "agent_id": "designer",
+   "to_id": "publisher",
+   "kind": "oper",
+   "message": "Fikri, desain \"Adegan film Vyn balik RRQ Hoshi (9 adegan, logo RRQ/EVOS, fo\" udah render 1080×1080. QA dulu ya sebelum ke bos"
+  },
   {
    "ts": "2026-12-12 09:46:05",
    "agent_id": "copywriter",
@@ -1073,61 +1136,12 @@
    "to_id": "owner",
    "kind": "santai",
    "message": "⚠️ Bos, limit mingguan Claude udah 97%. Reset Minggu, 13 Des, 12.00 WITA.\nKalau sampai 100%, kerjaan AI (sesi harian, tugas Telegram, revisi) berhenti sampai reset. Auto-post, cek harga & data IG tetap jalan."
-  },
-  {
-   "ts": "2026-12-12 04:51:12",
-   "agent_id": "sec",
-   "to_id": "owner",
-   "kind": "santai",
-   "message": "⚠️ Bos, limit mingguan Claude udah 97%. Reset Minggu, 13 Des, 12.00 WITA.\nKalau sampai 100%, kerjaan AI (sesi harian, tugas Telegram, revisi) berhenti sampai reset. Auto-post, cek harga & data IG tetap jalan."
-  },
-  {
-   "ts": "2026-12-12 04:40:12",
-   "agent_id": "sec",
-   "to_id": "owner",
-   "kind": "santai",
-   "message": "⚠️ Bos, limit mingguan Claude udah 97%. Reset Minggu, 13 Des, 12.00 WITA.\nKalau sampai 100%, kerjaan AI (sesi harian, tugas Telegram, revisi) berhenti sampai reset. Auto-post, cek harga & data IG tetap jalan."
-  },
-  {
-   "ts": "2026-12-12 04:30:12",
-   "agent_id": "sec",
-   "to_id": "owner",
-   "kind": "santai",
-   "message": "⚠️ Bos, limit mingguan Claude udah 97%. Reset Minggu, 13 Des, 12.00 WITA.\nKalau sampai 100%, kerjaan AI (sesi harian, tugas Telegram, revisi) berhenti sampai reset. Auto-post, cek harga & data IG tetap jalan."
-  },
-  {
-   "ts": "2026-12-12 04:19:12",
-   "agent_id": "sec",
-   "to_id": "owner",
-   "kind": "santai",
-   "message": "⚠️ Bos, limit mingguan Claude udah 97%. Reset Minggu, 13 Des, 12.00 WITA.\nKalau sampai 100%, kerjaan AI (sesi harian, tugas Telegram, revisi) berhenti sampai reset. Auto-post, cek harga & data IG tetap jalan."
-  },
-  {
-   "ts": "2026-12-12 04:14:15",
-   "agent_id": "publisher",
-   "to_id": "owner",
-   "kind": "santai",
-   "message": "Film #313 udah antre render di laptop Bos. Kalau lolos QA langsung tayang di TikTok + YouTube, nanti Bos dikabarin."
-  },
-  {
-   "ts": "2026-12-12 04:14:15",
-   "agent_id": "copywriter",
-   "to_id": "owner",
-   "kind": "santai",
-   "message": "Naskahnya ditutup pertanyaan \"siapa juara MCT SEA tahun ini?\" biar kolom komen rame 🔥"
-  },
-  {
-   "ts": "2026-12-12 04:14:15",
-   "agent_id": "researcher",
-   "to_id": "owner",
-   "kind": "santai",
-   "message": "Siap Bos! Skor playoff MCT SEA belum keluar di web, jadi videonya versi preview: tiket M8, Wild Card, sama Bigetron Academy yang tersingkir."
   }
  ],
  "stats": {
   "this_week": {
    "week": "2026-12-07",
-   "total": 23,
+   "total": 24,
    "posted": 20,
    "pending": 0,
    "scheduled": 2,
@@ -1459,7 +1473,7 @@
   "usd_idr": 18399.400914
  },
  "trading_ea": {
-  "at": 1797068807,
+  "at": 1797069347,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -1859,7 +1873,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-12T09:47:11.426Z",
+  "at": "2026-12-12T09:57:11.424Z",
   "videos": [
    {
     "id": 313,
