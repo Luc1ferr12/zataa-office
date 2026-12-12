@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T11:57:11.173Z",
+ "generated_at": "2026-12-12T12:07:11.170Z",
  "today": "2026-12-12",
  "week_start": "2026-12-07",
  "campaign": null,
@@ -17,16 +17,16 @@
    "name": "Andre",
    "title": "Marketing Director",
    "status": "done",
-   "current_task": "Pilih ide sesi sore, kirim ke Owner",
-   "updated_at": "2026-12-12 08:01:37"
+   "current_task": "Pilih ide sesi malam",
+   "updated_at": "2026-12-12 12:01:32"
   },
   {
    "id": "researcher",
    "name": "Salsa",
    "title": "Researcher",
    "status": "done",
-   "current_task": "Verifikasi Vyn jadi Assistant Coach RRQ Hoshi (skor.id, Harian Terbit, Esports ID)",
-   "updated_at": "2026-12-12 09:45:05"
+   "current_task": "Riset berita sesi malam",
+   "updated_at": "2026-12-12 12:01:27"
   },
   {
    "id": "copywriter",
@@ -692,10 +692,10 @@
    "game": "sejarah",
    "pillar": "peristiwa_aneh",
    "title": "Kapal Ini Karam di Tengah Hutan, Bukan di Laut (1883)",
-   "status": "approved",
-   "asset_url": null,
+   "status": "posted",
+   "asset_url": "https://www.youtube.com/watch?v=mygmAFhWBXw",
    "scheduled_at": null,
-   "posted_at": null,
+   "posted_at": "2026-12-12 12:00:23",
    "channel": "story"
   },
   {
@@ -730,6 +730,36 @@
  "clip_jobs": [],
  "today_tasks": [],
  "activity": [
+  {
+   "ts": "2026-12-12 12:01:32",
+   "agent_id": "dir",
+   "message": "Sesi malam: pilih #346 kuis game-show Rookie of the Season MPL ID, cadangan #347 VCT Pacific Kickoff"
+  },
+  {
+   "ts": "2026-12-12 12:01:28",
+   "agent_id": "dir",
+   "message": "Kirim 1 ide briefing ke Owner"
+  },
+  {
+   "ts": "2026-12-12 12:01:27",
+   "agent_id": "dir",
+   "message": "Pilih 1 berita hangat dari sesi riset malam"
+  },
+  {
+   "ts": "2026-12-12 12:01:24",
+   "agent_id": "researcher",
+   "message": "Nemu 4 topik baru"
+  },
+  {
+   "ts": "2026-12-12 12:00:43",
+   "agent_id": "spublish",
+   "message": "Cross-post Shorts #312 ke TikTok Zaa Story"
+  },
+  {
+   "ts": "2026-12-12 12:00:23",
+   "agent_id": "spublish",
+   "message": "Upload Shorts #312 ke Zaa Story (Publik via Zernio)"
+  },
   {
    "ts": "2026-12-12 11:02:08",
    "agent_id": "ypublish",
@@ -824,39 +854,30 @@
    "ts": "2026-12-12 05:00:25",
    "agent_id": "bpublish",
    "message": "Upload Shorts #311 ke Cowo Bingung (Publik via Zernio)"
-  },
-  {
-   "ts": "2026-12-12 04:56:08",
-   "agent_id": "owner",
-   "message": "Approve Shorts #312 ✅"
-  },
-  {
-   "ts": "2026-12-12 04:56:08",
-   "agent_id": "owner",
-   "message": "Approve Shorts #311 ✅"
-  },
-  {
-   "ts": "2026-12-12 04:56:08",
-   "agent_id": "owner",
-   "message": "Keputusan dari web: Diteruskan ke bot Zaa Story (±5 dtk)"
-  },
-  {
-   "ts": "2026-12-12 04:56:07",
-   "agent_id": "owner",
-   "message": "Keputusan dari web: Diteruskan ke bot Cowo Bingung (±5 dtk)"
-  },
-  {
-   "ts": "2026-12-12 04:46:25",
-   "agent_id": "yvideo",
-   "message": "Shorts #312 dirender di laptop & dikirim ke Owner"
-  },
-  {
-   "ts": "2026-12-12 04:46:24",
-   "agent_id": "spublish",
-   "message": "Kirim Shorts #312 ke Owner buat approval"
   }
  ],
  "chats": [
+  {
+   "ts": "2026-12-12 12:02:12",
+   "agent_id": "sec",
+   "to_id": "owner",
+   "kind": "santai",
+   "message": "⚠️ Bos, limit mingguan Claude udah 99%. Reset Minggu, 13 Des, 12.00 WITA.\nKalau sampai 100%, kerjaan AI (sesi harian, tugas Telegram, revisi) berhenti sampai reset. Auto-post, cek harga & data IG tetap jalan."
+  },
+  {
+   "ts": "2026-12-12 12:01:32",
+   "agent_id": "dir",
+   "to_id": "researcher",
+   "kind": "oper",
+   "message": "Salsa, plan minggu ini udah aku taruh ya. Fokus \"Pilih ide sesi malam\". Tolong cariin bahan beritanya 🙏"
+  },
+  {
+   "ts": "2026-12-12 12:01:27",
+   "agent_id": "researcher",
+   "to_id": "copywriter",
+   "kind": "oper",
+   "message": "Tiara, bahan buat \"Riset berita sesi malam\" udah aku rangkum + sumbernya. Tinggal kamu racik captionnya ✍️"
+  },
   {
    "ts": "2026-12-12 11:52:12",
    "agent_id": "sec",
@@ -1115,46 +1136,25 @@
    "to_id": "owner",
    "kind": "santai",
    "message": "⚠️ Bos, limit mingguan Claude udah 98%. Reset Minggu, 13 Des, 12.00 WITA.\nKalau sampai 100%, kerjaan AI (sesi harian, tugas Telegram, revisi) berhenti sampai reset. Auto-post, cek harga & data IG tetap jalan."
-  },
-  {
-   "ts": "2026-12-12 07:06:12",
-   "agent_id": "sec",
-   "to_id": "owner",
-   "kind": "santai",
-   "message": "⚠️ Bos, limit mingguan Claude udah 98%. Reset Minggu, 13 Des, 12.00 WITA.\nKalau sampai 100%, kerjaan AI (sesi harian, tugas Telegram, revisi) berhenti sampai reset. Auto-post, cek harga & data IG tetap jalan."
-  },
-  {
-   "ts": "2026-12-12 06:55:12",
-   "agent_id": "sec",
-   "to_id": "owner",
-   "kind": "santai",
-   "message": "⚠️ Bos, limit mingguan Claude udah 98%. Reset Minggu, 13 Des, 12.00 WITA.\nKalau sampai 100%, kerjaan AI (sesi harian, tugas Telegram, revisi) berhenti sampai reset. Auto-post, cek harga & data IG tetap jalan."
-  },
-  {
-   "ts": "2026-12-12 06:45:12",
-   "agent_id": "sec",
-   "to_id": "owner",
-   "kind": "santai",
-   "message": "⚠️ Bos, limit mingguan Claude udah 98%. Reset Minggu, 13 Des, 12.00 WITA.\nKalau sampai 100%, kerjaan AI (sesi harian, tugas Telegram, revisi) berhenti sampai reset. Auto-post, cek harga & data IG tetap jalan."
   }
  ],
  "stats": {
   "this_week": {
    "week": "2026-12-07",
    "total": 24,
-   "posted": 21,
+   "posted": 22,
    "pending": 0,
-   "scheduled": 1,
+   "scheduled": 0,
    "yt_total": 15,
-   "yt_posted": 13,
+   "yt_posted": 14,
    "yt_pending": 0,
-   "yt_scheduled": 1,
-   "views": 15822,
-   "likes": 198,
+   "yt_scheduled": 0,
+   "views": 15896,
+   "likes": 199,
    "comments": 9,
    "shares": 0,
    "saves": 0,
-   "yt_views": 6422,
+   "yt_views": 6424,
    "top": [
     {
      "title": "PMGC 2026: Bigetron Gagal di Last Chance, AK Gold Wakil Tunggal RI",
@@ -1196,12 +1196,12 @@
    "yt_posted": 28,
    "yt_pending": 0,
    "yt_scheduled": 0,
-   "views": 25754,
+   "views": 25757,
    "likes": 296,
    "comments": 5,
    "shares": 0,
    "saves": 0,
-   "yt_views": 16480,
+   "yt_views": 16482,
    "top": [
     {
      "title": "RUMOR: Kiboy Pengen Rehat di MPL ID S19? Hampir 7 Tahun di ONIC",
@@ -1219,7 +1219,7 @@
      "title": "Kota Ini Konon Dinamai dari Nama Hantu",
      "format": "shorts",
      "pillar": "horor_sejarah",
-     "views": 1856
+     "views": 1857
     }
    ],
    "clicks": 0,
@@ -1473,7 +1473,7 @@
   "usd_idr": 18399.400914
  },
  "trading_ea": {
-  "at": 1797076547,
+  "at": 1797077147,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -1873,8 +1873,23 @@
   ]
  },
  "control": {
-  "at": "2026-12-12T11:57:11.437Z",
+  "at": "2026-12-12T12:07:11.427Z",
   "videos": [
+   {
+    "id": 312,
+    "key": "story",
+    "title": "Kapal Ini Karam di Tengah Hutan, Bukan di Laut (1883)",
+    "posted_at": "2026-12-12T12:00:23.000Z",
+    "yt": null,
+    "tt": null,
+    "total": null,
+    "likeRate": null,
+    "apv": null,
+    "v24": null,
+    "median": 1173.5,
+    "flag": null,
+    "url": "https://youtube.com/shorts/mygmAFhWBXw"
+   },
    {
     "id": 315,
     "key": "history",
@@ -1895,10 +1910,10 @@
     "key": "esports",
     "title": "MCT SEA 2026 masuk akhir pekan: 4 tiket M8 terakhir, Bigetron Academy tumbang",
     "posted_at": "2026-12-12T05:20:33.000Z",
-    "yt": 381,
-    "tt": 33,
-    "total": 414,
-    "likeRate": 1,
+    "yt": 426,
+    "tt": 49,
+    "total": 475,
+    "likeRate": 1.1,
     "apv": null,
     "v24": null,
     "median": 541.5,
@@ -1955,9 +1970,9 @@
     "key": "esports",
     "title": "Piala Dunia Esports di Rumah Sendiri! IESF WEC 2026 di BSD 15-20 Des, Timnas MLBB Waspadai Siapa?",
     "posted_at": "2026-12-09T08:09:43.000Z",
-    "yt": 558,
-    "tt": 515,
-    "total": 1073,
+    "yt": 562,
+    "tt": 518,
+    "total": 1080,
     "likeRate": 1.8,
     "apv": null,
     "v24": 902,
@@ -1976,7 +1991,7 @@
     "likeRate": 1,
     "apv": 39.39,
     "v24": 659,
-    "median": 1175,
+    "median": 1173.5,
     "flag": null,
     "url": "https://youtube.com/shorts/ZeQnS89ICWo"
    },
@@ -1991,7 +2006,7 @@
     "likeRate": 1.4,
     "apv": 0,
     "v24": 1344,
-    "median": 1175,
+    "median": 1173.5,
     "flag": null,
     "url": "https://youtube.com/shorts/o2-GgaXhR-E"
    },
@@ -2015,9 +2030,9 @@
     "key": "esports",
     "title": "MCT SEA Mulai Hari Ini! Bigetron Academy di Grup D",
     "posted_at": "2026-12-09T03:18:31.000Z",
-    "yt": 769,
+    "yt": 773,
     "tt": 232,
-    "total": 1001,
+    "total": 1005,
     "likeRate": 0.3,
     "apv": null,
     "v24": 825,
@@ -2171,7 +2186,7 @@
     "likeRate": 1.1,
     "apv": 45.65,
     "v24": 1192,
-    "median": 1175,
+    "median": 1173.5,
     "flag": null,
     "url": "https://youtube.com/shorts/iQh_iupYgVU"
    },
@@ -2216,7 +2231,7 @@
     "likeRate": 0.6,
     "apv": 49.61,
     "v24": 1147,
-    "median": 1175,
+    "median": 1173.5,
     "flag": null,
     "url": "https://youtube.com/shorts/thZRWUsHwb8"
    },
@@ -2241,8 +2256,8 @@
     "title": "MCT SEA 2026: Bigetron Academy Grup D vs Falcons & SRG",
     "posted_at": "2026-12-06T09:05:41.000Z",
     "yt": 562,
-    "tt": 511,
-    "total": 1073,
+    "tt": 512,
+    "total": 1074,
     "likeRate": 2.2,
     "apv": null,
     "v24": 974,
@@ -2279,36 +2294,6 @@
     "median": 1301,
     "flag": null,
     "url": "https://youtube.com/shorts/J8osp2WGeUI"
-   },
-   {
-    "id": 284,
-    "key": "story",
-    "title": "Kota Ini Konon Dinamai dari Nama Hantu",
-    "posted_at": "2026-12-05T12:01:25.000Z",
-    "yt": 1342,
-    "tt": null,
-    "total": 1342,
-    "likeRate": 0.4,
-    "apv": 46.08,
-    "v24": 1206,
-    "median": 1175,
-    "flag": null,
-    "url": "https://youtube.com/shorts/uwfkKedTDvY"
-   },
-   {
-    "id": 285,
-    "key": "marvel",
-    "title": "Avenger Ini Kekuatannya Disebut Setara Sejuta Matahari",
-    "posted_at": "2026-12-05T12:01:18.000Z",
-    "yt": 43,
-    "tt": null,
-    "total": 43,
-    "likeRate": 0,
-    "apv": 70.03,
-    "v24": 31,
-    "median": 1100.5,
-    "flag": "flop",
-    "url": "https://youtube.com/shorts/8jFyknZCRSk"
    }
   ],
   "alarms": [
