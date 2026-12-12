@@ -1,11 +1,51 @@
 {
- "at": "2026-12-12T04:07:11.854Z",
+ "at": "2026-12-12T04:17:11.866Z",
  "today": "2026-12-12",
  "laptop": {
-  "at": "2026-12-12T04:01:42.047Z",
+  "at": "2026-12-12T04:16:57.280Z",
   "renderFrom": "09:45"
  },
- "queue": [],
+ "queue": [
+  {
+   "id": 311,
+   "channel": "cowo",
+   "title": "Kenapa Jendela Pesawat Bulat, Bukan Kotak?",
+   "style": "brick-toy",
+   "estMin": 20,
+   "pos": 1,
+   "state": "render",
+   "startAt": "2026-12-12T04:11:54.291Z",
+   "etaAt": "2026-12-12T05:26:05.013Z",
+   "live": true,
+   "step": "gambar",
+   "stepPct": 4,
+   "late": false
+  },
+  {
+   "id": 312,
+   "channel": "story",
+   "title": "Kapal Ini Karam di Tengah Hutan, Bukan di Laut (1883)",
+   "style": "newsreel",
+   "estMin": 3,
+   "pos": 2,
+   "state": "antre",
+   "startAt": "2026-12-12T05:26:05.013Z",
+   "etaAt": "2026-12-12T05:29:05.013Z",
+   "waitingWindow": false
+  },
+  {
+   "id": 313,
+   "channel": "",
+   "title": "MCT SEA 2026 masuk akhir pekan: 4 tiket M8 terakhir, Bigetron Academy tumbang",
+   "style": "caption-news",
+   "estMin": 30,
+   "pos": 3,
+   "state": "antre",
+   "startAt": "2026-12-12T05:29:05.013Z",
+   "etaAt": "2026-12-12T05:59:05.013Z",
+   "waitingWindow": false
+  }
+ ],
  "divisions": [
   {
    "key": "esports",
@@ -13,12 +53,25 @@
    "working": null,
    "items": [
     {
-     "idea": 340,
+     "id": 313,
      "day": "2026-12-12",
-     "title": "MCT SEA 2026 masuk akhir pekan: 4 tiket M8 terakhir, Bigetron Academy udah tumbang",
-     "stage": "riset",
-     "note": "Hasil riset nunggu ✅ Bos",
-     "waitOwner": true
+     "title": "MCT SEA 2026 masuk akhir pekan: 4 tiket M8 terakhir, Bigetron Academy tumbang",
+     "revisions": 0,
+     "airAt": null,
+     "stage": "antre",
+     "render": {
+      "id": 313,
+      "channel": "",
+      "title": "MCT SEA 2026 masuk akhir pekan: 4 tiket M8 terakhir, Bigetron Academy tumbang",
+      "style": "caption-news",
+      "estMin": 30,
+      "pos": 3,
+      "state": "antre",
+      "startAt": "2026-12-12T05:29:05.013Z",
+      "etaAt": "2026-12-12T05:59:05.013Z",
+      "waitingWindow": false
+     },
+     "note": ""
     }
    ],
    "nextSession": "hari ini 16:00"
@@ -34,7 +87,29 @@
    "key": "story",
    "name": "Zaa Story",
    "working": null,
-   "items": [],
+   "items": [
+    {
+     "id": 312,
+     "day": "2026-12-12",
+     "title": "Kapal Ini Karam di Tengah Hutan, Bukan di Laut (1883)",
+     "revisions": 0,
+     "airAt": "2026-12-12T12:00:00.000Z",
+     "stage": "antre",
+     "render": {
+      "id": 312,
+      "channel": "story",
+      "title": "Kapal Ini Karam di Tengah Hutan, Bukan di Laut (1883)",
+      "style": "newsreel",
+      "estMin": 3,
+      "pos": 2,
+      "state": "antre",
+      "startAt": "2026-12-12T05:26:05.013Z",
+      "etaAt": "2026-12-12T05:29:05.013Z",
+      "waitingWindow": false
+     },
+     "note": ""
+    }
+   ],
    "nextSession": "besok 07:00"
   },
   {
@@ -48,7 +123,32 @@
    "key": "cowo",
    "name": "Cowo Bingung",
    "working": null,
-   "items": [],
+   "items": [
+    {
+     "id": 311,
+     "day": "2026-12-12",
+     "title": "Kenapa Jendela Pesawat Bulat, Bukan Kotak?",
+     "revisions": 0,
+     "airAt": "2026-12-12T05:00:00.000Z",
+     "stage": "render",
+     "render": {
+      "id": 311,
+      "channel": "cowo",
+      "title": "Kenapa Jendela Pesawat Bulat, Bukan Kotak?",
+      "style": "brick-toy",
+      "estMin": 20,
+      "pos": 1,
+      "state": "render",
+      "startAt": "2026-12-12T04:11:54.291Z",
+      "etaAt": "2026-12-12T05:26:05.013Z",
+      "live": true,
+      "step": "gambar",
+      "stepPct": 4,
+      "late": false
+     },
+     "note": ""
+    }
+   ],
    "nextSession": "besok 07:00"
   }
  ]
