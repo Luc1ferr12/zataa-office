@@ -1,8 +1,8 @@
 {
- "at": "2026-12-13T23:07:12.408Z",
+ "at": "2026-12-13T23:17:12.353Z",
  "today": "2026-12-14",
  "laptop": {
-  "at": "2026-12-13T23:01:38.047Z",
+  "at": "2026-12-13T23:11:38.381Z",
   "renderFrom": "09:45"
  },
  "queue": [
@@ -12,7 +12,47 @@
    "title": "Doctor Doom Pernah Jadi Dewa di Battleworld",
    "style": "halftone-dossier",
    "estMin": 7,
-   "state": "gagal"
+   "pos": 1,
+   "state": "antre",
+   "startAt": "2026-12-14T01:45:00.000Z",
+   "etaAt": "2026-12-14T01:52:00.000Z",
+   "waitingWindow": true
+  },
+  {
+   "id": 317,
+   "channel": "cowo",
+   "title": "Kenapa Jembatan Batu Zaman Dulu Selalu Melengkung?",
+   "style": "brick-toy",
+   "estMin": 21,
+   "pos": 2,
+   "state": "antre",
+   "startAt": "2026-12-14T01:52:00.000Z",
+   "etaAt": "2026-12-14T02:13:00.000Z",
+   "waitingWindow": true
+  },
+  {
+   "id": 318,
+   "channel": "story",
+   "title": "Panglima Ini Diasapi Sebulan dan Masih Duduk Sampai Sekarang",
+   "style": "shadow-puppet",
+   "estMin": 4,
+   "pos": 3,
+   "state": "antre",
+   "startAt": "2026-12-14T02:13:00.000Z",
+   "etaAt": "2026-12-14T02:17:00.000Z",
+   "waitingWindow": true
+  },
+  {
+   "id": 319,
+   "channel": "youtube",
+   "title": "Ibu Kota Kekaisaran Pertama di Dunia Belum Pernah Ketemu",
+   "style": "dark-documentary",
+   "estMin": 40,
+   "pos": 4,
+   "state": "antre",
+   "startAt": "2026-12-14T02:17:00.000Z",
+   "etaAt": "2026-12-14T02:57:00.000Z",
+   "waitingWindow": true
   }
  ],
  "divisions": [
@@ -36,34 +76,116 @@
    "key": "history",
    "name": "Zaa History",
    "working": null,
-   "items": [],
+   "items": [
+    {
+     "id": 319,
+     "day": "2026-12-14",
+     "title": "Ibu Kota Kekaisaran Pertama di Dunia Belum Pernah Ketemu",
+     "revisions": 0,
+     "airAt": "2026-12-14T05:00:00.000Z",
+     "stage": "antre",
+     "render": {
+      "id": 319,
+      "channel": "youtube",
+      "title": "Ibu Kota Kekaisaran Pertama di Dunia Belum Pernah Ketemu",
+      "style": "dark-documentary",
+      "estMin": 40,
+      "pos": 4,
+      "state": "antre",
+      "startAt": "2026-12-14T02:17:00.000Z",
+      "etaAt": "2026-12-14T02:57:00.000Z",
+      "waitingWindow": true
+     },
+     "note": ""
+    }
+   ],
    "nextSession": "besok 07:00"
   },
   {
    "key": "story",
    "name": "Zaa Story",
    "working": null,
-   "items": [],
+   "items": [
+    {
+     "id": 318,
+     "day": "2026-12-14",
+     "title": "Panglima Ini Diasapi Sebulan dan Masih Duduk Sampai Sekarang",
+     "revisions": 0,
+     "airAt": "2026-12-14T12:00:00.000Z",
+     "stage": "antre",
+     "render": {
+      "id": 318,
+      "channel": "story",
+      "title": "Panglima Ini Diasapi Sebulan dan Masih Duduk Sampai Sekarang",
+      "style": "shadow-puppet",
+      "estMin": 4,
+      "pos": 3,
+      "state": "antre",
+      "startAt": "2026-12-14T02:13:00.000Z",
+      "etaAt": "2026-12-14T02:17:00.000Z",
+      "waitingWindow": true
+     },
+     "note": ""
+    }
+   ],
    "nextSession": "besok 07:00"
   },
   {
    "key": "marvel",
    "name": "Marvel Talk",
    "working": null,
-   "items": [],
+   "items": [
+    {
+     "id": 314,
+     "day": "2026-12-14",
+     "title": "Doctor Doom Pernah Jadi Dewa di Battleworld",
+     "revisions": 0,
+     "airAt": "2026-12-14T12:00:00.000Z",
+     "stage": "antre",
+     "render": {
+      "id": 314,
+      "channel": "marvel",
+      "title": "Doctor Doom Pernah Jadi Dewa di Battleworld",
+      "style": "halftone-dossier",
+      "estMin": 7,
+      "pos": 1,
+      "state": "antre",
+      "startAt": "2026-12-14T01:45:00.000Z",
+      "etaAt": "2026-12-14T01:52:00.000Z",
+      "waitingWindow": true
+     },
+     "note": ""
+    }
+   ],
    "nextSession": "besok 07:00"
   },
   {
    "key": "cowo",
    "name": "Cowo Bingung",
-   "working": {
-    "id": "bdir",
-    "name": "Aurel",
-    "task": "Pilih topik Shorts hari ini",
-    "stage": "meeting",
-    "at": "2026-12-13T23:03:21.000Z"
-   },
-   "items": [],
+   "working": null,
+   "items": [
+    {
+     "id": 317,
+     "day": "2026-12-14",
+     "title": "Kenapa Jembatan Batu Zaman Dulu Selalu Melengkung?",
+     "revisions": 0,
+     "airAt": "2026-12-14T05:00:00.000Z",
+     "stage": "antre",
+     "render": {
+      "id": 317,
+      "channel": "cowo",
+      "title": "Kenapa Jembatan Batu Zaman Dulu Selalu Melengkung?",
+      "style": "brick-toy",
+      "estMin": 21,
+      "pos": 2,
+      "state": "antre",
+      "startAt": "2026-12-14T01:52:00.000Z",
+      "etaAt": "2026-12-14T02:13:00.000Z",
+      "waitingWindow": true
+     },
+     "note": ""
+    }
+   ],
    "nextSession": "besok 07:00"
   }
  ]
