@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T23:27:11.647Z",
+ "generated_at": "2026-12-13T23:37:11.648Z",
  "today": "2026-12-14",
  "week_start": "2026-12-14",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-13 23:15:47"
+   "updated_at": "2026-12-13 23:30:48"
   },
   {
    "id": "tresearch",
@@ -106,15 +106,15 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed naik 0,25% (10 Des) & sinyal hawkish 2027; USD dekat 21 bulan tertinggi; emas turun ~3-4% pekan ini ke ~$3.730. Bias bearish.",
-   "updated_at": "2026-12-13 23:15:47"
+   "updated_at": "2026-12-13 23:30:48"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Setup SELL di band (Stokastik)",
-   "updated_at": "2026-12-13 23:15:47"
+   "current_task": "Belum ada pantulan band · H1 bullish",
+   "updated_at": "2026-12-13 23:30:48"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu",
-   "updated_at": "2026-12-13 23:15:47"
+   "updated_at": "2026-12-13 23:30:48"
   },
   {
    "id": "texec",
@@ -958,9 +958,14 @@
   "paused": false,
   "balance": 1749.27,
   "today_pnl": 0,
-  "price": 3730.459961,
+  "price": 3736.169922,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-13 23:30:48",
+    "decision": "NO TRADE",
+    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
+   },
    {
     "ts": "2026-12-13 23:15:47",
     "decision": "NO TRADE",
@@ -983,11 +988,6 @@
    },
    {
     "ts": "2026-12-11 21:15:41",
-    "decision": "NO TRADE",
-    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
-   },
-   {
-    "ts": "2026-12-11 21:00:41",
     "decision": "NO TRADE",
     "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
    }
@@ -1078,7 +1078,7 @@
    1749.27
   ],
   "last": {
-   "ts": "2026-12-13 23:15:47",
+   "ts": "2026-12-13 23:30:48",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1096,12 +1096,10 @@
    },
    "tech": {
     "bias": "bullish",
-    "score": 1,
-    "trigger": "sell",
-    "confirm": [
-     "Stokastik"
-    ],
-    "note": "M15 3730.72 di atas tengah band (3712.0–3733.7) · RSI 61 · Stoch 89 · MACD +0.80 · H1 bullish · setup SELL (Stokastik)"
+    "score": 0,
+    "trigger": null,
+    "confirm": [],
+    "note": "M15 3737.59 di atas band atas (3712.2–3736.4) · RSI 66 · Stoch 93 · MACD +1.30 · H1 bullish"
    }
   },
   "fund": {
@@ -1170,35 +1168,35 @@
    "M10": {
     "bias": "bullish",
     "score": 3,
-    "price": 3728.65,
-    "ema20": 3724.2,
-    "ema50": 3719.25,
-    "rsi": 59.6,
+    "price": 3734.16,
+    "ema20": 3725.15,
+    "ema50": 3719.83,
+    "rsi": 65.8,
     "n": 299,
-    "slot": 2995340,
-    "at": 1797204047751
+    "slot": 2995341,
+    "at": 1797204647950
    },
    "M15": {
     "bias": "bullish",
     "score": 3,
-    "price": 3729.11,
-    "ema20": 3722.27,
-    "ema50": 3715.98,
-    "rsi": 59.6,
+    "price": 3734.16,
+    "ema20": 3723.4,
+    "ema50": 3716.69,
+    "rsi": 63.8,
     "n": 299,
-    "slot": 1996893,
-    "at": 1797203747741
+    "slot": 1996894,
+    "at": 1797204647961
    },
    "M30": {
     "bias": "bullish",
     "score": 2,
-    "price": 3731.17,
-    "ema20": 3717.27,
-    "ema50": 3715.35,
-    "rsi": 59.6,
+    "price": 3734.16,
+    "ema20": 3718.88,
+    "ema50": 3716.09,
+    "rsi": 61,
     "n": 299,
-    "slot": 998446,
-    "at": 1797202847751
+    "slot": 998447,
+    "at": 1797204647971
    },
    "H1": {
     "bias": "sideways",
@@ -1216,7 +1214,7 @@
   "usd_idr": 18399.400914
  },
  "trading_ea": {
-  "at": 1797204347,
+  "at": 1797204947,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -1616,7 +1614,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-13T23:27:11.926Z",
+  "at": "2026-12-13T23:37:11.928Z",
   "videos": [
    {
     "id": 316,
