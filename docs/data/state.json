@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T02:37:11.651Z",
+ "generated_at": "2026-12-14T02:47:11.661Z",
  "today": "2026-12-14",
  "week_start": "2026-12-14",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-14 02:30:48"
+   "updated_at": "2026-12-14 02:45:48"
   },
   {
    "id": "tresearch",
@@ -106,23 +106,23 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed naik 0,25% (10 Des) & sinyal hawkish 2027; USD dekat 21 bulan tertinggi; emas turun ~3-4% pekan ini ke ~$3.730. Bias bearish.",
-   "updated_at": "2026-12-14 02:30:48"
+   "updated_at": "2026-12-14 02:45:48"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Setup BUY di band (RSI+Stokastik+MACD)",
-   "updated_at": "2026-12-14 02:30:48"
+   "current_task": "Belum ada pantulan band · H1 sideways",
+   "updated_at": "2026-12-14 02:45:48"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: fundamental berlawanan (Fed naik 0,25% (10 Des) & sinyal hawkish 2027; USD dekat 21 bulan tertinggi; emas turun ~3-4% pekan ini ke ~$3.730. Bias bearish.)",
-   "updated_at": "2026-12-14 02:30:48"
+   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (sesi Asia)",
+   "updated_at": "2026-12-14 02:45:48"
   },
   {
    "id": "texec",
@@ -897,12 +897,12 @@
    "yt_posted": 14,
    "yt_pending": 0,
    "yt_scheduled": 0,
-   "views": 20040,
+   "views": 20065,
    "likes": 260,
    "comments": 9,
    "shares": 0,
    "saves": 0,
-   "yt_views": 8333,
+   "yt_views": 8336,
    "top": [
     {
      "title": "PMGC 2026: Bigetron Gagal di Last Chance, AK Gold Wakil Tunggal RI",
@@ -914,7 +914,7 @@
      "title": "Sang Kapten Pulang! Vyn Balik ke RRQ Hoshi Jadi Assistant Coach MPL ID S19",
      "format": "video",
      "pillar": "news",
-     "views": 1953
+     "views": 1968
     },
     {
      "title": "ONIC vs RRQ: Siapa Raja MPL ID Sebenarnya? Hitung Gelar S1 sampai S18",
@@ -958,9 +958,14 @@
   "paused": false,
   "balance": 1778.4500000000003,
   "today_pnl": 29.18,
-  "price": 3717.189941,
+  "price": 3714.570068,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-14 02:45:48",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+   },
    {
     "ts": "2026-12-14 02:30:48",
     "decision": "NO TRADE",
@@ -985,11 +990,6 @@
     "ts": "2026-12-14 01:30:48",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-   },
-   {
-    "ts": "2026-12-14 01:15:48",
-    "decision": "NO TRADE",
-    "reason": "masih ada posisi terbuka"
    }
   ],
   "trades": [
@@ -1079,7 +1079,7 @@
    1778.4500000000007
   ],
   "last": {
-   "ts": "2026-12-14 02:30:48",
+   "ts": "2026-12-14 02:45:48",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1088,7 +1088,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "fundamental berlawanan (Fed naik 0,25% (10 Des) & sinyal hawkish 2027; USD dekat 21 bulan tertinggi; emas turun ~3-4% pekan ini ke ~$3.730. Bias bearish.)",
+   "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)",
    "fund": {
     "bias": -0.5,
     "note": "Fed naik 0,25% (10 Des) & sinyal hawkish 2027; USD dekat 21 bulan tertinggi; emas turun ~3-4% pekan ini ke ~$3.730. Bias bearish.",
@@ -1097,14 +1097,10 @@
    },
    "tech": {
     "bias": "sideways",
-    "score": 3,
-    "trigger": "buy",
-    "confirm": [
-     "RSI",
-     "Stokastik",
-     "MACD"
-    ],
-    "note": "M15 3714.37 di bawah tengah band (3705.9–3750.5) · RSI 42 · Stoch 17 · MACD -3.32 · H1 sideways · setup BUY (RSI+Stokastik+MACD)"
+    "score": 0,
+    "trigger": null,
+    "confirm": [],
+    "note": "M15 3718.17 di bawah tengah band (3706.4–3750.2) · RSI 45 · Stoch 31 · MACD -2.62 · H1 sideways"
    }
   },
   "fund": {
@@ -1173,24 +1169,24 @@
    "M10": {
     "bias": "sideways",
     "score": -1,
-    "price": 3714.26,
-    "ema20": 3724.88,
-    "ema50": 3724.14,
-    "rsi": 40.5,
+    "price": 3719.9,
+    "ema20": 3724.4,
+    "ema50": 3723.98,
+    "rsi": 45.6,
     "n": 299,
-    "slot": 2995359,
-    "at": 1797215447812
+    "slot": 2995360,
+    "at": 1797216047815
    },
    "M15": {
     "bias": "sideways",
-    "score": 1,
-    "price": 3714.26,
-    "ema20": 3724.96,
-    "ema50": 3720.97,
-    "rsi": 42,
+    "score": 0,
+    "price": 3719.55,
+    "ema20": 3724.45,
+    "ema50": 3720.91,
+    "rsi": 46.4,
     "n": 299,
-    "slot": 1996906,
-    "at": 1797215447823
+    "slot": 1996907,
+    "at": 1797216347824
    },
    "M30": {
     "bias": "sideways",
@@ -1219,7 +1215,7 @@
   "usd_idr": 18399.400914
  },
  "trading_ea": {
-  "at": 1797215807,
+  "at": 1797216347,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -1619,7 +1615,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-14T02:37:11.937Z",
+  "at": "2026-12-14T02:47:11.944Z",
   "videos": [
    {
     "id": 316,
@@ -1627,8 +1623,8 @@
     "title": "Sang Kapten Pulang! Vyn Balik ke RRQ Hoshi Jadi Assistant Coach MPL ID S19",
     "posted_at": "2026-12-12T12:14:34.000Z",
     "yt": 1470,
-    "tt": 483,
-    "total": 1953,
+    "tt": 498,
+    "total": 1968,
     "likeRate": 1.5,
     "apv": null,
     "v24": 1931,
@@ -1731,9 +1727,9 @@
     "key": "esports",
     "title": "Piala Dunia Esports di Rumah Sendiri! IESF WEC 2026 di BSD 15-20 Des, Timnas MLBB Waspadai Siapa?",
     "posted_at": "2026-12-09T08:09:43.000Z",
-    "yt": 624,
+    "yt": 630,
     "tt": 527,
-    "total": 1151,
+    "total": 1157,
     "likeRate": 1.7,
     "apv": null,
     "v24": 902,
@@ -1792,8 +1788,8 @@
     "title": "MCT SEA Mulai Hari Ini! Bigetron Academy di Grup D",
     "posted_at": "2026-12-09T03:18:31.000Z",
     "yt": 791,
-    "tt": 247,
-    "total": 1038,
+    "tt": 248,
+    "total": 1039,
     "likeRate": 0.4,
     "apv": null,
     "v24": 825,
