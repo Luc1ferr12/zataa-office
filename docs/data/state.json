@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T09:57:11.747Z",
+ "generated_at": "2026-12-14T10:07:11.747Z",
  "today": "2026-12-14",
  "week_start": "2026-12-14",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-14 09:45:48"
+   "updated_at": "2026-12-14 10:00:49"
   },
   {
    "id": "tresearch",
@@ -106,15 +106,15 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: netral (belum ada ringkasan hari ini)",
-   "updated_at": "2026-12-14 09:45:48"
+   "updated_at": "2026-12-14 10:00:49"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-14 09:45:48"
+   "current_task": "Belum ada pantulan band · H1 bearish",
+   "updated_at": "2026-12-14 10:00:49"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-14 09:45:48"
+   "updated_at": "2026-12-14 10:00:49"
   },
   {
    "id": "texec",
@@ -465,6 +465,16 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-14 10:00:48",
+   "agent_id": "ttech",
+   "message": "M60 berubah arah: sideways → bearish"
+  },
+  {
+   "ts": "2026-12-14 10:00:48",
+   "agent_id": "ttech",
+   "message": "M10 berubah arah: bearish → sideways"
+  },
+  {
    "ts": "2026-12-14 09:45:48",
    "agent_id": "trisk",
    "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
@@ -578,16 +588,6 @@
    "ts": "2026-12-14 06:10:48",
    "agent_id": "ttech",
    "message": "M10 berubah arah: bearish → sideways"
-  },
-  {
-   "ts": "2026-12-14 06:02:39",
-   "agent_id": "ypublish",
-   "message": "Cross-post Shorts #319 ke TikTok Zaa History"
-  },
-  {
-   "ts": "2026-12-14 06:02:34",
-   "agent_id": "bpublish",
-   "message": "Cross-post Shorts #317 ke TikTok Cowo Bingung"
   }
  ],
  "chats": [
@@ -985,9 +985,14 @@
   "paused": false,
   "balance": 1778.4500000000003,
   "today_pnl": 29.18,
-  "price": 3690.659912,
+  "price": 3691.659912,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-14 10:00:49",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-14 09:45:48",
     "decision": "NO TRADE",
@@ -1010,11 +1015,6 @@
    },
    {
     "ts": "2026-12-14 08:45:48",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-14 08:30:48",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1106,7 +1106,7 @@
    1778.4500000000007
   ],
   "last": {
-   "ts": "2026-12-14 09:45:48",
+   "ts": "2026-12-14 10:00:49",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1123,11 +1123,11 @@
     "blackout": null
    },
    "tech": {
-    "bias": "sideways",
+    "bias": "bearish",
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3693.66 di bawah tengah band (3685.1–3719.0) · RSI 39 · Stoch 21 · MACD -0.41 · H1 sideways"
+    "note": "M15 3690.05 di bawah tengah band (3683.1–3718.5) · RSI 36 · Stoch 13 · MACD -0.59 · H1 bearish"
    }
   },
   "fund": null,
@@ -1191,64 +1191,64 @@
   "proposals": [],
   "tf": {
    "M10": {
-    "bias": "bearish",
-    "score": -2,
-    "price": 3693.98,
-    "ema20": 3698.49,
-    "ema50": 3705.58,
-    "rsi": 39.2,
+    "bias": "sideways",
+    "score": -1,
+    "price": 3689.88,
+    "ema20": 3697.67,
+    "ema50": 3704.97,
+    "rsi": 34.6,
     "n": 299,
-    "slot": 2995403,
-    "at": 1797241848229
+    "slot": 2995404,
+    "at": 1797242448267
    },
    "M15": {
     "bias": "bearish",
     "score": -2,
-    "price": 3695.51,
-    "ema20": 3701.07,
-    "ema50": 3708.1,
-    "rsi": 40.6,
+    "price": 3689.88,
+    "ema20": 3700,
+    "ema50": 3707.39,
+    "rsi": 35.8,
     "n": 299,
-    "slot": 1996935,
-    "at": 1797241548037
+    "slot": 1996936,
+    "at": 1797242448281
    },
    "M30": {
     "bias": "bearish",
     "score": -2,
-    "price": 3692.74,
-    "ema20": 3706.91,
-    "ema50": 3711.98,
-    "rsi": 37,
+    "price": 3689.88,
+    "ema20": 3705.29,
+    "ema50": 3711.11,
+    "rsi": 35.4,
     "n": 299,
-    "slot": 998467,
-    "at": 1797240648059
+    "slot": 998468,
+    "at": 1797242448289
    },
    "H1": {
-    "bias": "sideways",
-    "score": -1,
-    "price": 3693.55,
-    "ema20": 3711.01,
-    "ema50": 3722.24,
-    "rsi": 41.2,
+    "bias": "bearish",
+    "score": -2,
+    "price": 3689.88,
+    "ema20": 3709,
+    "ema50": 3720.97,
+    "rsi": 39.9,
     "n": 299,
-    "slot": 499233,
-    "at": 1797238848048
+    "slot": 499234,
+    "at": 1797242448303
    }
   },
   "currency": "USC",
   "usd_idr": 18399.400914
  },
  "trading_ea": {
-  "at": 1797242207,
+  "at": 1797242807,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
   "real": true,
   "currency": "USD",
   "balance": 12.9,
-  "equity": 13.3,
+  "equity": 13.37,
   "margin": 1.18,
-  "margin_level": 1127.1,
+  "margin_level": 1133.1,
   "leverage": 2000,
   "algo": true,
   "charts": [
@@ -1301,11 +1301,11 @@
     "type": "BUY",
     "lot": 0.01,
     "open": 174.223,
-    "price": 174.221,
+    "price": 174.219,
     "sl": 173.873,
     "tp": 174.923,
     "t": 1797234007,
-    "profit": -0.01
+    "profit": -0.02
    },
    {
     "ticket": 1004349147,
@@ -1314,11 +1314,11 @@
     "type": "BUY",
     "lot": 0.01,
     "open": 208.547,
-    "price": 208.614,
+    "price": 208.626,
     "sl": 0,
     "tp": 0,
     "t": 1797238807,
-    "profit": 0.41
+    "profit": 0.49
    }
   ],
   "deals": [
@@ -1666,7 +1666,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-14T09:57:12.036Z",
+  "at": "2026-12-14T10:07:12.073Z",
   "videos": [
    {
     "id": 320,
