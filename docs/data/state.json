@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T02:27:11.656Z",
+ "generated_at": "2026-12-14T02:37:11.651Z",
  "today": "2026-12-14",
  "week_start": "2026-12-14",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-14 02:15:47"
+   "updated_at": "2026-12-14 02:30:48"
   },
   {
    "id": "tresearch",
@@ -106,23 +106,23 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed naik 0,25% (10 Des) & sinyal hawkish 2027; USD dekat 21 bulan tertinggi; emas turun ~3-4% pekan ini ke ~$3.730. Bias bearish.",
-   "updated_at": "2026-12-14 02:15:47"
+   "updated_at": "2026-12-14 02:30:48"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Setup BUY di band (RSI)",
-   "updated_at": "2026-12-14 02:15:47"
+   "current_task": "Setup BUY di band (RSI+Stokastik+MACD)",
+   "updated_at": "2026-12-14 02:30:48"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: setup BUY di band, konfirmasi baru 1/2 (RSI) · sesi Asia",
-   "updated_at": "2026-12-14 02:15:47"
+   "current_task": "NO TRADE: fundamental berlawanan (Fed naik 0,25% (10 Des) & sinyal hawkish 2027; USD dekat 21 bulan tertinggi; emas turun ~3-4% pekan ini ke ~$3.730. Bias bearish.)",
+   "updated_at": "2026-12-14 02:30:48"
   },
   {
    "id": "texec",
@@ -451,6 +451,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-14 02:30:48",
+   "agent_id": "trisk",
+   "message": "NO TRADE · fundamental berlawanan (Fed naik 0,25% (10 Des) & sinyal hawkish 2027; USD dekat 21 bulan tertinggi; emas turun ~3-4% pekan ini ke ~$3.730. Bias bearish.)"
+  },
+  {
    "ts": "2026-12-14 02:23:32",
    "agent_id": "yvideo",
    "message": "Shorts #318 dirender di laptop & dikirim ke Owner"
@@ -569,14 +574,16 @@
    "ts": "2026-12-13 23:03:14",
    "agent_id": "ydir",
    "message": "Ajukan 3 usulan pertumbuhan Zaa History ke Owner"
-  },
-  {
-   "ts": "2026-12-13 23:03:12",
-   "agent_id": "vdir",
-   "message": "Ajukan 3 usulan pertumbuhan Marvel Talk ke Owner"
   }
  ],
  "chats": [
+  {
+   "ts": "2026-12-14 02:36:12",
+   "agent_id": "sec",
+   "to_id": "owner",
+   "kind": "santai",
+   "message": "⚠️ Bos, limit sesi (5 jam) Claude udah 100%. Reset Senin, 14 Des, 10.59 WITA.\nKalau penuh, kerjaan AI ketunda sebentar sampai reset."
+  },
   {
    "ts": "2026-12-14 02:26:12",
    "agent_id": "sec",
@@ -849,13 +856,6 @@
    "to_id": "owner",
    "kind": "santai",
    "message": "⚠️ Bos, limit sesi (5 jam) Claude udah 98%. Reset Minggu, 13 Des, 16.59 WITA.\nKalau penuh, kerjaan AI ketunda sebentar sampai reset."
-  },
-  {
-   "ts": "2026-12-13 06:58:12",
-   "agent_id": "sec",
-   "to_id": "owner",
-   "kind": "santai",
-   "message": "⚠️ Bos, limit sesi (5 jam) Claude udah 98%. Reset Minggu, 13 Des, 17.00 WITA.\nKalau penuh, kerjaan AI ketunda sebentar sampai reset."
   }
  ],
  "stats": {
@@ -958,9 +958,14 @@
   "paused": false,
   "balance": 1778.4500000000003,
   "today_pnl": 29.18,
-  "price": 3715.27002,
+  "price": 3717.189941,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-14 02:30:48",
+    "decision": "NO TRADE",
+    "reason": "fundamental berlawanan (Fed naik 0,25% (10 Des) & sinyal hawkish 2027; USD dekat 21 bulan tertinggi; emas turun ~3-4% pekan ini ke ~$3.730. Bias bearish.)"
+   },
    {
     "ts": "2026-12-14 02:15:47",
     "decision": "NO TRADE",
@@ -983,11 +988,6 @@
    },
    {
     "ts": "2026-12-14 01:15:48",
-    "decision": "NO TRADE",
-    "reason": "masih ada posisi terbuka"
-   },
-   {
-    "ts": "2026-12-14 01:00:48",
     "decision": "NO TRADE",
     "reason": "masih ada posisi terbuka"
    }
@@ -1079,7 +1079,7 @@
    1778.4500000000007
   ],
   "last": {
-   "ts": "2026-12-14 02:15:47",
+   "ts": "2026-12-14 02:30:48",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1088,7 +1088,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "setup BUY di band, konfirmasi baru 1/2 (RSI) · sesi Asia",
+   "reason": "fundamental berlawanan (Fed naik 0,25% (10 Des) & sinyal hawkish 2027; USD dekat 21 bulan tertinggi; emas turun ~3-4% pekan ini ke ~$3.730. Bias bearish.)",
    "fund": {
     "bias": -0.5,
     "note": "Fed naik 0,25% (10 Des) & sinyal hawkish 2027; USD dekat 21 bulan tertinggi; emas turun ~3-4% pekan ini ke ~$3.730. Bias bearish.",
@@ -1097,12 +1097,14 @@
    },
    "tech": {
     "bias": "sideways",
-    "score": 1,
+    "score": 3,
     "trigger": "buy",
     "confirm": [
-     "RSI"
+     "RSI",
+     "Stokastik",
+     "MACD"
     ],
-    "note": "M15 3713.58 di bawah tengah band (3706.9–3750.1) · RSI 41 · Stoch 10 · MACD -3.54 · H1 sideways · setup BUY (RSI)"
+    "note": "M15 3714.37 di bawah tengah band (3705.9–3750.5) · RSI 42 · Stoch 17 · MACD -3.32 · H1 sideways · setup BUY (RSI+Stokastik+MACD)"
    }
   },
   "fund": {
@@ -1170,36 +1172,36 @@
   "tf": {
    "M10": {
     "bias": "sideways",
-    "score": 0,
-    "price": 3716.83,
-    "ema20": 3725.99,
-    "ema50": 3724.55,
-    "rsi": 42.2,
+    "score": -1,
+    "price": 3714.26,
+    "ema20": 3724.88,
+    "ema50": 3724.14,
+    "rsi": 40.5,
     "n": 299,
-    "slot": 2995358,
-    "at": 1797214847815
+    "slot": 2995359,
+    "at": 1797215447812
    },
    "M15": {
     "bias": "sideways",
     "score": 1,
-    "price": 3706.45,
-    "ema20": 3726.09,
-    "ema50": 3721.24,
-    "rsi": 34.6,
+    "price": 3714.26,
+    "ema20": 3724.96,
+    "ema50": 3720.97,
+    "rsi": 42,
     "n": 299,
-    "slot": 1996905,
-    "at": 1797214547841
+    "slot": 1996906,
+    "at": 1797215447823
    },
    "M30": {
     "bias": "sideways",
     "score": 1,
-    "price": 3713.34,
-    "ema20": 3723.75,
-    "ema50": 3719,
-    "rsi": 45.8,
+    "price": 3714.26,
+    "ema20": 3722.85,
+    "ema50": 3718.81,
+    "rsi": 46.3,
     "n": 299,
-    "slot": 998452,
-    "at": 1797213647837
+    "slot": 998453,
+    "at": 1797215447831
    },
    "H1": {
     "bias": "bearish",
@@ -1217,7 +1219,7 @@
   "usd_idr": 18399.400914
  },
  "trading_ea": {
-  "at": 1797215207,
+  "at": 1797215807,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -1617,7 +1619,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-14T02:27:11.937Z",
+  "at": "2026-12-14T02:37:11.937Z",
   "videos": [
    {
     "id": 316,
