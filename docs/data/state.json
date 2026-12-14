@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T01:37:11.654Z",
+ "generated_at": "2026-12-14T01:47:11.657Z",
  "today": "2026-12-14",
  "week_start": "2026-12-14",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-14 01:30:48"
+   "updated_at": "2026-12-14 01:45:48"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed naik 0,25% (10 Des) & sinyal hawkish 2027; USD dekat 21 bulan tertinggi; emas turun ~3-4% pekan ini ke ~$3.730. Bias bearish.",
-   "updated_at": "2026-12-14 01:30:48"
+   "updated_at": "2026-12-14 01:45:48"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-14 01:30:48"
+   "updated_at": "2026-12-14 01:45:48"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (sesi Asia)",
-   "updated_at": "2026-12-14 01:30:48"
+   "updated_at": "2026-12-14 01:45:48"
   },
   {
    "id": "texec",
@@ -578,6 +578,13 @@
  ],
  "chats": [
   {
+   "ts": "2026-12-14 01:43:12",
+   "agent_id": "sec",
+   "to_id": "owner",
+   "kind": "santai",
+   "message": "⚠️ Bos, limit sesi (5 jam) Claude udah 100%. Reset Senin, 14 Des, 10.59 WITA.\nKalau penuh, kerjaan AI ketunda sebentar sampai reset."
+  },
+  {
    "ts": "2026-12-14 01:33:12",
    "agent_id": "sec",
    "to_id": "owner",
@@ -849,13 +856,6 @@
    "to_id": "copywriter",
    "kind": "oper",
    "message": "Tiara, bahan buat \"Riset sesi siang: IESF WEC26 timnas\" udah aku rangkum + sumbernya. Tinggal kamu racik captionnya ✍️"
-  },
-  {
-   "ts": "2026-12-13 03:49:12",
-   "agent_id": "sec",
-   "to_id": "owner",
-   "kind": "santai",
-   "message": "⚠️ Bos, limit mingguan Claude udah 100%. Reset Minggu, 13 Des, 12.00 WITA.\nKalau sampai 100%, kerjaan AI (sesi harian, tugas Telegram, revisi) berhenti sampai reset. Auto-post, cek harga & data IG tetap jalan."
   }
  ],
  "stats": {
@@ -958,9 +958,14 @@
   "paused": false,
   "balance": 1778.4500000000003,
   "today_pnl": 29.18,
-  "price": 3726.75,
+  "price": 3719.909912,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-14 01:45:48",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+   },
    {
     "ts": "2026-12-14 01:30:48",
     "decision": "NO TRADE",
@@ -985,11 +990,6 @@
     "ts": "2026-12-14 00:30:48",
     "decision": "NO TRADE",
     "reason": "masih ada posisi terbuka"
-   },
-   {
-    "ts": "2026-12-14 00:15:47",
-    "decision": "SELL",
-    "reason": "pantulan band atas BB M15, konfirmasi RSI+Stokastik · sesi Asia risiko 1% · SL 7.29 · TP tengah band RR 1:2.0 · fundamental: Fed naik 0,25% (10 Des) & sinyal hawkish 2027; USD dekat 21 bulan tertinggi; emas turun ~3-4% pekan ini ke ~$3.730. Bias bearish."
    }
   ],
   "trades": [
@@ -1079,7 +1079,7 @@
    1778.4500000000007
   ],
   "last": {
-   "ts": "2026-12-14 01:30:48",
+   "ts": "2026-12-14 01:45:48",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1100,7 +1100,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3726.62 di bawah tengah band (3712.9–3746.8) · RSI 49 · Stoch 27 · MACD -1.20 · H1 sideways"
+    "note": "M15 3718.35 di bawah tengah band (3712.1–3747.1) · RSI 42 · Stoch 19 · MACD -2.15 · H1 sideways"
    }
   },
   "fund": {
@@ -1169,24 +1169,24 @@
    "M10": {
     "bias": "sideways",
     "score": 0,
-    "price": 3727.84,
-    "ema20": 3733.88,
-    "ema50": 3726.87,
-    "rsi": 45.4,
+    "price": 3722.71,
+    "ema20": 3732.82,
+    "ema50": 3726.7,
+    "rsi": 40.9,
     "n": 299,
-    "slot": 2995353,
-    "at": 1797211847778
+    "slot": 2995354,
+    "at": 1797212447801
    },
    "M15": {
     "bias": "sideways",
     "score": 1,
-    "price": 3727.84,
-    "ema20": 3730.36,
-    "ema50": 3722.14,
-    "rsi": 49.7,
+    "price": 3723.56,
+    "ema20": 3729.71,
+    "ema50": 3722.19,
+    "rsi": 46,
     "n": 299,
-    "slot": 1996902,
-    "at": 1797211847789
+    "slot": 1996903,
+    "at": 1797212747810
    },
    "M30": {
     "bias": "bullish",
@@ -1215,7 +1215,7 @@
   "usd_idr": 18399.400914
  },
  "trading_ea": {
-  "at": 1797212147,
+  "at": 1797212747,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -1615,7 +1615,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-14T01:37:11.946Z",
+  "at": "2026-12-14T01:47:11.946Z",
   "videos": [
    {
     "id": 316,
