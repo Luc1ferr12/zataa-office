@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T04:57:11.739Z",
+ "generated_at": "2026-12-14T05:07:11.738Z",
  "today": "2026-12-14",
  "week_start": "2026-12-14",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-14 04:45:47"
+   "updated_at": "2026-12-14 05:00:48"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed naik 0,25% (10 Des) & sinyal hawkish 2027; USD dekat 21 bulan tertinggi; emas turun ~3-4% pekan ini ke ~$3.730. Bias bearish.",
-   "updated_at": "2026-12-14 04:45:47"
+   "updated_at": "2026-12-14 05:00:48"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-14 04:45:47"
+   "updated_at": "2026-12-14 05:00:48"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (sesi Asia)",
-   "updated_at": "2026-12-14 04:45:47"
+   "updated_at": "2026-12-14 05:00:48"
   },
   {
    "id": "texec",
@@ -451,6 +451,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-14 05:00:47",
+   "agent_id": "ttech",
+   "message": "M30 berubah arah: sideways → bearish"
+  },
+  {
    "ts": "2026-12-14 04:30:49",
    "agent_id": "trisk",
    "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (sesi Asia)"
@@ -569,11 +574,6 @@
    "ts": "2026-12-14 01:30:48",
    "agent_id": "trisk",
    "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-  },
-  {
-   "ts": "2026-12-14 01:30:47",
-   "agent_id": "ttech",
-   "message": "M15 berubah arah: bullish → sideways"
   }
  ],
  "chats": [
@@ -958,9 +958,14 @@
   "paused": false,
   "balance": 1778.4500000000003,
   "today_pnl": 29.18,
-  "price": 3702.459961,
+  "price": 3700.76001,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-14 05:00:48",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+   },
    {
     "ts": "2026-12-14 04:45:47",
     "decision": "NO TRADE",
@@ -983,11 +988,6 @@
    },
    {
     "ts": "2026-12-14 03:45:47",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-   },
-   {
-    "ts": "2026-12-14 03:30:48",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
    }
@@ -1079,7 +1079,7 @@
    1778.4500000000007
   ],
   "last": {
-   "ts": "2026-12-14 04:45:47",
+   "ts": "2026-12-14 05:00:48",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1100,7 +1100,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3702.34 di bawah tengah band (3685.8–3748.6) · RSI 37 · Stoch 5 · MACD -1.82 · H1 sideways"
+    "note": "M15 3701.97 di bawah tengah band (3685.9–3744.5) · RSI 36 · Stoch 6 · MACD -1.49 · H1 sideways"
    }
   },
   "fund": {
@@ -1169,53 +1169,53 @@
    "M10": {
     "bias": "bearish",
     "score": -3,
-    "price": 3703.05,
-    "ema20": 3710.55,
-    "ema50": 3716.74,
-    "rsi": 37.6,
+    "price": 3702.46,
+    "ema20": 3709.78,
+    "ema50": 3716.18,
+    "rsi": 37.1,
     "n": 299,
-    "slot": 2995373,
-    "at": 1797223847907
+    "slot": 2995374,
+    "at": 1797224447950
    },
    "M15": {
     "bias": "bearish",
     "score": -3,
-    "price": 3702.9,
-    "ema20": 3713.73,
-    "ema50": 3716.67,
-    "rsi": 37.1,
+    "price": 3702.46,
+    "ema20": 3712.66,
+    "ema50": 3716.12,
+    "rsi": 36.8,
     "n": 299,
-    "slot": 1996915,
-    "at": 1797223547896
+    "slot": 1996916,
+    "at": 1797224447962
    },
    "M30": {
-    "bias": "sideways",
-    "score": 0,
-    "price": 3702.02,
-    "ema20": 3717.28,
-    "ema50": 3716.95,
-    "rsi": 40,
+    "bias": "bearish",
+    "score": -2,
+    "price": 3702.46,
+    "ema20": 3715.87,
+    "ema50": 3716.39,
+    "rsi": 40.4,
     "n": 299,
-    "slot": 998457,
-    "at": 1797222648156
+    "slot": 998458,
+    "at": 1797224447969
    },
    "H1": {
     "bias": "sideways",
     "score": -1,
-    "price": 3704.33,
-    "ema20": 3716.59,
-    "ema50": 3726.57,
-    "rsi": 44.8,
+    "price": 3702.46,
+    "ema20": 3715.25,
+    "ema50": 3725.62,
+    "rsi": 44.2,
     "n": 299,
-    "slot": 499228,
-    "at": 1797220847909
+    "slot": 499229,
+    "at": 1797224447983
    }
   },
   "currency": "USC",
   "usd_idr": 18399.400914
  },
  "trading_ea": {
-  "at": 1797224207,
+  "at": 1797224807,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -1615,7 +1615,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-14T04:57:12.020Z",
+  "at": "2026-12-14T05:07:12.014Z",
   "videos": [
    {
     "id": 316,
@@ -1916,36 +1916,6 @@
     "median": 578,
     "flag": "hot",
     "url": "https://youtube.com/shorts/yzuJfPw6ePI"
-   },
-   {
-    "id": 294,
-    "key": "cowo",
-    "title": "Kenapa Jembatan Ada Celah Bergerigi di Tengah Jalan?",
-    "posted_at": "2026-12-07T05:00:22.000Z",
-    "yt": 1640,
-    "tt": null,
-    "total": 1640,
-    "likeRate": 0.6,
-    "apv": 65.02,
-    "v24": 1635,
-    "median": 1305,
-    "flag": null,
-    "url": "https://youtube.com/shorts/zMsukGQHKDY"
-   },
-   {
-    "id": 295,
-    "key": "story",
-    "title": "Kapal di Novel Hamka Ini Beneran Tenggelam (1936)",
-    "posted_at": "2026-12-07T05:00:13.000Z",
-    "yt": 1226,
-    "tt": null,
-    "total": 1226,
-    "likeRate": 1.1,
-    "apv": 45.65,
-    "v24": 1192,
-    "median": 1173.5,
-    "flag": null,
-    "url": "https://youtube.com/shorts/iQh_iupYgVU"
    }
   ],
   "alarms": [],
