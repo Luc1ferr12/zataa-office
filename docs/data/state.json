@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T17:27:12.041Z",
+ "generated_at": "2026-12-14T17:37:12.045Z",
  "today": "2026-12-15",
  "week_start": "2026-12-14",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-14 17:15:49"
+   "updated_at": "2026-12-14 17:30:49"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed naik 0,25% ke 4,00–4,25% (FOMC 8–9 Des, 2 sumber). Berita 24 jam & DXY tak terverifikasi; PPI besok perkiraan lunak.",
-   "updated_at": "2026-12-14 17:15:49"
+   "updated_at": "2026-12-14 17:30:49"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bearish",
-   "updated_at": "2026-12-14 17:15:49"
+   "updated_at": "2026-12-14 17:30:49"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-14 17:15:49"
+   "updated_at": "2026-12-14 17:30:49"
   },
   {
    "id": "texec",
@@ -991,9 +991,14 @@
   "paused": false,
   "balance": 1778.4500000000003,
   "today_pnl": 29.18,
-  "price": 3660.179932,
+  "price": 3662.320068,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-14 17:30:49",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-14 17:15:49",
     "decision": "NO TRADE",
@@ -1016,11 +1021,6 @@
    },
    {
     "ts": "2026-12-14 16:15:49",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-14 16:00:49",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1112,7 +1112,7 @@
    1778.4500000000007
   ],
   "last": {
-   "ts": "2026-12-14 17:15:49",
+   "ts": "2026-12-14 17:30:49",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1133,7 +1133,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3661.57 di bawah tengah band (3646.7–3725.4) · RSI 31 · Stoch 2 · MACD -2.53 · H1 bearish"
+    "note": "M15 3658.80 di bawah tengah band (3643.1–3723.9) · RSI 30 · Stoch 5 · MACD -2.49 · H1 bearish"
    }
   },
   "fund": {
@@ -1202,35 +1202,35 @@
    "M10": {
     "bias": "bearish",
     "score": -3,
-    "price": 3661.45,
-    "ema20": 3676.35,
-    "ema50": 3687.1,
-    "rsi": 32.5,
+    "price": 3658.43,
+    "ema20": 3674.65,
+    "ema50": 3685.98,
+    "rsi": 30.8,
     "n": 299,
-    "slot": 2995448,
-    "at": 1797268848273
+    "slot": 2995449,
+    "at": 1797269448449
    },
    "M15": {
     "bias": "bearish",
     "score": -2,
-    "price": 3662.56,
-    "ema20": 3680.92,
-    "ema50": 3691.92,
-    "rsi": 31.8,
+    "price": 3658.43,
+    "ema20": 3678.78,
+    "ema50": 3690.6,
+    "rsi": 29.8,
     "n": 299,
-    "slot": 1996965,
-    "at": 1797268548284
+    "slot": 1996966,
+    "at": 1797269448460
    },
    "M30": {
     "bias": "bearish",
     "score": -2,
-    "price": 3663.35,
-    "ema20": 3689.73,
-    "ema50": 3700.7,
-    "rsi": 33.5,
+    "price": 3658.43,
+    "ema20": 3686.75,
+    "ema50": 3699.05,
+    "rsi": 31.8,
     "n": 299,
-    "slot": 998482,
-    "at": 1797267648306
+    "slot": 998483,
+    "at": 1797269448469
    },
    "H1": {
     "bias": "bearish",
@@ -1248,16 +1248,16 @@
   "usd_idr": 18399.400914
  },
  "trading_ea": {
-  "at": 1797269147,
+  "at": 1797269807,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
   "real": true,
   "currency": "USD",
   "balance": 10.74,
-  "equity": 1.47,
+  "equity": 1.81,
   "margin": 2.29,
-  "margin_level": 64.2,
+  "margin_level": 79,
   "leverage": 2000,
   "algo": true,
   "charts": [
@@ -1310,11 +1310,11 @@
     "type": "BUY",
     "lot": 0.01,
     "open": 208.547,
-    "price": 207.765,
+    "price": 207.763,
     "sl": 0,
     "tp": 0,
     "t": 1797238807,
-    "profit": -4.83
+    "profit": -4.85
    },
    {
     "ticket": 1004698488,
@@ -1323,11 +1323,11 @@
     "type": "BUY",
     "lot": 0.01,
     "open": 208.16,
-    "price": 207.765,
+    "price": 207.763,
     "sl": 0,
     "tp": 0,
     "t": 1797260407,
-    "profit": -2.44
+    "profit": -2.45
    },
    {
     "ticket": 1004698492,
@@ -1336,11 +1336,11 @@
     "type": "BUY",
     "lot": 0.01,
     "open": 1.44364,
-    "price": 1.44258,
+    "price": 1.44318,
     "sl": 1.44119,
     "tp": 0,
     "t": 1797260978,
-    "profit": -0.73
+    "profit": -0.32
    },
    {
     "ticket": 1004768009,
@@ -1349,11 +1349,11 @@
     "type": "BUY",
     "lot": 0.01,
     "open": 161.945,
-    "price": 161.74,
+    "price": 161.733,
     "sl": 0,
     "tp": 0,
     "t": 1797264007,
-    "profit": -1.27
+    "profit": -1.31
    }
   ],
   "deals": [
@@ -1713,7 +1713,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-14T17:27:12.323Z",
+  "at": "2026-12-14T17:37:12.329Z",
   "videos": [
    {
     "id": 314,
