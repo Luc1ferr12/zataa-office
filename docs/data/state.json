@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T13:27:12.039Z",
+ "generated_at": "2026-12-14T13:37:12.045Z",
  "today": "2026-12-14",
  "week_start": "2026-12-14",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-14 13:15:49"
+   "updated_at": "2026-12-14 13:30:49"
   },
   {
    "id": "tresearch",
@@ -106,23 +106,23 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed naik 0,25% ke 4,00–4,25% (FOMC 8–9 Des, 2 sumber). Berita 24 jam & DXY tak terverifikasi; PPI besok perkiraan lunak.",
-   "updated_at": "2026-12-14 13:15:48"
+   "updated_at": "2026-12-14 13:30:49"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Setup SELL di band (RSI+Stokastik+MACD)",
-   "updated_at": "2026-12-14 13:15:49"
+   "current_task": "Setup SELL di band (MACD)",
+   "updated_at": "2026-12-14 13:30:49"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: tengah band terlalu dekat buat target (RR 0.2 < 1.2)",
-   "updated_at": "2026-12-14 13:15:49"
+   "current_task": "NO TRADE: setup SELL di band, konfirmasi baru 1/3 (MACD) · London–NY (mode aman)",
+   "updated_at": "2026-12-14 13:30:49"
   },
   {
    "id": "texec",
@@ -465,6 +465,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-14 13:30:48",
+   "agent_id": "ttech",
+   "message": "M10 berubah arah: bearish → sideways"
+  },
+  {
    "ts": "2026-12-14 13:20:48",
    "agent_id": "ttech",
    "message": "M10 berubah arah: sideways → bearish"
@@ -583,11 +588,6 @@
    "ts": "2026-12-14 08:45:48",
    "agent_id": "trisk",
    "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-  },
-  {
-   "ts": "2026-12-14 08:01:30",
-   "agent_id": "dir",
-   "message": "Sesi sore: pilih #358 caption-news Dewa United belum pernah ke M Series vs BTR & NAVI debut M8 (cadangan #359 game-show)"
   }
  ],
  "chats": [
@@ -985,9 +985,14 @@
   "paused": false,
   "balance": 1778.4500000000003,
   "today_pnl": 29.18,
-  "price": 3700.899902,
+  "price": 3707.429932,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-14 13:30:49",
+    "decision": "NO TRADE",
+    "reason": "setup SELL di band, konfirmasi baru 1/3 (MACD) · London–NY (mode aman)"
+   },
    {
     "ts": "2026-12-14 13:15:49",
     "decision": "NO TRADE",
@@ -1010,11 +1015,6 @@
    },
    {
     "ts": "2026-12-14 12:15:48",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-14 12:00:49",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1106,7 +1106,7 @@
    1778.4500000000007
   ],
   "last": {
-   "ts": "2026-12-14 13:15:49",
+   "ts": "2026-12-14 13:30:49",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1115,7 +1115,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "tengah band terlalu dekat buat target (RR 0.2 < 1.2)",
+   "reason": "setup SELL di band, konfirmasi baru 1/3 (MACD) · London–NY (mode aman)",
    "fund": {
     "bias": -0.3,
     "note": "Fed naik 0,25% ke 4,00–4,25% (FOMC 8–9 Des, 2 sumber). Berita 24 jam & DXY tak terverifikasi; PPI besok perkiraan lunak.",
@@ -1124,14 +1124,12 @@
    },
    "tech": {
     "bias": "bearish",
-    "score": 3,
+    "score": 1,
     "trigger": "sell",
     "confirm": [
-     "RSI",
-     "Stokastik",
      "MACD"
     ],
-    "note": "M15 3698.91 di atas tengah band (3674.9–3711.3) · RSI 51 · Stoch 73 · MACD +2.73 · H1 bearish · setup SELL (RSI+Stokastik+MACD)"
+    "note": "M15 3698.40 di atas tengah band (3675.2–3712.1) · RSI 50 · Stoch 62 · MACD +2.24 · H1 bearish · setup SELL (MACD)"
    }
   },
   "fund": {
@@ -1198,37 +1196,37 @@
   "proposals": [],
   "tf": {
    "M10": {
-    "bias": "bearish",
-    "score": -2,
-    "price": 3697.25,
-    "ema20": 3697.27,
-    "ema50": 3699.28,
-    "rsi": 50.2,
+    "bias": "sideways",
+    "score": 0,
+    "price": 3701.19,
+    "ema20": 3697.64,
+    "ema50": 3699.36,
+    "rsi": 53.3,
     "n": 299,
-    "slot": 2995424,
-    "at": 1797254448335
+    "slot": 2995425,
+    "at": 1797255048368
    },
    "M15": {
     "bias": "sideways",
-    "score": -1,
-    "price": 3705.88,
-    "ema20": 3697.41,
-    "ema50": 3702.12,
-    "rsi": 57.3,
+    "score": 0,
+    "price": 3701.19,
+    "ema20": 3697.77,
+    "ema50": 3702.09,
+    "rsi": 52.6,
     "n": 299,
-    "slot": 1996949,
-    "at": 1797254148143
+    "slot": 1996950,
+    "at": 1797255048381
    },
    "M30": {
     "bias": "sideways",
     "score": -1,
-    "price": 3714.16,
-    "ema20": 3700.54,
-    "ema50": 3707.4,
-    "rsi": 58,
+    "price": 3701.19,
+    "ema20": 3700.6,
+    "ema50": 3707.16,
+    "rsi": 49.1,
     "n": 299,
-    "slot": 998474,
-    "at": 1797253248235
+    "slot": 998475,
+    "at": 1797255048390
    },
    "H1": {
     "bias": "sideways",
@@ -1246,16 +1244,16 @@
   "usd_idr": 18399.400914
  },
  "trading_ea": {
-  "at": 1797254807,
+  "at": 1797255347,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
   "real": true,
   "currency": "USD",
   "balance": 12.9,
-  "equity": 11.51,
+  "equity": 11.01,
   "margin": 1.18,
-  "margin_level": 975.4,
+  "margin_level": 933.1,
   "leverage": 2000,
   "algo": true,
   "charts": [
@@ -1308,11 +1306,11 @@
     "type": "BUY",
     "lot": 0.01,
     "open": 174.223,
-    "price": 174.095,
+    "price": 174.025,
     "sl": 173.873,
     "tp": 174.923,
     "t": 1797234007,
-    "profit": -0.79
+    "profit": -1.22
    },
    {
     "ticket": 1004349147,
@@ -1321,11 +1319,11 @@
     "type": "BUY",
     "lot": 0.01,
     "open": 208.547,
-    "price": 208.45,
+    "price": 208.438,
     "sl": 0,
     "tp": 0,
     "t": 1797238807,
-    "profit": -0.6
+    "profit": -0.67
    }
   ],
   "deals": [
@@ -1673,7 +1671,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-14T13:27:12.328Z",
+  "at": "2026-12-14T13:37:12.355Z",
   "videos": [
    {
     "id": 314,
