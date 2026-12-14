@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T08:57:11.739Z",
+ "generated_at": "2026-12-14T09:07:11.738Z",
  "today": "2026-12-14",
  "week_start": "2026-12-14",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-14 08:45:48"
+   "updated_at": "2026-12-14 09:00:48"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed naik 0,25% (10 Des) & sinyal hawkish 2027; USD dekat 21 bulan tertinggi; emas turun ~3-4% pekan ini ke ~$3.730. Bias bearish.",
-   "updated_at": "2026-12-14 08:45:48"
+   "updated_at": "2026-12-14 09:00:48"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-14 08:45:48"
+   "updated_at": "2026-12-14 09:00:48"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-14 08:45:48"
+   "updated_at": "2026-12-14 09:00:48"
   },
   {
    "id": "texec",
@@ -465,6 +465,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-14 09:00:48",
+   "agent_id": "ttech",
+   "message": "M15 berubah arah: sideways → bearish"
+  },
+  {
    "ts": "2026-12-14 08:50:47",
    "agent_id": "ttech",
    "message": "M10 berubah arah: sideways → bearish"
@@ -583,11 +588,6 @@
    "ts": "2026-12-14 06:02:11",
    "agent_id": "owner",
    "message": "Approve 1 ide konten tambahan 💡"
-  },
-  {
-   "ts": "2026-12-14 06:02:06",
-   "agent_id": "ypublish",
-   "message": "Upload Shorts #319 ke Zaa History (Publik via Zernio)"
   }
  ],
  "chats": [
@@ -985,9 +985,14 @@
   "paused": false,
   "balance": 1778.4500000000003,
   "today_pnl": 29.18,
-  "price": 3693.810059,
+  "price": 3694.090088,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-14 09:00:48",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-14 08:45:48",
     "decision": "NO TRADE",
@@ -1010,11 +1015,6 @@
    },
    {
     "ts": "2026-12-14 07:45:48",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-14 07:30:48",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1106,7 +1106,7 @@
    1778.4500000000007
   ],
   "last": {
-   "ts": "2026-12-14 08:45:48",
+   "ts": "2026-12-14 09:00:48",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1127,13 +1127,10 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3694.28 di bawah tengah band (3690.0–3717.8) · RSI 38 · Stoch 15 · MACD -1.14 · H1 sideways"
+    "note": "M15 3694.74 di bawah tengah band (3688.8–3718.2) · RSI 38 · Stoch 16 · MACD -0.98 · H1 sideways"
    }
   },
-  "fund": {
-   "bias": -0.5,
-   "note": "Fed naik 0,25% (10 Des) & sinyal hawkish 2027; USD dekat 21 bulan tertinggi; emas turun ~3-4% pekan ini ke ~$3.730. Bias bearish."
-  },
+  "fund": null,
   "calendar": [
    {
     "title": "Core PPI m/m",
@@ -1196,62 +1193,62 @@
    "M10": {
     "bias": "bearish",
     "score": -2,
-    "price": 3690.53,
-    "ema20": 3702.3,
-    "ema50": 3708.78,
-    "rsi": 29.1,
+    "price": 3693.55,
+    "ema20": 3701.47,
+    "ema50": 3708.18,
+    "rsi": 35.1,
     "n": 299,
-    "slot": 2995397,
-    "at": 1797238247995
+    "slot": 2995398,
+    "at": 1797238848014
    },
    "M15": {
-    "bias": "sideways",
-    "score": -1,
-    "price": 3690.15,
-    "ema20": 3704.79,
-    "ema50": 3710.65,
-    "rsi": 32.2,
+    "bias": "bearish",
+    "score": -2,
+    "price": 3693.55,
+    "ema20": 3703.72,
+    "ema50": 3709.98,
+    "rsi": 36.8,
     "n": 299,
-    "slot": 1996931,
-    "at": 1797237948022
+    "slot": 1996932,
+    "at": 1797238848025
    },
    "M30": {
     "bias": "bearish",
     "score": -2,
-    "price": 3692.82,
-    "ema20": 3709.96,
-    "ema50": 3713.55,
-    "rsi": 36.8,
+    "price": 3693.55,
+    "ema20": 3708.4,
+    "ema50": 3712.76,
+    "rsi": 37.5,
     "n": 299,
-    "slot": 998465,
-    "at": 1797237048024
+    "slot": 998466,
+    "at": 1797238848034
    },
    "H1": {
     "bias": "sideways",
     "score": -1,
-    "price": 3702.23,
-    "ema20": 3712.85,
-    "ema50": 3723.41,
-    "rsi": 44.5,
+    "price": 3693.55,
+    "ema20": 3711.01,
+    "ema50": 3722.24,
+    "rsi": 41.2,
     "n": 299,
-    "slot": 499232,
-    "at": 1797235248036
+    "slot": 499233,
+    "at": 1797238848048
    }
   },
   "currency": "USC",
   "usd_idr": 18399.400914
  },
  "trading_ea": {
-  "at": 1797238607,
+  "at": 1797239147,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
   "real": true,
   "currency": "USD",
   "balance": 12.9,
-  "equity": 12.52,
-  "margin": 0.54,
-  "margin_level": 2318.5,
+  "equity": 12.21,
+  "margin": 1.18,
+  "margin_level": 1034.7,
   "leverage": 2000,
   "algo": true,
   "charts": [
@@ -1304,11 +1301,24 @@
     "type": "BUY",
     "lot": 0.01,
     "open": 174.223,
-    "price": 174.161,
+    "price": 174.13,
     "sl": 173.873,
     "tp": 174.923,
     "t": 1797234007,
-    "profit": -0.38
+    "profit": -0.57
+   },
+   {
+    "ticket": 1004349147,
+    "symbol": "GBPJPYm",
+    "magic": 20261210,
+    "type": "BUY",
+    "lot": 0.01,
+    "open": 208.547,
+    "price": 208.528,
+    "sl": 0,
+    "tp": 0,
+    "t": 1797238807,
+    "profit": -0.12
    }
   ],
   "deals": [
@@ -1656,7 +1666,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-14T08:57:12.017Z",
+  "at": "2026-12-14T09:07:12.018Z",
   "videos": [
    {
     "id": 320,
@@ -1669,7 +1679,7 @@
     "likeRate": 0,
     "apv": null,
     "v24": null,
-    "median": 578,
+    "median": 582,
     "flag": null,
     "url": "https://youtube.com/shorts/TlcBAt5P_BQ"
    },
@@ -1714,7 +1724,7 @@
     "likeRate": 1.5,
     "apv": null,
     "v24": 1931,
-    "median": 578,
+    "median": 582,
     "flag": "hot",
     "url": "https://youtube.com/shorts/DQRs89XtUV0"
    },
@@ -1759,7 +1769,7 @@
     "likeRate": 1.1,
     "apv": null,
     "v24": 578,
-    "median": 578,
+    "median": 582,
     "flag": null,
     "url": "https://youtube.com/shorts/6eb1GaOUpqA"
    },
@@ -1819,7 +1829,7 @@
     "likeRate": 1.7,
     "apv": null,
     "v24": 902,
-    "median": 578,
+    "median": 582,
     "flag": "hot",
     "url": "https://youtube.com/shorts/HFAjLCSPRx0"
    },
@@ -1879,7 +1889,7 @@
     "likeRate": 0.4,
     "apv": null,
     "v24": 825,
-    "median": 578,
+    "median": 582,
     "flag": null,
     "url": "https://youtube.com/shorts/lcUSTPEtU1s"
    },
@@ -1939,7 +1949,7 @@
     "likeRate": 1.1,
     "apv": null,
     "v24": 1549,
-    "median": 578,
+    "median": 582,
     "flag": "hot",
     "url": "https://youtube.com/shorts/Wv0HpG_YZMY"
    },
@@ -1954,7 +1964,7 @@
     "likeRate": 0.8,
     "apv": null,
     "v24": 582,
-    "median": 578,
+    "median": 582,
     "flag": null,
     "url": "https://youtube.com/shorts/hU5dmfh-wWA"
    },
@@ -1984,7 +1994,7 @@
     "likeRate": 1,
     "apv": null,
     "v24": 800,
-    "median": 578,
+    "median": 582,
     "flag": null,
     "url": "https://youtube.com/shorts/bvElxbxebdE"
    }
