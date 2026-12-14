@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T21:07:12.058Z",
+ "generated_at": "2026-12-14T21:17:12.048Z",
  "today": "2026-12-15",
  "week_start": "2026-12-14",
  "campaign": null,
@@ -98,15 +98,15 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-14 21:00:49"
+   "updated_at": "2026-12-14 21:15:49"
   },
   {
    "id": "tresearch",
    "name": "Davina",
    "title": "Research & Fundamental",
    "status": "done",
-   "current_task": "Fundamental: Fed naik 0,25% ke 4,00–4,25% (FOMC 8–9 Des, 2 sumber). Berita 24 jam & DXY tak terverifikasi; PPI besok perkiraan lunak.",
-   "updated_at": "2026-12-14 21:00:49"
+   "current_task": "Fundamental: netral (belum ada ringkasan hari ini)",
+   "updated_at": "2026-12-14 21:15:49"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bearish",
-   "updated_at": "2026-12-14 21:00:49"
+   "updated_at": "2026-12-14 21:15:49"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu",
-   "updated_at": "2026-12-14 21:00:49"
+   "updated_at": "2026-12-14 21:15:49"
   },
   {
    "id": "texec",
@@ -991,9 +991,14 @@
   "paused": false,
   "balance": 1778.4500000000003,
   "today_pnl": 29.18,
-  "price": 3661.790039,
+  "price": 3664.560059,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-14 21:15:49",
+    "decision": "NO TRADE",
+    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
+   },
    {
     "ts": "2026-12-14 21:00:49",
     "decision": "NO TRADE",
@@ -1018,11 +1023,6 @@
     "ts": "2026-12-14 20:00:49",
     "decision": "NO TRADE",
     "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
-   },
-   {
-    "ts": "2026-12-14 19:45:48",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
   ],
   "trades": [
@@ -1112,7 +1112,7 @@
    1778.4500000000007
   ],
   "last": {
-   "ts": "2026-12-14 21:00:49",
+   "ts": "2026-12-14 21:15:49",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1123,8 +1123,8 @@
    "risk_usd": null,
    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu",
    "fund": {
-    "bias": -0.3,
-    "note": "Fed naik 0,25% ke 4,00–4,25% (FOMC 8–9 Des, 2 sumber). Berita 24 jam & DXY tak terverifikasi; PPI besok perkiraan lunak.",
+    "bias": 0,
+    "note": "netral (belum ada ringkasan hari ini)",
     "danger": null,
     "blackout": null
    },
@@ -1133,7 +1133,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3663.21 di bawah tengah band (3658.2–3671.3) · RSI 40 · Stoch 42 · MACD +1.01 · H1 bearish"
+    "note": "M15 3665.02 di atas tengah band (3658.8–3670.3) · RSI 43 · Stoch 39 · MACD +1.16 · H1 bearish"
    }
   },
   "fund": null,
@@ -1199,24 +1199,24 @@
    "M10": {
     "bias": "bearish",
     "score": -3,
-    "price": 3662.22,
-    "ema20": 3666.27,
-    "ema50": 3674.06,
-    "rsi": 42.5,
+    "price": 3665.23,
+    "ema20": 3666.17,
+    "ema50": 3673.71,
+    "rsi": 46.8,
     "n": 299,
-    "slot": 2995470,
-    "at": 1797282048423
+    "slot": 2995471,
+    "at": 1797282648372
    },
    "M15": {
     "bias": "bearish",
     "score": -3,
-    "price": 3662.22,
-    "ema20": 3668.38,
-    "ema50": 3679.65,
-    "rsi": 38.5,
+    "price": 3665.21,
+    "ema20": 3668.07,
+    "ema50": 3679.08,
+    "rsi": 42.9,
     "n": 299,
-    "slot": 1996980,
-    "at": 1797282048436
+    "slot": 1996981,
+    "at": 1797282948403
    },
    "M30": {
     "bias": "bearish",
@@ -1245,7 +1245,7 @@
   "usd_idr": 18399.400914
  },
  "trading_ea": {
-  "at": 1797282347,
+  "at": 1797283007,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -1707,7 +1707,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-14T21:07:12.372Z",
+  "at": "2026-12-14T21:17:12.327Z",
   "videos": [
    {
     "id": 314,
