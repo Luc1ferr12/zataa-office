@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T08:07:12.053Z",
+ "generated_at": "2026-12-15T08:17:12.050Z",
  "today": "2026-12-15",
  "week_start": "2026-12-14",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-15 08:00:49"
+   "updated_at": "2026-12-15 08:15:48"
   },
   {
    "id": "tresearch",
@@ -106,23 +106,23 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed naik 25bp ke 4,00–4,25% (9 Des), sinyal hike lagi; bearish emas. Tak ada berita 24 jam & harga live terverifikasi.",
-   "updated_at": "2026-12-15 08:00:49"
+   "updated_at": "2026-12-15 08:15:48"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-15 08:00:49"
+   "current_task": "Setup SELL di band (RSI+Stokastik+MACD+divergensi)",
+   "updated_at": "2026-12-15 08:15:48"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-15 08:00:49"
+   "current_task": "NO TRADE: tengah band terlalu dekat buat target (RR 0.1 < 1.2)",
+   "updated_at": "2026-12-15 08:15:48"
   },
   {
    "id": "texec",
@@ -967,7 +967,7 @@
    "yt_posted": 4,
    "yt_pending": 0,
    "yt_scheduled": 4,
-   "views": 2628,
+   "views": 2689,
    "likes": 25,
    "comments": 0,
    "shares": 0,
@@ -1014,7 +1014,7 @@
    "yt_posted": 14,
    "yt_pending": 0,
    "yt_scheduled": 0,
-   "views": 20353,
+   "views": 20368,
    "likes": 261,
    "comments": 9,
    "shares": 0,
@@ -1075,9 +1075,14 @@
   "paused": false,
   "balance": 1761.73,
   "today_pnl": -16.72,
-  "price": 3709.610107,
+  "price": 3701.639893,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-15 08:15:48",
+    "decision": "NO TRADE",
+    "reason": "tengah band terlalu dekat buat target (RR 0.1 < 1.2)"
+   },
    {
     "ts": "2026-12-15 08:00:49",
     "decision": "NO TRADE",
@@ -1102,11 +1107,6 @@
     "ts": "2026-12-15 07:00:49",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-15 06:45:48",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
    }
   ],
   "trades": [
@@ -1197,7 +1197,7 @@
    1761.73
   ],
   "last": {
-   "ts": "2026-12-15 08:00:49",
+   "ts": "2026-12-15 08:15:48",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1206,7 +1206,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
+   "reason": "tengah band terlalu dekat buat target (RR 0.1 < 1.2)",
    "fund": {
     "bias": -0.3,
     "note": "Fed naik 25bp ke 4,00–4,25% (9 Des), sinyal hike lagi; bearish emas. Tak ada berita 24 jam & harga live terverifikasi.",
@@ -1215,10 +1215,15 @@
    },
    "tech": {
     "bias": "sideways",
-    "score": 0,
-    "trigger": null,
-    "confirm": [],
-    "note": "M15 3709.12 di atas tengah band (3687.4–3711.8) · RSI 68 · Stoch 90 · MACD +0.33 · H1 sideways"
+    "score": 4,
+    "trigger": "sell",
+    "confirm": [
+     "RSI",
+     "Stokastik",
+     "MACD",
+     "divergensi"
+    ],
+    "note": "M15 3701.62 di atas tengah band (3688.3–3711.0) · RSI 58 · Stoch 65 · MACD -0.35 · H1 sideways · setup SELL (RSI+Stokastik+MACD+divergensi)"
    }
   },
   "fund": {
@@ -1287,24 +1292,24 @@
    "M10": {
     "bias": "bullish",
     "score": 3,
-    "price": 3708.25,
-    "ema20": 3699.87,
-    "ema50": 3691.84,
-    "rsi": 67,
+    "price": 3705.18,
+    "ema20": 3700.38,
+    "ema50": 3692.36,
+    "rsi": 61,
     "n": 299,
-    "slot": 2995536,
-    "at": 1797321648684
+    "slot": 2995537,
+    "at": 1797322248707
    },
    "M15": {
     "bias": "bullish",
     "score": 3,
-    "price": 3708.25,
-    "ema20": 3697.05,
-    "ema50": 3688.84,
-    "rsi": 67.6,
+    "price": 3703.91,
+    "ema20": 3697.7,
+    "ema50": 3689.43,
+    "rsi": 61,
     "n": 299,
-    "slot": 1997024,
-    "at": 1797321648696
+    "slot": 1997025,
+    "at": 1797322548696
    },
    "M30": {
     "bias": "bullish",
@@ -1333,7 +1338,7 @@
   "usd_idr": 18399.400914
  },
  "trading_ea": {
-  "at": 1797322007,
+  "at": 1797322547,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -1793,17 +1798,17 @@
   ]
  },
  "control": {
-  "at": "2026-12-15T08:07:12.342Z",
+  "at": "2026-12-15T08:17:12.335Z",
   "videos": [
    {
     "id": 325,
     "key": "esports",
     "title": "Wild Card M8 Mulai Kamis! 10 Tim Rebutan 3 Tiket ke Istanbul",
     "posted_at": "2026-12-15T03:35:35.000Z",
-    "yt": 240,
+    "yt": 301,
     "tt": 29,
-    "total": 269,
-    "likeRate": 1.1,
+    "total": 330,
+    "likeRate": 0.9,
     "apv": null,
     "v24": null,
     "median": 607,
@@ -1995,9 +2000,9 @@
     "key": "esports",
     "title": "Piala Dunia Esports di Rumah Sendiri! IESF WEC 2026 di BSD 15-20 Des, Timnas MLBB Waspadai Siapa?",
     "posted_at": "2026-12-09T08:09:43.000Z",
-    "yt": 781,
+    "yt": 795,
     "tt": 533,
-    "total": 1314,
+    "total": 1328,
     "likeRate": 1.6,
     "apv": null,
     "v24": 902,
@@ -2124,21 +2129,6 @@
     "median": 607,
     "flag": "hot",
     "url": "https://youtube.com/shorts/Wv0HpG_YZMY"
-   },
-   {
-    "id": 303,
-    "key": "esports",
-    "title": "Besok Mulai! Bigetron Academy Lolos dari Grup D MCT SEA? Tebak Dulu",
-    "posted_at": "2026-12-08T08:08:29.000Z",
-    "yt": 503,
-    "tt": 106,
-    "total": 609,
-    "likeRate": 0.8,
-    "apv": null,
-    "v24": 582,
-    "median": 607,
-    "flag": null,
-    "url": "https://youtube.com/shorts/hU5dmfh-wWA"
    }
   ],
   "alarms": [
