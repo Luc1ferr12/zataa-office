@@ -291,11 +291,21 @@ function renderBeranda() {
     </div>`;
 }
 
+// Dompet: langganan (Netflix, Spotify…) dipisah dari tagihan/cicilan/utang
+const isSub = (b) => b.jenis === 'langganan';
+const perMonth = (list) => list.reduce((s, b) => s + b.nominal / (b.every || 1), 0);
+function billSection(title, list, kind) {
+  const plus = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+  return `<div class="sec-h"><h2>${title}</h2><button class="pill sm" data-act="bills" data-kind2="${kind}">${ui.hide ? 'Rp ••••' : `Rp ${short(perMonth(list))}`}/bln ${chevR}</button></div>
+    <div class="subs">${list.map((b) => { const s = billState(b); return `<button class="sub-card" data-bill="${b.id}" style="--sc:${subColor(b)}">
+        <span class="nm">${esc(b.nama)}</span><span><span class="v">${mask(b.nominal)}</span><span class="d" style="display:block">${b.due ? dShort(b.due) : `tgl ${b.tgl}`} · ${s.txt}${!isSub(b) && b.sisa !== '' && b.sisa != null ? ` · sisa ${b.sisa}×` : ''}</span></span>${s.cls !== 'ok' ? `<i class="st ${s.cls}"></i>` : ''}</button>`; }).join('')}
+      <button class="sub-card add" data-newbill="${kind === 'sub' ? 'langganan' : 'cicilan'}">${plus}${kind === 'sub' ? 'Langganan' : 'Tagihan'}</button></div>`;
+}
+
 // ---------- Dompet
 function renderDompet() {
   const d = data, acc = accounts();
   const on = d.bills.filter((b) => b.aktif).sort((a, b) => (a.left ?? 999) - (b.left ?? 999));
-  const perBulan = on.reduce((s, b) => s + b.nominal / (b.every || 1), 0);
   const p = d.portfolio ?? { list: [], total: 0 };
   $('#v-dompet').innerHTML = `
     <div class="wallet-top">
@@ -306,10 +316,8 @@ function renderDompet() {
         <button data-act="newacct" aria-label="Tambah akun"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
       </div>
     </div>
-    <div class="sec-h"><h2>Langganan & Tagihan</h2><button class="pill sm" data-act="bills">${ui.hide ? 'Rp ••••' : `Rp ${short(perBulan)}`}/bln ${chevR}</button></div>
-    <div class="subs">${on.map((b) => { const s = billState(b); return `<button class="sub-card" data-bill="${b.id}" style="--sc:${subColor(b)}">
-        <span class="nm">${esc(b.nama)}</span><span><span class="v">${mask(b.nominal)}</span><span class="d" style="display:block">${b.due ? dShort(b.due) : `tgl ${b.tgl}`} · ${s.txt}</span></span>${s.cls !== 'ok' ? `<i class="st ${s.cls}"></i>` : ''}</button>`; }).join('')}
-      <button class="sub-card add" data-newbill><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Tagihan</button></div>
+    ${billSection('Langganan', on.filter(isSub), 'sub')}
+    ${billSection('Tagihan & Utang', on.filter((b) => !isSub(b)), 'debt')}
     <div class="sec-h"><h2>Kartu</h2></div>
     ${acc.length ? `<div class="stack">${acc.map(([k, v]) => bankCard(k, v, { attr: `data-acct="${esc(k)}"` })).join('')}</div>` : emptyBox('Belum ada akun', 'Tambah akun pakai tombol + di atas.', 'card')}
     <div class="sec-h"><h2>Tabungan & Investasi</h2><button class="pill sm" data-newsave>+ Setor</button></div>
@@ -656,16 +664,17 @@ function billRow(b) {
     <div class="acts">${b.aktif ? `<button class="btn sm ${b.left != null && b.left <= 5 ? 'primary' : ''}" data-pay="${b.id}">Bayar${b.period ? ` ${BULAN[+b.period.slice(5) - 1].slice(0, 3)}` : ''}</button>` : ''}<button class="btn sm" data-editbill="${b.id}">Ubah</button></div>
   </div>`;
 }
-function openBills() {
+function openBills(kind = null) {
+  const mine = (b) => !kind || (kind === 'sub' ? isSub(b) : !isSub(b));
   const draw = () => {
-    const on = data.bills.filter((b) => b.aktif).sort((a, b) => (a.left ?? 999) - (b.left ?? 999)), off = data.bills.filter((b) => !b.aktif);
+    const on = data.bills.filter((b) => b.aktif && mine(b)).sort((a, b) => (a.left ?? 999) - (b.left ?? 999)), off = data.bills.filter((b) => !b.aktif && mine(b));
     const perBulan = on.reduce((s, b) => s + b.nominal / (b.every || 1), 0);
     $('#bills-body').innerHTML = `
       <div class="duo"><div class="money-card flat"><span>Disisihkan bulan ini</span><b>${money(data.reserve)}</b></div><div class="money-card flat"><span>${on.length} aktif · per bulan</span><b>${money(Math.round(perBulan))}</b></div></div>
       ${on.length ? `<div class="list" style="margin:0 16px 20px">${on.map(billRow).join('')}</div>` : emptyBox('Belum ada tagihan rutin', 'Catat cicilan, langganan, atau utang biar diingetin H-5 & H-3.')}
       ${off.length ? `<div class="sec-h"><h2 style="font-size:16px">Nonaktif / lunas</h2></div><div class="list" style="margin:0 16px">${off.map(billRow).join('')}</div>` : ''}`;
   };
-  openPage(`<div class="pbar">${backBtn}<h1>Langganan & Tagihan</h1><button class="btn sm tonal" data-newbill>+ Tagihan</button></div><div id="bills-body"></div>`, draw);
+  openPage(`<div class="pbar">${backBtn}<h1>${kind === 'sub' ? 'Langganan' : kind ? 'Tagihan & Utang' : 'Langganan & Tagihan'}</h1><button class="btn sm tonal" data-newbill="${kind === 'sub' ? 'langganan' : kind ? 'cicilan' : ''}">+ ${kind === 'sub' ? 'Langganan' : 'Tagihan'}</button></div><div id="bills-body"></div>`, draw);
   draw();
 }
 function openBillCard(b) {
@@ -749,7 +758,7 @@ document.addEventListener('click', (e) => {
     if (a === 'type') return openType();
     if (a === 'settings') return openSettings();
     if (a === 'search') { ui.search = !ui.search; if (!ui.search) ui.q = ''; renderAktivitas(); return $('#q')?.focus(); }
-    if (a === 'bills') return openBills();
+    if (a === 'bills') return openBills(ds.kind2 ?? null);
     if (a === 'transfer') { closeSheet(); return openTransfer(ds.from ?? null); }
     if (a === 'adjust') return openAdjust(ds.acct2);
     if (a === 'newacct') return openNewAcct();
@@ -761,7 +770,7 @@ document.addEventListener('click', (e) => {
   if (ds.asset) return openAsset(+ds.asset);
   if (ds.pay) return openPay(data.bills.find((b) => String(b.id) === ds.pay));
   if (ds.editbill) return openBill(data.bills.find((b) => String(b.id) === ds.editbill));
-  if (el.hasAttribute('data-newbill')) return openBill();
+  if (el.hasAttribute('data-newbill')) return openBill(null, el.dataset.newbill || 'langganan');
   if (el.hasAttribute('data-newsave')) return openSave();
   if (el.hasAttribute('data-close')) return closeSheet();
 });
@@ -848,11 +857,11 @@ function openPay(b) {
 }
 
 // tagihan baru / ubah
-function openBill(b = null) {
+function openBill(b = null, jenis = 'langganan') {
   const per = b ? b.every : 1;
-  openSheet(`<h3>${b ? `Ubah tagihan<small>#${b.id}</small>` : 'Tagihan rutin baru'}</h3>
+  openSheet(`<h3>${b ? `Ubah tagihan<small>#${b.id}</small>` : (jenis === 'langganan' ? 'Langganan baru' : 'Tagihan / utang baru')}</h3>
     <label class="field"><span>Nama</span><input type="text" name="nama" value="${esc(b?.nama ?? '')}" placeholder="Netflix, cicilan motor, …" required></label>
-    <div class="field"><span>Jenis</span>${chips('jenis', ['langganan', 'cicilan', 'utang', 'tagihan'], b?.jenis ?? 'langganan', false)}</div>
+    <div class="field"><span>Jenis</span>${chips('jenis', ['langganan', 'cicilan', 'utang', 'tagihan'], b?.jenis ?? jenis, false)}</div>
     ${amountField(b?.nominal ?? 0)}
     <div class="two">
       <label class="field"><span>Jatuh tempo tgl</span><input type="number" name="tgl" min="1" max="31" inputmode="numeric" value="${b?.tgl ?? ''}" placeholder="1–31" required></label>
