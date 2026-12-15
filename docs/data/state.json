@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T14:07:12.053Z",
+ "generated_at": "2026-12-15T14:17:12.056Z",
  "today": "2026-12-15",
  "week_start": "2026-12-14",
  "campaign": null,
@@ -98,31 +98,31 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-15 14:00:49"
+   "updated_at": "2026-12-15 14:15:49"
   },
   {
    "id": "tresearch",
    "name": "Davina",
    "title": "Research & Fundamental",
    "status": "done",
-   "current_task": "Waspada rilis Core PPI m/m (21.30 WITA)",
-   "updated_at": "2026-12-15 14:00:49"
+   "current_task": "Fundamental: Fed dilaporkan hike 9 Des (4–4,25%) & USD kuat = tekanan emas; geopolitik Iran/Hormuz jadi penahan. Berita sebagian basi, bias lemah.",
+   "updated_at": "2026-12-15 14:15:49"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Setup BUY di band (RSI)",
-   "updated_at": "2026-12-15 14:00:49"
+   "current_task": "Belum ada pantulan band · H1 bearish",
+   "updated_at": "2026-12-15 14:15:49"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: berita berdampak tinggi: Core PPI m/m (21.30 WITA)",
-   "updated_at": "2026-12-15 14:00:49"
+   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
+   "updated_at": "2026-12-15 14:15:49"
   },
   {
    "id": "texec",
@@ -1089,9 +1089,14 @@
   "paused": false,
   "balance": 1761.73,
   "today_pnl": -16.72,
-  "price": 3675.620117,
+  "price": 3680.030029,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-15 14:15:49",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-15 14:00:49",
     "decision": "NO TRADE",
@@ -1114,11 +1119,6 @@
    },
    {
     "ts": "2026-12-15 13:00:49",
-    "decision": "NO TRADE",
-    "reason": "berita berdampak tinggi: Core PPI m/m (21.30 WITA)"
-   },
-   {
-    "ts": "2026-12-15 12:45:49",
     "decision": "NO TRADE",
     "reason": "berita berdampak tinggi: Core PPI m/m (21.30 WITA)"
    }
@@ -1211,7 +1211,7 @@
    1761.73
   ],
   "last": {
-   "ts": "2026-12-15 14:00:49",
+   "ts": "2026-12-15 14:15:49",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1220,21 +1220,19 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "berita berdampak tinggi: Core PPI m/m (21.30 WITA)",
+   "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
    "fund": {
     "bias": -0.15,
     "note": "Fed dilaporkan hike 9 Des (4–4,25%) & USD kuat = tekanan emas; geopolitik Iran/Hormuz jadi penahan. Berita sebagian basi, bias lemah.",
     "danger": null,
-    "blackout": "Core PPI m/m (21.30 WITA)"
+    "blackout": null
    },
    "tech": {
     "bias": "bearish",
-    "score": 1,
-    "trigger": "buy",
-    "confirm": [
-     "RSI"
-    ],
-    "note": "M15 3683.37 di bawah tengah band (3682.2–3717.0) · RSI 38 · Stoch 15 · MACD -2.48 · H1 bearish · setup BUY (RSI)"
+    "score": 0,
+    "trigger": null,
+    "confirm": [],
+    "note": "M15 3677.86 di bawah band bawah (3678.2–3718.8) · RSI 35 · Stoch 14 · MACD -3.07 · H1 bearish"
    }
   },
   "fund": {
@@ -1302,25 +1300,25 @@
   "tf": {
    "M10": {
     "bias": "sideways",
-    "score": 1,
-    "price": 3676.27,
-    "ema20": 3699.4,
-    "ema50": 3698.51,
-    "rsi": 28.8,
+    "score": -1,
+    "price": 3676.22,
+    "ema20": 3697.19,
+    "ema50": 3697.64,
+    "rsi": 28.7,
     "n": 299,
-    "slot": 2995572,
-    "at": 1797343248839
+    "slot": 2995573,
+    "at": 1797343848827
    },
    "M15": {
     "bias": "sideways",
     "score": 0,
-    "price": 3676.27,
-    "ema20": 3699.38,
-    "ema50": 3695.99,
-    "rsi": 30.7,
+    "price": 3683.16,
+    "ema20": 3697.83,
+    "ema50": 3695.49,
+    "rsi": 37.9,
     "n": 299,
-    "slot": 1997048,
-    "at": 1797343248853
+    "slot": 1997049,
+    "at": 1797344148831
    },
    "M30": {
     "bias": "sideways",
@@ -1349,7 +1347,7 @@
   "usd_idr": 18399.400914
  },
  "trading_ea": {
-  "at": 1797343607,
+  "at": 1797344207,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -1809,7 +1807,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-15T14:07:12.340Z",
+  "at": "2026-12-15T14:17:12.335Z",
   "videos": [
    {
     "id": 324,
