@@ -1095,6 +1095,50 @@ window.__appBack = () => {
   return false;
 };
 
+// ---------- tarik ke bawah buat refresh (di semua tab & halaman tumpuk; HP pakai scroll window, tablet pakai #main)
+const ptr = Object.assign(document.createElement('div'), { className: 'ptr', innerHTML: '<svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>' });
+document.body.append(ptr);
+const PULL = 72;
+let pull = null;
+const scroller = (t) => (t.closest('#page') ? pageEl : WIDE() ? $('#main') : document.scrollingElement);
+function ptrShow(dy, spin = false) {
+  ptr.style.transform = `translate(-50%, ${Math.min(dy, PULL + 24) - 56}px) rotate(${spin ? 0 : dy * 3}deg)`;
+  ptr.style.opacity = String(Math.min(1, dy / PULL));
+  ptr.classList.toggle('ready', dy >= PULL); ptr.classList.toggle('spin', spin);
+}
+function ptrHide() { ptr.classList.add('back'); ptrShow(0); setTimeout(() => ptr.classList.remove('back'), 260); }
+document.addEventListener('touchstart', (e) => {
+  const t = e.target;
+  if (e.touches.length !== 1 || loading || !data || !$('#sheet-wrap').hidden || !$('#dial').hidden || !$('#gate').hidden) return;
+  if (t.closest('.ai, .carousel, .subs, input, textarea, select') || (aiEl.dataset.state === 'open' && !WIDE())) return;
+  if (!t.closest('#main, #page')) return;
+  const sc = scroller(t);
+  if (sc.scrollTop > 0) return;
+  pull = { y: e.touches[0].clientY, x: e.touches[0].clientX, sc, dy: 0, on: false };
+}, { passive: true });
+document.addEventListener('touchmove', (e) => {
+  if (!pull) return;
+  const dy = e.touches[0].clientY - pull.y, dx = Math.abs(e.touches[0].clientX - pull.x);
+  if (!pull.on) {
+    if (dy < 8 || dx > dy || pull.sc.scrollTop > 0) { if (dy < 0 || dx > dy) pull = null; return; }
+    pull.on = true; ptr.classList.remove('back');
+  }
+  e.preventDefault();
+  pull.dy = Math.max(0, (dy - 8) * 0.5);
+  ptrShow(pull.dy);
+}, { passive: false });
+document.addEventListener('touchend', async () => {
+  if (!pull) return;
+  const go = pull.on && pull.dy >= PULL; pull = null;
+  if (!go) return ptrHide();
+  ptrShow(PULL, true);
+  if (navigator.vibrate) navigator.vibrate(8);
+  await Promise.all([load(true), loadChat(), new Promise((r) => setTimeout(r, 500))]);
+  ptrHide();
+  toast(`Data diperbarui ${synced}`, 1800);
+});
+document.addEventListener('touchcancel', () => { if (pull) { pull = null; ptrHide(); } });
+
 // ---------- mulai
 go(['beranda', 'dompet', 'aktivitas', 'statistik'].includes(store.get('fin-tab')) ? store.get('fin-tab') : 'beranda');
 if (DEMO || token()) { load(); loadChat(); } else gate(true);

@@ -477,3 +477,13 @@ button.row:active { background: var(--surface-2); }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .glass { background: #22252d; } }
+
+/* tarik ke bawah buat refresh */
+.ptr { position: fixed; z-index: 60; top: calc(env(safe-area-inset-top, 0px) + 10px); left: 50%; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); color: var(--muted); box-shadow: 0 6px 18px -6px rgba(0, 0, 0, .7); transform: translate(-50%, -56px); opacity: 0; pointer-events: none; }
+.ptr svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.ptr.ready { color: var(--primary); }
+.ptr.spin { color: var(--primary); }
+.ptr.spin svg { animation: spin .8s linear infinite; }
+.ptr.back { transition: transform .25s ease, opacity .25s ease; }
+@media (min-width: 900px) { .ptr { left: calc((100% - 400px) / 2); } }
+@media (min-width: 1200px) { .ptr { left: calc((100% - 440px) / 2); } }
