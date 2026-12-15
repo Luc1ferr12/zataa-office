@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T10:57:12.053Z",
+ "generated_at": "2026-12-15T11:07:12.057Z",
  "today": "2026-12-15",
  "week_start": "2026-12-14",
  "campaign": null,
@@ -98,15 +98,15 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-15 10:45:48"
+   "updated_at": "2026-12-15 11:01:07"
   },
   {
    "id": "tresearch",
    "name": "Davina",
    "title": "Research & Fundamental",
    "status": "done",
-   "current_task": "Fundamental: netral (belum ada ringkasan hari ini)",
-   "updated_at": "2026-12-15 10:45:48"
+   "current_task": "Fundamental: Fed dilaporkan hike 9 Des (4–4,25%) & USD kuat = tekanan emas; geopolitik Iran/Hormuz jadi penahan. Berita sebagian basi, bias lemah.",
+   "updated_at": "2026-12-15 11:01:07"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-15 10:45:48"
+   "updated_at": "2026-12-15 11:01:07"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-15 10:45:48"
+   "updated_at": "2026-12-15 11:01:07"
   },
   {
    "id": "texec",
@@ -563,6 +563,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-15 11:00:48",
+   "agent_id": "ttech",
+   "message": "M15 berubah arah: bullish → sideways"
+  },
+  {
    "ts": "2026-12-15 10:41:30",
    "agent_id": "video",
    "message": "Film #327 FNC 3-0 G2 (telestrator) antre render laptop"
@@ -681,14 +686,16 @@
    "ts": "2026-12-15 06:30:49",
    "agent_id": "trisk",
    "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-  },
-  {
-   "ts": "2026-12-15 06:30:48",
-   "agent_id": "ttech",
-   "message": "M10 berubah arah: bullish → sideways"
   }
  ],
  "chats": [
+  {
+   "ts": "2026-12-15 11:00:14",
+   "agent_id": "analyst",
+   "to_id": "dir",
+   "kind": "oper",
+   "message": "Laporan harian marketing udah aku kirim ke Bos, 1 konten tayang hari ini 📊"
+  },
   {
    "ts": "2026-12-15 10:41:48",
    "agent_id": "video",
@@ -961,13 +968,6 @@
    "to_id": null,
    "kind": "oper",
    "message": "Bos ACC 1 ide tambahan! \"Wild Card M8 Mulai Kamis! 10 Tim Rebutan 3 Tiket ke Istanbul\" 🎉"
-  },
-  {
-   "ts": "2026-12-14 23:16:03",
-   "agent_id": "sscript",
-   "to_id": "svisual",
-   "kind": "santai",
-   "message": "Galunggung 1982 tuh serem banget ya, 4 mesin mati tapi semua selamat. Merinding pas nulis L4."
   }
  ],
  "stats": {
@@ -1089,9 +1089,14 @@
   "paused": false,
   "balance": 1761.73,
   "today_pnl": -16.72,
-  "price": 3702.72998,
+  "price": 3700.790039,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-15 11:01:07",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-15 10:45:48",
     "decision": "NO TRADE",
@@ -1114,11 +1119,6 @@
    },
    {
     "ts": "2026-12-15 09:45:48",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-15 09:30:49",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1211,7 +1211,7 @@
    1761.73
   ],
   "last": {
-   "ts": "2026-12-15 10:45:48",
+   "ts": "2026-12-15 11:01:07",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1222,8 +1222,8 @@
    "risk_usd": null,
    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
    "fund": {
-    "bias": 0,
-    "note": "netral (belum ada ringkasan hari ini)",
+    "bias": -0.15,
+    "note": "Fed dilaporkan hike 9 Des (4–4,25%) & USD kuat = tekanan emas; geopolitik Iran/Hormuz jadi penahan. Berita sebagian basi, bias lemah.",
     "danger": null,
     "blackout": null
    },
@@ -1232,10 +1232,13 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3702.68 di atas tengah band (3691.8–3711.9) · RSI 55 · Stoch 47 · MACD -0.81 · H1 sideways"
+    "note": "M15 3699.94 di bawah tengah band (3692.5–3711.4) · RSI 51 · Stoch 26 · MACD -1.10 · H1 sideways"
    }
   },
-  "fund": null,
+  "fund": {
+   "bias": -0.15,
+   "note": "Fed dilaporkan hike 9 Des (4–4,25%) & USD kuat = tekanan emas; geopolitik Iran/Hormuz jadi penahan. Berita sebagian basi, bias lemah."
+  },
   "calendar": [
    {
     "title": "Core PPI m/m",
@@ -1297,54 +1300,54 @@
   "tf": {
    "M10": {
     "bias": "sideways",
-    "score": 1,
-    "price": 3702.73,
-    "ema20": 3702.22,
-    "ema50": 3697.2,
-    "rsi": 52,
+    "score": -1,
+    "price": 3699.83,
+    "ema20": 3702,
+    "ema50": 3697.3,
+    "rsi": 48.1,
     "n": 299,
-    "slot": 2995553,
-    "at": 1797331848755
+    "slot": 2995554,
+    "at": 1797332448943
    },
    "M15": {
-    "bias": "bullish",
-    "score": 2,
-    "price": 3701.09,
-    "ema20": 3700.84,
-    "ema50": 3693.76,
-    "rsi": 52.8,
+    "bias": "sideways",
+    "score": 0,
+    "price": 3699.83,
+    "ema20": 3700.74,
+    "ema50": 3693.99,
+    "rsi": 51.2,
     "n": 299,
-    "slot": 1997035,
-    "at": 1797331548762
+    "slot": 1997036,
+    "at": 1797332448954
    },
    "M30": {
     "bias": "bullish",
     "score": 3,
-    "price": 3706.54,
-    "ema20": 3695.63,
-    "ema50": 3692.1,
-    "rsi": 60.9,
+    "price": 3699.83,
+    "ema20": 3696.03,
+    "ema50": 3692.41,
+    "rsi": 54.9,
     "n": 299,
-    "slot": 998517,
-    "at": 1797330648949
+    "slot": 998518,
+    "at": 1797332448964
    },
    "H1": {
     "bias": "sideways",
     "score": -1,
-    "price": 3702.61,
-    "ema20": 3691.12,
+    "price": 3699.83,
+    "ema20": 3691.95,
     "ema50": 3699.89,
-    "rsi": 55.2,
+    "rsi": 53.7,
     "n": 299,
-    "slot": 499258,
-    "at": 1797328848772
+    "slot": 499259,
+    "at": 1797332448976
    }
   },
   "currency": "USC",
   "usd_idr": 18399.400914
  },
  "trading_ea": {
-  "at": 1797332147,
+  "at": 1797332807,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -1804,7 +1807,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-15T10:57:12.339Z",
+  "at": "2026-12-15T11:07:12.360Z",
   "videos": [
    {
     "id": 325,
@@ -1877,7 +1880,7 @@
     "likeRate": 2.3,
     "apv": null,
     "v24": 479,
-    "median": 1114,
+    "median": 1137.5,
     "flag": "flop",
     "url": "https://youtube.com/shorts/3LdPWXolShg"
    },
@@ -1937,7 +1940,7 @@
     "likeRate": 0,
     "apv": 25.06,
     "v24": 187,
-    "median": 1114,
+    "median": 1137.5,
     "flag": "flop",
     "url": "https://youtube.com/shorts/H1i4hQCByBA"
    },
@@ -1997,7 +2000,7 @@
     "likeRate": 0.4,
     "apv": 25.27,
     "v24": 445,
-    "median": 1114,
+    "median": 1137.5,
     "flag": "flop",
     "url": "https://youtube.com/shorts/9k3hDYbyM28"
    },
@@ -2117,7 +2120,7 @@
     "likeRate": 0.8,
     "apv": 61.1,
     "v24": 1114,
-    "median": 1114,
+    "median": 1137.5,
     "flag": null,
     "url": "https://youtube.com/shorts/BM252hR0Nkw"
    }
