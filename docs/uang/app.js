@@ -105,6 +105,42 @@ function toast(t, ms = 3200) {
   clearTimeout(toastT); toastT = setTimeout(() => { el.hidden = true; }, ms);
 }
 
+// ---------- ikon & warna kategori (kotak bulat bertint ala M3)
+const P = {
+  food: '<path d="M7 3v8a2 2 0 0 0 2 2v8M11 3v6a2 2 0 0 1-2 2M7 3v6"/><path d="M16 21V3c2.2 1.2 3.5 3.6 3.5 7v3H16"/>',
+  bag: '<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+  car: '<path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13" r=".6"/><circle cx="16.5" cy="13" r=".6"/>',
+  receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+  card: '<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/>',
+  repeat: '<path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/>',
+  wifi: '<path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a14.5 14.5 0 0 1 20 0"/><circle cx="12" cy="19.5" r=".8"/>',
+  game: '<rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7 10.5v4M5 12.5h4M15.5 12h.01M18 14h.01"/>',
+  heart: '<path d="M12 20s-7.5-4.6-7.5-10A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7.5 3c0 5.4-7.5 10-7.5 10z"/>',
+  home: '<path d="M4 11.5 12 5l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/>',
+  users: '<circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5.5a3.3 3.3 0 0 1 0 6.4M18 14.5a5.5 5.5 0 0 1 3.5 5.5"/>',
+  gift: '<path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13"/><path d="M12 7C10 3 7 4 7.5 6S12 7 12 7s4-1 4.5-1S14 3 12 7"/>',
+  brief: '<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5h6v2M3 12.5h18"/>',
+  scale: '<path d="M12 4v16M7 20h10M5 8h14M5 8l-2.5 6a3 3 0 0 0 5 0zM19 8l-2.5 6a3 3 0 0 0 5 0z"/>',
+  dots: '<circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>',
+  wallet: '<path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3"/><rect x="4" y="8" width="17" height="12" rx="2.5"/><path d="M16.5 14h.01"/>',
+  swap: '<path d="M4 8h14l-3-3M20 16H6l3 3"/>',
+  gold: '<path d="M3 19l3-7h6l3 7zM9 12l3-7h6l3 7"/>',
+  chart: '<path d="M4 19h16M5 15l4-5 4 3 6-7"/>',
+  coin: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M14.5 9.5c-.5-1-1.4-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.6 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1.2 0-2.2-.6-2.6-1.6"/>',
+  bank: '<path d="M3 9.5 12 4l9 5.5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',
+};
+const CAT = {
+  'Makan & Minum': ['food', '#5b8def'], Belanja: ['bag', '#e35d9b'], Transport: ['car', '#26a69a'], Tagihan: ['receipt', '#e0a100'],
+  'Utang & Cicilan': ['card', '#ef6c4a'], Langganan: ['repeat', '#8e63e8'], 'Pulsa & Internet': ['wifi', '#1e9fd6'], Hiburan: ['game', '#d0569a'],
+  Kesehatan: ['heart', '#e5484d'], Rumah: ['home', '#9c7a4a'], Keluarga: ['users', '#4caf7a'], Sedekah: ['gift', '#3fae8c'],
+  Gaji: ['wallet', '#2fa35b'], Bisnis: ['brief', '#3d7be0'], Penyesuaian: ['scale', '#8a94a8'], Tabungan: ['bank', '#3f9e9a'], Lainnya: ['dots', '#8a94a8'],
+};
+const BILL_IC = { langganan: CAT.Langganan, cicilan: CAT['Utang & Cicilan'], utang: CAT['Utang & Cicilan'], tagihan: CAT.Tagihan };
+const SAVE_IC = { emas: ['gold', '#d4a017'], saham: ['chart', '#3d7be0'], crypto: ['coin', '#f08c2e'], reksadana: ['chart', '#26a69a'], 'pasar uang': ['bank', '#26a69a'], deposito: ['bank', '#5b8def'], tabungan: ['bank', '#3f9e9a'] };
+const icon = ([k, c] = CAT.Lainnya, sm = '') => `<span class="ic ${sm}" style="--c:${c}"><svg viewBox="0 0 24 24">${P[k]}</svg></span>`;
+const catIcon = (k, sm) => icon(CAT[k] ?? (/makan|minum|jajan|kopi/i.test(k) ? CAT['Makan & Minum'] : CAT.Lainnya), sm);
+const txIcon = (r) => (r.tipe === 'pindah' ? icon(r.ke_akun === 'Tabungan' || r.akun === 'Tabungan' ? CAT.Tabungan : ['swap', '#6f7fa3']) : catIcon(r.kategori));
+
 // ---------- hitungan tampilan (cuma ngelompokin data dari server)
 const txs = () => data?.tx ?? [];
 const spentOn = (d) => txs().filter((r) => r.tipe === 'keluar' && r.tanggal === d && !NOT_DAILY.test(r.kategori)).reduce((s, r) => s + r.nominal, 0);
@@ -119,14 +155,24 @@ function monthStats(m) {
 const billState = (b) => {
   if (!b.aktif) return { cls: 'ok', txt: 'nonaktif' };
   if (b.left == null) return { cls: 'ok', txt: '—' };
-  if (b.left < 0) return { cls: 'late', txt: `telat ${-b.left} hr` };
+  if (b.left < 0) return { cls: 'late', txt: `telat ${-b.left} hari` };
   if (b.left === 0) return { cls: 'late', txt: 'hari ini' };
   if (b.left <= 5) return { cls: 'soon', txt: `${b.left} hari lagi` };
   return { cls: 'ok', txt: `${b.left} hari lagi` };
 };
-const leader = (k, v, cls = '') => `<div class="leader"><span>${esc(k)}</span><span class="dots"></span><span class="num ${cls}">${v}</span></div>`;
+const money = (n, sign = '') => `${sign}Rp ${rpBare(n)}`;
+// progress bergelombang (M3 Expressive): gelombang sepanjang yang terpakai, garis lurus sisanya
+function wave(pct, over) {
+  const W = 300, H = 22, mid = 11, x = Math.max(4, Math.min(W - 4, (pct / 100) * W));
+  let d = `M2 ${mid}`;
+  for (let i = 2; i <= x; i += 2) d += ` L${i} ${(mid + Math.sin(i / 7) * 4.5).toFixed(2)}`;
+  return `<svg class="wave ${over ? 'over' : ''}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
+    <path class="track" d="M${Math.min(W - 2, x + 9)} ${mid} L${W - 2} ${mid}" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path class="fill" d="${d}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <circle class="dot" cx="${W - 3}" cy="${mid}" r="3"/></svg>`;
+}
 
-// ---------- tampilan: Hari ini
+// ---------- tampilan: Ringkasan
 function renderHari() {
   const d = data, t = d.today;
   const spent = spentOn(t);
@@ -143,72 +189,73 @@ function renderHari() {
   $('#v-hari').innerHTML = `
     <div class="hero">
       <div class="label">Uang siap pakai${DEMO ? '<span class="demo-flag">DEMO</span>' : ''}</div>
-      <div class="big ${d.cash < 0 ? 'out' : ''}"><small>Rp</small>${d.cash < 0 ? '−' : ''}${rpBare(d.cash)}</div>
-      <div class="accts">${accts.map(([k, v]) => leader(k, `${v < 0 ? '−' : ''}${rpBare(v)}`, v < 0 ? 'out' : '')).join('') || '<span class="muted">Belum ada akun</span>'}</div>
+      <div class="big"><small>Rp</small>${d.cash < 0 ? '−' : ''}${rpBare(d.cash)}</div>
+      <div class="accts">${accts.map(([k, v]) => `<div class="acct ${v < 0 ? 'neg' : ''}">${esc(k)}<b>${v < 0 ? '−' : ''}${rpBare(v)}</b></div>`).join('') || '<div class="acct">Belum ada akun</div>'}</div>
     </div>
 
+    <div class="duo">
+      <div><span>Pengeluaran ${BULAN[+t.slice(5, 7) - 1].slice(0, 3)}</span><b class="out">${money(ms.keluar)}</b></div>
+      <div><span>Pemasukan ${BULAN[+t.slice(5, 7) - 1].slice(0, 3)}</span><b class="in">${money(ms.masuk)}</b></div>
+    </div>
+
+    <div class="grid2">
     <div class="block">
-      <div class="row-head"><h2 class="h-label">Jatah hari ini</h2><span class="muted" style="font-size:12px">sisa ${d.days} hari di ${BULAN[+t.slice(5, 7) - 1]}</span></div>
+      <div class="row-head"><h2 class="h-label">Jatah hari ini</h2><span class="chip-pill">sisa ${d.days} hari</span></div>
       ${j ? `
       <div class="card jatah">
         <div class="jatah-top">
-          <div><div class="muted" style="font-size:12px">Maks dipakai</div><div class="num lg">${rp(j.total)}</div></div>
-          <div class="side">sudah keluar<span class="num ${spent > j.total ? 'out' : ''}">${rp(spent)}</span></div>
+          <div><div class="lbl">Maks dipakai</div><div class="lg num">${money(j.total)}</div></div>
+          <div class="side">sudah keluar<span class="num ${spent > j.total ? 'out' : ''}">${money(spent)}</span></div>
         </div>
-        <div class="meter ${spent > j.total ? 'over' : ''}"><i style="width:${pct}%"></i></div>
-        <div class="meter-cap"><span>${spent > j.total ? `lewat ${rp(spent - j.total)}` : `sisa ${rp(j.total - spent)}`}</span><span>${d.spentYesterday ? `kemarin ${rp(d.spentYesterday)}` : 'kemarin belum ada catatan'}</span></div>
+        ${wave(pct, spent > j.total)}
+        <div class="meter-cap"><span>${spent > j.total ? `lewat ${money(spent - j.total)}` : `sisa ${money(j.total - spent)}`}</span><span>${d.spentYesterday ? `kemarin ${money(d.spentYesterday)}` : 'kemarin belum ada catatan'}</span></div>
         <div class="split">
-          <div><span>Makan</span><b class="num">${short(j.makan)}</b></div>
-          <div><span>Bensin</span><b class="num">${short(j.bensin)}</b></div>
-          <div><span>Lainnya</span><b class="num">${short(j.lain)}</b></div>
+          <div>${icon(CAT['Makan & Minum'], 'sm')}<div><span>Makan</span><b class="num">${short(j.makan)}</b></div></div>
+          <div>${icon(CAT.Transport, 'sm')}<div><span>Bensin</span><b class="num">${short(j.bensin)}</b></div></div>
+          <div>${icon(CAT.Lainnya, 'sm')}<div><span>Lain</span><b class="num">${short(j.lain)}</b></div></div>
         </div>
-      </div>` : `<div class="alert"><b>Uang siap pakai nggak cukup</b> buat nutup tagihan bulan ini. Kurang ${rp(d.kurang)}.</div>`}
+      </div>` : `<div class="alert"><b>Uang siap pakai nggak cukup</b> buat nutup tagihan bulan ini. Kurang ${money(d.kurang)}.</div>`}
     </div>
 
     <div class="block">
-      <div class="row-head"><h2 class="h-label">Tagihan sampai akhir bulan</h2><button class="link" data-go="tagihan">semua</button></div>
-      <div class="card">
-        ${dueNow.length ? `<div class="reserve-line"><span class="muted">Perlu disisihkan</span><b class="num">${rp(d.reserve)}</b></div>
-        ${dueNow.slice(0, 4).map(billRow).join('')}` : '<div class="pad muted">Nggak ada tagihan yang belum dibayar bulan ini.</div>'}
-      </div>
+      <div class="row-head"><h2 class="h-label">Tagihan bulan ini</h2><button class="link" data-go="tagihan">Lihat semua</button></div>
+      ${dueNow.length ? `<div class="list"><div class="reserve"><span class="muted">Perlu disisihkan</span><b class="num">${money(d.reserve)}</b></div>${dueNow.slice(0, 3).map((b) => billRow(b, true)).join('')}</div>`
+        : '<div class="card pad muted">Nggak ada tagihan yang belum dibayar bulan ini.</div>'}
+    </div>
     </div>
 
-    <div class="block">
-      <h2 class="h-label">${BULAN[+t.slice(5, 7) - 1]}</h2>
-      <div class="card">
-        <div class="month3">
-          <div><span>Masuk</span><b class="num in">${short(ms.masuk)}</b></div>
-          <div><span>Keluar</span><b class="num out">${short(ms.keluar)}</b></div>
-          <div><span>Selisih</span><b class="num">${ms.masuk - ms.keluar < 0 ? '−' : ''}${short(Math.abs(ms.masuk - ms.keluar))}</b></div>
-        </div>
-        ${ms.kat.length ? `<div class="cats">${ms.kat.slice(0, 6).map(([k, v]) => `
-          <div class="cat"><span>${esc(k)}<span class="pct">${Math.round((v / ms.keluar) * 100)}%</span></span><span class="num">${rpBare(v)}</span>
-          <div class="bar"><i style="width:${(v / maxKat) * 100}%"></i></div></div>`).join('')}</div>` : ''}
-      </div>
-    </div>
+    ${ms.kat.length ? `<div class="block">
+      <div class="row-head"><h2 class="h-label">Keluar per kategori</h2><span class="chip-pill">${BULAN[+t.slice(5, 7) - 1]}</span></div>
+      <div class="card"><div class="cats">${ms.kat.slice(0, 6).map(([k, v]) => `
+        <div class="cat" style="--c:${(CAT[k] ?? CAT.Lainnya)[1]}">${catIcon(k, 'sm')}<span class="name">${esc(k)}<span class="pct">${Math.round((v / ms.keluar) * 100)}%</span></span><span class="num">${rpBare(v)}</span>
+        <div class="bar"><i style="width:${(v / maxKat) * 100}%"></i></div></div>`).join('')}</div></div>
+    </div>` : ''}
 
     <div class="block">
-      <h2 class="h-label">Pengeluaran harian · 14 hari</h2>
+      <div class="row-head"><h2 class="h-label">Pengeluaran harian</h2><span class="chip-pill">14 hari</span></div>
       <div class="card">
-        <div class="spark">${vals.map((v, i) => `<div class="${days[i] === t ? 'today' : ''} ${v ? '' : 'zero'}" title="${dayName(days[i])}: ${rp(v)}"><i style="height:${(v / vmax) * 100}%"></i></div>`).join('')}</div>
+        <div class="spark">${vals.map((v, i) => `<div class="${days[i] === t ? 'today' : ''} ${v ? '' : 'zero'}" title="${dayName(days[i])}: ${rp(v)}"><i style="height:${Math.max(6, (v / vmax) * 100)}%"></i></div>`).join('')}</div>
         <div class="spark-x">${days.map((x, i) => `<span>${i % 2 === 1 || x === t ? +x.slice(8) : ''}</span>`).join('')}</div>
       </div>
     </div>
-    ${IN_APP ? '' : '<p class="muted" style="font-size:13px;text-align:center">Pakai Android? <a class="link" href="BukuKas.apk" download>Pasang app Buku Kas (.apk)</a></p>'}`;
+    ${IN_APP ? '' : '<p class="apk-link">Pakai Android? <a class="link" href="BukuKas.apk" download>Pasang app Buku Kas (.apk)</a></p>'}`;
 }
 const IN_APP = /BukuKasApp/.test(navigator.userAgent);
 
-function billRow(b) {
+function billRow(b, compact = false) {
   const s = billState(b);
+  const pay = b.aktif ? `<button class="btn sm ${b.left != null && b.left <= 5 ? 'primary' : 'tonal'}" data-pay="${b.id}">Bayar${b.period ? ` ${BULAN[+b.period.slice(5) - 1].slice(0, 3)}` : ''}</button>` : '';
   return `<div class="bill">
-    <div><div class="name">${esc(b.nama)}</div>
-      <div class="meta">${esc(b.jenis)} · tgl ${b.tgl}${b.every > 1 ? ` · tiap ${b.every} bln` : ''}${b.akun ? ` · ${esc(b.akun)}` : ''}${b.sisa !== '' ? ` · sisa ${b.sisa}×` : ''}</div></div>
-    <div class="amt"><div class="num">${rpBare(b.nominal)}</div><span class="stamp ${s.cls}">${s.txt}</span></div>
-    ${b.aktif ? `<div class="acts"><button class="btn sm ${b.left != null && b.left <= 5 ? 'primary' : ''}" data-pay="${b.id}">Bayar ${b.period ? `(${BULAN[+b.period.slice(5) - 1].slice(0, 3)})` : ''}</button><button class="btn sm" data-editbill="${b.id}">Ubah</button></div>` : `<div class="acts"><button class="btn sm" data-editbill="${b.id}">Ubah</button></div>`}
+    <div class="top-line">${icon(BILL_IC[b.jenis] ?? CAT.Tagihan)}
+      <div class="body" style="flex:1;min-width:0"><div class="what" style="font-weight:600">${esc(b.nama)}</div>
+        <div class="meta muted" style="font-size:12.5px">tgl ${b.tgl}${b.every > 1 ? ` · tiap ${b.every} bln` : ''}${b.akun ? ` · <span class="akun">${esc(b.akun)}</span>` : ''}${b.sisa !== '' ? ` · sisa ${b.sisa}×` : ''}</div></div>
+      <div class="end" style="text-align:right"><div class="num" style="font-weight:700">${money(b.nominal)}</div><span class="stamp ${s.cls}">${s.txt}</span></div>
+    </div>
+    ${compact ? '' : `<div class="acts">${pay}<button class="btn sm" data-editbill="${b.id}">Ubah</button></div>`}
   </div>`;
 }
 
-// ---------- tampilan: Catatan
+// ---------- tampilan: Aktivitas
 function renderCatatan() {
   const t = data.today;
   const months = [...new Set(txs().map((r) => r.tanggal.slice(0, 7)))].sort();
@@ -225,29 +272,30 @@ function renderCatatan() {
 
   $('#v-catatan').innerHTML = `
     <div class="toolbar">
+      <input class="search" type="search" placeholder="Cari bakso, GoPay, 25000…" value="${esc(ui.q)}" id="q">
       <div class="month-sw">
         <button data-mon="-1" ${i <= 0 ? 'disabled' : ''} aria-label="Bulan sebelumnya">‹</button>
-        <strong>${monthName(ui.month)}</strong>
+        <strong>${BULAN[+ui.month.slice(5) - 1].slice(0, 3)} ${ui.month.slice(0, 4)}</strong>
         <button data-mon="1" ${i >= months.length - 1 ? 'disabled' : ''} aria-label="Bulan berikutnya">›</button>
       </div>
-      <input class="search" type="search" placeholder="Cari: bakso, GoPay, 25000…" value="${esc(ui.q)}" id="q">
     </div>
-    <div class="toolbar">
-      <div class="seg" id="tfilter">${[['all', 'Semua'], ['keluar', 'Keluar'], ['masuk', 'Masuk'], ['pindah', 'Pindah']].map(([v, l]) => `<button data-v="${v}" class="${ui.type === v ? 'on' : ''}">${l}</button>`).join('')}</div>
+    <div class="duo">
+      <div><span>Pengeluaran</span><b class="out">${money(ms.keluar)}</b></div>
+      <div><span>Pemasukan</span><b class="in">${money(ms.masuk)}</b></div>
     </div>
-    <div class="mtot"><span>Masuk <b class="num in">${rp(ms.masuk)}</b></span><span>Keluar <b class="num out">${rp(ms.keluar)}</b></span><span>${ms.sel.length} catatan</span></div>
+    <div class="seg" id="tfilter">${[['all', `Semua · ${ms.sel.length}`], ['keluar', 'Keluar'], ['masuk', 'Masuk'], ['pindah', 'Pindah']].map(([v, l]) => `<button data-v="${v}" class="${ui.type === v ? 'on' : ''}">${l}</button>`).join('')}</div>
     ${rows.length ? [...byDay].map(([d, list]) => {
-      const out = list.filter((r) => r.tipe === 'keluar').reduce((s, r) => s + r.nominal, 0);
-      return `<div class="day"><div class="day-h"><strong>${dayName(d)}</strong>${out ? `<span class="num">−${rpBare(out)}</span>` : ''}</div>
-        <div class="card">${list.map(txRow).join('')}</div></div>`;
-    }).join('') : `<div class="empty">${q || ui.type !== 'all' ? 'Nggak ada yang cocok.' : 'Belum ada catatan bulan ini.'}<br><button class="btn" data-new>Catat sekarang</button></div>`}`;
+      const net = list.reduce((s, r) => s + (r.tipe === 'masuk' ? r.nominal : r.tipe === 'keluar' ? -r.nominal : 0), 0);
+      return `<div class="day"><div class="day-h"><strong>${dayName(d)}</strong>${net ? `<span class="num ${net > 0 ? 'in' : ''}">${net > 0 ? '+' : '−'} Rp ${rpBare(net)}</span>` : ''}</div>
+        <div class="list">${list.map(txRow).join('')}</div></div>`;
+    }).join('') : `<div class="empty">${q || ui.type !== 'all' ? 'Nggak ada yang cocok.' : 'Belum ada catatan bulan ini.'}<br><button class="btn primary" data-new>Catat sekarang</button></div>`}`;
 }
 function txRow(r) {
-  const sign = r.tipe === 'masuk' ? '+' : r.tipe === 'keluar' ? '−' : '';
+  const sign = r.tipe === 'masuk' ? '+ ' : r.tipe === 'keluar' ? '− ' : '';
   const cls = r.tipe === 'masuk' ? 'in' : r.tipe === 'keluar' ? 'out' : 'mv';
   const what = r.ket || r.kategori;
-  const meta = r.tipe === 'pindah' ? `${r.akun} → ${r.ke_akun}` : `${r.kategori} · ${r.akun}`;
-  return `<button class="tx" data-tx="${r.id}"><span class="what">${esc(what)}</span><span class="num amt ${cls}">${sign}${rpBare(r.nominal)}</span><span class="meta">${esc(meta)}</span></button>`;
+  const meta = r.tipe === 'pindah' ? `<span class="akun">${esc(r.akun)}</span>→<span class="akun">${esc(r.ke_akun)}</span>` : `<span class="akun">${esc(r.akun)}</span>${esc(r.kategori)}`;
+  return `<button class="row" data-tx="${r.id}">${txIcon(r)}<div class="body"><div class="what">${esc(what)}</div><div class="meta">${meta}</div></div><div class="end"><div class="amt ${cls}">${sign}Rp ${rpBare(r.nominal)}</div></div></button>`;
 }
 
 // ---------- tampilan: Tagihan
@@ -256,10 +304,13 @@ function renderTagihan() {
   const off = data.bills.filter((b) => !b.aktif);
   const perBulan = on.reduce((s, b) => s + b.nominal / (b.every || 1), 0);
   $('#v-tagihan').innerHTML = `
-    <div class="row-head"><h2 class="h-label">Tagihan rutin</h2><button class="btn sm" data-newbill>+ Tagihan</button></div>
-    <div class="mtot"><span>${on.length} aktif</span><span>±<b class="num">${rp(perBulan)}</b> / bulan</span><span>disisihkan bulan ini <b class="num">${rp(data.reserve)}</b></span></div>
-    ${on.length ? `<div class="card block">${on.map(billRow).join('')}</div>` : '<div class="empty">Belum ada tagihan rutin.<br>Catat cicilan, langganan, atau utang biar diingetin H-5 & H-3.</div>'}
-    ${off.length ? `<h2 class="h-label">Nonaktif / lunas</h2><div class="card">${off.map(billRow).join('')}</div>` : ''}`;
+    <div class="duo">
+      <div><span>Disisihkan bulan ini</span><b>${money(data.reserve)}</b></div>
+      <div><span>${on.length} aktif · per bulan</span><b>${money(Math.round(perBulan))}</b></div>
+    </div>
+    <div class="row-head"><h2 class="h-label">Tagihan rutin</h2><button class="btn sm tonal" data-newbill>+ Tagihan</button></div>
+    ${on.length ? `<div class="list block">${on.map((b) => billRow(b)).join('')}</div>` : '<div class="empty">Belum ada tagihan rutin.<br>Catat cicilan, langganan, atau utang biar diingetin H-5 & H-3.</div>'}
+    ${off.length ? `<div class="row-head"><h2 class="h-label">Nonaktif / lunas</h2></div><div class="list">${off.map((b) => billRow(b)).join('')}</div>` : ''}`;
 }
 
 // ---------- tampilan: Tabungan
@@ -267,16 +318,16 @@ function renderTabungan() {
   const p = data.portfolio ?? { list: [], total: 0, modal: 0 };
   const g = p.total - p.modal;
   $('#v-tabungan').innerHTML = `
-    <div class="hero">
+    <div class="hero alt">
       <div class="label">Tabungan & investasi</div>
       <div class="big"><small>Rp</small>${rpBare(p.total)}</div>
-      <div class="muted" style="font-size:13px">modal ${rp(p.modal)}${p.modal && g ? ` · <span class="${g > 0 ? 'in' : 'out'}">${g > 0 ? '+' : '−'}${rp(Math.abs(g))} (${((g / p.modal) * 100).toFixed(1)}%)</span>` : ''} · di luar uang siap pakai</div>
+      <div class="accts"><div class="acct">Modal<b>${rpBare(p.modal)}</b></div>${p.modal && g ? `<div class="acct">${g > 0 ? 'Untung' : 'Rugi'}<b class="${g > 0 ? 'in' : 'out'}">${g > 0 ? '+' : '−'}${rpBare(Math.abs(g))} · ${((g / p.modal) * 100).toFixed(1)}%</b></div>` : ''}<div class="acct">Di luar<b>uang siap pakai</b></div></div>
     </div>
-    <div class="row-head"><h2 class="h-label">Aset</h2><button class="btn sm" data-newsave>+ Setor / update nilai</button></div>
-    ${p.list.length ? `<div class="card">${p.list.map((a) => {
+    <div class="row-head"><h2 class="h-label">Aset</h2><button class="btn sm tonal" data-newsave>+ Setor / nilai</button></div>
+    ${p.list.length ? `<div class="list">${p.list.map((a) => {
       const v = a.nilai ?? a.modal, gg = a.nilai != null ? a.nilai - a.modal : 0;
-      return `<div class="asset"><div><div>${esc(a.aset)}</div><div class="meta">${esc(a.jenis)}${a.nilaiTgl ? ` · nilai per ${+a.nilaiTgl.slice(8)} ${BULAN[+a.nilaiTgl.slice(5, 7) - 1].slice(0, 3)}` : ' · nilai = modal'}</div></div>
-        <div class="r"><div class="num">${rpBare(v)}</div>${gg ? `<div class="gain num ${gg > 0 ? 'in' : 'out'}">${gg > 0 ? '+' : '−'}${rpBare(Math.abs(gg))}</div>` : `<div class="gain muted">modal ${short(a.modal)}</div>`}</div></div>`;
+      return `<div class="row">${icon(SAVE_IC[String(a.jenis).toLowerCase()] ?? CAT.Tabungan)}<div class="body"><div class="what">${esc(a.aset)}</div><div class="meta">${esc(a.jenis)}${a.nilaiTgl ? ` · nilai per ${+a.nilaiTgl.slice(8)} ${BULAN[+a.nilaiTgl.slice(5, 7) - 1].slice(0, 3)}` : ' · nilai = modal'}</div></div>
+        <div class="end"><div class="amt">${money(v)}</div>${gg ? `<div class="gain ${gg > 0 ? 'in' : 'out'}">${gg > 0 ? '+' : '−'}${rpBare(Math.abs(gg))}</div>` : `<div class="gain muted">modal ${short(a.modal)}</div>`}</div></div>`;
     }).join('')}</div>` : '<div class="empty">Belum ada tabungan / investasi yang dicatat.</div>'}`;
 }
 
@@ -291,6 +342,7 @@ function render() {
 function go(name) {
   if (name === 'nabila' && matchMedia('(min-width: 900px)').matches) { $('#nb-text').focus(); return; }
   tab = name;
+  $('#page-title').textContent = { hari: 'Ringkasan', catatan: 'Aktivitas', tagihan: 'Tagihan', tabungan: 'Tabungan', nabila: 'Nabila' }[name];
   document.body.classList.toggle('tab-nabila', name === 'nabila');
   $$('[data-tab]').forEach((b) => b.classList.toggle('on', b.dataset.tab === name));
   $$('.view').forEach((v) => { v.hidden = v.id !== `v-${name}`; });
@@ -354,7 +406,7 @@ sheetEl.addEventListener('submit', async (e) => {
     toast(r.text?.split('\n')[0] ?? 'Tersimpan');
   } catch (x) { err.textContent = x.message; btn.disabled = false; btn.textContent = label; }
 });
-const chips = (name, list, val, extra = true) => `<div class="chips" data-chips="${name}">${list.map((v) => `<button type="button" data-v="${esc(v)}" class="${v === val ? 'on' : ''}">${esc(v)}</button>`).join('')}${extra ? `<input type="text" placeholder="lainnya…" value="${val && !list.includes(val) ? esc(val) : ''}" data-free="${name}">` : ''}</div>`;
+const chips = (name, list, val, extra = true) => `<div class="chips" data-chips="${name}">${list.map((v) => `<button type="button" data-v="${esc(v)}" class="${v === val ? 'on' : ''}">${name === 'kategori' ? catIcon(v, 'sm') : ''}${esc(v)}</button>`).join('')}${extra ? `<input type="text" placeholder="lainnya…" value="${val && !list.includes(val) ? esc(val) : ''}" data-free="${name}">` : ''}</div>`;
 sheetEl.addEventListener('click', (e) => {
   const b = e.target.closest('[data-chips] button');
   if (b) {
@@ -464,10 +516,10 @@ function openBill(b = null) {
     </div>
     <div class="two">
       <label class="field"><span>Sisa kali (cicilan)</span><input type="number" name="sisa" min="0" inputmode="numeric" value="${b?.sisa ?? ''}" placeholder="kosong = terus"></label>
-      <label class="field"><span>Lunas s/d periode</span><input type="month" name="lunas" value="${b?.lunas ?? ''}" style="width:100%;height:44px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);padding:0 12px;font-size:16px"></label>
+      <label class="field"><span>Lunas s/d periode</span><input type="month" name="lunas" value="${b?.lunas ?? ''}"></label>
     </div>
     <div class="field"><span>Bayar pakai</span>${chips('akun', knownAkun(), b?.akun ?? '')}</div>
-    ${b ? `<label class="field" style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="aktif" ${b.aktif ? 'checked' : ''} style="width:20px;height:20px"> <span style="margin:0;text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink)">Masih aktif (diingetin H-5 & H-3)</span></label>` : ''}
+    ${b ? `<label class="check"><input type="checkbox" name="aktif" ${b.aktif ? 'checked' : ''}> Masih aktif (diingetin H-5 & H-3)</label>` : ''}
     <p class="err-line"></p>
     <div class="sheet-acts">${b ? `<button type="button" class="btn danger" data-delbill="${b.id}">Hapus</button>` : '<button type="button" class="btn" data-close>Batal</button>'}<button type="submit" class="btn primary">Simpan</button></div>`,
   () => {
@@ -496,7 +548,7 @@ const fmtTime = (t) => new Date(t).toLocaleTimeString('id-ID', { hour: '2-digit'
 const fmtReply = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/&lt;b&gt;(.+?)&lt;\/b&gt;/g, '<b>$1</b>');
 function drawChat() {
   if (!chat.length) {
-    log.innerHTML = `<div class="nb-empty"><img src="../assets/office/busts/sec.webp" alt="">Halo Bos. Ketik aja pengeluaran, pemasukan, tagihan, atau kirim foto struk, nanti saya catet ke sheet.<br><br><span style="font-family:var(--mono);font-size:12.5px">"bensin 30rb, makan 25rb cash"</span></div>`;
+    log.innerHTML = `<div class="nb-empty"><img src="../assets/office/busts/sec.webp" alt="">Halo Bos. Ketik aja pengeluaran, pemasukan, tagihan, atau kirim foto struk, nanti saya catet ke sheet.<br><code>bensin 30rb, makan 25rb cash</code></div>`;
     return;
   }
   let last = '';
