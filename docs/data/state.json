@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T07:07:12.053Z",
+ "generated_at": "2026-12-15T07:17:12.055Z",
  "today": "2026-12-15",
  "week_start": "2026-12-14",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-15 07:00:49"
+   "updated_at": "2026-12-15 07:15:48"
   },
   {
    "id": "tresearch",
@@ -106,15 +106,15 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed naik 25bp ke 4,00–4,25% (9 Des), sinyal hike lagi; bearish emas. Tak ada berita 24 jam & harga live terverifikasi.",
-   "updated_at": "2026-12-15 07:00:49"
+   "updated_at": "2026-12-15 07:15:48"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Belum ada pantulan band · H1 bearish",
-   "updated_at": "2026-12-15 07:00:49"
+   "current_task": "Belum ada pantulan band · H1 sideways",
+   "updated_at": "2026-12-15 07:15:48"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-15 07:00:49"
+   "updated_at": "2026-12-15 07:15:48"
   },
   {
    "id": "texec",
@@ -549,6 +549,16 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-15 07:10:48",
+   "agent_id": "ttech",
+   "message": "M10 berubah arah: sideways → bullish"
+  },
+  {
+   "ts": "2026-12-15 07:10:43",
+   "agent_id": "video",
+   "message": "Render laptop video #326 gagal, cek logs/laptop-worker.log di laptop"
+  },
+  {
    "ts": "2026-12-15 07:00:48",
    "agent_id": "ttech",
    "message": "M10 berubah arah: bullish → sideways"
@@ -662,16 +672,6 @@
    "ts": "2026-12-15 04:01:50",
    "agent_id": "researcher",
    "message": "Nemu 1 topik baru"
-  },
-  {
-   "ts": "2026-12-15 03:35:35",
-   "agent_id": "publisher",
-   "message": "Posting #325 ke TikTok + YouTube ✅"
-  },
-  {
-   "ts": "2026-12-15 03:34:38",
-   "agent_id": "video",
-   "message": "video #325 dirender di laptop & dikirim ke Owner"
   }
  ],
  "chats": [
@@ -967,30 +967,30 @@
    "yt_posted": 4,
    "yt_pending": 0,
    "yt_scheduled": 4,
-   "views": 2571,
-   "likes": 24,
+   "views": 2628,
+   "likes": 25,
    "comments": 0,
    "shares": 0,
    "saves": 0,
-   "yt_views": 1705,
+   "yt_views": 1727,
    "top": [
     {
      "title": "Panglima Ini Diasapi Sebulan dan Masih Duduk Sampai Sekarang",
      "format": "shorts",
      "pillar": "ritual_mistis",
-     "views": 1226
+     "views": 1230
     },
     {
      "title": "Sapu Bersih 3-0! Xipto Rebut Tiket Terakhir SEA ke VCT Pacific Kickoff 2027 Bangkok",
      "format": "video",
      "pillar": "news",
-     "views": 615
+     "views": 632
     },
     {
      "title": "Ibu Kota Kekaisaran Pertama di Dunia Belum Pernah Ketemu",
      "format": "shorts",
      "pillar": "lost_civilizations",
-     "views": 479
+     "views": 497
     }
    ],
    "clicks": 0,
@@ -1014,7 +1014,7 @@
    "yt_posted": 14,
    "yt_pending": 0,
    "yt_scheduled": 0,
-   "views": 20352,
+   "views": 20353,
    "likes": 261,
    "comments": 9,
    "shares": 0,
@@ -1075,9 +1075,14 @@
   "paused": false,
   "balance": 1761.73,
   "today_pnl": -16.72,
-  "price": 3701.949951,
+  "price": 3706.530029,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-15 07:15:48",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-15 07:00:49",
     "decision": "NO TRADE",
@@ -1100,11 +1105,6 @@
    },
    {
     "ts": "2026-12-15 06:00:49",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-   },
-   {
-    "ts": "2026-12-15 05:45:48",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
    }
@@ -1197,7 +1197,7 @@
    1761.73
   ],
   "last": {
-   "ts": "2026-12-15 07:00:49",
+   "ts": "2026-12-15 07:15:48",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1214,11 +1214,11 @@
     "blackout": null
    },
    "tech": {
-    "bias": "bearish",
+    "bias": "sideways",
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3697.37 di atas tengah band (3681.9–3708.8) · RSI 59 · Stoch 25 · MACD -1.11 · H1 bearish"
+    "note": "M15 3701.95 di atas tengah band (3687.5–3706.5) · RSI 62 · Stoch 50 · MACD -0.57 · H1 sideways"
    }
   },
   "fund": {
@@ -1285,26 +1285,26 @@
   "proposals": [],
   "tf": {
    "M10": {
-    "bias": "sideways",
-    "score": 1,
-    "price": 3694.61,
-    "ema20": 3695.2,
-    "ema50": 3688.16,
-    "rsi": 52.2,
+    "bias": "bullish",
+    "score": 3,
+    "price": 3702.96,
+    "ema20": 3695.94,
+    "ema50": 3688.74,
+    "rsi": 63.1,
     "n": 299,
-    "slot": 2995530,
-    "at": 1797318048672
+    "slot": 2995531,
+    "at": 1797318648876
    },
    "M15": {
     "bias": "bullish",
     "score": 3,
-    "price": 3694.61,
-    "ema20": 3692.35,
-    "ema50": 3685.78,
-    "rsi": 56.1,
+    "price": 3703.16,
+    "ema20": 3693.38,
+    "ema50": 3686.46,
+    "rsi": 63.9,
     "n": 299,
-    "slot": 1997020,
-    "at": 1797318048684
+    "slot": 1997021,
+    "at": 1797318948754
    },
    "M30": {
     "bias": "sideways",
@@ -1333,7 +1333,7 @@
   "usd_idr": 18399.400914
  },
  "trading_ea": {
-  "at": 1797318407,
+  "at": 1797318947,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -1793,7 +1793,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-15T07:07:12.367Z",
+  "at": "2026-12-15T07:17:12.351Z",
   "videos": [
    {
     "id": 325,
@@ -1801,12 +1801,12 @@
     "title": "Wild Card M8 Mulai Kamis! 10 Tim Rebutan 3 Tiket ke Istanbul",
     "posted_at": "2026-12-15T03:35:35.000Z",
     "yt": 240,
-    "tt": 11,
-    "total": 251,
-    "likeRate": 1.2,
+    "tt": 29,
+    "total": 269,
+    "likeRate": 1.1,
     "apv": null,
     "v24": null,
-    "median": 582,
+    "median": 607,
     "flag": null,
     "url": "https://youtube.com/shorts/ZZ1KAODHHAw"
    },
@@ -1846,12 +1846,12 @@
     "title": "Sapu Bersih 3-0! Xipto Rebut Tiket Terakhir SEA ke VCT Pacific Kickoff 2027 Bangkok",
     "posted_at": "2026-12-14T06:51:34.000Z",
     "yt": 436,
-    "tt": 179,
-    "total": 615,
+    "tt": 196,
+    "total": 632,
     "likeRate": 0.3,
     "apv": null,
-    "v24": null,
-    "median": 582,
+    "v24": 632,
+    "median": 607,
     "flag": null,
     "url": "https://youtube.com/shorts/TlcBAt5P_BQ"
    },
@@ -1896,7 +1896,7 @@
     "likeRate": 1.4,
     "apv": null,
     "v24": 1931,
-    "median": 582,
+    "median": 607,
     "flag": "hot",
     "url": "https://youtube.com/shorts/DQRs89XtUV0"
    },
@@ -1941,7 +1941,7 @@
     "likeRate": 1.1,
     "apv": null,
     "v24": 578,
-    "median": 582,
+    "median": 607,
     "flag": null,
     "url": "https://youtube.com/shorts/6eb1GaOUpqA"
    },
@@ -2001,8 +2001,8 @@
     "likeRate": 1.6,
     "apv": null,
     "v24": 902,
-    "median": 582,
-    "flag": "hot",
+    "median": 607,
+    "flag": null,
     "url": "https://youtube.com/shorts/HFAjLCSPRx0"
    },
    {
@@ -2056,12 +2056,12 @@
     "title": "MCT SEA Mulai Hari Ini! Bigetron Academy di Grup D",
     "posted_at": "2026-12-09T03:18:31.000Z",
     "yt": 791,
-    "tt": 254,
-    "total": 1045,
+    "tt": 255,
+    "total": 1046,
     "likeRate": 0.4,
     "apv": null,
     "v24": 825,
-    "median": 582,
+    "median": 607,
     "flag": null,
     "url": "https://youtube.com/shorts/lcUSTPEtU1s"
    },
@@ -2121,7 +2121,7 @@
     "likeRate": 1.1,
     "apv": null,
     "v24": 1549,
-    "median": 582,
+    "median": 607,
     "flag": "hot",
     "url": "https://youtube.com/shorts/Wv0HpG_YZMY"
    },
@@ -2136,12 +2136,18 @@
     "likeRate": 0.8,
     "apv": null,
     "v24": 582,
-    "median": 582,
+    "median": 607,
     "flag": null,
     "url": "https://youtube.com/shorts/hU5dmfh-wWA"
    }
   ],
-  "alarms": [],
+  "alarms": [
+   {
+    "level": "bad",
+    "key": "esports",
+    "text": "About Esports: render gagal di laptop — #326 Indonesia Jadi Markas Esports Dunia 2026! Puncaknya WEC26…"
+   }
+  ],
   "ctl": {
    "pause": {
     "esports": false,
