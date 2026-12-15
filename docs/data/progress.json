@@ -1,11 +1,35 @@
 {
- "at": "2026-12-15T23:07:12.866Z",
+ "at": "2026-12-15T23:17:12.867Z",
  "today": "2026-12-16",
  "laptop": {
-  "at": "2026-12-15T23:01:39.213Z",
+  "at": "2026-12-15T23:11:38.259Z",
   "renderFrom": "09:45"
  },
  "queue": [
+  {
+   "id": 328,
+   "channel": "cowo",
+   "title": "Kenapa Kabel Listrik di Tiang Sengaja Dipasang Kendor?",
+   "style": "brick-toy",
+   "estMin": 21,
+   "pos": 1,
+   "state": "antre",
+   "startAt": "2026-12-16T01:45:00.000Z",
+   "etaAt": "2026-12-16T02:06:00.000Z",
+   "waitingWindow": true
+  },
+  {
+   "id": 329,
+   "channel": "story",
+   "title": "Batu Malin Kundang Beneran Anak yang Dikutuk?",
+   "style": "shadow-puppet",
+   "estMin": 4,
+   "pos": 2,
+   "state": "antre",
+   "startAt": "2026-12-16T02:06:00.000Z",
+   "etaAt": "2026-12-16T02:10:00.000Z",
+   "waitingWindow": true
+  },
   {
    "id": 326,
    "channel": "",
@@ -53,27 +77,71 @@
    "key": "story",
    "name": "Zaa Story",
    "working": null,
-   "items": [],
+   "items": [
+    {
+     "id": 329,
+     "day": "2026-12-16",
+     "title": "Batu Malin Kundang Beneran Anak yang Dikutuk?",
+     "revisions": 0,
+     "airAt": "2026-12-16T12:00:00.000Z",
+     "stage": "antre",
+     "render": {
+      "id": 329,
+      "channel": "story",
+      "title": "Batu Malin Kundang Beneran Anak yang Dikutuk?",
+      "style": "shadow-puppet",
+      "estMin": 4,
+      "pos": 2,
+      "state": "antre",
+      "startAt": "2026-12-16T02:06:00.000Z",
+      "etaAt": "2026-12-16T02:10:00.000Z",
+      "waitingWindow": true
+     },
+     "note": ""
+    }
+   ],
    "nextSession": "besok 07:00"
   },
   {
    "key": "marvel",
    "name": "Marvel Talk",
-   "working": null,
+   "working": {
+    "id": "vdir",
+    "name": "Reza",
+    "task": "Pilih topik Marvel Talk hari ini",
+    "stage": "meeting",
+    "at": "2026-12-15T23:13:30.000Z"
+   },
    "items": [],
    "nextSession": "besok 07:00"
   },
   {
    "key": "cowo",
    "name": "Cowo Bingung",
-   "working": {
-    "id": "bdir",
-    "name": "Aurel",
-    "task": "Pilih topik Cowo Bingung hari ini",
-    "stage": "meeting",
-    "at": "2026-12-15T23:01:37.000Z"
-   },
-   "items": [],
+   "working": null,
+   "items": [
+    {
+     "id": 328,
+     "day": "2026-12-16",
+     "title": "Kenapa Kabel Listrik di Tiang Sengaja Dipasang Kendor?",
+     "revisions": 0,
+     "airAt": "2026-12-16T05:00:00.000Z",
+     "stage": "antre",
+     "render": {
+      "id": 328,
+      "channel": "cowo",
+      "title": "Kenapa Kabel Listrik di Tiang Sengaja Dipasang Kendor?",
+      "style": "brick-toy",
+      "estMin": 21,
+      "pos": 1,
+      "state": "antre",
+      "startAt": "2026-12-16T01:45:00.000Z",
+      "etaAt": "2026-12-16T02:06:00.000Z",
+      "waitingWindow": true
+     },
+     "note": ""
+    }
+   ],
    "nextSession": "besok 07:00"
   }
  ]
