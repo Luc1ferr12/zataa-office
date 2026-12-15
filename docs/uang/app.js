@@ -297,8 +297,8 @@ const perMonth = (list) => list.reduce((s, b) => s + b.nominal / (b.every || 1),
 function billSection(title, list, kind) {
   const plus = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
   return `<div class="sec-h"><h2>${title}</h2><button class="pill sm" data-act="bills" data-kind2="${kind}">${ui.hide ? 'Rp ••••' : `Rp ${short(perMonth(list))}`}/bln ${chevR}</button></div>
-    <div class="subs">${list.map((b) => { const s = billState(b); return `<button class="sub-card" data-bill="${b.id}" style="--sc:${subColor(b)}">
-        <span class="nm">${esc(b.nama)}</span><span><span class="v">${mask(b.nominal)}</span><span class="d" style="display:block">${b.due ? dShort(b.due) : `tgl ${b.tgl}`} · ${s.txt}${!isSub(b) && b.sisa !== '' && b.sisa != null ? ` · sisa ${b.sisa}×` : ''}</span></span>${s.cls !== 'ok' ? `<i class="st ${s.cls}"></i>` : ''}</button>`; }).join('')}
+    <div class="subs">${list.map((b) => { const s = billState(b); return `<button class="sub-card ${kind === 'debt' ? 'tall' : ''}" data-bill="${b.id}" style="--sc:${subColor(b)}">
+        <span class="nm">${esc(b.nama)}</span><span><span class="v">${mask(b.nominal)}</span><span class="d">${b.due ? dShort(b.due) : `tgl ${b.tgl}`} · ${s.txt}</span>${kind === 'debt' && b.sisa !== '' && b.sisa != null ? `<span class="d">sisa ${b.sisa}× cicilan</span>` : ''}</span>${s.cls !== 'ok' ? `<i class="st ${s.cls}"></i>` : ''}</button>`; }).join('')}
       <button class="sub-card add" data-newbill="${kind === 'sub' ? 'langganan' : 'cicilan'}">${plus}${kind === 'sub' ? 'Langganan' : 'Tagihan'}</button></div>`;
 }
 
