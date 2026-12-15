@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T08:37:12.055Z",
+ "generated_at": "2026-12-15T08:47:12.060Z",
  "today": "2026-12-15",
  "week_start": "2026-12-14",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-15 08:30:49"
+   "updated_at": "2026-12-15 08:45:49"
   },
   {
    "id": "tresearch",
@@ -106,23 +106,23 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed naik 25bp ke 4,00–4,25% (9 Des), sinyal hike lagi; bearish emas. Tak ada berita 24 jam & harga live terverifikasi.",
-   "updated_at": "2026-12-15 08:30:49"
+   "updated_at": "2026-12-15 08:45:49"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Setup SELL di band (divergensi)",
-   "updated_at": "2026-12-15 08:30:49"
+   "current_task": "Belum ada pantulan band · H1 sideways",
+   "updated_at": "2026-12-15 08:45:49"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: setup SELL di band, konfirmasi baru 1/3 (divergensi) · London–NY (mode aman)",
-   "updated_at": "2026-12-15 08:30:49"
+   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
+   "updated_at": "2026-12-15 08:45:49"
   },
   {
    "id": "texec",
@@ -1075,9 +1075,14 @@
   "paused": false,
   "balance": 1761.73,
   "today_pnl": -16.72,
-  "price": 3705.189941,
+  "price": 3704.699951,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-15 08:45:49",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-15 08:30:49",
     "decision": "NO TRADE",
@@ -1100,11 +1105,6 @@
    },
    {
     "ts": "2026-12-15 07:30:49",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-15 07:15:48",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1197,7 +1197,7 @@
    1761.73
   ],
   "last": {
-   "ts": "2026-12-15 08:30:49",
+   "ts": "2026-12-15 08:45:49",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1206,7 +1206,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "setup SELL di band, konfirmasi baru 1/3 (divergensi) · London–NY (mode aman)",
+   "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
    "fund": {
     "bias": -0.3,
     "note": "Fed naik 25bp ke 4,00–4,25% (9 Des), sinyal hike lagi; bearish emas. Tak ada berita 24 jam & harga live terverifikasi.",
@@ -1215,12 +1215,10 @@
    },
    "tech": {
     "bias": "sideways",
-    "score": 1,
-    "trigger": "sell",
-    "confirm": [
-     "divergensi"
-    ],
-    "note": "M15 3701.16 di atas tengah band (3688.7–3711.8) · RSI 56 · Stoch 62 · MACD -0.44 · H1 sideways · setup SELL (divergensi)"
+    "score": 0,
+    "trigger": null,
+    "confirm": [],
+    "note": "M15 3702.32 di atas tengah band (3689.5–3711.9) · RSI 57 · Stoch 61 · MACD -0.63 · H1 sideways"
    }
   },
   "fund": {
@@ -1289,24 +1287,24 @@
    "M10": {
     "bias": "bullish",
     "score": 3,
-    "price": 3706.94,
-    "ema20": 3701.17,
-    "ema50": 3693.31,
-    "rsi": 61.4,
+    "price": 3703.9,
+    "ema20": 3701.43,
+    "ema50": 3693.72,
+    "rsi": 56.4,
     "n": 299,
-    "slot": 2995539,
-    "at": 1797323448893
+    "slot": 2995540,
+    "at": 1797324048686
    },
    "M15": {
     "bias": "bullish",
     "score": 3,
-    "price": 3706.94,
-    "ema20": 3698.58,
-    "ema50": 3690.12,
-    "rsi": 63.7,
+    "price": 3702.32,
+    "ema20": 3698.94,
+    "ema50": 3690.6,
+    "rsi": 57.3,
     "n": 299,
-    "slot": 1997026,
-    "at": 1797323448905
+    "slot": 1997027,
+    "at": 1797324348690
    },
    "M30": {
     "bias": "bullish",
@@ -1335,7 +1333,7 @@
   "usd_idr": 18399.400914
  },
  "trading_ea": {
-  "at": 1797323747,
+  "at": 1797324407,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -1795,7 +1793,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-15T08:37:12.339Z",
+  "at": "2026-12-15T08:47:12.368Z",
   "videos": [
    {
     "id": 325,
@@ -2111,21 +2109,6 @@
     "median": 1114,
     "flag": null,
     "url": "https://youtube.com/shorts/BM252hR0Nkw"
-   },
-   {
-    "id": 304,
-    "key": "esports",
-    "title": "ONIC vs RRQ: Siapa Raja MPL ID Sebenarnya? Hitung Gelar S1 sampai S18",
-    "posted_at": "2026-12-08T08:43:28.000Z",
-    "yt": 1347,
-    "tt": 461,
-    "total": 1808,
-    "likeRate": 1.1,
-    "apv": null,
-    "v24": 1549,
-    "median": 607,
-    "flag": "hot",
-    "url": "https://youtube.com/shorts/Wv0HpG_YZMY"
    }
   ],
   "alarms": [
