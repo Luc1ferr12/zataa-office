@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T03:07:12.055Z",
+ "generated_at": "2026-12-15T03:17:12.052Z",
  "today": "2026-12-15",
  "week_start": "2026-12-14",
  "campaign": null,
@@ -97,8 +97,8 @@
    "name": "Mahendra",
    "title": "Trading Director",
    "status": "done",
-   "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-15 03:00:49"
+   "current_task": "Siklus beres: SELL",
+   "updated_at": "2026-12-15 03:15:50"
   },
   {
    "id": "tresearch",
@@ -106,23 +106,23 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed naik 25bp ke 4,00–4,25% (9 Des), sinyal hike lagi; bearish emas. Tak ada berita 24 jam & harga live terverifikasi.",
-   "updated_at": "2026-12-15 03:00:49"
+   "updated_at": "2026-12-15 03:15:48"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Belum ada pantulan band · H1 bearish",
-   "updated_at": "2026-12-15 03:00:49"
+   "current_task": "Setup SELL di band (RSI+MACD)",
+   "updated_at": "2026-12-15 03:15:48"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (sesi Asia)",
-   "updated_at": "2026-12-15 03:00:49"
+   "current_task": "SELL 0.02 lot, RR 1:2",
+   "updated_at": "2026-12-15 03:15:48"
   },
   {
    "id": "texec",
@@ -130,7 +130,7 @@
    "title": "Execution",
    "status": "done",
    "current_task": "SELL 0.02 lot terbuka",
-   "updated_at": "2026-12-14 00:15:47"
+   "updated_at": "2026-12-15 03:15:48"
   },
   {
    "id": "teval",
@@ -535,6 +535,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-15 03:15:48",
+   "agent_id": "texec",
+   "message": "[paper] Buka SELL 0.02 lot @ 3692.31 · SL 3700.67 · TP 3675.6"
+  },
+  {
    "ts": "2026-12-15 03:01:02",
    "agent_id": "ypublish",
    "message": "Cross-post Shorts #196 ke TikTok Zaa History"
@@ -653,14 +658,37 @@
    "ts": "2026-12-15 00:00:48",
    "agent_id": "ttech",
    "message": "M10 berubah arah: bearish → sideways"
-  },
-  {
-   "ts": "2026-12-14 23:16:03",
-   "agent_id": "dir",
-   "message": "Sesi pagi: ide #362 Wild Card M8 dikirim ke Owner; Shorts #321-#324 antre laptop (render ≥09:45)"
   }
  ],
  "chats": [
+  {
+   "ts": "2026-12-15 03:15:50",
+   "agent_id": "trisk",
+   "to_id": "texec",
+   "kind": "oper",
+   "message": "Keputusan SELL 0.02 lot, SL 3700.67, TP 3675.6. Eksekusi ya Wir!"
+  },
+  {
+   "ts": "2026-12-15 03:15:48",
+   "agent_id": "texec",
+   "to_id": "treport",
+   "kind": "oper",
+   "message": "Order SELL #8 ke-fill di 3692.31, SL TP kepasang 👍"
+  },
+  {
+   "ts": "2026-12-15 03:15:48",
+   "agent_id": "ttech",
+   "to_id": "trisk",
+   "kind": "oper",
+   "message": "M15 3692.46 di atas tengah band (3648.0–3699.5) · RSI 62 · Stoch 91 · MACD +2.98 · H1 bearish · setup SELL (RSI+MACD)"
+  },
+  {
+   "ts": "2026-12-15 03:15:48",
+   "agent_id": "tresearch",
+   "to_id": "ttech",
+   "kind": "oper",
+   "message": "Fed naik 25bp ke 4,00–4,25% (9 Des), sinyal hike lagi; bearish emas. Tak ada berita 24 jam & harga live terverifikasi."
+  },
   {
    "ts": "2026-12-15 02:00:38",
    "agent_id": "researcher",
@@ -912,34 +940,6 @@
    "to_id": "owner",
    "kind": "santai",
    "message": "⚠️ Bos, limit sesi (5 jam) Claude udah 100%. Reset Senin, 14 Des, 10.59 WITA.\nKalau penuh, kerjaan AI ketunda sebentar sampai reset."
-  },
-  {
-   "ts": "2026-12-14 01:43:12",
-   "agent_id": "sec",
-   "to_id": "owner",
-   "kind": "santai",
-   "message": "⚠️ Bos, limit sesi (5 jam) Claude udah 100%. Reset Senin, 14 Des, 10.59 WITA.\nKalau penuh, kerjaan AI ketunda sebentar sampai reset."
-  },
-  {
-   "ts": "2026-12-14 01:33:12",
-   "agent_id": "sec",
-   "to_id": "owner",
-   "kind": "santai",
-   "message": "⚠️ Bos, limit sesi (5 jam) Claude udah 100%. Reset Senin, 14 Des, 10.59 WITA.\nKalau penuh, kerjaan AI ketunda sebentar sampai reset."
-  },
-  {
-   "ts": "2026-12-14 01:24:01",
-   "agent_id": "video",
-   "to_id": "publisher",
-   "kind": "oper",
-   "message": "Render \"Kerangka film WEC26 H-1 siap (caption-news)\" selesai, Fikri. Cek cover-nya ya"
-  },
-  {
-   "ts": "2026-12-14 01:23:19",
-   "agent_id": "researcher",
-   "to_id": "copywriter",
-   "kind": "oper",
-   "message": "Tiara, bahan buat \"Fakta WEC26 H-1 dicek: 15-20 Des ICE BSD, 5 game 7 kategori,\" udah aku rangkum + sumbernya. Tinggal kamu racik captionnya ✍️"
   }
  ],
  "stats": {
@@ -953,30 +953,30 @@
    "yt_posted": 4,
    "yt_pending": 4,
    "yt_scheduled": 0,
-   "views": 2239,
+   "views": 2281,
    "likes": 20,
    "comments": 0,
    "shares": 0,
    "saves": 0,
-   "yt_views": 1653,
+   "yt_views": 1685,
    "top": [
     {
      "title": "Panglima Ini Diasapi Sebulan dan Masih Duduk Sampai Sekarang",
      "format": "shorts",
      "pillar": "ritual_mistis",
-     "views": 1216
+     "views": 1221
     },
     {
      "title": "Sapu Bersih 3-0! Xipto Rebut Tiket Terakhir SEA ke VCT Pacific Kickoff 2027 Bangkok",
      "format": "video",
      "pillar": "news",
-     "views": 586
+     "views": 596
     },
     {
      "title": "Ibu Kota Kekaisaran Pertama di Dunia Belum Pernah Ketemu",
      "format": "shorts",
      "pillar": "lost_civilizations",
-     "views": 437
+     "views": 464
     }
    ],
    "clicks": 0,
@@ -1000,12 +1000,12 @@
    "yt_posted": 14,
    "yt_pending": 0,
    "yt_scheduled": 0,
-   "views": 20333,
+   "views": 20336,
    "likes": 261,
    "comments": 9,
    "shares": 0,
    "saves": 0,
-   "yt_views": 8339,
+   "yt_views": 8341,
    "top": [
     {
      "title": "PMGC 2026: Bigetron Gagal di Last Chance, AK Gold Wakil Tunggal RI",
@@ -1061,9 +1061,23 @@
   "paused": false,
   "balance": 1778.4500000000003,
   "today_pnl": 0,
-  "price": 3683.810059,
-  "open": [],
+  "price": 3695.580078,
+  "open": [
+   {
+    "side": "sell",
+    "lot": 0.02,
+    "entry": 3692.31,
+    "sl": 3700.67,
+    "tp": 3675.6,
+    "open_ts": "2026-12-15 03:15:48"
+   }
+  ],
   "signals": [
+   {
+    "ts": "2026-12-15 03:15:48",
+    "decision": "SELL",
+    "reason": "pantulan band atas BB M15, konfirmasi RSI+MACD · sesi Asia risiko 1% · SL 8.36 · TP tengah band RR 1:2.0 · fundamental: Fed naik 25bp ke 4,00–4,25% (9 Des), sinyal hike lagi; bearish emas. Tak ada berita 24 jam & harga live terverifikasi."
+   },
    {
     "ts": "2026-12-15 03:00:49",
     "decision": "NO TRADE",
@@ -1086,11 +1100,6 @@
    },
    {
     "ts": "2026-12-15 02:00:49",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-   },
-   {
-    "ts": "2026-12-15 01:45:48",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
    }
@@ -1182,16 +1191,16 @@
    1778.4500000000007
   ],
   "last": {
-   "ts": "2026-12-15 03:00:49",
-   "decision": "NO TRADE",
-   "side": null,
-   "entry": null,
-   "sl": null,
-   "tp": null,
-   "lot": null,
-   "rr": null,
-   "risk_usd": null,
-   "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)",
+   "ts": "2026-12-15 03:15:48",
+   "decision": "SELL",
+   "side": "sell",
+   "entry": 3692.31,
+   "sl": 3700.67,
+   "tp": 3675.6,
+   "lot": 0.02,
+   "rr": 2,
+   "risk_usd": 16.71,
+   "reason": "pantulan band atas BB M15, konfirmasi RSI+MACD · sesi Asia risiko 1% · SL 8.36 · TP tengah band RR 1:2.0 · fundamental: Fed naik 25bp ke 4,00–4,25% (9 Des), sinyal hike lagi; bearish emas. Tak ada berita 24 jam & harga live terverifikasi.",
    "fund": {
     "bias": -0.3,
     "note": "Fed naik 25bp ke 4,00–4,25% (9 Des), sinyal hike lagi; bearish emas. Tak ada berita 24 jam & harga live terverifikasi.",
@@ -1200,10 +1209,13 @@
    },
    "tech": {
     "bias": "bearish",
-    "score": 0,
-    "trigger": null,
-    "confirm": [],
-    "note": "M15 3692.40 di atas tengah band (3648.2–3695.8) · RSI 64 · Stoch 93 · MACD +2.90 · H1 bearish"
+    "score": 2,
+    "trigger": "sell",
+    "confirm": [
+     "RSI",
+     "MACD"
+    ],
+    "note": "M15 3692.46 di atas tengah band (3648.0–3699.5) · RSI 62 · Stoch 91 · MACD +2.98 · H1 bearish · setup SELL (RSI+MACD)"
    }
   },
   "fund": {
@@ -1272,24 +1284,24 @@
    "M10": {
     "bias": "bullish",
     "score": 3,
-    "price": 3689.25,
-    "ema20": 3676.41,
-    "ema50": 3673.55,
-    "rsi": 64.2,
+    "price": 3693.66,
+    "ema20": 3678.05,
+    "ema50": 3674.34,
+    "rsi": 67.1,
     "n": 299,
-    "slot": 2995506,
-    "at": 1797303648734
+    "slot": 2995507,
+    "at": 1797304248733
    },
    "M15": {
     "bias": "sideways",
     "score": 1,
-    "price": 3689.25,
-    "ema20": 3674.17,
-    "ema50": 3675.67,
-    "rsi": 61.9,
+    "price": 3695.76,
+    "ema20": 3676.23,
+    "ema50": 3676.46,
+    "rsi": 65.3,
     "n": 299,
-    "slot": 1997004,
-    "at": 1797303648745
+    "slot": 1997005,
+    "at": 1797304548553
    },
    "M30": {
     "bias": "sideways",
@@ -1318,7 +1330,7 @@
   "usd_idr": 18399.400914
  },
  "trading_ea": {
-  "at": 1797303947,
+  "at": 1797304607,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -1778,7 +1790,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-15T03:07:12.355Z",
+  "at": "2026-12-15T03:17:12.341Z",
   "videos": [
    {
     "id": 314,
@@ -1816,8 +1828,8 @@
     "title": "Sapu Bersih 3-0! Xipto Rebut Tiket Terakhir SEA ke VCT Pacific Kickoff 2027 Bangkok",
     "posted_at": "2026-12-14T06:51:34.000Z",
     "yt": 435,
-    "tt": 151,
-    "total": 586,
+    "tt": 161,
+    "total": 596,
     "likeRate": 0.3,
     "apv": null,
     "v24": null,
@@ -2026,8 +2038,8 @@
     "title": "MCT SEA Mulai Hari Ini! Bigetron Academy di Grup D",
     "posted_at": "2026-12-09T03:18:31.000Z",
     "yt": 791,
-    "tt": 253,
-    "total": 1044,
+    "tt": 254,
+    "total": 1045,
     "likeRate": 0.4,
     "apv": null,
     "v24": 825,
