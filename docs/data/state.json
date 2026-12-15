@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T04:57:12.045Z",
+ "generated_at": "2026-12-15T05:07:12.058Z",
  "today": "2026-12-15",
  "week_start": "2026-12-14",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-15 04:45:49"
+   "updated_at": "2026-12-15 05:00:48"
   },
   {
    "id": "tresearch",
@@ -106,23 +106,23 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed naik 25bp ke 4,00–4,25% (9 Des), sinyal hike lagi; bearish emas. Tak ada berita 24 jam & harga live terverifikasi.",
-   "updated_at": "2026-12-15 04:45:49"
+   "updated_at": "2026-12-15 05:00:48"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Belum ada pantulan band · H1 bearish",
-   "updated_at": "2026-12-15 04:45:49"
+   "current_task": "Belum ada pantulan band · H1 sideways",
+   "updated_at": "2026-12-15 05:00:48"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: masih ada posisi terbuka",
-   "updated_at": "2026-12-15 04:45:49"
+   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (sesi Asia)",
+   "updated_at": "2026-12-15 05:00:48"
   },
   {
    "id": "texec",
@@ -535,6 +535,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-15 04:58:48",
+   "agent_id": "texec",
+   "message": "Posisi #8 ditutup (SL) −16,72 USC"
+  },
+  {
    "ts": "2026-12-15 04:30:49",
    "agent_id": "trisk",
    "message": "NO TRADE · masih ada posisi terbuka"
@@ -653,14 +658,23 @@
    "ts": "2026-12-15 02:00:22",
    "agent_id": "designer",
    "message": "Logo Leon/LYON/GZG/DFYG belum ada (Liquipedia 429/fetch gagal dari VPS) → film pakai kartu inisial; logo TFA & TEC asli dipakai"
-  },
-  {
-   "ts": "2026-12-15 01:55:11",
-   "agent_id": "owner",
-   "message": "Approve 1 ide konten tambahan 💡"
   }
  ],
  "chats": [
+  {
+   "ts": "2026-12-15 04:58:48",
+   "agent_id": "teval",
+   "to_id": "treport",
+   "kind": "oper",
+   "message": "Rugi setelah 103 menit: tren berbalik setelah entry. Cek ulang filter tren & berita sekitar jam itu."
+  },
+  {
+   "ts": "2026-12-15 04:58:48",
+   "agent_id": "texec",
+   "to_id": "teval",
+   "kind": "oper",
+   "message": "#8 kena SL, −16,72 USC. Evaluasi ya Jihan"
+  },
   {
    "ts": "2026-12-15 04:02:03",
    "agent_id": "researcher",
@@ -926,20 +940,6 @@
    "to_id": "owner",
    "kind": "santai",
    "message": "⚠️ Bos, limit sesi (5 jam) Claude udah 100%. Reset Senin, 14 Des, 10.59 WITA.\nKalau penuh, kerjaan AI ketunda sebentar sampai reset."
-  },
-  {
-   "ts": "2026-12-14 02:26:12",
-   "agent_id": "sec",
-   "to_id": "owner",
-   "kind": "santai",
-   "message": "⚠️ Bos, limit sesi (5 jam) Claude udah 100%. Reset Senin, 14 Des, 10.59 WITA.\nKalau penuh, kerjaan AI ketunda sebentar sampai reset."
-  },
-  {
-   "ts": "2026-12-14 02:15:12",
-   "agent_id": "sec",
-   "to_id": "owner",
-   "kind": "santai",
-   "message": "⚠️ Bos, limit sesi (5 jam) Claude udah 100%. Reset Senin, 14 Des, 10.59 WITA.\nKalau penuh, kerjaan AI ketunda sebentar sampai reset."
   }
  ],
  "stats": {
@@ -1059,20 +1059,16 @@
  "trading": {
   "mode": "paper",
   "paused": false,
-  "balance": 1778.4500000000003,
-  "today_pnl": 0,
-  "price": 3697.72998,
-  "open": [
-   {
-    "side": "sell",
-    "lot": 0.02,
-    "entry": 3692.31,
-    "sl": 3700.67,
-    "tp": 3675.6,
-    "open_ts": "2026-12-15 03:15:48"
-   }
-  ],
+  "balance": 1761.73,
+  "today_pnl": -16.72,
+  "price": 3703.379883,
+  "open": [],
   "signals": [
+   {
+    "ts": "2026-12-15 05:00:48",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+   },
    {
     "ts": "2026-12-15 04:45:49",
     "decision": "NO TRADE",
@@ -1097,14 +1093,19 @@
     "ts": "2026-12-15 03:45:48",
     "decision": "NO TRADE",
     "reason": "masih ada posisi terbuka"
-   },
-   {
-    "ts": "2026-12-15 03:30:49",
-    "decision": "NO TRADE",
-    "reason": "masih ada posisi terbuka"
    }
   ],
   "trades": [
+   {
+    "side": "sell",
+    "lot": 0.02,
+    "entry": 3692.31,
+    "exit": 3700.67,
+    "pnl": -16.720000000000255,
+    "r": -1,
+    "close_ts": "2026-12-15 04:58:48",
+    "reason_close": "SL"
+   },
    {
     "side": "sell",
     "lot": 0.02,
@@ -1154,44 +1155,35 @@
     "r": 2.001655629139109,
     "close_ts": "2026-11-11 09:34:41",
     "reason_close": "TP"
-   },
-   {
-    "side": "sell",
-    "lot": 0.03,
-    "entry": 3917.25,
-    "exit": 3907.75,
-    "pnl": 28.499999999999996,
-    "r": 1.9832985386221442,
-    "close_ts": "2026-11-02 06:38:30",
-    "reason_close": "TP"
    }
   ],
   "stats": {
-   "n": 7,
+   "n": 8,
    "wins": 5,
-   "losses": 2,
-   "pnl": 101.85,
-   "week_pnl": 29.18,
+   "losses": 3,
+   "pnl": 85.13,
+   "week_pnl": 12.46,
    "gross_win": 122.07,
-   "gross_loss": -20.22,
-   "max_loss": -12.010000000000218,
-   "avg_r": 1.07,
-   "today_n": 0,
-   "consec_loss": 0
+   "gross_loss": -36.94,
+   "max_loss": -16.720000000000255,
+   "avg_r": 0.81,
+   "today_n": 1,
+   "consec_loss": 1
   },
   "peak": 1778.4500000000003,
   "curve": [
-   1676.6000000000004,
-   1687.5100000000002,
-   1716.0100000000002,
-   1740.1900000000005,
-   1728.1800000000003,
-   1757.4800000000005,
-   1749.2700000000004,
-   1778.4500000000007
+   1676.6,
+   1687.5099999999998,
+   1716.0099999999998,
+   1740.19,
+   1728.1799999999998,
+   1757.48,
+   1749.27,
+   1778.4500000000003,
+   1761.73
   ],
   "last": {
-   "ts": "2026-12-15 04:45:49",
+   "ts": "2026-12-15 05:00:48",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1200,7 +1192,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "masih ada posisi terbuka",
+   "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)",
    "fund": {
     "bias": -0.3,
     "note": "Fed naik 25bp ke 4,00–4,25% (9 Des), sinyal hike lagi; bearish emas. Tak ada berita 24 jam & harga live terverifikasi.",
@@ -1208,11 +1200,11 @@
     "blackout": null
    },
    "tech": {
-    "bias": "bearish",
+    "bias": "sideways",
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3695.98 di atas tengah band (3658.3–3709.6) · RSI 64 · Stoch 91 · MACD +1.32 · H1 bearish"
+    "note": "M15 3700.91 di atas tengah band (3662.5–3710.2) · RSI 68 · Stoch 96 · MACD +1.44 · H1 sideways"
    }
   },
   "fund": {
@@ -1281,53 +1273,53 @@
    "M10": {
     "bias": "bullish",
     "score": 2,
-    "price": 3697.2,
-    "ema20": 3689.29,
-    "ema50": 3681.39,
-    "rsi": 67.1,
+    "price": 3700.87,
+    "ema20": 3690.39,
+    "ema50": 3682.15,
+    "rsi": 70.5,
     "n": 299,
-    "slot": 2995517,
-    "at": 1797310248588
+    "slot": 2995518,
+    "at": 1797310848599
    },
    "M15": {
     "bias": "bullish",
     "score": 3,
-    "price": 3696.83,
-    "ema20": 3684.97,
-    "ema50": 3680.52,
-    "rsi": 65.1,
+    "price": 3700.87,
+    "ema20": 3686.48,
+    "ema50": 3681.32,
+    "rsi": 67.8,
     "n": 299,
-    "slot": 1997011,
-    "at": 1797309948856
+    "slot": 1997012,
+    "at": 1797310848611
    },
    "M30": {
     "bias": "sideways",
     "score": 1,
-    "price": 3697.25,
-    "ema20": 3679.95,
-    "ema50": 3685.96,
-    "rsi": 61.6,
+    "price": 3700.87,
+    "ema20": 3681.94,
+    "ema50": 3686.54,
+    "rsi": 63.4,
     "n": 299,
-    "slot": 998505,
-    "at": 1797309048687
+    "slot": 998506,
+    "at": 1797310848619
    },
    "H1": {
     "bias": "sideways",
     "score": 0,
-    "price": 3694.56,
-    "ema20": 3683.21,
-    "ema50": 3699.71,
-    "rsi": 53.2,
+    "price": 3700.87,
+    "ema20": 3684.9,
+    "ema50": 3699.75,
+    "rsi": 55.6,
     "n": 299,
-    "slot": 499252,
-    "at": 1797307248595
+    "slot": 499253,
+    "at": 1797310848631
    }
   },
   "currency": "USC",
   "usd_idr": 18399.400914
  },
  "trading_ea": {
-  "at": 1797310607,
+  "at": 1797311207,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -1787,7 +1779,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-15T04:57:12.329Z",
+  "at": "2026-12-15T05:07:12.364Z",
   "videos": [
    {
     "id": 325,
