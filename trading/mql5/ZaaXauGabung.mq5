@@ -21,7 +21,8 @@
 //| Jam pakai jam GMT PC (TimeGMT) → jam PC harus benar. MT5 harus    |
 //| nyala terus (Asia nggak punya SL, tutupnya dari EA).              |
 //| JANGAN pasang bareng ZaaXauDonchian di akun yang sama (dobel).    |
-//| Pengaman (9 Des 2026): Donchian jeda kalau rugi SL > MaxRugiPersen |
+//| Pengaman (9 Des 2026, default OFF sejak 16 Des atas minta Owner): |
+//| Donchian jeda kalau rugi SL > MaxRugiPersen                       |
 //| saldo; Asia lewat kalau saldo < AsiaMinSaldo; Donchian OFF / EA   |
 //| berhenti → order pending di server dihapus.                       |
 //+------------------------------------------------------------------+
@@ -37,7 +38,7 @@ input bool            NotifHP        = true;
 input bool            LaporTelegram  = true;
 input string          FileTelegram   = "zaa_tg.txt"; // Common\Files: baris 1 token bot, baris 2 chat id
 input double          KursUSDIDR     = 18400;
-input double          MaxRugiPersen  = 30;     // Donchian: nggak pasang order kalau rugi kena SL > X% saldo (0 = abaikan)
+input double          MaxRugiPersen  = 0;      // Donchian: nggak pasang order kalau rugi kena SL > X% saldo (0 = abaikan)
 input group "A. Donchian"
 input bool            PakaiDonchian  = true;
 input ENUM_TIMEFRAMES TF             = PERIOD_M30;
@@ -52,7 +53,7 @@ input int             AsiaMasukNY    = 16;     // jam masuk, waktu New York (16 
 input int             AsiaJendelaMnt = 30;     // MT5 baru nyala telat → masih boleh masuk sampai X menit
 input int             AsiaTutupUTC   = 7;      // jam tutup UTC (7 = 14:00 WIB)
 input double          AsiaSLDarurat  = 0;      // SL darurat $ di bawah harga masuk (0 = nggak pakai, sesuai backtest)
-input double          AsiaMinSaldo   = 150;    // Asia: nggak BUY kalau saldo < $ ini (Asia tanpa SL; 0 = abaikan)
+input double          AsiaMinSaldo   = 0;      // Asia: nggak BUY kalau saldo < $ ini (Asia tanpa SL; 0 = abaikan)
 input ulong           MagicAsia      = 20261215;
 // Telegram butuh izin: Tools → Options → Expert Advisors → "Allow WebRequest" + https://api.telegram.org
 
