@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T21:07:12.336Z",
+ "generated_at": "2026-12-16T21:17:12.337Z",
  "today": "2026-12-17",
  "week_start": "2026-12-14",
  "campaign": null,
@@ -98,15 +98,15 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-16 21:00:50"
+   "updated_at": "2026-12-16 21:15:49"
   },
   {
    "id": "tresearch",
    "name": "Davina",
    "title": "Research & Fundamental",
    "status": "done",
-   "current_task": "Fundamental: Pasar price hike 25bp (FOMC 9 Des), CPI 3,7% YoY, DXY ~105 menguat. Bias bearish emas; berita 16 Des belum terverifikasi.",
-   "updated_at": "2026-12-16 21:00:50"
+   "current_task": "Fundamental: netral (belum ada ringkasan hari ini)",
+   "updated_at": "2026-12-16 21:15:49"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bearish",
-   "updated_at": "2026-12-16 21:00:50"
+   "updated_at": "2026-12-16 21:15:49"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu",
-   "updated_at": "2026-12-16 21:00:50"
+   "updated_at": "2026-12-16 21:15:49"
   },
   {
    "id": "texec",
@@ -1187,9 +1187,14 @@
   "paused": false,
   "balance": 1761.73,
   "today_pnl": 0,
-  "price": 3655.649902,
+  "price": 3655.429932,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-16 21:15:49",
+    "decision": "NO TRADE",
+    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
+   },
    {
     "ts": "2026-12-16 21:00:50",
     "decision": "NO TRADE",
@@ -1214,11 +1219,6 @@
     "ts": "2026-12-16 20:00:50",
     "decision": "NO TRADE",
     "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
-   },
-   {
-    "ts": "2026-12-16 19:45:50",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
   ],
   "trades": [
@@ -1309,7 +1309,7 @@
    1761.73
   ],
   "last": {
-   "ts": "2026-12-16 21:00:50",
+   "ts": "2026-12-16 21:15:49",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1320,8 +1320,8 @@
    "risk_usd": null,
    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu",
    "fund": {
-    "bias": -0.4,
-    "note": "Pasar price hike 25bp (FOMC 9 Des), CPI 3,7% YoY, DXY ~105 menguat. Bias bearish emas; berita 16 Des belum terverifikasi.",
+    "bias": 0,
+    "note": "netral (belum ada ringkasan hari ini)",
     "danger": null,
     "blackout": null
    },
@@ -1330,7 +1330,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3655.04 di atas tengah band (3604.7–3662.0) · RSI 64 · Stoch 94 · MACD +4.14 · H1 bearish"
+    "note": "M15 3655.91 di atas tengah band (3606.0–3664.7) · RSI 65 · Stoch 97 · MACD +3.88 · H1 bearish"
    }
   },
   "fund": null,
@@ -1359,24 +1359,24 @@
    "M10": {
     "bias": "bullish",
     "score": 3,
-    "price": 3657.47,
-    "ema20": 3640.9,
-    "ema50": 3640.44,
-    "rsi": 69.2,
+    "price": 3654.67,
+    "ema20": 3642.21,
+    "ema50": 3640.99,
+    "rsi": 65.3,
     "n": 299,
-    "slot": 2995758,
-    "at": 1797454849726
+    "slot": 2995759,
+    "at": 1797455449722
    },
    "M15": {
     "bias": "sideways",
     "score": 0,
-    "price": 3657.47,
-    "ema20": 3638.84,
-    "ema50": 3645.47,
-    "rsi": 67.4,
+    "price": 3655.19,
+    "ema20": 3640.4,
+    "ema50": 3645.85,
+    "rsi": 64.6,
     "n": 299,
-    "slot": 1997172,
-    "at": 1797454849739
+    "slot": 1997173,
+    "at": 1797455749701
    },
    "M30": {
     "bias": "sideways",
@@ -1405,7 +1405,7 @@
   "usd_idr": 18399.400914
  },
  "trading_ea": {
-  "at": 1797455182,
+  "at": 1797455782,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2948,7 +2948,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-16T21:07:12.630Z",
+  "at": "2026-12-16T21:17:12.632Z",
   "videos": [
    {
     "id": 334,
