@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T04:57:12.169Z",
+ "generated_at": "2026-12-16T05:07:12.176Z",
  "today": "2026-12-16",
  "week_start": "2026-12-14",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-16 04:45:50"
+   "updated_at": "2026-12-16 05:00:50"
   },
   {
    "id": "tresearch",
@@ -106,15 +106,15 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Berita 24 jam tak bisa dicek (pencarian tak nemu). Fed naik 25bp 9 Des (4,00–4,25%), USD kuat, emas tertekan; danger null.",
-   "updated_at": "2026-12-16 04:45:50"
+   "updated_at": "2026-12-16 05:00:50"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-16 04:45:50"
+   "current_task": "Belum ada pantulan band · H1 bearish",
+   "updated_at": "2026-12-16 05:00:50"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (sesi Asia)",
-   "updated_at": "2026-12-16 04:45:50"
+   "updated_at": "2026-12-16 05:00:50"
   },
   {
    "id": "texec",
@@ -633,6 +633,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-16 05:00:49",
+   "agent_id": "ttech",
+   "message": "M60 berubah arah: sideways → bearish"
+  },
+  {
    "ts": "2026-12-16 04:50:49",
    "agent_id": "ttech",
    "message": "M10 berubah arah: bearish → sideways"
@@ -751,11 +756,6 @@
    "ts": "2026-12-16 02:17:42",
    "agent_id": "yvideo",
    "message": "Shorts #330 dirender di laptop & dikirim ke Owner"
-  },
-  {
-   "ts": "2026-12-16 02:17:41",
-   "agent_id": "vpublish",
-   "message": "Kirim Shorts #330 ke Owner buat approval"
   }
  ],
  "chats": [
@@ -1159,9 +1159,14 @@
   "paused": false,
   "balance": 1761.73,
   "today_pnl": 0,
-  "price": 3688.01001,
+  "price": 3685.969971,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-16 05:00:50",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+   },
    {
     "ts": "2026-12-16 04:45:50",
     "decision": "NO TRADE",
@@ -1184,11 +1189,6 @@
    },
    {
     "ts": "2026-12-16 03:45:50",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-   },
-   {
-    "ts": "2026-12-16 03:30:50",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
    }
@@ -1281,7 +1281,7 @@
    1761.73
   ],
   "last": {
-   "ts": "2026-12-16 04:45:50",
+   "ts": "2026-12-16 05:00:50",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1298,11 +1298,11 @@
     "blackout": null
    },
    "tech": {
-    "bias": "sideways",
+    "bias": "bearish",
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3685.79 di bawah tengah band (3673.6–3701.0) · RSI 45 · Stoch 63 · MACD +0.85 · H1 sideways"
+    "note": "M15 3686.24 di bawah tengah band (3673.7–3701.2) · RSI 46 · Stoch 66 · MACD +0.89 · H1 bearish"
    }
   },
   "fund": {
@@ -1352,54 +1352,54 @@
   "tf": {
    "M10": {
     "bias": "sideways",
-    "score": -1,
-    "price": 3686.53,
-    "ema20": 3687.97,
-    "ema50": 3692.66,
-    "rsi": 46.8,
+    "score": 1,
+    "price": 3688.97,
+    "ema20": 3688.07,
+    "ema50": 3692.51,
+    "rsi": 49.9,
     "n": 299,
-    "slot": 2995661,
-    "at": 1797396649241
+    "slot": 2995662,
+    "at": 1797397249267
    },
    "M15": {
     "bias": "bearish",
     "score": -2,
-    "price": 3686.16,
-    "ema20": 3690.03,
-    "ema50": 3694.89,
-    "rsi": 45.4,
+    "price": 3688.97,
+    "ema20": 3689.93,
+    "ema50": 3694.65,
+    "rsi": 47.8,
     "n": 299,
-    "slot": 1997107,
-    "at": 1797396349316
+    "slot": 1997108,
+    "at": 1797397249278
    },
    "M30": {
     "bias": "bearish",
     "score": -3,
-    "price": 3692.58,
-    "ema20": 3693.94,
-    "ema50": 3695.71,
-    "rsi": 48.5,
+    "price": 3688.97,
+    "ema20": 3693.46,
+    "ema50": 3695.45,
+    "rsi": 46.5,
     "n": 299,
-    "slot": 998553,
-    "at": 1797395449293
+    "slot": 998554,
+    "at": 1797397249286
    },
    "H1": {
-    "bias": "sideways",
-    "score": -1,
-    "price": 3685.63,
-    "ema20": 3695.91,
-    "ema50": 3699.05,
-    "rsi": 44.4,
+    "bias": "bearish",
+    "score": -2,
+    "price": 3688.97,
+    "ema20": 3695.25,
+    "ema50": 3698.65,
+    "rsi": 46.4,
     "n": 299,
-    "slot": 499276,
-    "at": 1797393649238
+    "slot": 499277,
+    "at": 1797397249298
    }
   },
   "currency": "USC",
   "usd_idr": 18399.400914
  },
  "trading_ea": {
-  "at": 1797396947,
+  "at": 1797397607,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -1888,7 +1888,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-16T04:57:12.451Z",
+  "at": "2026-12-16T05:07:12.470Z",
   "videos": [
    {
     "id": 332,
@@ -2241,6 +2241,12 @@
     "level": "bad",
     "key": "esports",
     "text": "About Esports: render gagal di laptop — #326 Indonesia Jadi Markas Esports Dunia 2026! Puncaknya WEC26…"
+   },
+   {
+    "level": "warn",
+    "key": "cowo",
+    "text": "Cowo Bingung: nunggu ✅ Bos 3 jam — #328 Kenapa Kabel Listrik di Tiang Sengaja Dipasang Kendor?",
+    "link": "#approval"
    }
   ],
   "ctl": {
