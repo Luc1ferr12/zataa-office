@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T02:27:12.160Z",
+ "generated_at": "2026-12-16T02:37:12.165Z",
  "today": "2026-12-16",
  "week_start": "2026-12-14",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-16 02:15:50"
+   "updated_at": "2026-12-16 02:30:50"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Berita 24 jam tak bisa dicek (pencarian tak nemu). Fed naik 25bp 9 Des (4,00–4,25%), USD kuat, emas tertekan; danger null.",
-   "updated_at": "2026-12-16 02:15:50"
+   "updated_at": "2026-12-16 02:30:50"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-16 02:15:50"
+   "updated_at": "2026-12-16 02:30:50"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (sesi Asia)",
-   "updated_at": "2026-12-16 02:15:50"
+   "updated_at": "2026-12-16 02:30:50"
   },
   {
    "id": "texec",
@@ -633,6 +633,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-16 02:30:49",
+   "agent_id": "ttech",
+   "message": "M30 berubah arah: sideways → bearish"
+  },
+  {
    "ts": "2026-12-16 02:23:28",
    "agent_id": "spublish",
    "message": "Kirim Shorts #329 ke Owner buat approval"
@@ -751,11 +756,6 @@
    "ts": "2026-12-15 23:01:22",
    "agent_id": "dir",
    "message": "Pilih 1 berita hangat dari sesi riset pagi"
-  },
-  {
-   "ts": "2026-12-15 23:01:22",
-   "agent_id": "researcher",
-   "message": "Pagi 16 Des: Kiboy resmi pisah dari ONIC (Esports ID 03:17 + Harian Terbit), 2 ide masuk"
   }
  ],
  "chats": [
@@ -1051,12 +1051,12 @@
    "yt_posted": 8,
    "yt_pending": 3,
    "yt_scheduled": 0,
-   "views": 5100,
+   "views": 5110,
    "likes": 40,
    "comments": 0,
    "shares": 0,
    "saves": 0,
-   "yt_views": 3481,
+   "yt_views": 3490,
    "top": [
     {
      "title": "Panglima Ini Diasapi Sebulan dan Masih Duduk Sampai Sekarang",
@@ -1098,7 +1098,7 @@
    "yt_posted": 14,
    "yt_pending": 0,
    "yt_scheduled": 0,
-   "views": 20422,
+   "views": 20423,
    "likes": 261,
    "comments": 9,
    "shares": 0,
@@ -1159,9 +1159,14 @@
   "paused": false,
   "balance": 1761.73,
   "today_pnl": 0,
-  "price": 3673.149902,
+  "price": 3681.48999,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-16 02:30:50",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+   },
    {
     "ts": "2026-12-16 02:15:50",
     "decision": "NO TRADE",
@@ -1184,11 +1189,6 @@
    },
    {
     "ts": "2026-12-16 01:15:50",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-   },
-   {
-    "ts": "2026-12-16 01:00:50",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
    }
@@ -1281,7 +1281,7 @@
    1761.73
   ],
   "last": {
-   "ts": "2026-12-16 02:15:50",
+   "ts": "2026-12-16 02:30:50",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1302,7 +1302,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3671.05 di bawah tengah band (3670.1–3720.4) · RSI 29 · Stoch 6 · MACD -2.89 · H1 sideways"
+    "note": "M15 3672.62 di bawah tengah band (3668.0–3719.2) · RSI 31 · Stoch 6 · MACD -2.65 · H1 sideways"
    }
   },
   "fund": {
@@ -1353,35 +1353,35 @@
    "M10": {
     "bias": "bearish",
     "score": -3,
-    "price": 3673.56,
-    "ema20": 3690.82,
-    "ema50": 3697.69,
-    "rsi": 27.2,
+    "price": 3674.56,
+    "ema20": 3689.27,
+    "ema50": 3696.78,
+    "rsi": 28.8,
     "n": 299,
-    "slot": 2995646,
-    "at": 1797387649231
+    "slot": 2995647,
+    "at": 1797388249147
    },
    "M15": {
     "bias": "bearish",
     "score": -3,
-    "price": 3672.12,
-    "ema20": 3694.45,
-    "ema50": 3698.71,
-    "rsi": 29.8,
+    "price": 3674.56,
+    "ema20": 3692.56,
+    "ema50": 3697.77,
+    "rsi": 32.5,
     "n": 299,
-    "slot": 1997097,
-    "at": 1797387349269
+    "slot": 1997098,
+    "at": 1797388249157
    },
    "M30": {
-    "bias": "sideways",
-    "score": -1,
-    "price": 3683.55,
-    "ema20": 3698.95,
-    "ema50": 3697.91,
-    "rsi": 40.3,
+    "bias": "bearish",
+    "score": -3,
+    "price": 3674.56,
+    "ema20": 3696.63,
+    "ema50": 3696.99,
+    "rsi": 36.2,
     "n": 299,
-    "slot": 998548,
-    "at": 1797386449448
+    "slot": 998549,
+    "at": 1797388249165
    },
    "H1": {
     "bias": "sideways",
@@ -1399,7 +1399,7 @@
   "usd_idr": 18399.400914
  },
  "trading_ea": {
-  "at": 1797387947,
+  "at": 1797388607,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -1888,7 +1888,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-16T02:27:12.449Z",
+  "at": "2026-12-16T02:37:12.496Z",
   "videos": [
    {
     "id": 324,
@@ -1955,9 +1955,9 @@
     "key": "esports",
     "title": "Bind 14-12 Overtime! Cara FNATIC Bikin G2 Nggak Berkutik",
     "posted_at": "2026-12-15T11:22:35.000Z",
-    "yt": 416,
+    "yt": 417,
     "tt": 85,
-    "total": 501,
+    "total": 502,
     "likeRate": 0.4,
     "apv": null,
     "v24": null,
@@ -2165,9 +2165,9 @@
     "key": "esports",
     "title": "Piala Dunia Esports di Rumah Sendiri! IESF WEC 2026 di BSD 15-20 Des, Timnas MLBB Waspadai Siapa?",
     "posted_at": "2026-12-09T08:09:43.000Z",
-    "yt": 839,
+    "yt": 840,
     "tt": 536,
-    "total": 1375,
+    "total": 1376,
     "likeRate": 1.5,
     "apv": null,
     "v24": 902,
