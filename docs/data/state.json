@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T16:07:12.334Z",
+ "generated_at": "2026-12-16T16:17:12.329Z",
  "today": "2026-12-17",
  "week_start": "2026-12-14",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-16 16:00:51"
+   "updated_at": "2026-12-16 16:15:50"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Pasar price hike 25bp (FOMC 9 Des), CPI 3,7% YoY, DXY ~105 menguat. Bias bearish emas; berita 16 Des belum terverifikasi.",
-   "updated_at": "2026-12-16 16:00:51"
+   "updated_at": "2026-12-16 16:15:50"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bearish",
-   "updated_at": "2026-12-16 16:00:51"
+   "updated_at": "2026-12-16 16:15:50"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-16 16:00:51"
+   "updated_at": "2026-12-16 16:15:50"
   },
   {
    "id": "texec",
@@ -1187,9 +1187,14 @@
   "paused": false,
   "balance": 1761.73,
   "today_pnl": 0,
-  "price": 3622.969971,
+  "price": 3625.899902,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-16 16:15:50",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-16 16:00:51",
     "decision": "NO TRADE",
@@ -1212,11 +1217,6 @@
    },
    {
     "ts": "2026-12-16 15:00:50",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-16 14:45:50",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1309,7 +1309,7 @@
    1761.73
   ],
   "last": {
-   "ts": "2026-12-16 16:00:51",
+   "ts": "2026-12-16 16:15:50",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1330,7 +1330,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3623.62 di bawah tengah band (3615.2–3671.9) · RSI 32 · Stoch 3 · MACD -1.20 · H1 bearish"
+    "note": "M15 3627.42 di bawah tengah band (3613.6–3670.6) · RSI 36 · Stoch 13 · MACD -0.81 · H1 bearish"
    }
   },
   "fund": {
@@ -1381,24 +1381,24 @@
    "M10": {
     "bias": "bearish",
     "score": -2,
-    "price": 3623.77,
-    "ema20": 3638.62,
-    "ema50": 3651.54,
-    "rsi": 37.4,
+    "price": 3624.42,
+    "ema20": 3637.26,
+    "ema50": 3650.47,
+    "rsi": 38,
     "n": 299,
-    "slot": 2995728,
-    "at": 1797436850065
+    "slot": 2995729,
+    "at": 1797437449733
    },
    "M15": {
     "bias": "bearish",
     "score": -3,
-    "price": 3623.77,
-    "ema20": 3643.04,
-    "ema50": 3659.06,
-    "rsi": 32.3,
+    "price": 3624.32,
+    "ema20": 3641.26,
+    "ema50": 3657.7,
+    "rsi": 32.8,
     "n": 299,
-    "slot": 1997152,
-    "at": 1797436850076
+    "slot": 1997153,
+    "at": 1797437749739
    },
    "M30": {
     "bias": "bearish",
@@ -1427,16 +1427,16 @@
   "usd_idr": 18399.400914
  },
  "trading_ea": {
-  "at": 1797437182,
+  "at": 1797437782,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
   "real": true,
   "currency": "USD",
-  "balance": 20.4,
-  "equity": 19.61,
-  "margin": 3.62,
-  "margin_level": 541.7,
+  "balance": 11.4,
+  "equity": 11.93,
+  "margin": 3.63,
+  "margin_level": 328.7,
   "leverage": 2000,
   "algo": true,
   "charts": [
@@ -1483,30 +1483,30 @@
   ],
   "positions": [
    {
-    "ticket": 1006688125,
+    "ticket": 1006698183,
     "symbol": "XAUUSDm",
     "magic": 0,
-    "type": "BUY",
+    "type": "SELL",
     "lot": 0.01,
-    "open": 3624.408,
-    "price": 3624.232,
+    "open": 3625.386,
+    "price": 3625.381,
     "sl": 0,
     "tp": 0,
-    "t": 1797437153,
-    "profit": -0.18
+    "t": 1797437762,
+    "profit": 0.01
    },
    {
-    "ticket": 1006688448,
+    "ticket": 1006698250,
     "symbol": "XAUUSDm",
     "magic": 0,
-    "type": "BUY",
+    "type": "SELL",
     "lot": 0.01,
-    "open": 3624.836,
-    "price": 3624.232,
+    "open": 3625.897,
+    "price": 3625.381,
     "sl": 0,
     "tp": 0,
-    "t": 1797437168,
-    "profit": -0.61
+    "t": 1797437765,
+    "profit": 0.52
    }
   ],
   "deals": [
@@ -2664,11 +2664,155 @@
     "open": 3623.118,
     "close": 3624.105,
     "profit": -0.99
+   },
+   {
+    "t": 1797437303,
+    "t_in": 1797437168,
+    "kind": "trade",
+    "symbol": "XAUUSDm",
+    "magic": 0,
+    "type": "BUY",
+    "lot": 0.01,
+    "open": 3624.836,
+    "close": 3625.534,
+    "profit": 0.69
+   },
+   {
+    "t": 1797437303,
+    "t_in": 1797437153,
+    "kind": "trade",
+    "symbol": "XAUUSDm",
+    "magic": 0,
+    "type": "BUY",
+    "lot": 0.01,
+    "open": 3624.408,
+    "close": 3625.534,
+    "profit": 1.12
+   },
+   {
+    "t": 1797437310,
+    "t_in": 1797437192,
+    "kind": "trade",
+    "symbol": "XAUUSDm",
+    "magic": 0,
+    "type": "SELL",
+    "lot": 0.01,
+    "open": 3624.44,
+    "close": 3626.071,
+    "profit": -1.63
+   },
+   {
+    "t": 1797437310,
+    "t_in": 1797437192,
+    "kind": "trade",
+    "symbol": "XAUUSDm",
+    "magic": 0,
+    "type": "SELL",
+    "lot": 0.01,
+    "open": 3624.514,
+    "close": 3626.071,
+    "profit": -1.56
+   },
+   {
+    "t": 1797437359,
+    "t_in": 1797437321,
+    "kind": "trade",
+    "symbol": "XAUUSDm",
+    "magic": 0,
+    "type": "SELL",
+    "lot": 0.01,
+    "open": 3624.437,
+    "close": 3625.686,
+    "profit": -1.25
+   },
+   {
+    "t": 1797437359,
+    "t_in": 1797437323,
+    "kind": "trade",
+    "symbol": "XAUUSDm",
+    "magic": 0,
+    "type": "SELL",
+    "lot": 0.01,
+    "open": 3624.15,
+    "close": 3625.686,
+    "profit": -1.54
+   },
+   {
+    "t": 1797437473,
+    "t_in": 1797437395,
+    "kind": "trade",
+    "symbol": "XAUUSDm",
+    "magic": 0,
+    "type": "SELL",
+    "lot": 0.01,
+    "open": 3623.562,
+    "close": 3624.845,
+    "profit": -1.29
+   },
+   {
+    "t": 1797437473,
+    "t_in": 1797437396,
+    "kind": "trade",
+    "symbol": "XAUUSDm",
+    "magic": 0,
+    "type": "SELL",
+    "lot": 0.01,
+    "open": 3623.061,
+    "close": 3624.845,
+    "profit": -1.79
+   },
+   {
+    "t": 1797437614,
+    "t_in": 1797437497,
+    "kind": "trade",
+    "symbol": "XAUUSDm",
+    "magic": 0,
+    "type": "SELL",
+    "lot": 0.01,
+    "open": 3624.418,
+    "close": 3627.84,
+    "profit": -3.42
+   },
+   {
+    "t": 1797437614,
+    "t_in": 1797437603,
+    "kind": "trade",
+    "symbol": "XAUUSDm",
+    "magic": 0,
+    "type": "SELL",
+    "lot": 0.01,
+    "open": 3625.952,
+    "close": 3627.84,
+    "profit": -1.89
+   },
+   {
+    "t": 1797437629,
+    "t_in": 1797437561,
+    "kind": "trade",
+    "symbol": "XAUUSDm",
+    "magic": 0,
+    "type": "BUY",
+    "lot": 0.01,
+    "open": 3625.213,
+    "close": 3628.607,
+    "profit": 3.4
+   },
+   {
+    "t": 1797437658,
+    "t_in": 1797437640,
+    "kind": "trade",
+    "symbol": "XAUUSDm",
+    "magic": 0,
+    "type": "SELL",
+    "lot": 0.01,
+    "open": 3628.869,
+    "close": 3628.705,
+    "profit": 0.16
    }
   ]
  },
  "control": {
-  "at": "2026-12-16T16:07:12.648Z",
+  "at": "2026-12-16T16:17:12.621Z",
   "videos": [
    {
     "id": 334,
