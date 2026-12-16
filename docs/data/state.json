@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T09:07:12.215Z",
+ "generated_at": "2026-12-16T09:17:12.221Z",
  "today": "2026-12-16",
  "week_start": "2026-12-14",
  "campaign": null,
@@ -98,15 +98,15 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-16 09:00:50"
+   "updated_at": "2026-12-16 09:15:50"
   },
   {
    "id": "tresearch",
    "name": "Davina",
    "title": "Research & Fundamental",
    "status": "done",
-   "current_task": "Fundamental: Berita 24 jam tak bisa dicek (pencarian tak nemu). Fed naik 25bp 9 Des (4,00–4,25%), USD kuat, emas tertekan; danger null.",
-   "updated_at": "2026-12-16 09:00:50"
+   "current_task": "Fundamental: netral (belum ada ringkasan hari ini)",
+   "updated_at": "2026-12-16 09:15:50"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bearish",
-   "updated_at": "2026-12-16 09:00:50"
+   "updated_at": "2026-12-16 09:15:50"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-16 09:00:50"
+   "updated_at": "2026-12-16 09:15:50"
   },
   {
    "id": "texec",
@@ -1173,9 +1173,14 @@
   "paused": false,
   "balance": 1761.73,
   "today_pnl": 0,
-  "price": 3661.669922,
+  "price": 3662.129883,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-16 09:15:50",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-16 09:00:50",
     "decision": "NO TRADE",
@@ -1198,11 +1203,6 @@
    },
    {
     "ts": "2026-12-16 08:00:50",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-16 07:45:50",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1295,7 +1295,7 @@
    1761.73
   ],
   "last": {
-   "ts": "2026-12-16 09:00:50",
+   "ts": "2026-12-16 09:15:50",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1306,8 +1306,8 @@
    "risk_usd": null,
    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
    "fund": {
-    "bias": -0.3,
-    "note": "Berita 24 jam tak bisa dicek (pencarian tak nemu). Fed naik 25bp 9 Des (4,00–4,25%), USD kuat, emas tertekan; danger null.",
+    "bias": 0,
+    "note": "netral (belum ada ringkasan hari ini)",
     "danger": null,
     "blackout": null
    },
@@ -1316,7 +1316,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3664.35 di bawah tengah band (3662.5–3698.9) · RSI 33 · Stoch 8 · MACD -1.53 · H1 bearish"
+    "note": "M15 3661.66 di bawah tengah band (3659.1–3698.8) · RSI 31 · Stoch 4 · MACD -1.78 · H1 bearish"
    }
   },
   "fund": null,
@@ -1364,24 +1364,24 @@
    "M10": {
     "bias": "bearish",
     "score": -3,
-    "price": 3664.26,
-    "ema20": 3676.55,
-    "ema50": 3683.6,
-    "rsi": 28.6,
+    "price": 3663.14,
+    "ema20": 3675.27,
+    "ema50": 3682.8,
+    "rsi": 27.6,
     "n": 299,
-    "slot": 2995686,
-    "at": 1797411649357
+    "slot": 2995687,
+    "at": 1797412249389
    },
    "M15": {
     "bias": "bearish",
     "score": -3,
-    "price": 3664.26,
-    "ema20": 3679.73,
-    "ema50": 3687.21,
-    "rsi": 32.4,
+    "price": 3661.62,
+    "ema20": 3678.01,
+    "ema50": 3686.21,
+    "rsi": 30.8,
     "n": 299,
-    "slot": 1997124,
-    "at": 1797411649369
+    "slot": 1997125,
+    "at": 1797412549413
    },
    "M30": {
     "bias": "bearish",
@@ -1410,7 +1410,7 @@
   "usd_idr": 18399.400914
  },
  "trading_ea": {
-  "at": 1797411947,
+  "at": 1797412547,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -1899,7 +1899,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-16T09:07:12.514Z",
+  "at": "2026-12-16T09:17:12.514Z",
   "videos": [
    {
     "id": 333,
