@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T16:27:12.331Z",
+ "generated_at": "2026-12-16T16:37:12.339Z",
  "today": "2026-12-17",
  "week_start": "2026-12-14",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-16 16:15:50"
+   "updated_at": "2026-12-16 16:30:50"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Pasar price hike 25bp (FOMC 9 Des), CPI 3,7% YoY, DXY ~105 menguat. Bias bearish emas; berita 16 Des belum terverifikasi.",
-   "updated_at": "2026-12-16 16:15:50"
+   "updated_at": "2026-12-16 16:30:50"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bearish",
-   "updated_at": "2026-12-16 16:15:50"
+   "updated_at": "2026-12-16 16:30:50"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-16 16:15:50"
+   "updated_at": "2026-12-16 16:30:50"
   },
   {
    "id": "texec",
@@ -661,6 +661,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-16 16:30:50",
+   "agent_id": "trisk",
+   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+  },
+  {
    "ts": "2026-12-16 15:30:50",
    "agent_id": "trisk",
    "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
@@ -779,11 +784,6 @@
    "ts": "2026-12-16 10:30:50",
    "agent_id": "trisk",
    "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-  },
-  {
-   "ts": "2026-12-16 10:21:18",
-   "agent_id": "video",
-   "message": "Film Wild Card M8 (#334) masuk antrean render laptop"
   }
  ],
  "chats": [
@@ -1187,9 +1187,14 @@
   "paused": false,
   "balance": 1761.73,
   "today_pnl": 0,
-  "price": 3621.02002,
+  "price": 3613.860107,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-16 16:30:50",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-16 16:15:50",
     "decision": "NO TRADE",
@@ -1212,11 +1217,6 @@
    },
    {
     "ts": "2026-12-16 15:15:49",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-16 15:00:50",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1309,7 +1309,7 @@
    1761.73
   ],
   "last": {
-   "ts": "2026-12-16 16:15:50",
+   "ts": "2026-12-16 16:30:50",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1330,33 +1330,14 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3627.42 di bawah tengah band (3613.6–3670.6) · RSI 36 · Stoch 13 · MACD -0.81 · H1 bearish"
+    "note": "M15 3617.95 di bawah tengah band (3608.8–3670.1) · RSI 31 · Stoch 7 · MACD -1.45 · H1 bearish"
    }
   },
   "fund": {
    "bias": -0.4,
    "note": "Pasar price hike 25bp (FOMC 9 Des), CPI 3,7% YoY, DXY ~105 menguat. Bias bearish emas; berita 16 Des belum terverifikasi."
   },
-  "calendar": [
-   {
-    "title": "Core Retail Sales m/m",
-    "impact": "High",
-    "at": 1797427800000,
-    "forecast": "-0.1%",
-    "previous": "0.6%",
-    "wb": 60,
-    "wa": 45
-   },
-   {
-    "title": "Retail Sales m/m",
-    "impact": "High",
-    "at": 1797427800000,
-    "forecast": "0.0%",
-    "previous": "0.2%",
-    "wb": 60,
-    "wa": 45
-   }
-  ],
+  "calendar": [],
   "ea": {
    "connected": false,
    "demo": null
@@ -1381,35 +1362,35 @@
    "M10": {
     "bias": "bearish",
     "score": -2,
-    "price": 3623.76,
-    "ema20": 3635.98,
-    "ema50": 3649.43,
-    "rsi": 37.6,
+    "price": 3616.72,
+    "ema20": 3634.14,
+    "ema50": 3648.14,
+    "rsi": 33.9,
     "n": 299,
-    "slot": 2995730,
-    "at": 1797438049751
+    "slot": 2995731,
+    "at": 1797438649588
    },
    "M15": {
     "bias": "bearish",
     "score": -3,
-    "price": 3624.32,
-    "ema20": 3641.26,
-    "ema50": 3657.7,
-    "rsi": 32.8,
+    "price": 3616.72,
+    "ema20": 3638.92,
+    "ema50": 3656.09,
+    "rsi": 29.3,
     "n": 299,
-    "slot": 1997153,
-    "at": 1797437749739
+    "slot": 1997154,
+    "at": 1797438649609
    },
    "M30": {
     "bias": "bearish",
     "score": -3,
-    "price": 3623.77,
-    "ema20": 3654.43,
-    "ema50": 3671.95,
-    "rsi": 27.2,
+    "price": 3616.72,
+    "ema20": 3650.83,
+    "ema50": 3669.78,
+    "rsi": 25,
     "n": 299,
-    "slot": 998576,
-    "at": 1797436850083
+    "slot": 998577,
+    "at": 1797438649626
    },
    "H1": {
     "bias": "bearish",
@@ -1427,16 +1408,16 @@
   "usd_idr": 18399.400914
  },
  "trading_ea": {
-  "at": 1797438382,
+  "at": 1797438922,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
   "real": true,
   "currency": "USD",
-  "balance": 10.47,
-  "equity": 10.47,
-  "margin": 0,
-  "margin_level": 0,
+  "balance": 9.22,
+  "equity": 8.59,
+  "margin": 1.81,
+  "margin_level": 474.6,
   "leverage": 2000,
   "algo": true,
   "charts": [
@@ -1481,7 +1462,21 @@
     "ea": "ZaaMonitor"
    }
   ],
-  "positions": [],
+  "positions": [
+   {
+    "ticket": 1006709607,
+    "symbol": "XAUUSDm",
+    "magic": 20261214,
+    "type": "SELL",
+    "lot": 0.01,
+    "open": 3615.061,
+    "price": 3615.689,
+    "sl": 3648.178,
+    "tp": 0,
+    "t": 1797438900,
+    "profit": -0.63
+   }
+  ],
   "deals": [
    {
     "t": 1796375755,
@@ -2925,11 +2920,23 @@
     "open": 3616.237,
     "close": 3616.781,
     "profit": 0.54
+   },
+   {
+    "t": 1797438454,
+    "t_in": 1797438423,
+    "kind": "trade",
+    "symbol": "XAUUSDm",
+    "magic": 0,
+    "type": "SELL",
+    "lot": 0.01,
+    "open": 3616.9,
+    "close": 3618.148,
+    "profit": -1.25
    }
   ]
  },
  "control": {
-  "at": "2026-12-16T16:27:12.667Z",
+  "at": "2026-12-16T16:37:12.641Z",
   "videos": [
    {
     "id": 334,
