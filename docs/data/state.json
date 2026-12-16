@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T14:07:12.269Z",
+ "generated_at": "2026-12-16T14:17:12.272Z",
  "today": "2026-12-16",
  "week_start": "2026-12-14",
  "campaign": null,
@@ -98,31 +98,31 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-16 14:00:50"
+   "updated_at": "2026-12-16 14:15:49"
   },
   {
    "id": "tresearch",
    "name": "Davina",
    "title": "Research & Fundamental",
    "status": "done",
-   "current_task": "Waspada rilis Core Retail Sales m/m (21.30 WITA)",
-   "updated_at": "2026-12-16 14:00:50"
+   "current_task": "Fundamental: Pasar price hike 25bp (FOMC 9 Des), CPI 3,7% YoY, DXY ~105 menguat. Bias bearish emas; berita 16 Des belum terverifikasi.",
+   "updated_at": "2026-12-16 14:15:49"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Belum ada pantulan band · H1 bearish",
-   "updated_at": "2026-12-16 14:00:50"
+   "current_task": "Setup BUY di band (Stokastik+MACD)",
+   "updated_at": "2026-12-16 14:15:49"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: berita berdampak tinggi: Core Retail Sales m/m (21.30 WITA)",
-   "updated_at": "2026-12-16 14:00:50"
+   "current_task": "NO TRADE: setup BUY di band, konfirmasi baru 2/3 (Stokastik+MACD) · London–NY (mode aman)",
+   "updated_at": "2026-12-16 14:15:49"
   },
   {
    "id": "texec",
@@ -1187,9 +1187,14 @@
   "paused": false,
   "balance": 1761.73,
   "today_pnl": 0,
-  "price": 3640.5,
+  "price": 3637.459961,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-16 14:15:49",
+    "decision": "NO TRADE",
+    "reason": "setup BUY di band, konfirmasi baru 2/3 (Stokastik+MACD) · London–NY (mode aman)"
+   },
    {
     "ts": "2026-12-16 14:00:50",
     "decision": "NO TRADE",
@@ -1212,11 +1217,6 @@
    },
    {
     "ts": "2026-12-16 13:00:50",
-    "decision": "NO TRADE",
-    "reason": "berita berdampak tinggi: Core Retail Sales m/m (21.30 WITA)"
-   },
-   {
-    "ts": "2026-12-16 12:45:50",
     "decision": "NO TRADE",
     "reason": "berita berdampak tinggi: Core Retail Sales m/m (21.30 WITA)"
    }
@@ -1309,7 +1309,7 @@
    1761.73
   ],
   "last": {
-   "ts": "2026-12-16 14:00:50",
+   "ts": "2026-12-16 14:15:49",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1318,19 +1318,22 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "berita berdampak tinggi: Core Retail Sales m/m (21.30 WITA)",
+   "reason": "setup BUY di band, konfirmasi baru 2/3 (Stokastik+MACD) · London–NY (mode aman)",
    "fund": {
     "bias": -0.4,
     "note": "Pasar price hike 25bp (FOMC 9 Des), CPI 3,7% YoY, DXY ~105 menguat. Bias bearish emas; berita 16 Des belum terverifikasi.",
     "danger": null,
-    "blackout": "Core Retail Sales m/m (21.30 WITA)"
+    "blackout": null
    },
    "tech": {
     "bias": "bearish",
-    "score": 0,
-    "trigger": null,
-    "confirm": [],
-    "note": "M15 3643.12 di bawah tengah band (3632.3–3674.2) · RSI 40 · Stoch 28 · MACD -1.06 · H1 bearish"
+    "score": 2,
+    "trigger": "buy",
+    "confirm": [
+     "Stokastik",
+     "MACD"
+    ],
+    "note": "M15 3640.45 di bawah tengah band (3630.6–3674.2) · RSI 38 · Stoch 35 · MACD -0.82 · H1 bearish · setup BUY (Stokastik+MACD)"
    }
   },
   "fund": {
@@ -1381,24 +1384,24 @@
    "M10": {
     "bias": "bearish",
     "score": -3,
-    "price": 3636,
-    "ema20": 3650.43,
-    "ema50": 3661.81,
-    "rsi": 36.9,
+    "price": 3644.6,
+    "ema20": 3649.87,
+    "ema50": 3661.13,
+    "rsi": 44.1,
     "n": 299,
-    "slot": 2995716,
-    "at": 1797429649526
+    "slot": 2995717,
+    "at": 1797430249511
    },
    "M15": {
     "bias": "bearish",
     "score": -3,
-    "price": 3636,
-    "ema20": 3654.25,
-    "ema50": 3668.19,
-    "rsi": 33,
+    "price": 3642.29,
+    "ema20": 3653.11,
+    "ema50": 3667.17,
+    "rsi": 38.8,
     "n": 299,
-    "slot": 1997144,
-    "at": 1797429649538
+    "slot": 1997145,
+    "at": 1797430549502
    },
    "M30": {
     "bias": "bearish",
@@ -1427,7 +1430,7 @@
   "usd_idr": 18399.400914
  },
  "trading_ea": {
-  "at": 1797429922,
+  "at": 1797430522,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -1945,7 +1948,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-16T14:07:12.568Z",
+  "at": "2026-12-16T14:17:12.566Z",
   "videos": [
    {
     "id": 334,
