@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T02:27:12.750Z",
+ "generated_at": "2026-12-17T02:37:12.730Z",
  "today": "2026-12-17",
  "week_start": "2026-12-14",
  "campaign": null,
@@ -97,8 +97,8 @@
    "name": "Mahendra",
    "title": "Trading Director",
    "status": "done",
-   "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-17 02:15:51"
+   "current_task": "Siklus beres: SELL",
+   "updated_at": "2026-12-17 02:30:51"
   },
   {
    "id": "tresearch",
@@ -106,31 +106,31 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed naik 25bp ke 4,00–4,25% (Des 2026), sinyal hawkish, tekanan ke emas. Harga & geopolitik 24 jam tak terverifikasi jelas.",
-   "updated_at": "2026-12-17 02:15:50"
+   "updated_at": "2026-12-17 02:30:50"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-17 02:15:50"
+   "current_task": "Setup SELL di band (RSI+divergensi)",
+   "updated_at": "2026-12-17 02:30:50"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (sesi Asia)",
-   "updated_at": "2026-12-17 02:15:50"
+   "current_task": "SELL 0.01 lot, RR 1:1.59",
+   "updated_at": "2026-12-17 02:30:50"
   },
   {
    "id": "texec",
    "name": "Wiratama",
    "title": "Execution",
    "status": "done",
-   "current_task": "SELL 0.02 lot terbuka",
-   "updated_at": "2026-12-15 03:15:48"
+   "current_task": "SELL 0.01 lot terbuka",
+   "updated_at": "2026-12-17 02:30:50"
   },
   {
    "id": "teval",
@@ -706,7 +706,7 @@
    "game": "sejarah",
    "pillar": "lore_teori",
    "title": "Kenapa X-Men Versi Lama Bisa Muncul di Doomsday?",
-   "status": "pending_approval",
+   "status": "approved",
    "asset_url": null,
    "scheduled_at": null,
    "posted_at": null,
@@ -730,6 +730,21 @@
  "clip_jobs": [],
  "today_tasks": [],
  "activity": [
+  {
+   "ts": "2026-12-17 02:32:48",
+   "agent_id": "owner",
+   "message": "Approve Shorts #337 ✅"
+  },
+  {
+   "ts": "2026-12-17 02:32:44",
+   "agent_id": "owner",
+   "message": "Keputusan dari web: Diteruskan ke bot Marvel Talk (±5 dtk)"
+  },
+  {
+   "ts": "2026-12-17 02:30:50",
+   "agent_id": "texec",
+   "message": "[paper] Buka SELL 0.01 lot @ 3680.3 · SL 3689.39 · TP 3665.83"
+  },
   {
    "ts": "2026-12-17 02:26:14",
    "agent_id": "yvideo",
@@ -839,24 +854,37 @@
    "ts": "2026-12-16 23:19:34",
    "agent_id": "vvideo",
    "message": "Shorts #337 \"Kenapa X-Men Versi Lama Bisa Muncul di Doomsday?\" masuk antrean render laptop (film lemo-opuscar films/marvel-xmen-doomsday)"
-  },
-  {
-   "ts": "2026-12-16 23:15:36",
-   "agent_id": "svideo",
-   "message": "Shorts #336 \"Titanic dari Timur Ini Karam di Selat Gaspar (1822)\" masuk antrean render laptop (film lemo-opuscar films/story-tek-sing)"
-  },
-  {
-   "ts": "2026-12-16 23:08:49",
-   "agent_id": "bpublish",
-   "message": "#335 Kenapa Kaki Colokan Ada Lubangnya? antre laptop, tayang 19:00 WIB (eksperimen jam)"
-  },
-  {
-   "ts": "2026-12-16 23:08:43",
-   "agent_id": "bvideo",
-   "message": "Shorts #335 \"Kenapa Kaki Colokan Ada Lubangnya?\" masuk antrean render laptop (film lemo-opuscar films/cowo-lubang-colokan)"
   }
  ],
  "chats": [
+  {
+   "ts": "2026-12-17 02:30:51",
+   "agent_id": "trisk",
+   "to_id": "texec",
+   "kind": "oper",
+   "message": "Keputusan SELL 0.01 lot, SL 3689.39, TP 3665.83. Eksekusi ya Wir!"
+  },
+  {
+   "ts": "2026-12-17 02:30:50",
+   "agent_id": "texec",
+   "to_id": "treport",
+   "kind": "oper",
+   "message": "Order SELL #9 ke-fill di 3680.3, SL TP kepasang 👍"
+  },
+  {
+   "ts": "2026-12-17 02:30:50",
+   "agent_id": "ttech",
+   "to_id": "trisk",
+   "kind": "oper",
+   "message": "M15 3680.45 di atas tengah band (3648.5–3683.2) · RSI 65 · Stoch 91 · MACD +1.13 · H1 sideways · setup SELL (RSI+divergensi)"
+  },
+  {
+   "ts": "2026-12-17 02:30:50",
+   "agent_id": "tresearch",
+   "to_id": "ttech",
+   "kind": "oper",
+   "message": "Fed naik 25bp ke 4,00–4,25% (Des 2026), sinyal hawkish, tekanan ke emas. Harga & geopolitik 24 jam tak terverifikasi jel"
+  },
   {
    "ts": "2026-12-17 01:28:19",
    "agent_id": "designer",
@@ -1108,34 +1136,6 @@
    "to_id": "publisher",
    "kind": "oper",
    "message": "Visual \"Adegan film caption-news Demonkite (logo RRQ + foto)\" kelar! Fikri, cek typo-nya sekalian ya 🙏"
-  },
-  {
-   "ts": "2026-12-16 07:24:30",
-   "agent_id": "copywriter",
-   "to_id": "designer",
-   "kind": "oper",
-   "message": "Vania, copy \"Naskah film Demonkite pamit RRQ\" udah masuk. Headline-nya jangan dikecilin ya 😆"
-  },
-  {
-   "ts": "2026-12-16 07:23:14",
-   "agent_id": "researcher",
-   "to_id": "copywriter",
-   "kind": "oper",
-   "message": "Tiara, bahan buat \"Cek berita Demonkite pamit RRQ (Esports.id + Skor.id)\" udah aku rangkum + sumbernya. Tinggal kamu racik captionnya ✍️"
-  },
-  {
-   "ts": "2026-12-16 07:22:11",
-   "agent_id": "dir",
-   "to_id": null,
-   "kind": "oper",
-   "message": "Bos ACC 1 ide tambahan! \"Demonkite Resmi Pamit dari RRQ Hoshi Jelang MPL ID S19\" 🎉"
-  },
-  {
-   "ts": "2026-12-16 04:01:20",
-   "agent_id": "researcher",
-   "to_id": "copywriter",
-   "kind": "oper",
-   "message": "Tiara, bahan buat \"Riset sesi siang: Demonkite pisah RRQ Hoshi\" udah aku rangkum + sumbernya. Tinggal kamu racik captionnya ✍️"
   }
  ],
  "stats": {
@@ -1143,12 +1143,12 @@
    "week": "2026-12-14",
    "total": 24,
    "posted": 18,
-   "pending": 1,
-   "scheduled": 2,
+   "pending": 0,
+   "scheduled": 3,
    "yt_total": 16,
    "yt_posted": 12,
-   "yt_pending": 1,
-   "yt_scheduled": 2,
+   "yt_pending": 0,
+   "yt_scheduled": 3,
    "views": 10779,
    "likes": 174,
    "comments": 1,
@@ -1257,9 +1257,23 @@
   "paused": false,
   "balance": 1761.73,
   "today_pnl": 0,
-  "price": 3680.929932,
-  "open": [],
+  "price": 3677.27002,
+  "open": [
+   {
+    "side": "sell",
+    "lot": 0.01,
+    "entry": 3680.3,
+    "sl": 3689.39,
+    "tp": 3665.83,
+    "open_ts": "2026-12-17 02:30:50"
+   }
+  ],
   "signals": [
+   {
+    "ts": "2026-12-17 02:30:50",
+    "decision": "SELL",
+    "reason": "pantulan band atas BB M15, konfirmasi RSI+divergensi · sesi Asia risiko 1% · SL 9.09 · TP tengah band RR 1:1.6 · fundamental: Fed naik 25bp ke 4,00–4,25% (Des 2026), sinyal hawkish, tekanan ke emas. Harga & geopolitik 24 jam tak terverifikasi jelas."
+   },
    {
     "ts": "2026-12-17 02:15:50",
     "decision": "NO TRADE",
@@ -1282,11 +1296,6 @@
    },
    {
     "ts": "2026-12-17 01:15:49",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-   },
-   {
-    "ts": "2026-12-17 01:00:51",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
    }
@@ -1379,16 +1388,16 @@
    1761.73
   ],
   "last": {
-   "ts": "2026-12-17 02:15:50",
-   "decision": "NO TRADE",
-   "side": null,
-   "entry": null,
-   "sl": null,
-   "tp": null,
-   "lot": null,
-   "rr": null,
-   "risk_usd": null,
-   "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)",
+   "ts": "2026-12-17 02:30:50",
+   "decision": "SELL",
+   "side": "sell",
+   "entry": 3680.3,
+   "sl": 3689.39,
+   "tp": 3665.83,
+   "lot": 0.01,
+   "rr": 1.59,
+   "risk_usd": 9.09,
+   "reason": "pantulan band atas BB M15, konfirmasi RSI+divergensi · sesi Asia risiko 1% · SL 9.09 · TP tengah band RR 1:1.6 · fundamental: Fed naik 25bp ke 4,00–4,25% (Des 2026), sinyal hawkish, tekanan ke emas. Harga & geopolitik 24 jam tak terverifikasi jelas.",
    "fund": {
     "bias": -0.3,
     "note": "Fed naik 25bp ke 4,00–4,25% (Des 2026), sinyal hawkish, tekanan ke emas. Harga & geopolitik 24 jam tak terverifikasi jelas.",
@@ -1397,10 +1406,13 @@
    },
    "tech": {
     "bias": "sideways",
-    "score": 0,
-    "trigger": null,
-    "confirm": [],
-    "note": "M15 3680.85 di atas tengah band (3647.0–3681.5) · RSI 65 · Stoch 84 · MACD +1.03 · H1 sideways"
+    "score": 2,
+    "trigger": "sell",
+    "confirm": [
+     "RSI",
+     "divergensi"
+    ],
+    "note": "M15 3680.45 di atas tengah band (3648.5–3683.2) · RSI 65 · Stoch 91 · MACD +1.13 · H1 sideways · setup SELL (RSI+divergensi)"
    }
   },
   "fund": {
@@ -1432,35 +1444,35 @@
    "M10": {
     "bias": "sideways",
     "score": 1,
-    "price": 3680.3,
-    "ema20": 3665.39,
-    "ema50": 3656.61,
-    "rsi": 66.4,
+    "price": 3681.53,
+    "ema20": 3666.93,
+    "ema50": 3657.59,
+    "rsi": 67.1,
     "n": 299,
-    "slot": 2995790,
-    "at": 1797474049929
+    "slot": 2995791,
+    "at": 1797474649895
    },
    "M15": {
     "bias": "bullish",
     "score": 2,
-    "price": 3679.62,
-    "ema20": 3661.46,
-    "ema50": 3655.27,
-    "rsi": 64.7,
+    "price": 3681.53,
+    "ema20": 3663.37,
+    "ema50": 3656.3,
+    "rsi": 65.6,
     "n": 299,
-    "slot": 1997193,
-    "at": 1797473750053
+    "slot": 1997194,
+    "at": 1797474649907
    },
    "M30": {
     "bias": "sideways",
     "score": 1,
-    "price": 3667.22,
-    "ema20": 3654.3,
-    "ema50": 3660.58,
-    "rsi": 58,
+    "price": 3681.53,
+    "ema20": 3656.89,
+    "ema50": 3661.41,
+    "rsi": 64.4,
     "n": 299,
-    "slot": 998596,
-    "at": 1797472849850
+    "slot": 998597,
+    "at": 1797474649914
    },
    "H1": {
     "bias": "sideways",
@@ -1478,7 +1490,7 @@
   "usd_idr": 18399.400914
  },
  "trading_ea": {
-  "at": 1797474382,
+  "at": 1797474982,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -3021,7 +3033,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-17T02:27:13.115Z",
+  "at": "2026-12-17T02:37:13.035Z",
   "videos": [
    {
     "id": 334,
