@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T13:27:12.739Z",
+ "generated_at": "2026-12-17T13:37:12.739Z",
  "today": "2026-12-17",
  "week_start": "2026-12-14",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-17 13:15:51"
+   "updated_at": "2026-12-17 13:30:51"
   },
   {
    "id": "tresearch",
@@ -106,23 +106,23 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed naik 25bp Des 2026 (hawkish), DXY kuat ~102, inflasi tinggi. Geopolitik belum terverifikasi 24 jam terakhir; berita basi, bias moderat.",
-   "updated_at": "2026-12-17 13:15:51"
+   "updated_at": "2026-12-17 13:30:51"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-17 13:15:51"
+   "current_task": "Setup SELL di band (Stokastik)",
+   "updated_at": "2026-12-17 13:30:51"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-17 13:15:51"
+   "current_task": "NO TRADE: setup SELL di band, konfirmasi baru 1/3 (Stokastik) · London–NY (mode aman)",
+   "updated_at": "2026-12-17 13:30:51"
   },
   {
    "id": "texec",
@@ -759,6 +759,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-17 13:30:51",
+   "agent_id": "trisk",
+   "message": "NO TRADE · setup SELL di band, konfirmasi baru 1/3 (Stokastik) · London–NY (mode aman)"
+  },
+  {
    "ts": "2026-12-17 13:00:50",
    "agent_id": "texec",
    "message": "Posisi #9 ditutup (SL) −9,09 USC"
@@ -877,11 +882,6 @@
    "ts": "2026-12-17 10:00:50",
    "agent_id": "ttech",
    "message": "M15 berubah arah: bullish → sideways"
-  },
-  {
-   "ts": "2026-12-17 10:00:50",
-   "agent_id": "ttech",
-   "message": "M10 berubah arah: bullish → sideways"
   }
  ],
  "chats": [
@@ -1285,9 +1285,14 @@
   "paused": false,
   "balance": 1752.6400000000003,
   "today_pnl": -9.09,
-  "price": 3688.370117,
+  "price": 3683.02002,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-17 13:30:51",
+    "decision": "NO TRADE",
+    "reason": "setup SELL di band, konfirmasi baru 1/3 (Stokastik) · London–NY (mode aman)"
+   },
    {
     "ts": "2026-12-17 13:15:51",
     "decision": "NO TRADE",
@@ -1310,11 +1315,6 @@
    },
    {
     "ts": "2026-12-17 12:15:50",
-    "decision": "NO TRADE",
-    "reason": "masih ada posisi terbuka"
-   },
-   {
-    "ts": "2026-12-17 12:00:51",
     "decision": "NO TRADE",
     "reason": "masih ada posisi terbuka"
    }
@@ -1408,7 +1408,7 @@
    1752.6400000000008
   ],
   "last": {
-   "ts": "2026-12-17 13:15:51",
+   "ts": "2026-12-17 13:30:51",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1417,7 +1417,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
+   "reason": "setup SELL di band, konfirmasi baru 1/3 (Stokastik) · London–NY (mode aman)",
    "fund": {
     "bias": -0.2,
     "note": "Fed naik 25bp Des 2026 (hawkish), DXY kuat ~102, inflasi tinggi. Geopolitik belum terverifikasi 24 jam terakhir; berita basi, bias moderat.",
@@ -1426,10 +1426,12 @@
    },
    "tech": {
     "bias": "sideways",
-    "score": 0,
-    "trigger": null,
-    "confirm": [],
-    "note": "M15 3688.93 di atas tengah band (3670.2–3692.1) · RSI 58 · Stoch 82 · MACD +1.15 · H1 sideways"
+    "score": 1,
+    "trigger": "sell",
+    "confirm": [
+     "Stokastik"
+    ],
+    "note": "M15 3691.81 di atas tengah band (3669.7–3694.3) · RSI 61 · Stoch 81 · MACD +1.33 · H1 sideways · setup SELL (Stokastik)"
    }
   },
   "fund": {
@@ -1461,35 +1463,35 @@
    "M10": {
     "bias": "bullish",
     "score": 2,
-    "price": 3688.21,
-    "ema20": 3682.69,
-    "ema50": 3679.24,
-    "rsi": 58.4,
+    "price": 3691.31,
+    "ema20": 3683.51,
+    "ema50": 3679.71,
+    "rsi": 61.5,
     "n": 299,
-    "slot": 2995856,
-    "at": 1797513650146
+    "slot": 2995857,
+    "at": 1797514250181
    },
    "M15": {
     "bias": "bullish",
     "score": 2,
-    "price": 3695.24,
-    "ema20": 3681.59,
-    "ema50": 3676.25,
-    "rsi": 66.3,
+    "price": 3691.31,
+    "ema20": 3682.51,
+    "ema50": 3676.84,
+    "rsi": 61,
     "n": 299,
-    "slot": 1997237,
-    "at": 1797513350164
+    "slot": 1997238,
+    "at": 1797514250192
    },
    "M30": {
     "bias": "bullish",
     "score": 3,
-    "price": 3686.93,
-    "ema20": 3677.56,
-    "ema50": 3672.01,
-    "rsi": 59.5,
+    "price": 3691.31,
+    "ema20": 3678.87,
+    "ema50": 3672.77,
+    "rsi": 62.1,
     "n": 299,
-    "slot": 998618,
-    "at": 1797512451918
+    "slot": 998619,
+    "at": 1797514250199
    },
    "H1": {
     "bias": "sideways",
@@ -1507,7 +1509,7 @@
   "usd_idr": 18399.400914
  },
  "trading_ea": {
-  "at": 1797513982,
+  "at": 1797514582,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -3050,7 +3052,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-17T13:27:13.051Z",
+  "at": "2026-12-17T13:37:13.048Z",
   "videos": [
    {
     "id": 338,
