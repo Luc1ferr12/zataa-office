@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T16:07:12.743Z",
+ "generated_at": "2026-12-17T16:17:12.744Z",
  "today": "2026-12-18",
  "week_start": "2026-12-14",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-17 16:00:51"
+   "updated_at": "2026-12-17 16:15:51"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed naik 25bp Des 2026 (hawkish), DXY kuat ~102, inflasi tinggi. Geopolitik belum terverifikasi 24 jam terakhir; berita basi, bias moderat.",
-   "updated_at": "2026-12-17 16:00:51"
+   "updated_at": "2026-12-17 16:15:51"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-17 16:00:51"
+   "updated_at": "2026-12-17 16:15:51"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-17 16:00:51"
+   "updated_at": "2026-12-17 16:15:51"
   },
   {
    "id": "texec",
@@ -759,6 +759,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-17 16:10:50",
+   "agent_id": "ttech",
+   "message": "M10 berubah arah: sideways → bearish"
+  },
+  {
    "ts": "2026-12-17 16:00:50",
    "agent_id": "ttech",
    "message": "M10 berubah arah: bearish → sideways"
@@ -877,11 +882,6 @@
    "ts": "2026-12-17 12:00:50",
    "agent_id": "ttech",
    "message": "M30 berubah arah: sideways → bullish"
-  },
-  {
-   "ts": "2026-12-17 12:00:41",
-   "agent_id": "bpublish",
-   "message": "Upload Shorts #335 ke Cowo Bingung (Publik via Zernio)"
   }
  ],
  "chats": [
@@ -1177,30 +1177,30 @@
    "yt_posted": 16,
    "yt_pending": 0,
    "yt_scheduled": 0,
-   "views": 15342,
-   "likes": 277,
+   "views": 16234,
+   "likes": 298,
    "comments": 5,
    "shares": 0,
    "saves": 0,
-   "yt_views": 5229,
+   "yt_views": 5391,
    "top": [
     {
      "title": "Kiboy Resmi Pamit dari ONIC: Akhir Era 7 Tahun Sang Legenda",
      "format": "video",
      "pillar": "news",
-     "views": 2413
+     "views": 2432
     },
     {
      "title": "Demonkite Resmi Pamit dari RRQ Hoshi Jelang MPL ID S19",
      "format": "video",
      "pillar": "news",
-     "views": 1825
+     "views": 1827
     },
     {
      "title": "Kiboy Resmi Pakai Jersey RRQ! 7 Gelar Bareng ONIC, Sekarang Pindah ke Rival",
      "format": "video",
      "pillar": "news",
-     "views": 1567
+     "views": 1643
     }
    ],
    "clicks": 0,
@@ -1285,9 +1285,14 @@
   "paused": false,
   "balance": 1752.6400000000003,
   "today_pnl": -9.09,
-  "price": 3674.27002,
+  "price": 3674.459961,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-17 16:15:51",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-17 16:00:51",
     "decision": "NO TRADE",
@@ -1310,11 +1315,6 @@
    },
    {
     "ts": "2026-12-17 15:00:51",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-17 14:45:51",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1408,7 +1408,7 @@
    1752.6400000000008
   ],
   "last": {
-   "ts": "2026-12-17 16:00:51",
+   "ts": "2026-12-17 16:15:51",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1429,7 +1429,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3671.39 di bawah tengah band (3661.2–3693.5) · RSI 45 · Stoch 29 · MACD -0.84 · H1 sideways"
+    "note": "M15 3674.66 di bawah tengah band (3661.3–3693.5) · RSI 48 · Stoch 35 · MACD -0.50 · H1 sideways"
    }
   },
   "fund": {
@@ -1459,26 +1459,26 @@
   "proposals": [],
   "tf": {
    "M10": {
-    "bias": "sideways",
-    "score": -1,
-    "price": 3676.01,
-    "ema20": 3674.65,
-    "ema50": 3676.38,
-    "rsi": 50.4,
+    "bias": "bearish",
+    "score": -3,
+    "price": 3672.55,
+    "ema20": 3674.45,
+    "ema50": 3676.23,
+    "rsi": 47.1,
     "n": 299,
-    "slot": 2995872,
-    "at": 1797523250254
+    "slot": 2995873,
+    "at": 1797523850250
    },
    "M15": {
     "bias": "sideways",
     "score": 0,
-    "price": 3676.01,
-    "ema20": 3676.14,
-    "ema50": 3675.42,
-    "rsi": 49.4,
+    "price": 3671.97,
+    "ema20": 3675.74,
+    "ema50": 3675.28,
+    "rsi": 45.6,
     "n": 299,
-    "slot": 1997248,
-    "at": 1797523250270
+    "slot": 1997249,
+    "at": 1797524150309
    },
    "M30": {
     "bias": "sideways",
@@ -1507,7 +1507,7 @@
   "usd_idr": 18399.400914
  },
  "trading_ea": {
-  "at": 1797523582,
+  "at": 1797524122,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -3050,7 +3050,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-17T16:07:13.059Z",
+  "at": "2026-12-17T16:17:13.060Z",
   "videos": [
    {
     "id": 338,
@@ -3117,10 +3117,10 @@
     "key": "esports",
     "title": "Timnas MLBB Putri Tembus Grand Final WEC26! Tinggal Selangkah Hattrick Juara Dunia",
     "posted_at": "2026-12-17T09:55:34.000Z",
-    "yt": 439,
-    "tt": 32,
-    "total": 471,
-    "likeRate": 2.1,
+    "yt": 662,
+    "tt": 213,
+    "total": 875,
+    "likeRate": 2.3,
     "apv": null,
     "v24": null,
     "median": 632,
@@ -3132,10 +3132,10 @@
     "key": "esports",
     "title": "Kiboy Bukan yang Pertama! Deretan Pemain MPL ID yang Nyebrang ke Tim Rival",
     "posted_at": "2026-12-17T06:14:36.000Z",
-    "yt": 1109,
-    "tt": 321,
-    "total": 1430,
-    "likeRate": 2.5,
+    "yt": 1184,
+    "tt": 446,
+    "total": 1630,
+    "likeRate": 2.7,
     "apv": null,
     "v24": null,
     "median": 632,
@@ -3147,9 +3147,9 @@
     "key": "esports",
     "title": "Kiboy Resmi Pakai Jersey RRQ! 7 Gelar Bareng ONIC, Sekarang Pindah ke Rival",
     "posted_at": "2026-12-17T03:17:40.000Z",
-    "yt": 1084,
-    "tt": 483,
-    "total": 1567,
+    "yt": 1140,
+    "tt": 503,
+    "total": 1643,
     "likeRate": 2.8,
     "apv": null,
     "v24": null,
@@ -3163,8 +3163,8 @@
     "title": "Tebak Bareng: 3 Tim Mana yang Lolos Wild Card M8?",
     "posted_at": "2026-12-16T13:27:46.000Z",
     "yt": 5,
-    "tt": 136,
-    "total": 141,
+    "tt": 141,
+    "total": 146,
     "likeRate": 0,
     "apv": null,
     "v24": 141,
@@ -3207,10 +3207,10 @@
     "key": "esports",
     "title": "Demonkite Resmi Pamit dari RRQ Hoshi Jelang MPL ID S19",
     "posted_at": "2026-12-16T08:06:47.000Z",
-    "yt": 1325,
+    "yt": 1327,
     "tt": 500,
-    "total": 1825,
-    "likeRate": 1.2,
+    "total": 1827,
+    "likeRate": 1.1,
     "apv": null,
     "v24": 1801,
     "median": 632,
@@ -3252,9 +3252,9 @@
     "key": "esports",
     "title": "Kiboy Resmi Pamit dari ONIC: Akhir Era 7 Tahun Sang Legenda",
     "posted_at": "2026-12-16T03:24:34.000Z",
-    "yt": 1896,
-    "tt": 517,
-    "total": 2413,
+    "yt": 1911,
+    "tt": 521,
+    "total": 2432,
     "likeRate": 3.7,
     "apv": null,
     "v24": 2323,
@@ -3342,9 +3342,9 @@
     "key": "esports",
     "title": "Wild Card M8 Mulai Kamis! 10 Tim Rebutan 3 Tiket ke Istanbul",
     "posted_at": "2026-12-15T03:35:35.000Z",
-    "yt": 902,
+    "yt": 926,
     "tt": 79,
-    "total": 981,
+    "total": 1005,
     "likeRate": 1,
     "apv": null,
     "v24": 485,
