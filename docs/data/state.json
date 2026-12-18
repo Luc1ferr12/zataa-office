@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T20:57:13.001Z",
+ "generated_at": "2026-12-18T21:07:12.990Z",
  "today": "2026-12-19",
  "week_start": "2026-12-14",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-18 20:45:52"
+   "updated_at": "2026-12-18 21:00:52"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed naik 25bp ke 4,00–4,25% (9 Des), sinyal hike lagi, PCE 3,8%: bearish emas. CPI 18 Des & berita 24 jam belum terverifikasi.",
-   "updated_at": "2026-12-18 20:45:52"
+   "updated_at": "2026-12-18 21:00:52"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bearish",
-   "updated_at": "2026-12-18 20:45:52"
+   "updated_at": "2026-12-18 21:00:52"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu",
-   "updated_at": "2026-12-18 20:45:52"
+   "updated_at": "2026-12-18 21:00:52"
   },
   {
    "id": "texec",
@@ -829,6 +829,16 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-18 21:00:52",
+   "agent_id": "trisk",
+   "message": "NO TRADE · jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
+  },
+  {
+   "ts": "2026-12-18 21:00:51",
+   "agent_id": "ttech",
+   "message": "M15 berubah arah: sideways → bearish"
+  },
+  {
    "ts": "2026-12-18 20:40:51",
    "agent_id": "ttech",
    "message": "M10 berubah arah: bullish → sideways"
@@ -942,16 +952,6 @@
    "ts": "2026-12-18 12:01:40",
    "agent_id": "researcher",
    "message": "Riset malam: GF Timnas MLBB Putri WEC26 lagi main, ide hasil final dikirim ke Owner"
-  },
-  {
-   "ts": "2026-12-18 12:01:40",
-   "agent_id": "researcher",
-   "message": "Nemu 1 topik baru"
-  },
-  {
-   "ts": "2026-12-18 12:01:39",
-   "agent_id": "vpublish",
-   "message": "Cross-post Shorts #343 ke TikTok Marvel Talk"
   }
  ],
  "chats": [
@@ -1355,9 +1355,14 @@
   "paused": false,
   "balance": 1752.6400000000003,
   "today_pnl": 0,
-  "price": 3651.409912,
+  "price": 3650.030029,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-18 21:00:52",
+    "decision": "NO TRADE",
+    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
+   },
    {
     "ts": "2026-12-18 20:45:52",
     "decision": "NO TRADE",
@@ -1380,11 +1385,6 @@
    },
    {
     "ts": "2026-12-18 19:45:51",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-18 19:30:52",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1478,7 +1478,7 @@
    1752.6400000000008
   ],
   "last": {
-   "ts": "2026-12-18 20:45:52",
+   "ts": "2026-12-18 21:00:52",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1499,13 +1499,10 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3653.50 di atas tengah band (3641.0–3663.6) · RSI 52 · Stoch 53 · MACD +0.29 · H1 bearish"
+    "note": "M15 3647.95 di bawah tengah band (3643.9–3661.3) · RSI 46 · Stoch 25 · MACD -0.39 · H1 bearish"
    }
   },
-  "fund": {
-   "bias": -0.3,
-   "note": "Fed naik 25bp ke 4,00–4,25% (9 Des), sinyal hike lagi, PCE 3,8%: bearish emas. CPI 18 Des & berita 24 jam belum terverifikasi."
-  },
+  "fund": null,
   "calendar": [],
   "ea": {
    "connected": false,
@@ -1531,53 +1528,53 @@
    "M10": {
     "bias": "sideways",
     "score": 0,
-    "price": 3653.09,
-    "ema20": 3653.49,
-    "ema50": 3652.63,
-    "rsi": 50.5,
+    "price": 3648.28,
+    "ema20": 3652.99,
+    "ema50": 3652.46,
+    "rsi": 43.1,
     "n": 299,
-    "slot": 2996045,
-    "at": 1797627051052
+    "slot": 2996046,
+    "at": 1797627651047
    },
    "M15": {
-    "bias": "sideways",
-    "score": 1,
-    "price": 3653.31,
-    "ema20": 3651.98,
-    "ema50": 3654.37,
-    "rsi": 52.1,
+    "bias": "bearish",
+    "score": -2,
+    "price": 3648.28,
+    "ema20": 3651.63,
+    "ema50": 3654.13,
+    "rsi": 46.1,
     "n": 299,
-    "slot": 1997363,
-    "at": 1797626751229
+    "slot": 1997364,
+    "at": 1797627651058
    },
    "M30": {
     "bias": "sideways",
-    "score": 1,
-    "price": 3656.1,
-    "ema20": 3653.35,
-    "ema50": 3662.31,
-    "rsi": 50.3,
+    "score": -1,
+    "price": 3648.28,
+    "ema20": 3652.87,
+    "ema50": 3661.76,
+    "rsi": 45.2,
     "n": 299,
-    "slot": 998681,
-    "at": 1797625851236
+    "slot": 998682,
+    "at": 1797627651068
    },
    "H1": {
     "bias": "bearish",
-    "score": -3,
-    "price": 3654.55,
-    "ema20": 3659.55,
-    "ema50": 3669.14,
-    "rsi": 44.8,
+    "score": -2,
+    "price": 3648.28,
+    "ema20": 3658.47,
+    "ema50": 3668.32,
+    "rsi": 41.5,
     "n": 299,
-    "slot": 499340,
-    "at": 1797624051260
+    "slot": 499341,
+    "at": 1797627651080
    }
   },
   "currency": "USC",
   "usd_idr": 18399.400914
  },
  "trading_ea": {
-  "at": 1797627382,
+  "at": 1797627982,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -3120,7 +3117,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-18T20:57:13.355Z",
+  "at": "2026-12-18T21:07:13.337Z",
   "videos": [
    {
     "id": 344,
