@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T08:27:12.762Z",
+ "generated_at": "2026-12-18T08:37:12.773Z",
  "today": "2026-12-18",
  "week_start": "2026-12-14",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-18 08:15:50"
+   "updated_at": "2026-12-18 08:30:51"
   },
   {
    "id": "tresearch",
@@ -106,23 +106,23 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed naik 25bp 9 Des (Truist, 12-0) → hawkish tekan emas; Hormuz penopang. Berita terbaru basi (Okt), cek harga live.",
-   "updated_at": "2026-12-18 08:15:50"
+   "updated_at": "2026-12-18 08:30:51"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Setup BUY di band (Stokastik)",
-   "updated_at": "2026-12-18 08:15:50"
+   "current_task": "Belum ada pantulan band · H1 bearish",
+   "updated_at": "2026-12-18 08:30:51"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: setup BUY di band, konfirmasi baru 1/3 (Stokastik) · London–NY (mode aman)",
-   "updated_at": "2026-12-18 08:15:50"
+   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
+   "updated_at": "2026-12-18 08:30:51"
   },
   {
    "id": "texec",
@@ -829,6 +829,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-18 08:30:51",
+   "agent_id": "trisk",
+   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+  },
+  {
    "ts": "2026-12-18 08:01:42",
    "agent_id": "dir",
    "message": "Sesi sore: pilih telestrator roster baru RRQ Hoshi S19 (Leovan resmi via MPL ID), dikirim ke Owner"
@@ -947,11 +952,6 @@
    "ts": "2026-12-18 02:50:50",
    "agent_id": "ttech",
    "message": "M10 berubah arah: sideways → bearish"
-  },
-  {
-   "ts": "2026-12-18 02:38:40",
-   "agent_id": "yvideo",
-   "message": "Shorts #345 dirender di laptop & dikirim ke Owner"
   }
  ],
  "chats": [
@@ -1355,9 +1355,14 @@
   "paused": false,
   "balance": 1752.6400000000003,
   "today_pnl": 0,
-  "price": 3671.659912,
+  "price": 3671.370117,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-18 08:30:51",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-18 08:15:50",
     "decision": "NO TRADE",
@@ -1380,11 +1385,6 @@
    },
    {
     "ts": "2026-12-18 07:15:51",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-18 07:00:51",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1478,7 +1478,7 @@
    1752.6400000000008
   ],
   "last": {
-   "ts": "2026-12-18 08:15:50",
+   "ts": "2026-12-18 08:30:51",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1487,7 +1487,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "setup BUY di band, konfirmasi baru 1/3 (Stokastik) · London–NY (mode aman)",
+   "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
    "fund": {
     "bias": -0.3,
     "note": "Fed naik 25bp 9 Des (Truist, 12-0) → hawkish tekan emas; Hormuz penopang. Berita terbaru basi (Okt), cek harga live.",
@@ -1496,12 +1496,10 @@
    },
    "tech": {
     "bias": "bearish",
-    "score": 1,
-    "trigger": "buy",
-    "confirm": [
-     "Stokastik"
-    ],
-    "note": "M15 3673.32 di bawah tengah band (3667.9–3680.2) · RSI 43 · Stoch 37 · MACD +0.50 · H1 bearish · setup BUY (Stokastik)"
+    "score": 0,
+    "trigger": null,
+    "confirm": [],
+    "note": "M15 3671.31 di bawah tengah band (3667.7–3679.5) · RSI 40 · Stoch 36 · MACD +0.45 · H1 bearish"
    }
   },
   "fund": {
@@ -1533,35 +1531,35 @@
    "M10": {
     "bias": "bearish",
     "score": -3,
-    "price": 3672.04,
-    "ema20": 3673.36,
-    "ema50": 3679.26,
-    "rsi": 44.7,
+    "price": 3671.17,
+    "ema20": 3673.15,
+    "ema50": 3678.94,
+    "rsi": 43.3,
     "n": 299,
-    "slot": 2995970,
-    "at": 1797582050720
+    "slot": 2995971,
+    "at": 1797582650788
    },
    "M15": {
     "bias": "bearish",
-    "score": -2,
-    "price": 3672.72,
-    "ema20": 3675.77,
-    "ema50": 3681.92,
-    "rsi": 41.5,
+    "score": -3,
+    "price": 3671.17,
+    "ema20": 3675.33,
+    "ema50": 3681.5,
+    "rsi": 39.5,
     "n": 299,
-    "slot": 1997313,
-    "at": 1797581750708
+    "slot": 1997314,
+    "at": 1797582650799
    },
    "M30": {
     "bias": "bearish",
     "score": -3,
-    "price": 3669.76,
-    "ema20": 3681.23,
-    "ema50": 3682.45,
-    "rsi": 39.4,
+    "price": 3671.17,
+    "ema20": 3680.27,
+    "ema50": 3682.01,
+    "rsi": 40.8,
     "n": 299,
-    "slot": 998656,
-    "at": 1797580850751
+    "slot": 998657,
+    "at": 1797582650807
    },
    "H1": {
     "bias": "sideways",
@@ -1579,7 +1577,7 @@
   "usd_idr": 18399.400914
  },
  "trading_ea": {
-  "at": 1797582382,
+  "at": 1797582982,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -3122,7 +3120,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-18T08:27:13.071Z",
+  "at": "2026-12-18T08:37:13.100Z",
   "videos": [
    {
     "id": 346,
