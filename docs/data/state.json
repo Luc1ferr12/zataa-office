@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T08:07:12.759Z",
+ "generated_at": "2026-12-18T08:17:12.760Z",
  "today": "2026-12-18",
  "week_start": "2026-12-14",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-18 08:00:51"
+   "updated_at": "2026-12-18 08:15:50"
   },
   {
    "id": "tresearch",
@@ -106,23 +106,23 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed naik 25bp 9 Des (Truist, 12-0) → hawkish tekan emas; Hormuz penopang. Berita terbaru basi (Okt), cek harga live.",
-   "updated_at": "2026-12-18 08:00:51"
+   "updated_at": "2026-12-18 08:15:50"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Belum ada pantulan band · H1 bearish",
-   "updated_at": "2026-12-18 08:00:51"
+   "current_task": "Setup BUY di band (Stokastik)",
+   "updated_at": "2026-12-18 08:15:50"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-18 08:00:51"
+   "current_task": "NO TRADE: setup BUY di band, konfirmasi baru 1/3 (Stokastik) · London–NY (mode aman)",
+   "updated_at": "2026-12-18 08:15:50"
   },
   {
    "id": "texec",
@@ -1355,9 +1355,14 @@
   "paused": false,
   "balance": 1752.6400000000003,
   "today_pnl": 0,
-  "price": 3674.219971,
+  "price": 3670.790039,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-18 08:15:50",
+    "decision": "NO TRADE",
+    "reason": "setup BUY di band, konfirmasi baru 1/3 (Stokastik) · London–NY (mode aman)"
+   },
    {
     "ts": "2026-12-18 08:00:51",
     "decision": "NO TRADE",
@@ -1382,11 +1387,6 @@
     "ts": "2026-12-18 07:00:51",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-18 06:45:51",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
    }
   ],
   "trades": [
@@ -1478,7 +1478,7 @@
    1752.6400000000008
   ],
   "last": {
-   "ts": "2026-12-18 08:00:51",
+   "ts": "2026-12-18 08:15:50",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1487,7 +1487,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
+   "reason": "setup BUY di band, konfirmasi baru 1/3 (Stokastik) · London–NY (mode aman)",
    "fund": {
     "bias": -0.3,
     "note": "Fed naik 25bp 9 Des (Truist, 12-0) → hawkish tekan emas; Hormuz penopang. Berita terbaru basi (Okt), cek harga live.",
@@ -1496,10 +1496,12 @@
    },
    "tech": {
     "bias": "bearish",
-    "score": 0,
-    "trigger": null,
-    "confirm": [],
-    "note": "M15 3670.16 di bawah tengah band (3667.5–3680.9) · RSI 37 · Stoch 16 · MACD +0.11 · H1 bearish"
+    "score": 1,
+    "trigger": "buy",
+    "confirm": [
+     "Stokastik"
+    ],
+    "note": "M15 3673.32 di bawah tengah band (3667.9–3680.2) · RSI 43 · Stoch 37 · MACD +0.50 · H1 bearish · setup BUY (Stokastik)"
    }
   },
   "fund": {
@@ -1530,25 +1532,25 @@
   "tf": {
    "M10": {
     "bias": "bearish",
-    "score": -2,
-    "price": 3669.76,
+    "score": -3,
+    "price": 3673.49,
     "ema20": 3673.5,
-    "ema50": 3679.8,
-    "rsi": 39.4,
+    "ema50": 3679.55,
+    "rsi": 47.1,
     "n": 299,
-    "slot": 2995968,
-    "at": 1797580850724
+    "slot": 2995969,
+    "at": 1797581450743
    },
    "M15": {
     "bias": "bearish",
     "score": -2,
-    "price": 3669.76,
-    "ema20": 3676.09,
-    "ema50": 3682.29,
-    "rsi": 35.7,
+    "price": 3672.72,
+    "ema20": 3675.77,
+    "ema50": 3681.92,
+    "rsi": 41.5,
     "n": 299,
-    "slot": 1997312,
-    "at": 1797580850735
+    "slot": 1997313,
+    "at": 1797581750708
    },
    "M30": {
     "bias": "bearish",
@@ -1577,7 +1579,7 @@
   "usd_idr": 18399.400914
  },
  "trading_ea": {
-  "at": 1797581182,
+  "at": 1797581782,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -3120,7 +3122,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-18T08:07:13.094Z",
+  "at": "2026-12-18T08:17:13.067Z",
   "videos": [
    {
     "id": 346,
@@ -3603,13 +3605,13 @@
    {
     "level": "warn",
     "key": "marvel",
-    "text": "Marvel Talk: nunggu ✅ Bos 5 jam — #343 Markas Avengers di New York Ternyata Dijual Tony Stark",
+    "text": "Marvel Talk: nunggu ✅ Bos 6 jam — #343 Markas Avengers di New York Ternyata Dijual Tony Stark",
     "link": "#approval"
    },
    {
     "level": "warn",
     "key": "story",
-    "text": "Zaa Story: nunggu ✅ Bos 5 jam — #344 Benteng Penyu Ini Penjara Diponegoro Lebih dari 20 Tahun",
+    "text": "Zaa Story: nunggu ✅ Bos 6 jam — #344 Benteng Penyu Ini Penjara Diponegoro Lebih dari 20 Tahun",
     "link": "#approval"
    },
    {
