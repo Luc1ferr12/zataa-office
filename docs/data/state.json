@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T10:57:12.785Z",
+ "generated_at": "2026-12-18T11:07:12.784Z",
  "today": "2026-12-18",
  "week_start": "2026-12-14",
  "campaign": null,
@@ -98,15 +98,15 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-18 10:45:50"
+   "updated_at": "2026-12-18 11:01:09"
   },
   {
    "id": "tresearch",
    "name": "Davina",
    "title": "Research & Fundamental",
    "status": "done",
-   "current_task": "Fundamental: netral (belum ada ringkasan hari ini)",
-   "updated_at": "2026-12-18 10:45:50"
+   "current_task": "Fundamental: Fed naik 25bp ke 4,00–4,25% (9 Des), sinyal hike lagi, PCE 3,8%: bearish emas. CPI 18 Des & berita 24 jam belum terverifikasi.",
+   "updated_at": "2026-12-18 11:01:09"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bearish",
-   "updated_at": "2026-12-18 10:45:50"
+   "updated_at": "2026-12-18 11:01:09"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-18 10:45:50"
+   "updated_at": "2026-12-18 11:01:09"
   },
   {
    "id": "texec",
@@ -956,6 +956,13 @@
  ],
  "chats": [
   {
+   "ts": "2026-12-18 11:00:19",
+   "agent_id": "analyst",
+   "to_id": "dir",
+   "kind": "oper",
+   "message": "Laporan harian marketing udah aku kirim ke Bos, 1 konten tayang hari ini 📊"
+  },
+  {
    "ts": "2026-12-18 08:01:42",
    "agent_id": "dir",
    "to_id": "researcher",
@@ -1227,13 +1234,6 @@
    "to_id": "owner",
    "kind": "santai",
    "message": "Film lolos cek dan udah antre render di laptop. Habis render, lolos QA langsung tayang TikTok + YouTube."
-  },
-  {
-   "ts": "2026-12-17 04:35:22",
-   "agent_id": "designer",
-   "to_id": "owner",
-   "kind": "santai",
-   "message": "Petanya jadi: panah antar logo RRQ, ONIC, EVOS, puncaknya Kiboy pakai foto & stempel RESMI."
   }
  ],
  "stats": {
@@ -1355,9 +1355,14 @@
   "paused": false,
   "balance": 1752.6400000000003,
   "today_pnl": 0,
-  "price": 3649.47998,
+  "price": 3654.169922,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-18 11:01:09",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-18 10:45:50",
     "decision": "NO TRADE",
@@ -1380,11 +1385,6 @@
    },
    {
     "ts": "2026-12-18 09:45:51",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-18 09:30:51",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1478,7 +1478,7 @@
    1752.6400000000008
   ],
   "last": {
-   "ts": "2026-12-18 10:45:50",
+   "ts": "2026-12-18 11:01:09",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1489,8 +1489,8 @@
    "risk_usd": null,
    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
    "fund": {
-    "bias": 0,
-    "note": "netral (belum ada ringkasan hari ini)",
+    "bias": -0.3,
+    "note": "Fed naik 25bp ke 4,00–4,25% (9 Des), sinyal hike lagi, PCE 3,8%: bearish emas. CPI 18 Des & berita 24 jam belum terverifikasi.",
     "danger": null,
     "blackout": null
    },
@@ -1499,10 +1499,13 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3647.75 di bawah tengah band (3638.8–3687.0) · RSI 23 · Stoch 12 · MACD -1.26 · H1 bearish"
+    "note": "M15 3652.92 di bawah tengah band (3638.4–3685.5) · RSI 34 · Stoch 21 · MACD -0.53 · H1 bearish"
    }
   },
-  "fund": null,
+  "fund": {
+   "bias": -0.3,
+   "note": "Fed naik 25bp ke 4,00–4,25% (9 Des), sinyal hike lagi, PCE 3,8%: bearish emas. CPI 18 Des & berita 24 jam belum terverifikasi."
+  },
   "calendar": [],
   "ea": {
    "connected": false,
@@ -1528,53 +1531,53 @@
    "M10": {
     "bias": "bearish",
     "score": -3,
-    "price": 3648.05,
-    "ema20": 3656.81,
-    "ema50": 3667.73,
-    "rsi": 27.7,
+    "price": 3650.01,
+    "ema20": 3656.17,
+    "ema50": 3667.03,
+    "rsi": 32.6,
     "n": 299,
-    "slot": 2995985,
-    "at": 1797591050776
+    "slot": 2995986,
+    "at": 1797591650768
    },
    "M15": {
     "bias": "bearish",
     "score": -3,
-    "price": 3648.2,
-    "ema20": 3661.69,
-    "ema50": 3672.98,
-    "rsi": 23.7,
+    "price": 3650.01,
+    "ema20": 3660.58,
+    "ema50": 3672.08,
+    "rsi": 27.7,
     "n": 299,
-    "slot": 1997323,
-    "at": 1797590750784
+    "slot": 1997324,
+    "at": 1797591650778
    },
    "M30": {
     "bias": "bearish",
     "score": -3,
-    "price": 3646.55,
-    "ema20": 3671.45,
-    "ema50": 3677.86,
-    "rsi": 27.7,
+    "price": 3650.01,
+    "ema20": 3669.41,
+    "ema50": 3676.77,
+    "rsi": 31.5,
     "n": 299,
-    "slot": 998661,
-    "at": 1797589850792
+    "slot": 998662,
+    "at": 1797591650785
    },
    "H1": {
     "bias": "bearish",
     "score": -2,
-    "price": 3650.97,
-    "ema20": 3677.93,
-    "ema50": 3679.36,
-    "rsi": 34.1,
+    "price": 3650.01,
+    "ema20": 3675.27,
+    "ema50": 3678.21,
+    "rsi": 33.7,
     "n": 299,
-    "slot": 499330,
-    "at": 1797588050790
+    "slot": 499331,
+    "at": 1797591650811
    }
   },
   "currency": "USC",
   "usd_idr": 18399.400914
  },
  "trading_ea": {
-  "at": 1797591382,
+  "at": 1797591982,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -3117,7 +3120,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-18T10:57:13.137Z",
+  "at": "2026-12-18T11:07:13.108Z",
   "videos": [
    {
     "id": 345,
