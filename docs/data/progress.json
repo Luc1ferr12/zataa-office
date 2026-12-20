@@ -1,11 +1,36 @@
 {
- "at": "2026-12-20T23:07:14.237Z",
+ "at": "2026-12-20T23:17:14.107Z",
  "today": "2026-12-21",
  "laptop": {
-  "at": "2026-12-20T23:01:38.199Z",
+  "at": "2026-12-20T23:11:38.264Z",
   "renderFrom": "09:45"
  },
- "queue": [],
+ "queue": [
+  {
+   "id": 347,
+   "channel": "cowo",
+   "title": "Kenapa Gedung Tinggi Digantungin Bola Besi 660 Ton?",
+   "style": "brick-toy",
+   "estMin": 21,
+   "pos": 1,
+   "state": "antre",
+   "startAt": "2026-12-21T01:45:00.000Z",
+   "etaAt": "2026-12-21T02:06:00.000Z",
+   "waitingWindow": true
+  },
+  {
+   "id": 348,
+   "channel": "story",
+   "title": "Tulang Leluhur Ini Sengaja Digali Lagi (Tiwah Dayak)",
+   "style": "shadow-puppet",
+   "estMin": 4,
+   "pos": 2,
+   "state": "antre",
+   "startAt": "2026-12-21T02:06:00.000Z",
+   "etaAt": "2026-12-21T02:10:00.000Z",
+   "waitingWindow": true
+  }
+ ],
  "divisions": [
   {
    "key": "esports",
@@ -34,27 +59,71 @@
    "key": "story",
    "name": "Zaa Story",
    "working": null,
-   "items": [],
+   "items": [
+    {
+     "id": 348,
+     "day": "2026-12-21",
+     "title": "Tulang Leluhur Ini Sengaja Digali Lagi (Tiwah Dayak)",
+     "revisions": 0,
+     "airAt": "2026-12-21T05:00:00.000Z",
+     "stage": "antre",
+     "render": {
+      "id": 348,
+      "channel": "story",
+      "title": "Tulang Leluhur Ini Sengaja Digali Lagi (Tiwah Dayak)",
+      "style": "shadow-puppet",
+      "estMin": 4,
+      "pos": 2,
+      "state": "antre",
+      "startAt": "2026-12-21T02:06:00.000Z",
+      "etaAt": "2026-12-21T02:10:00.000Z",
+      "waitingWindow": true
+     },
+     "note": ""
+    }
+   ],
    "nextSession": "besok 07:00"
   },
   {
    "key": "marvel",
    "name": "Marvel Talk",
-   "working": null,
+   "working": {
+    "id": "vdir",
+    "name": "Reza",
+    "task": "Pilih topik Shorts hari ini",
+    "stage": "meeting",
+    "at": "2026-12-20T23:13:47.000Z"
+   },
    "items": [],
    "nextSession": "besok 07:00"
   },
   {
    "key": "cowo",
    "name": "Cowo Bingung",
-   "working": {
-    "id": "bdir",
-    "name": "Aurel",
-    "task": "Pilih topik Shorts hari ini",
-    "stage": "meeting",
-    "at": "2026-12-20T23:03:40.000Z"
-   },
-   "items": [],
+   "working": null,
+   "items": [
+    {
+     "id": 347,
+     "day": "2026-12-21",
+     "title": "Kenapa Gedung Tinggi Digantungin Bola Besi 660 Ton?",
+     "revisions": 0,
+     "airAt": "2026-12-21T05:00:00.000Z",
+     "stage": "antre",
+     "render": {
+      "id": 347,
+      "channel": "cowo",
+      "title": "Kenapa Gedung Tinggi Digantungin Bola Besi 660 Ton?",
+      "style": "brick-toy",
+      "estMin": 21,
+      "pos": 1,
+      "state": "antre",
+      "startAt": "2026-12-21T01:45:00.000Z",
+      "etaAt": "2026-12-21T02:06:00.000Z",
+      "waitingWindow": true
+     },
+     "note": ""
+    }
+   ],
    "nextSession": "besok 07:00"
   }
  ]
