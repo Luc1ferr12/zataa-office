@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T15:27:14.382Z",
+ "generated_at": "2026-12-21T15:37:14.386Z",
  "today": "2026-12-21",
  "week_start": "2026-12-21",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-21 15:16:09"
+   "updated_at": "2026-12-21 15:31:09"
   },
   {
    "id": "tresearch",
@@ -106,23 +106,23 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed naik ke 4,00–4,25% (9 Des); CPI Nov 3,7%; DXY ~105 dekat 21 bulan; PCE inti 23 Des belum ada di kalender. Bias bearish.",
-   "updated_at": "2026-12-21 15:16:09"
+   "updated_at": "2026-12-21 15:31:09"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Belum ada pantulan band · H1 bearish",
-   "updated_at": "2026-12-21 15:16:09"
+   "current_task": "Setup BUY di band (RSI+MACD)",
+   "updated_at": "2026-12-21 15:31:09"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-21 15:16:09"
+   "current_task": "NO TRADE: setup BUY di band, konfirmasi baru 2/3 (RSI+MACD) · London–NY (mode aman)",
+   "updated_at": "2026-12-21 15:31:09"
   },
   {
    "id": "texec",
@@ -465,6 +465,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-21 15:31:09",
+   "agent_id": "trisk",
+   "message": "NO TRADE · setup BUY di band, konfirmasi baru 2/3 (RSI+MACD) · London–NY (mode aman)"
+  },
+  {
    "ts": "2026-12-21 14:31:09",
    "agent_id": "trisk",
    "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
@@ -583,11 +588,6 @@
    "ts": "2026-12-21 07:41:08",
    "agent_id": "ttech",
    "message": "M10 berubah arah: sideways → bearish"
-  },
-  {
-   "ts": "2026-12-21 07:31:09",
-   "agent_id": "trisk",
-   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
   }
  ],
  "chats": [
@@ -991,9 +991,14 @@
   "paused": false,
   "balance": 1752.6400000000003,
   "today_pnl": 0,
-  "price": 3616.949951,
+  "price": 3620.179932,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-21 15:31:09",
+    "decision": "NO TRADE",
+    "reason": "setup BUY di band, konfirmasi baru 2/3 (RSI+MACD) · London–NY (mode aman)"
+   },
    {
     "ts": "2026-12-21 15:16:09",
     "decision": "NO TRADE",
@@ -1016,11 +1021,6 @@
    },
    {
     "ts": "2026-12-21 14:16:09",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-21 14:01:09",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1114,7 +1114,7 @@
    1752.6400000000008
   ],
   "last": {
-   "ts": "2026-12-21 15:16:09",
+   "ts": "2026-12-21 15:31:09",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1123,7 +1123,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
+   "reason": "setup BUY di band, konfirmasi baru 2/3 (RSI+MACD) · London–NY (mode aman)",
    "fund": {
     "bias": -0.5,
     "note": "Fed naik ke 4,00–4,25% (9 Des); CPI Nov 3,7%; DXY ~105 dekat 21 bulan; PCE inti 23 Des belum ada di kalender. Bias bearish.",
@@ -1132,10 +1132,13 @@
    },
    "tech": {
     "bias": "bearish",
-    "score": 0,
-    "trigger": null,
-    "confirm": [],
-    "note": "M15 3619.09 di bawah tengah band (3615.5–3656.3) · RSI 30 · Stoch 26 · MACD -1.49 · H1 bearish"
+    "score": 2,
+    "trigger": "buy",
+    "confirm": [
+     "RSI",
+     "MACD"
+    ],
+    "note": "M15 3618.72 di bawah tengah band (3613.0–3655.9) · RSI 30 · Stoch 18 · MACD -1.47 · H1 bearish · setup BUY (RSI+MACD)"
    }
   },
   "fund": {
@@ -1194,36 +1197,36 @@
   "tf": {
    "M10": {
     "bias": "bearish",
-    "score": -3,
-    "price": 3622,
-    "ema20": 3631.92,
-    "ema50": 3640.24,
-    "rsi": 35.9,
+    "score": -2,
+    "price": 3618.24,
+    "ema20": 3630.62,
+    "ema50": 3639.38,
+    "rsi": 33.1,
     "n": 299,
-    "slot": 2996444,
-    "at": 1797866468464
+    "slot": 2996445,
+    "at": 1797867068455
    },
    "M15": {
     "bias": "bearish",
     "score": -3,
-    "price": 3620.85,
-    "ema20": 3635.32,
-    "ema50": 3644.08,
-    "rsi": 30.7,
+    "price": 3618.24,
+    "ema20": 3633.69,
+    "ema50": 3643.07,
+    "rsi": 29,
     "n": 299,
-    "slot": 1997629,
-    "at": 1797866168622
+    "slot": 1997630,
+    "at": 1797867068466
    },
    "M30": {
     "bias": "bearish",
     "score": -3,
-    "price": 3627.31,
-    "ema20": 3642.62,
-    "ema50": 3651.72,
-    "rsi": 36.1,
+    "price": 3618.24,
+    "ema20": 3640.3,
+    "ema50": 3650.41,
+    "rsi": 31.7,
     "n": 299,
-    "slot": 998814,
-    "at": 1797865268472
+    "slot": 998815,
+    "at": 1797867068479
    },
    "H1": {
     "bias": "bearish",
@@ -1241,7 +1244,7 @@
   "usd_idr": 18456.351461
  },
  "trading_ea": {
-  "at": 1797866782,
+  "at": 1797867382,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2784,7 +2787,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-21T15:27:14.773Z",
+  "at": "2026-12-21T15:37:14.748Z",
   "videos": [
    {
     "id": 350,
