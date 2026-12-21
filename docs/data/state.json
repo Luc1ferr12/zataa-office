@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T05:37:14.383Z",
+ "generated_at": "2026-12-21T05:47:14.512Z",
  "today": "2026-12-21",
  "week_start": "2026-12-21",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-21 05:31:09"
+   "updated_at": "2026-12-21 05:46:09"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed naik 0,25% ke 4–4,25% (9 Des), proyeksi lebih ketat; belum ada eskalasi perang baru. Data USD & harga spot Desember tak terverifikasi.",
-   "updated_at": "2026-12-21 05:31:09"
+   "updated_at": "2026-12-21 05:46:09"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-21 05:31:09"
+   "updated_at": "2026-12-21 05:46:09"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (sesi Asia)",
-   "updated_at": "2026-12-21 05:31:09"
+   "updated_at": "2026-12-21 05:46:09"
   },
   {
    "id": "texec",
@@ -465,6 +465,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-21 05:41:08",
+   "agent_id": "ttech",
+   "message": "M10 berubah arah: bullish → sideways"
+  },
+  {
    "ts": "2026-12-21 05:35:52",
    "agent_id": "yvideo",
    "message": "Shorts #350 dirender di laptop & dikirim ke Owner"
@@ -583,11 +588,6 @@
    "ts": "2026-12-21 02:31:08",
    "agent_id": "ttech",
    "message": "M30 berubah arah: sideways → bearish"
-  },
-  {
-   "ts": "2026-12-21 02:16:09",
-   "agent_id": "trisk",
-   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (sesi Asia)"
   }
  ],
  "chats": [
@@ -911,7 +911,7 @@
    "yt_posted": 20,
    "yt_pending": 0,
    "yt_scheduled": 0,
-   "views": 41538,
+   "views": 41554,
    "likes": 793,
    "comments": 29,
    "shares": 0,
@@ -922,7 +922,7 @@
      "title": "Timnas MLBB Putri Tembus Grand Final WEC26! Tinggal Selangkah Hattrick Juara Dunia",
      "format": "video",
      "pillar": "news",
-     "views": 17365
+     "views": 17376
     },
     {
      "title": "Kiboy Bukan yang Pertama! Deretan Pemain MPL ID yang Nyebrang ke Tim Rival",
@@ -972,9 +972,14 @@
   "paused": false,
   "balance": 1752.6400000000003,
   "today_pnl": 0,
-  "price": 3656.72998,
+  "price": 3657.709961,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-21 05:46:09",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+   },
    {
     "ts": "2026-12-21 05:31:09",
     "decision": "NO TRADE",
@@ -997,11 +1002,6 @@
    },
    {
     "ts": "2026-12-21 04:31:09",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-   },
-   {
-    "ts": "2026-12-21 04:16:08",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
    }
@@ -1095,7 +1095,7 @@
    1752.6400000000008
   ],
   "last": {
-   "ts": "2026-12-21 05:31:09",
+   "ts": "2026-12-21 05:46:09",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1116,7 +1116,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3660.05 di bawah tengah band (3639.5–3682.9) · RSI 50 · Stoch 60 · MACD +0.34 · H1 sideways"
+    "note": "M15 3658.30 di bawah tengah band (3641.4–3677.9) · RSI 48 · Stoch 53 · MACD -0.00 · H1 sideways"
    }
   },
   "fund": {
@@ -1174,26 +1174,26 @@
   "proposals": [],
   "tf": {
    "M10": {
-    "bias": "bullish",
-    "score": 3,
-    "price": 3661.33,
-    "ema20": 3660.62,
-    "ema50": 3660.37,
-    "rsi": 50.9,
+    "bias": "sideways",
+    "score": -1,
+    "price": 3655.07,
+    "ema20": 3660.09,
+    "ema50": 3660.16,
+    "rsi": 43.3,
     "n": 299,
-    "slot": 2996385,
-    "at": 1797831068180
+    "slot": 2996386,
+    "at": 1797831668184
    },
    "M15": {
     "bias": "sideways",
-    "score": 1,
-    "price": 3661.33,
-    "ema20": 3660.57,
-    "ema50": 3659.88,
-    "rsi": 50.9,
+    "score": -1,
+    "price": 3656.27,
+    "ema20": 3660.16,
+    "ema50": 3659.73,
+    "rsi": 46.3,
     "n": 299,
-    "slot": 1997590,
-    "at": 1797831068192
+    "slot": 1997591,
+    "at": 1797831968363
    },
    "M30": {
     "bias": "sideways",
@@ -1222,7 +1222,7 @@
   "usd_idr": 18456.351461
  },
  "trading_ea": {
-  "at": 1797831322,
+  "at": 1797831982,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2765,7 +2765,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-21T05:37:14.753Z",
+  "at": "2026-12-21T05:47:14.977Z",
   "videos": [
    {
     "id": 344,
@@ -2908,8 +2908,8 @@
     "title": "Timnas MLBB Putri Tembus Grand Final WEC26! Tinggal Selangkah Hattrick Juara Dunia",
     "posted_at": "2026-12-17T09:55:34.000Z",
     "yt": 1691,
-    "tt": 15674,
-    "total": 17365,
+    "tt": 15685,
+    "total": 17376,
     "likeRate": 2.2,
     "apv": null,
     "v24": 8178,
@@ -2938,8 +2938,8 @@
     "title": "Kiboy Resmi Pakai Jersey RRQ! 7 Gelar Bareng ONIC, Sekarang Pindah ke Rival",
     "posted_at": "2026-12-17T03:17:40.000Z",
     "yt": 1239,
-    "tt": 571,
-    "total": 1810,
+    "tt": 572,
+    "total": 1811,
     "likeRate": 2.7,
     "apv": null,
     "v24": 1684,
@@ -2998,8 +2998,8 @@
     "title": "Demonkite Resmi Pamit dari RRQ Hoshi Jelang MPL ID S19",
     "posted_at": "2026-12-16T08:06:47.000Z",
     "yt": 1367,
-    "tt": 510,
-    "total": 1877,
+    "tt": 512,
+    "total": 1879,
     "likeRate": 1.1,
     "apv": null,
     "v24": 1801,
@@ -3178,8 +3178,8 @@
     "title": "Sapu Bersih 3-0! Xipto Rebut Tiket Terakhir SEA ke VCT Pacific Kickoff 2027 Bangkok",
     "posted_at": "2026-12-14T06:51:34.000Z",
     "yt": 448,
-    "tt": 216,
-    "total": 664,
+    "tt": 218,
+    "total": 666,
     "likeRate": 0.3,
     "apv": null,
     "v24": 632,
