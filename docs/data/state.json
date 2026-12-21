@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T02:07:13.366Z",
+ "generated_at": "2026-12-21T02:17:13.368Z",
  "today": "2026-12-21",
  "week_start": "2026-12-21",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-21 02:01:09"
+   "updated_at": "2026-12-21 02:16:09"
   },
   {
    "id": "tresearch",
@@ -106,15 +106,15 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed naik 0,25% ke 4–4,25% (9 Des), proyeksi lebih ketat; belum ada eskalasi perang baru. Data USD & harga spot Desember tak terverifikasi.",
-   "updated_at": "2026-12-21 02:01:09"
+   "updated_at": "2026-12-21 02:16:09"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-21 02:01:09"
+   "current_task": "Belum ada pantulan band · H1 bearish",
+   "updated_at": "2026-12-21 02:16:09"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (sesi Asia)",
-   "updated_at": "2026-12-21 02:01:09"
+   "updated_at": "2026-12-21 02:16:09"
   },
   {
    "id": "texec",
@@ -465,6 +465,16 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-21 02:16:09",
+   "agent_id": "trisk",
+   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+  },
+  {
+   "ts": "2026-12-21 02:16:08",
+   "agent_id": "ttech",
+   "message": "M15 berubah arah: bullish → sideways"
+  },
+  {
    "ts": "2026-12-21 02:01:08",
    "agent_id": "ttech",
    "message": "M10 berubah arah: bullish → sideways"
@@ -578,16 +588,6 @@
    "ts": "2026-12-20 23:09:07",
    "agent_id": "bvisual",
    "message": "#347 Kenapa Gedung Tinggi Digantungin Bola Besi: brick-toy baru (menara bata + bandul emas), antre laptop"
-  },
-  {
-   "ts": "2026-12-20 23:09:00",
-   "agent_id": "bvideo",
-   "message": "Shorts #347 \"Kenapa Gedung Tinggi Digantungin Bola Besi 660 Ton?\" masuk antrean render laptop (film lemo-opuscar films/cowo-bandul-gedung)"
-  },
-  {
-   "ts": "2026-12-20 23:03:28",
-   "agent_id": "ydir",
-   "message": "Ajukan 3 usulan pertumbuhan Zaa History ke Owner"
   }
  ],
  "chats": [
@@ -972,9 +972,14 @@
   "paused": false,
   "balance": 1752.6400000000003,
   "today_pnl": 0,
-  "price": 3666.679932,
+  "price": 3661.040039,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-21 02:16:09",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+   },
    {
     "ts": "2026-12-21 02:01:09",
     "decision": "NO TRADE",
@@ -997,11 +1002,6 @@
    },
    {
     "ts": "2026-12-21 01:01:09",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-   },
-   {
-    "ts": "2026-12-21 00:46:08",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
    }
@@ -1095,7 +1095,7 @@
    1752.6400000000008
   ],
   "last": {
-   "ts": "2026-12-21 02:01:09",
+   "ts": "2026-12-21 02:16:09",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1112,11 +1112,11 @@
     "blackout": null
    },
    "tech": {
-    "bias": "sideways",
+    "bias": "bearish",
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3671.54 di atas tengah band (3642.2–3691.8) · RSI 55 · Stoch 58 · MACD -0.40 · H1 sideways"
+    "note": "M15 3661.04 di bawah tengah band (3642.4–3691.1) · RSI 47 · Stoch 29 · MACD -1.70 · H1 bearish"
    }
   },
   "fund": {
@@ -1176,24 +1176,24 @@
    "M10": {
     "bias": "sideways",
     "score": 1,
-    "price": 3670.65,
-    "ema20": 3671.38,
-    "ema50": 3664.04,
-    "rsi": 51.9,
+    "price": 3662.71,
+    "ema20": 3670.55,
+    "ema50": 3663.99,
+    "rsi": 43.4,
     "n": 299,
-    "slot": 2996364,
-    "at": 1797818468058
+    "slot": 2996365,
+    "at": 1797819068058
    },
    "M15": {
-    "bias": "bullish",
-    "score": 2,
-    "price": 3670.65,
-    "ema20": 3668.15,
+    "bias": "sideways",
+    "score": 0,
+    "price": 3661.78,
+    "ema20": 3667.55,
     "ema50": 3661.98,
-    "rsi": 54.7,
+    "rsi": 47.1,
     "n": 299,
-    "slot": 1997576,
-    "at": 1797818468071
+    "slot": 1997577,
+    "at": 1797819368104
    },
    "M30": {
     "bias": "sideways",
@@ -1222,7 +1222,7 @@
   "usd_idr": 18456.351461
  },
  "trading_ea": {
-  "at": 1797818782,
+  "at": 1797819382,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2765,7 +2765,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-21T02:07:13.719Z",
+  "at": "2026-12-21T02:17:13.727Z",
   "videos": [
    {
     "id": 344,
