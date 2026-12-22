@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T01:57:14.408Z",
+ "generated_at": "2026-12-22T02:07:14.760Z",
  "today": "2026-12-22",
  "week_start": "2026-12-21",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-22 01:46:09"
+   "updated_at": "2026-12-22 02:01:09"
   },
   {
    "id": "tresearch",
@@ -106,23 +106,23 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed naik 9 Des (4–4,25%), sinyal hike lagi; DXY dekat 21 bulan tertinggi, tekan emas. Berita 24 jam & harga live belum terverifikasi.",
-   "updated_at": "2026-12-22 01:46:09"
+   "updated_at": "2026-12-22 02:01:09"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Belum ada pantulan band · H1 bearish",
-   "updated_at": "2026-12-22 01:46:09"
+   "current_task": "Setup BUY di band (MACD)",
+   "updated_at": "2026-12-22 02:01:09"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (sesi Asia)",
-   "updated_at": "2026-12-22 01:46:09"
+   "current_task": "NO TRADE: setup BUY di band, konfirmasi baru 1/2 (MACD) · sesi Asia",
+   "updated_at": "2026-12-22 02:01:09"
   },
   {
    "id": "texec",
@@ -939,8 +939,8 @@
    "yt_posted": 4,
    "yt_pending": 0,
    "yt_scheduled": 0,
-   "views": 1211,
-   "likes": 15,
+   "views": 1241,
+   "likes": 16,
    "comments": 0,
    "shares": 0,
    "saves": 0,
@@ -956,7 +956,7 @@
      "title": "Skin Valorant yang Kamu Beli Jadi Rp1,5 Triliun buat Tim VCT! RRQ Ikut Kebagian?",
      "format": "video",
      "pillar": "news",
-     "views": 451
+     "views": 481
     },
     {
      "title": "Adegan Shawarma Avengers Disyuting Setelah Premiere?!",
@@ -986,7 +986,7 @@
    "yt_posted": 20,
    "yt_pending": 0,
    "yt_scheduled": 0,
-   "views": 42475,
+   "views": 42488,
    "likes": 802,
    "comments": 32,
    "shares": 0,
@@ -997,7 +997,7 @@
      "title": "Timnas MLBB Putri Tembus Grand Final WEC26! Tinggal Selangkah Hattrick Juara Dunia",
      "format": "video",
      "pillar": "news",
-     "views": 17453
+     "views": 17466
     },
     {
      "title": "Kiboy Bukan yang Pertama! Deretan Pemain MPL ID yang Nyebrang ke Tim Rival",
@@ -1047,9 +1047,14 @@
   "paused": false,
   "balance": 1752.6400000000003,
   "today_pnl": 0,
-  "price": 3615.780029,
+  "price": 3614.48999,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-22 02:01:09",
+    "decision": "NO TRADE",
+    "reason": "setup BUY di band, konfirmasi baru 1/2 (MACD) · sesi Asia"
+   },
    {
     "ts": "2026-12-22 01:46:09",
     "decision": "NO TRADE",
@@ -1072,11 +1077,6 @@
    },
    {
     "ts": "2026-12-22 00:46:09",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-   },
-   {
-    "ts": "2026-12-22 00:31:09",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
    }
@@ -1170,7 +1170,7 @@
    1752.6400000000008
   ],
   "last": {
-   "ts": "2026-12-22 01:46:09",
+   "ts": "2026-12-22 02:01:09",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1179,7 +1179,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)",
+   "reason": "setup BUY di band, konfirmasi baru 1/2 (MACD) · sesi Asia",
    "fund": {
     "bias": -0.5,
     "note": "Fed naik 9 Des (4–4,25%), sinyal hike lagi; DXY dekat 21 bulan tertinggi, tekan emas. Berita 24 jam & harga live belum terverifikasi.",
@@ -1188,10 +1188,12 @@
    },
    "tech": {
     "bias": "bearish",
-    "score": 0,
-    "trigger": null,
-    "confirm": [],
-    "note": "M15 3615.37 di bawah tengah band (3605.9–3629.9) · RSI 46 · Stoch 33 · MACD -0.48 · H1 bearish"
+    "score": 1,
+    "trigger": "buy",
+    "confirm": [
+     "MACD"
+    ],
+    "note": "M15 3612.94 di bawah tengah band (3605.7–3629.9) · RSI 44 · Stoch 40 · MACD -0.49 · H1 bearish · setup BUY (MACD)"
    }
   },
   "fund": {
@@ -1251,53 +1253,53 @@
    "M10": {
     "bias": "bearish",
     "score": -2,
-    "price": 3615.87,
-    "ema20": 3616.1,
-    "ema50": 3620.44,
-    "rsi": 48.5,
+    "price": 3614.32,
+    "ema20": 3615.93,
+    "ema50": 3620.2,
+    "rsi": 46.9,
     "n": 299,
-    "slot": 2996507,
-    "at": 1797904268899
+    "slot": 2996508,
+    "at": 1797904868742
    },
    "M15": {
     "bias": "bearish",
     "score": -2,
-    "price": 3615.83,
-    "ema20": 3618.05,
-    "ema50": 3624.42,
-    "rsi": 46.4,
+    "price": 3614.32,
+    "ema20": 3617.69,
+    "ema50": 3624.02,
+    "rsi": 45,
     "n": 299,
-    "slot": 1997671,
-    "at": 1797903968903
+    "slot": 1997672,
+    "at": 1797904868753
    },
    "M30": {
     "bias": "bearish",
     "score": -2,
-    "price": 3606.55,
-    "ema20": 3622.72,
-    "ema50": 3634.73,
-    "rsi": 34.2,
+    "price": 3614.32,
+    "ema20": 3621.92,
+    "ema50": 3633.93,
+    "rsi": 41.6,
     "n": 299,
-    "slot": 998835,
-    "at": 1797903068919
+    "slot": 998836,
+    "at": 1797904868761
    },
    "H1": {
     "bias": "bearish",
-    "score": -2,
-    "price": 3615.65,
-    "ema20": 3632.07,
-    "ema50": 3647.8,
-    "rsi": 35.7,
+    "score": -3,
+    "price": 3614.32,
+    "ema20": 3630.38,
+    "ema50": 3646.49,
+    "rsi": 35.1,
     "n": 299,
-    "slot": 499417,
-    "at": 1797901268751
+    "slot": 499418,
+    "at": 1797904868773
    }
   },
   "currency": "USC",
   "usd_idr": 18456.351461
  },
  "trading_ea": {
-  "at": 1797904522,
+  "at": 1797905182,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2840,7 +2842,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-22T01:57:14.774Z",
+  "at": "2026-12-22T02:07:15.404Z",
   "videos": [
    {
     "id": 350,
@@ -2908,9 +2910,9 @@
     "title": "Skin Valorant yang Kamu Beli Jadi Rp1,5 Triliun buat Tim VCT! RRQ Ikut Kebagian?",
     "posted_at": "2026-12-21T06:11:35.000Z",
     "yt": 208,
-    "tt": 243,
-    "total": 451,
-    "likeRate": 1.6,
+    "tt": 273,
+    "total": 481,
+    "likeRate": 1.7,
     "apv": null,
     "v24": null,
     "median": 825,
@@ -3058,8 +3060,8 @@
     "title": "Timnas MLBB Putri Tembus Grand Final WEC26! Tinggal Selangkah Hattrick Juara Dunia",
     "posted_at": "2026-12-17T09:55:34.000Z",
     "yt": 1696,
-    "tt": 15757,
-    "total": 17453,
+    "tt": 15770,
+    "total": 17466,
     "likeRate": 2.2,
     "apv": null,
     "v24": 8178,
