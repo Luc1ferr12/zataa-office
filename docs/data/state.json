@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T03:27:14.649Z",
+ "generated_at": "2026-12-22T03:37:14.648Z",
  "today": "2026-12-22",
  "week_start": "2026-12-21",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-22 03:16:09"
+   "updated_at": "2026-12-22 03:31:09"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed naik 9 Des (4–4,25%), sinyal hike lagi; DXY dekat 21 bulan tertinggi, tekan emas. Berita 24 jam & harga live belum terverifikasi.",
-   "updated_at": "2026-12-22 03:16:09"
+   "updated_at": "2026-12-22 03:31:09"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bearish",
-   "updated_at": "2026-12-22 03:16:09"
+   "updated_at": "2026-12-22 03:31:09"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (sesi Asia)",
-   "updated_at": "2026-12-22 03:16:09"
+   "updated_at": "2026-12-22 03:31:09"
   },
   {
    "id": "texec",
@@ -521,6 +521,21 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-22 03:31:09",
+   "agent_id": "trisk",
+   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+  },
+  {
+   "ts": "2026-12-22 03:31:08",
+   "agent_id": "ttech",
+   "message": "M30 berubah arah: bearish → sideways"
+  },
+  {
+   "ts": "2026-12-22 03:31:08",
+   "agent_id": "ttech",
+   "message": "M15 berubah arah: bearish → sideways"
+  },
+  {
    "ts": "2026-12-22 03:21:08",
    "agent_id": "ttech",
    "message": "M10 berubah arah: bearish → sideways"
@@ -629,21 +644,6 @@
    "ts": "2026-12-22 01:46:08",
    "agent_id": "ttech",
    "message": "M15 berubah arah: sideways → bearish"
-  },
-  {
-   "ts": "2026-12-22 01:31:08",
-   "agent_id": "ttech",
-   "message": "M10 berubah arah: sideways → bearish"
-  },
-  {
-   "ts": "2026-12-22 01:16:10",
-   "agent_id": "trisk",
-   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-  },
-  {
-   "ts": "2026-12-22 00:31:08",
-   "agent_id": "ttech",
-   "message": "M30 berubah arah: sideways → bearish"
   }
  ],
  "chats": [
@@ -1047,9 +1047,14 @@
   "paused": false,
   "balance": 1752.6400000000003,
   "today_pnl": 0,
-  "price": 3621.77002,
+  "price": 3620.540039,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-22 03:31:09",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+   },
    {
     "ts": "2026-12-22 03:16:09",
     "decision": "NO TRADE",
@@ -1074,11 +1079,6 @@
     "ts": "2026-12-22 02:16:08",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-   },
-   {
-    "ts": "2026-12-22 02:01:09",
-    "decision": "NO TRADE",
-    "reason": "setup BUY di band, konfirmasi baru 1/2 (MACD) · sesi Asia"
    }
   ],
   "trades": [
@@ -1170,7 +1170,7 @@
    1752.6400000000008
   ],
   "last": {
-   "ts": "2026-12-22 03:16:09",
+   "ts": "2026-12-22 03:31:09",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1191,7 +1191,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3616.71 di bawah tengah band (3604.8–3629.9) · RSI 49 · Stoch 42 · MACD +0.26 · H1 bearish"
+    "note": "M15 3623.72 di atas tengah band (3604.8–3631.1) · RSI 56 · Stoch 73 · MACD +1.09 · H1 bearish"
    }
   },
   "fund": {
@@ -1250,36 +1250,36 @@
   "tf": {
    "M10": {
     "bias": "sideways",
-    "score": -1,
-    "price": 3621.27,
-    "ema20": 3615.68,
-    "ema50": 3618.88,
-    "rsi": 56,
+    "score": 0,
+    "price": 3623.23,
+    "ema20": 3616.4,
+    "ema50": 3619.05,
+    "rsi": 58,
     "n": 299,
-    "slot": 2996516,
-    "at": 1797909668778
+    "slot": 2996517,
+    "at": 1797910268776
    },
    "M15": {
-    "bias": "bearish",
-    "score": -3,
-    "price": 3616.32,
-    "ema20": 3616.39,
-    "ema50": 3622.28,
-    "rsi": 48.7,
+    "bias": "sideways",
+    "score": -1,
+    "price": 3623.23,
+    "ema20": 3617.04,
+    "ema50": 3622.31,
+    "rsi": 55.3,
     "n": 299,
-    "slot": 1997677,
-    "at": 1797909368959
+    "slot": 1997678,
+    "at": 1797910268787
    },
    "M30": {
-    "bias": "bearish",
-    "score": -2,
-    "price": 3609.93,
-    "ema20": 3620.39,
-    "ema50": 3632.37,
-    "rsi": 39.6,
+    "bias": "sideways",
+    "score": 0,
+    "price": 3623.23,
+    "ema20": 3620.66,
+    "ema50": 3632.01,
+    "rsi": 49.9,
     "n": 299,
-    "slot": 998838,
-    "at": 1797908469004
+    "slot": 998839,
+    "at": 1797910268796
    },
    "H1": {
     "bias": "bearish",
@@ -1297,7 +1297,7 @@
   "usd_idr": 18456.351461
  },
  "trading_ea": {
-  "at": 1797909982,
+  "at": 1797910582,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2840,7 +2840,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-22T03:27:14.993Z",
+  "at": "2026-12-22T03:37:15.010Z",
   "videos": [
    {
     "id": 350,
@@ -2853,7 +2853,7 @@
     "likeRate": 0.8,
     "apv": null,
     "v24": 517,
-    "median": 1085,
+    "median": 1100.5,
     "flag": "flop",
     "url": "https://youtube.com/shorts/4lS7Tx2fQBQ"
    },
@@ -2958,7 +2958,7 @@
     "likeRate": 0.9,
     "apv": 98.37,
     "v24": 438,
-    "median": 1085,
+    "median": 1100.5,
     "flag": "flop",
     "url": "https://youtube.com/shorts/3F7eSaacx1k"
    },
@@ -3003,7 +3003,7 @@
     "likeRate": 0,
     "apv": 45.1,
     "v24": 2,
-    "median": 1085,
+    "median": 1100.5,
     "flag": "flop",
     "url": "https://youtube.com/shorts/p5403NwdeDQ"
    },
@@ -3168,7 +3168,7 @@
     "likeRate": 1.2,
     "apv": 45.26,
     "v24": 517,
-    "median": 1085,
+    "median": 1100.5,
     "flag": "flop",
     "url": "https://youtube.com/shorts/8fXLZiAtYwA"
    },
@@ -3213,7 +3213,7 @@
     "likeRate": 0.9,
     "apv": 45.31,
     "v24": 436,
-    "median": 1085,
+    "median": 1100.5,
     "flag": "flop",
     "url": "https://youtube.com/shorts/bt2A-M0ClAs"
    },
@@ -3276,21 +3276,6 @@
     "median": 825,
     "flag": null,
     "url": "https://youtube.com/shorts/1TJK14uILK0"
-   },
-   {
-    "id": 325,
-    "key": "esports",
-    "title": "Wild Card M8 Mulai Kamis! 10 Tim Rebutan 3 Tiket ke Istanbul",
-    "posted_at": "2026-12-15T03:35:35.000Z",
-    "yt": 1405,
-    "tt": 81,
-    "total": 1486,
-    "likeRate": 0.7,
-    "apv": null,
-    "v24": 485,
-    "median": 825,
-    "flag": null,
-    "url": "https://youtube.com/shorts/ZZ1KAODHHAw"
    }
   ],
   "alarms": [],
