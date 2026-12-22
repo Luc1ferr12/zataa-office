@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T10:37:14.660Z",
+ "generated_at": "2026-12-22T10:47:14.652Z",
  "today": "2026-12-22",
  "week_start": "2026-12-21",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-22 10:31:09"
+   "updated_at": "2026-12-22 10:46:10"
   },
   {
    "id": "tresearch",
@@ -106,23 +106,23 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: netral (belum ada ringkasan hari ini)",
-   "updated_at": "2026-12-22 10:31:09"
+   "updated_at": "2026-12-22 10:46:09"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Setup BUY di band (RSI+Stokastik+MACD)",
-   "updated_at": "2026-12-22 10:31:09"
+   "current_task": "Belum ada pantulan band · H1 bearish",
+   "updated_at": "2026-12-22 10:46:10"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: BUY lawan tren H1 (bearish), di luar jam Asia cari aman",
-   "updated_at": "2026-12-22 10:31:09"
+   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
+   "updated_at": "2026-12-22 10:46:10"
   },
   {
    "id": "texec",
@@ -1047,9 +1047,14 @@
   "paused": false,
   "balance": 1752.6400000000003,
   "today_pnl": 0,
-  "price": 3589.969971,
+  "price": 3591.26001,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-22 10:46:10",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-22 10:31:09",
     "decision": "NO TRADE",
@@ -1072,11 +1077,6 @@
    },
    {
     "ts": "2026-12-22 09:31:09",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-22 09:16:09",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1170,7 +1170,7 @@
    1752.6400000000008
   ],
   "last": {
-   "ts": "2026-12-22 10:31:09",
+   "ts": "2026-12-22 10:46:10",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1179,7 +1179,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "BUY lawan tren H1 (bearish), di luar jam Asia cari aman",
+   "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
    "fund": {
     "bias": 0,
     "note": "netral (belum ada ringkasan hari ini)",
@@ -1188,14 +1188,10 @@
    },
    "tech": {
     "bias": "bearish",
-    "score": 3,
-    "trigger": "buy",
-    "confirm": [
-     "RSI",
-     "Stokastik",
-     "MACD"
-    ],
-    "note": "M15 3586.56 di bawah tengah band (3583.3–3607.1) · RSI 36 · Stoch 11 · MACD -0.50 · H1 bearish · setup BUY (RSI+Stokastik+MACD)"
+    "score": 0,
+    "trigger": null,
+    "confirm": [],
+    "note": "M15 3589.92 di bawah tengah band (3583.0–3605.9) · RSI 41 · Stoch 20 · MACD -0.23 · H1 bearish"
    }
   },
   "fund": null,
@@ -1252,24 +1248,24 @@
    "M10": {
     "bias": "sideways",
     "score": -1,
-    "price": 3586.15,
-    "ema20": 3593.48,
-    "ema50": 3600.39,
-    "rsi": 37.8,
+    "price": 3590.25,
+    "ema20": 3593.17,
+    "ema50": 3599.99,
+    "rsi": 43.9,
     "n": 299,
-    "slot": 2996559,
-    "at": 1797935468969
+    "slot": 2996560,
+    "at": 1797936068979
    },
    "M15": {
     "bias": "bearish",
     "score": -2,
-    "price": 3586.15,
-    "ema20": 3595.66,
-    "ema50": 3604.93,
-    "rsi": 35.2,
+    "price": 3585.79,
+    "ema20": 3594.72,
+    "ema50": 3604.18,
+    "rsi": 34.9,
     "n": 299,
-    "slot": 1997706,
-    "at": 1797935468980
+    "slot": 1997707,
+    "at": 1797936368981
    },
    "M30": {
     "bias": "bearish",
@@ -1298,7 +1294,7 @@
   "usd_idr": 18456.351461
  },
  "trading_ea": {
-  "at": 1797935782,
+  "at": 1797936382,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2841,7 +2837,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-22T10:37:15.031Z",
+  "at": "2026-12-22T10:47:15.013Z",
   "videos": [
    {
     "id": 352,
