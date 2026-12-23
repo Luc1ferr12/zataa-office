@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T07:08:31.759Z",
+ "generated_at": "2026-12-23T07:18:31.754Z",
  "today": "2026-12-23",
  "week_start": "2026-12-21",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-23 07:01:00"
+   "updated_at": "2026-12-23 07:16:00"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed naik 25bp ke 4,00-4,25% (9 Des), DXY ~105, core PCE 23 Des fc 0,2%. Geopolitik Des 2026 tak terkonfirmasi; harga emas sumber bentrok.",
-   "updated_at": "2026-12-23 07:01:00"
+   "updated_at": "2026-12-23 07:16:00"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bearish",
-   "updated_at": "2026-12-23 07:01:00"
+   "updated_at": "2026-12-23 07:16:00"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-23 07:01:00"
+   "updated_at": "2026-12-23 07:16:00"
   },
   {
    "id": "texec",
@@ -605,6 +605,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-23 07:15:59",
+   "agent_id": "ttech",
+   "message": "M15 berubah arah: bearish → sideways"
+  },
+  {
    "ts": "2026-12-23 07:00:59",
    "agent_id": "ttech",
    "message": "M60 berubah arah: sideways → bearish"
@@ -723,11 +728,6 @@
    "ts": "2026-12-23 04:56:03",
    "agent_id": "publisher",
    "message": "Posting #360 ke TikTok + YouTube ✅"
-  },
-  {
-   "ts": "2026-12-23 04:55:03",
-   "agent_id": "video",
-   "message": "video #360 dirender di laptop & dikirim ke Owner"
   }
  ],
  "chats": [
@@ -1131,9 +1131,14 @@
   "paused": false,
   "balance": 1752.6400000000003,
   "today_pnl": 0,
-  "price": 3595.169922,
+  "price": 3596.610107,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-23 07:16:00",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-23 07:01:00",
     "decision": "NO TRADE",
@@ -1156,11 +1161,6 @@
    },
    {
     "ts": "2026-12-23 06:01:00",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-   },
-   {
-    "ts": "2026-12-23 05:46:00",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
    }
@@ -1254,7 +1254,7 @@
    1752.6400000000008
   ],
   "last": {
-   "ts": "2026-12-23 07:01:00",
+   "ts": "2026-12-23 07:16:00",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1275,7 +1275,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3595.16 di bawah tengah band (3579.9–3612.7) · RSI 49 · Stoch 59 · MACD +0.23 · H1 bearish"
+    "note": "M15 3594.01 di bawah tengah band (3579.9–3611.3) · RSI 48 · Stoch 61 · MACD +0.22 · H1 bearish"
    }
   },
   "fund": {
@@ -1335,24 +1335,24 @@
    "M10": {
     "bias": "sideways",
     "score": 1,
-    "price": 3594.71,
-    "ema20": 3593.24,
-    "ema50": 3595.69,
-    "rsi": 50.8,
+    "price": 3595.98,
+    "ema20": 3593.5,
+    "ema50": 3595.7,
+    "rsi": 52.3,
     "n": 299,
-    "slot": 2996682,
-    "at": 1798009259610
+    "slot": 2996683,
+    "at": 1798009859611
    },
    "M15": {
-    "bias": "bearish",
-    "score": -2,
-    "price": 3594.71,
-    "ema20": 3595.25,
-    "ema50": 3597.02,
-    "rsi": 48.5,
+    "bias": "sideways",
+    "score": -1,
+    "price": 3593.62,
+    "ema20": 3595.1,
+    "ema50": 3596.89,
+    "rsi": 47.3,
     "n": 299,
-    "slot": 1997788,
-    "at": 1798009259620
+    "slot": 1997789,
+    "at": 1798010159622
    },
    "M30": {
     "bias": "bearish",
@@ -1381,7 +1381,7 @@
   "usd_idr": 18456.351461
  },
  "trading_ea": {
-  "at": 1798009702,
+  "at": 1798010302,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2924,7 +2924,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-23T07:08:32.135Z",
+  "at": "2026-12-23T07:18:32.150Z",
   "videos": [
    {
     "id": 361,
