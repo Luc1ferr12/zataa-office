@@ -206,8 +206,9 @@ function build(dir, brand, { test = false } = {}) {
   const o = { cwd: LIB, env: { ...process.env, ...pw, LIB }, stdio: ['ignore', 'pipe', 'pipe'] };
   log('sampel musik…'); run(LIBPY, ['core/audio/sampler.py', '--need', join(D, 'mix.py')], o);
   log('event suara…'); run('node', ['core/render/events.mjs', D, '--size', size], o);
-  log(`render ${size} @${fps}…`); run('node', ['core/render/video.mjs', D, '--fps', fps, '--workers', env.FILM_WORKERS || '3', '--size', size, '--out', join(D, 'out/video.mp4')], o);
+  // mix dulu, baru gambar: mix cuma butuh events.json + suara, jadi mix.py yang rusak ketahuan dalam detik, bukan setelah render ±20 menit (kasus #356)
   log('mix…'); run(LIBPY, [join(D, 'mix.py')], o);
+  log(`render ${size} @${fps}…`); run('node', ['core/render/video.mjs', D, '--fps', fps, '--workers', env.FILM_WORKERS || '3', '--size', size, '--out', join(D, 'out/video.mp4')], o);
   run(SH, ['core/render/mux.sh', join(D, 'out/video.mp4'), join(D, 'out/mix.wav'), join(D, 'out/muxed.mp4'), fps, String(meta.grain ?? 1)], o);
   const final = join(D, 'out/final.mp4'), cover = join(D, 'out/cover.jpg');
   run('ffmpeg', ['-v', 'error', '-y', '-i', join(D, 'out/muxed.mp4'), '-c:v', 'libx264', '-preset', 'slow', '-crf', String(meta.crf ?? 22), '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', final]);

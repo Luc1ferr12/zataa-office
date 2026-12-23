@@ -81,8 +81,8 @@ for e in ev('five'): add(fol, click(.9), e['t'], .7, 0); add(music, note('vibrap
 for e in ev('crack'): add(fol, f32(bp(noise(.4), 1500, 7000) * np.exp(-t_(.4) / .04) * .9), e['t'], 1, .1)
 p = ev('pour')[0]; add(fol, pour(p['dur'], .8), p['t'], 1, 0)
 for k2, pp in enumerate(['C5', 'E5', 'G5', 'C6', 'E6', 'G6', 'C7']): add(music, note('harp', pp, .8, vel=.55), p['t'] + .3 + k2 * .07, .35, -.4 + k2 * .12)
-dr = ev('drain')[0]
-for k2 in range(18): add(fol, click(.25), dr['t'] + .1 + k2 * .13, .4, rng.uniform(-.5, .5))
+for dr in ev('drain'):   # opsional: film tanpa adegan 'drain' tetap jalan (kasus #356)
+    for k2 in range(18): add(fol, click(.25), dr['t'] + .1 + k2 * .13, .4, rng.uniform(-.5, .5))
 for e in ev('tick'): add(music, note('xylophone', ['C6', 'E6', 'G6', 'C7'][e['n']], .4, vel=.6), e['t'], .35, .3)
 tp = ev('tamp')[0]
 for k2 in range(8): add(fol, thump(.5, 140), tp['t'] + k2 * .22, .4, 0); add(fol, crash(.25, 6, .3), tp['t'] + k2 * .22, .6, 0)
