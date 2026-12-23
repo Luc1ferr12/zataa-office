@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T15:38:31.757Z",
+ "generated_at": "2026-12-23T15:48:31.763Z",
  "today": "2026-12-23",
  "week_start": "2026-12-21",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-23 15:31:00"
+   "updated_at": "2026-12-23 15:46:00"
   },
   {
    "id": "tresearch",
@@ -106,23 +106,23 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Berita 24 jam tak ketemu. Fed kabarnya naik 25bp Des 2026, sinyal ketat 2027 (angka beda antar sumber). Bias negatif lemah.",
-   "updated_at": "2026-12-23 15:31:00"
+   "updated_at": "2026-12-23 15:46:00"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-23 15:31:00"
+   "current_task": "Setup BUY di band (Stokastik+MACD)",
+   "updated_at": "2026-12-23 15:46:00"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-23 15:31:00"
+   "current_task": "NO TRADE: setup BUY di band, konfirmasi baru 2/3 (Stokastik+MACD) · London–NY (mode aman)",
+   "updated_at": "2026-12-23 15:46:00"
   },
   {
    "id": "texec",
@@ -1131,9 +1131,14 @@
   "paused": false,
   "balance": 1752.6400000000003,
   "today_pnl": 0,
-  "price": 3577.820068,
+  "price": 3581.51001,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-23 15:46:00",
+    "decision": "NO TRADE",
+    "reason": "setup BUY di band, konfirmasi baru 2/3 (Stokastik+MACD) · London–NY (mode aman)"
+   },
    {
     "ts": "2026-12-23 15:31:00",
     "decision": "NO TRADE",
@@ -1156,11 +1161,6 @@
    },
    {
     "ts": "2026-12-23 14:31:00",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-23 14:16:01",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1254,7 +1254,7 @@
    1752.6400000000008
   ],
   "last": {
-   "ts": "2026-12-23 15:31:00",
+   "ts": "2026-12-23 15:46:00",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1263,7 +1263,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
+   "reason": "setup BUY di band, konfirmasi baru 2/3 (Stokastik+MACD) · London–NY (mode aman)",
    "fund": {
     "bias": -0.2,
     "note": "Berita 24 jam tak ketemu. Fed kabarnya naik 25bp Des 2026, sinyal ketat 2027 (angka beda antar sumber). Bias negatif lemah.",
@@ -1272,10 +1272,13 @@
    },
    "tech": {
     "bias": "sideways",
-    "score": 0,
-    "trigger": null,
-    "confirm": [],
-    "note": "M15 3577.67 di bawah tengah band (3569.3–3618.6) · RSI 38 · Stoch 13 · MACD -2.13 · H1 sideways"
+    "score": 2,
+    "trigger": "buy",
+    "confirm": [
+     "Stokastik",
+     "MACD"
+    ],
+    "note": "M15 3580.40 di bawah tengah band (3567.9–3617.4) · RSI 41 · Stoch 20 · MACD -1.70 · H1 sideways · setup BUY (Stokastik+MACD)"
    }
   },
   "fund": {
@@ -1335,24 +1338,24 @@
    "M10": {
     "bias": "bearish",
     "score": -2,
-    "price": 3577.92,
-    "ema20": 3588.65,
-    "ema50": 3594.96,
-    "rsi": 36.1,
+    "price": 3578.44,
+    "ema20": 3587.68,
+    "ema50": 3594.31,
+    "rsi": 36.8,
     "n": 299,
-    "slot": 2996733,
-    "at": 1798039859870
+    "slot": 2996734,
+    "at": 1798040459881
    },
    "M15": {
     "bias": "bearish",
     "score": -3,
-    "price": 3577.92,
-    "ema20": 3591.62,
-    "ema50": 3596.44,
-    "rsi": 38.5,
+    "price": 3577.06,
+    "ema20": 3590.23,
+    "ema50": 3595.68,
+    "rsi": 38.1,
     "n": 299,
-    "slot": 1997822,
-    "at": 1798039859888
+    "slot": 1997823,
+    "at": 1798040759882
    },
    "M30": {
     "bias": "bearish",
@@ -1381,7 +1384,7 @@
   "usd_idr": 18456.351461
  },
  "trading_ea": {
-  "at": 1798040242,
+  "at": 1798040842,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2924,7 +2927,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-23T15:38:32.126Z",
+  "at": "2026-12-23T15:48:32.145Z",
   "videos": [
    {
     "id": 359,
