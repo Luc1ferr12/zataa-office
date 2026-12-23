@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T17:58:31.769Z",
+ "generated_at": "2026-12-23T18:08:31.772Z",
  "today": "2026-12-24",
  "week_start": "2026-12-21",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-23 17:46:00"
+   "updated_at": "2026-12-23 18:01:01"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Berita 24 jam tak ketemu. Fed kabarnya naik 25bp Des 2026, sinyal ketat 2027 (angka beda antar sumber). Bias negatif lemah.",
-   "updated_at": "2026-12-23 17:46:00"
+   "updated_at": "2026-12-23 18:01:01"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-23 17:46:00"
+   "updated_at": "2026-12-23 18:01:01"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-23 17:46:00"
+   "updated_at": "2026-12-23 18:01:01"
   },
   {
    "id": "texec",
@@ -605,6 +605,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-23 18:01:00",
+   "agent_id": "ttech",
+   "message": "M60 berubah arah: bearish → sideways"
+  },
+  {
    "ts": "2026-12-23 17:31:01",
    "agent_id": "trisk",
    "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
@@ -721,11 +726,6 @@
   },
   {
    "ts": "2026-12-23 10:01:00",
-   "agent_id": "trisk",
-   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-  },
-  {
-   "ts": "2026-12-23 09:01:00",
    "agent_id": "trisk",
    "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
   }
@@ -1131,9 +1131,14 @@
   "paused": false,
   "balance": 1752.6400000000003,
   "today_pnl": 0,
-  "price": 3609.159912,
+  "price": 3603.820068,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-23 18:01:01",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-23 17:46:00",
     "decision": "NO TRADE",
@@ -1156,11 +1161,6 @@
    },
    {
     "ts": "2026-12-23 16:46:00",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-23 16:31:01",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1254,7 +1254,7 @@
    1752.6400000000008
   ],
   "last": {
-   "ts": "2026-12-23 17:46:00",
+   "ts": "2026-12-23 18:01:01",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1275,7 +1275,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3603.28 di atas tengah band (3567.3–3610.5) · RSI 59 · Stoch 94 · MACD +3.16 · H1 sideways"
+    "note": "M15 3609.75 di atas tengah band (3565.6–3613.8) · RSI 64 · Stoch 94 · MACD +3.64 · H1 sideways"
    }
   },
   "fund": {
@@ -1307,53 +1307,53 @@
    "M10": {
     "bias": "sideways",
     "score": -1,
-    "price": 3610.49,
-    "ema20": 3592.59,
-    "ema50": 3593.49,
-    "rsi": 68.2,
+    "price": 3607.77,
+    "ema20": 3594.03,
+    "ema50": 3594.05,
+    "rsi": 64.7,
     "n": 299,
-    "slot": 2996747,
-    "at": 1798048259953
+    "slot": 2996748,
+    "at": 1798048860132
    },
    "M15": {
     "bias": "sideways",
     "score": 0,
-    "price": 3606.71,
-    "ema20": 3592.03,
-    "ema50": 3594.73,
-    "rsi": 62,
+    "price": 3607.77,
+    "ema20": 3593.53,
+    "ema50": 3595.24,
+    "rsi": 62.7,
     "n": 299,
-    "slot": 1997831,
-    "at": 1798047959950
+    "slot": 1997832,
+    "at": 1798048860144
    },
    "M30": {
     "bias": "sideways",
     "score": -1,
-    "price": 3603.6,
-    "ema20": 3593.29,
-    "ema50": 3597.49,
-    "rsi": 56.8,
+    "price": 3607.77,
+    "ema20": 3594.67,
+    "ema50": 3597.89,
+    "rsi": 59.3,
     "n": 299,
-    "slot": 998915,
-    "at": 1798047059958
+    "slot": 998916,
+    "at": 1798048860156
    },
    "H1": {
-    "bias": "bearish",
-    "score": -2,
-    "price": 3590.46,
-    "ema20": 3595.17,
-    "ema50": 3606.97,
-    "rsi": 46.1,
+    "bias": "sideways",
+    "score": 0,
+    "price": 3607.77,
+    "ema20": 3596.37,
+    "ema50": 3607.01,
+    "rsi": 54.8,
     "n": 299,
-    "slot": 499457,
-    "at": 1798045259969
+    "slot": 499458,
+    "at": 1798048860168
    }
   },
   "currency": "USC",
   "usd_idr": 18456.351461
  },
  "trading_ea": {
-  "at": 1798048702,
+  "at": 1798049242,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2896,7 +2896,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-23T17:58:32.144Z",
+  "at": "2026-12-23T18:08:32.154Z",
   "videos": [
    {
     "id": 359,
