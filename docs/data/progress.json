@@ -1,49 +1,25 @@
 {
- "at": "2026-12-23T02:07:15.563Z",
+ "at": "2026-12-23T02:17:15.539Z",
  "today": "2026-12-23",
  "laptop": {
-  "at": "2026-12-23T02:06:57.931Z",
+  "at": "2026-12-23T02:17:03.332Z",
   "renderFrom": "09:45"
  },
  "queue": [
-  {
-   "id": 356,
-   "channel": "cowo",
-   "title": "Kenapa Ada Ubin Kuning Bergaris di Trotoar?",
-   "style": "brick-toy",
-   "estMin": 20,
-   "pos": 1,
-   "state": "render",
-   "startAt": "2026-12-23T01:51:46.009Z",
-   "etaAt": "2026-12-23T02:13:42.413Z",
-   "live": true,
-   "step": "gambar",
-   "stepPct": 69,
-   "late": false
-  },
-  {
-   "id": 357,
-   "channel": "story",
-   "title": "Danau Toba Lahir dari Kutukan atau Letusan Raksasa?",
-   "style": "newsreel",
-   "estMin": 3,
-   "pos": 2,
-   "state": "antre",
-   "startAt": "2026-12-23T02:13:42.413Z",
-   "etaAt": "2026-12-23T02:16:42.413Z",
-   "waitingWindow": false
-  },
   {
    "id": 358,
    "channel": "marvel",
    "title": "SPOILER Doomsday: Doom Ternyata Memburu Tony Stark Lain",
    "style": "halftone-dossier",
    "estMin": 9,
-   "pos": 3,
-   "state": "antre",
-   "startAt": "2026-12-23T02:16:42.413Z",
-   "etaAt": "2026-12-23T02:25:42.413Z",
-   "waitingWindow": false
+   "pos": 1,
+   "state": "render",
+   "startAt": "2026-12-23T02:13:31.209Z",
+   "etaAt": "2026-12-23T02:19:03.332Z",
+   "live": true,
+   "step": "audio",
+   "stepPct": null,
+   "late": false
   },
   {
    "id": 359,
@@ -51,11 +27,19 @@
    "title": "Kuil Delphi Konon Berdiri di Atas Bangkai Ular Raksasa",
    "style": "stained-glass",
    "estMin": 9,
-   "pos": 4,
+   "pos": 2,
    "state": "antre",
-   "startAt": "2026-12-23T02:25:42.413Z",
-   "etaAt": "2026-12-23T02:34:42.413Z",
+   "startAt": "2026-12-23T02:19:03.332Z",
+   "etaAt": "2026-12-23T02:28:03.332Z",
    "waitingWindow": false
+  },
+  {
+   "id": 356,
+   "channel": "cowo",
+   "title": "Kenapa Ada Ubin Kuning Bergaris di Trotoar?",
+   "style": "brick-toy",
+   "estMin": 20,
+   "state": "gagal"
   }
  ],
  "divisions": [
@@ -93,10 +77,10 @@
       "title": "Kuil Delphi Konon Berdiri di Atas Bangkai Ular Raksasa",
       "style": "stained-glass",
       "estMin": 9,
-      "pos": 4,
+      "pos": 2,
       "state": "antre",
-      "startAt": "2026-12-23T02:25:42.413Z",
-      "etaAt": "2026-12-23T02:34:42.413Z",
+      "startAt": "2026-12-23T02:19:03.332Z",
+      "etaAt": "2026-12-23T02:28:03.332Z",
       "waitingWindow": false
      },
      "note": ""
@@ -115,20 +99,8 @@
      "title": "Danau Toba Lahir dari Kutukan atau Letusan Raksasa?",
      "revisions": 0,
      "airAt": "2026-12-23T05:00:00.000Z",
-     "stage": "antre",
-     "render": {
-      "id": 357,
-      "channel": "story",
-      "title": "Danau Toba Lahir dari Kutukan atau Letusan Raksasa?",
-      "style": "newsreel",
-      "estMin": 3,
-      "pos": 2,
-      "state": "antre",
-      "startAt": "2026-12-23T02:13:42.413Z",
-      "etaAt": "2026-12-23T02:16:42.413Z",
-      "waitingWindow": false
-     },
-     "note": ""
+     "stage": "approval",
+     "note": "Nunggu ✅ Bos"
     }
    ],
    "nextSession": "besok 07:00"
@@ -144,18 +116,21 @@
      "title": "SPOILER Doomsday: Doom Ternyata Memburu Tony Stark Lain",
      "revisions": 0,
      "airAt": "2026-12-23T05:00:00.000Z",
-     "stage": "antre",
+     "stage": "render",
      "render": {
       "id": 358,
       "channel": "marvel",
       "title": "SPOILER Doomsday: Doom Ternyata Memburu Tony Stark Lain",
       "style": "halftone-dossier",
       "estMin": 9,
-      "pos": 3,
-      "state": "antre",
-      "startAt": "2026-12-23T02:16:42.413Z",
-      "etaAt": "2026-12-23T02:25:42.413Z",
-      "waitingWindow": false
+      "pos": 1,
+      "state": "render",
+      "startAt": "2026-12-23T02:13:31.209Z",
+      "etaAt": "2026-12-23T02:19:03.332Z",
+      "live": true,
+      "step": "audio",
+      "stepPct": null,
+      "late": false
      },
      "note": ""
     }
@@ -174,22 +149,8 @@
      "revisions": 0,
      "airAt": "2026-12-23T05:00:00.000Z",
      "stage": "render",
-     "render": {
-      "id": 356,
-      "channel": "cowo",
-      "title": "Kenapa Ada Ubin Kuning Bergaris di Trotoar?",
-      "style": "brick-toy",
-      "estMin": 20,
-      "pos": 1,
-      "state": "render",
-      "startAt": "2026-12-23T01:51:46.009Z",
-      "etaAt": "2026-12-23T02:13:42.413Z",
-      "live": true,
-      "step": "gambar",
-      "stepPct": 69,
-      "late": false
-     },
-     "note": ""
+     "bad": true,
+     "note": "Render gagal, nunggu dibenerin tim"
     }
    ],
    "nextSession": "besok 07:00"
