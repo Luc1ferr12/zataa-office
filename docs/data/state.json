@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T11:38:31.799Z",
+ "generated_at": "2026-12-24T11:48:31.792Z",
  "today": "2026-12-24",
  "week_start": "2026-12-21",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-24 11:31:01"
+   "updated_at": "2026-12-24 11:46:01"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Berita 24 jam terakhir tak terverifikasi (hasil pencarian basi, belum ada data Des 2026 yg jelas). Bias netral, cek ulang sebelum entry.",
-   "updated_at": "2026-12-24 11:31:01"
+   "updated_at": "2026-12-24 11:46:01"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-24 11:31:01"
+   "updated_at": "2026-12-24 11:46:01"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: masih ada posisi terbuka",
-   "updated_at": "2026-12-24 11:31:01"
+   "updated_at": "2026-12-24 11:46:01"
   },
   {
    "id": "texec",
@@ -661,6 +661,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-24 11:46:01",
+   "agent_id": "trisk",
+   "message": "NO TRADE · masih ada posisi terbuka"
+  },
+  {
    "ts": "2026-12-24 11:01:52",
    "agent_id": "ypublish",
    "message": "Cross-post Shorts #365 ke TikTok Zaa History"
@@ -779,11 +784,6 @@
    "ts": "2026-12-24 03:31:01",
    "agent_id": "trisk",
    "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-  },
-  {
-   "ts": "2026-12-24 03:11:00",
-   "agent_id": "ttech",
-   "message": "M10 berubah arah: sideways → bullish"
   }
  ],
  "chats": [
@@ -1187,7 +1187,7 @@
   "paused": false,
   "balance": 1752.6400000000003,
   "today_pnl": 0,
-  "price": 3644.899902,
+  "price": 3644.780029,
   "open": [
    {
     "side": "sell",
@@ -1199,6 +1199,11 @@
    }
   ],
   "signals": [
+   {
+    "ts": "2026-12-24 11:46:01",
+    "decision": "NO TRADE",
+    "reason": "masih ada posisi terbuka"
+   },
    {
     "ts": "2026-12-24 11:31:01",
     "decision": "NO TRADE",
@@ -1221,11 +1226,6 @@
    },
    {
     "ts": "2026-12-24 10:31:01",
-    "decision": "NO TRADE",
-    "reason": "masih ada posisi terbuka"
-   },
-   {
-    "ts": "2026-12-24 10:16:00",
     "decision": "NO TRADE",
     "reason": "masih ada posisi terbuka"
    }
@@ -1319,7 +1319,7 @@
    1752.6400000000008
   ],
   "last": {
-   "ts": "2026-12-24 11:31:01",
+   "ts": "2026-12-24 11:46:01",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1340,7 +1340,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3646.05 di bawah tengah band (3643.1–3662.0) · RSI 47 · Stoch 15 · MACD -2.25 · H1 sideways"
+    "note": "M15 3645.02 di bawah tengah band (3642.0–3662.2) · RSI 46 · Stoch 13 · MACD -2.19 · H1 sideways"
    }
   },
   "fund": {
@@ -1372,24 +1372,24 @@
    "M10": {
     "bias": "sideways",
     "score": -1,
-    "price": 3645.87,
-    "ema20": 3650.72,
-    "ema50": 3645.96,
-    "rsi": 42.2,
+    "price": 3645.71,
+    "ema20": 3650.24,
+    "ema50": 3645.95,
+    "rsi": 41.9,
     "n": 299,
-    "slot": 2996853,
-    "at": 1798111860480
+    "slot": 2996854,
+    "at": 1798112460488
    },
    "M15": {
     "bias": "sideways",
     "score": -1,
-    "price": 3645.87,
-    "ema20": 3649.76,
-    "ema50": 3640.13,
-    "rsi": 46.9,
+    "price": 3645.92,
+    "ema20": 3649.39,
+    "ema50": 3640.36,
+    "rsi": 47,
     "n": 299,
-    "slot": 1997902,
-    "at": 1798111860490
+    "slot": 1997903,
+    "at": 1798112760725
    },
    "M30": {
     "bias": "bullish",
@@ -1418,7 +1418,7 @@
   "usd_idr": 18456.351461
  },
  "trading_ea": {
-  "at": 1798112302,
+  "at": 1798112842,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2961,7 +2961,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-24T11:38:32.197Z",
+  "at": "2026-12-24T11:48:32.177Z",
   "videos": [
    {
     "id": 365,
