@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T18:58:31.803Z",
+ "generated_at": "2026-12-24T19:08:31.813Z",
  "today": "2026-12-25",
  "week_start": "2026-12-21",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-24 18:46:00"
+   "updated_at": "2026-12-24 19:01:01"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Berita 24 jam terakhir tak terverifikasi (hasil pencarian basi, belum ada data Des 2026 yg jelas). Bias netral, cek ulang sebelum entry.",
-   "updated_at": "2026-12-24 18:46:00"
+   "updated_at": "2026-12-24 19:01:01"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-24 18:46:00"
+   "updated_at": "2026-12-24 19:01:01"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-24 18:46:00"
+   "updated_at": "2026-12-24 19:01:01"
   },
   {
    "id": "texec",
@@ -661,6 +661,16 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-24 19:01:01",
+   "agent_id": "trisk",
+   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+  },
+  {
+   "ts": "2026-12-24 19:01:00",
+   "agent_id": "ttech",
+   "message": "M60 berubah arah: sideways → bullish"
+  },
+  {
    "ts": "2026-12-24 18:31:00",
    "agent_id": "ttech",
    "message": "M15 berubah arah: bearish → sideways"
@@ -774,16 +784,6 @@
    "ts": "2026-12-24 12:01:00",
    "agent_id": "ttech",
    "message": "M30 berubah arah: bullish → sideways"
-  },
-  {
-   "ts": "2026-12-24 12:00:58",
-   "agent_id": "dir",
-   "message": "Sesi malam 24 Des: nol ide baru (dobel 419/423/414), #423 Singapura absen M8 tetap nunggu Owner"
-  },
-  {
-   "ts": "2026-12-24 12:00:58",
-   "agent_id": "researcher",
-   "message": "Nemu 1 topik baru"
   }
  ],
  "chats": [
@@ -1079,12 +1079,12 @@
    "yt_posted": 13,
    "yt_pending": 0,
    "yt_scheduled": 0,
-   "views": 5731,
+   "views": 5760,
    "likes": 89,
    "comments": 2,
    "shares": 0,
    "saves": 0,
-   "yt_views": 3486,
+   "yt_views": 3489,
    "top": [
     {
      "title": "Danau Toba Lahir dari Kutukan atau Letusan Raksasa?",
@@ -1191,6 +1191,11 @@
   "open": [],
   "signals": [
    {
+    "ts": "2026-12-24 19:01:01",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
+   {
     "ts": "2026-12-24 18:46:00",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
@@ -1212,11 +1217,6 @@
    },
    {
     "ts": "2026-12-24 17:46:01",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-24 17:31:02",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1311,7 +1311,7 @@
    1768.3600000000013
   ],
   "last": {
-   "ts": "2026-12-24 18:46:00",
+   "ts": "2026-12-24 19:01:01",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1332,7 +1332,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3637.82 di atas tengah band (3626.6–3644.2) · RSI 51 · Stoch 52 · MACD +0.81 · H1 sideways"
+    "note": "M15 3636.99 di atas tengah band (3626.6–3643.9) · RSI 50 · Stoch 56 · MACD +0.83 · H1 sideways"
    }
   },
   "fund": {
@@ -1363,54 +1363,54 @@
   "tf": {
    "M10": {
     "bias": "sideways",
-    "score": -1,
+    "score": 0,
     "price": 3636.99,
-    "ema20": 3635.41,
-    "ema50": 3638.02,
+    "ema20": 3635.56,
+    "ema50": 3637.98,
     "rsi": 51.7,
     "n": 299,
-    "slot": 2996897,
-    "at": 1798138260696
+    "slot": 2996898,
+    "at": 1798138860879
    },
    "M15": {
     "bias": "sideways",
     "score": -1,
-    "price": 3637.8,
-    "ema20": 3636.15,
-    "ema50": 3637.61,
-    "rsi": 50.9,
+    "price": 3636.99,
+    "ema20": 3636.23,
+    "ema50": 3637.59,
+    "rsi": 49.7,
     "n": 299,
-    "slot": 1997931,
-    "at": 1798137960685
+    "slot": 1997932,
+    "at": 1798138860889
    },
    "M30": {
     "bias": "sideways",
-    "score": 1,
-    "price": 3638.61,
-    "ema20": 3637.87,
-    "ema50": 3631.69,
-    "rsi": 51.4,
+    "score": -1,
+    "price": 3636.99,
+    "ema20": 3637.79,
+    "ema50": 3631.89,
+    "rsi": 49.8,
     "n": 299,
-    "slot": 998965,
-    "at": 1798137060710
+    "slot": 998966,
+    "at": 1798138860899
    },
    "H1": {
-    "bias": "sideways",
-    "score": 1,
-    "price": 3629.93,
-    "ema20": 3633.36,
-    "ema50": 3624.46,
-    "rsi": 50,
+    "bias": "bullish",
+    "score": 3,
+    "price": 3636.99,
+    "ema20": 3633.71,
+    "ema50": 3624.95,
+    "rsi": 54.7,
     "n": 299,
-    "slot": 499482,
-    "at": 1798135260919
+    "slot": 499483,
+    "at": 1798138860923
    }
   },
   "currency": "USC",
   "usd_idr": 18456.351461
  },
  "trading_ea": {
-  "at": 1798138702,
+  "at": 1798139302,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2953,7 +2953,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-24T18:58:32.190Z",
+  "at": "2026-12-24T19:08:32.207Z",
   "videos": [
    {
     "id": 365,
@@ -2990,10 +2990,10 @@
     "key": "esports",
     "title": "Peta Jalan Tim FF ke Global Finals 2027: Dari Kota ke Dunia",
     "posted_at": "2026-12-23T05:33:52.000Z",
-    "yt": 541,
+    "yt": 567,
     "tt": 177,
-    "total": 718,
-    "likeRate": 1.7,
+    "total": 744,
+    "likeRate": 1.6,
     "apv": null,
     "v24": 589,
     "median": 859,
