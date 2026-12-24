@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T16:58:31.806Z",
+ "generated_at": "2026-12-24T17:08:31.806Z",
  "today": "2026-12-25",
  "week_start": "2026-12-21",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-24 16:46:00"
+   "updated_at": "2026-12-24 17:01:01"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Berita 24 jam terakhir tak terverifikasi (hasil pencarian basi, belum ada data Des 2026 yg jelas). Bias netral, cek ulang sebelum entry.",
-   "updated_at": "2026-12-24 16:46:00"
+   "updated_at": "2026-12-24 17:01:01"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-24 16:46:00"
+   "updated_at": "2026-12-24 17:01:01"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-24 16:46:00"
+   "updated_at": "2026-12-24 17:01:01"
   },
   {
    "id": "texec",
@@ -661,6 +661,16 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-24 17:01:01",
+   "agent_id": "trisk",
+   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+  },
+  {
+   "ts": "2026-12-24 17:01:00",
+   "agent_id": "ttech",
+   "message": "M60 berubah arah: bullish → sideways"
+  },
+  {
    "ts": "2026-12-24 16:46:00",
    "agent_id": "ttech",
    "message": "M15 berubah arah: sideways → bearish"
@@ -774,16 +784,6 @@
    "ts": "2026-12-24 11:01:08",
    "agent_id": "ypublish",
    "message": "Upload Shorts #365 ke Zaa History (Publik via Zernio)"
-  },
-  {
-   "ts": "2026-12-24 10:46:01",
-   "agent_id": "trisk",
-   "message": "NO TRADE · masih ada posisi terbuka"
-  },
-  {
-   "ts": "2026-12-24 10:46:00",
-   "agent_id": "ttech",
-   "message": "M15 berubah arah: bullish → sideways"
   }
  ],
  "chats": [
@@ -1079,24 +1079,24 @@
    "yt_posted": 13,
    "yt_pending": 0,
    "yt_scheduled": 0,
-   "views": 5717,
+   "views": 5730,
    "likes": 89,
    "comments": 2,
    "shares": 0,
    "saves": 0,
-   "yt_views": 3482,
+   "yt_views": 3485,
    "top": [
     {
      "title": "Danau Toba Lahir dari Kutukan atau Letusan Raksasa?",
      "format": "shorts",
      "pillar": "legenda_mitos",
-     "views": 1128
+     "views": 1127
     },
     {
      "title": "Kenapa MLBB Bisa Kalahin LoL? Bedah Angka Penonton Esports 2026",
      "format": "video",
      "pillar": "news",
-     "views": 905
+     "views": 906
     },
     {
      "title": "SPOILER Doomsday: Doom Ternyata Memburu Tony Stark Lain",
@@ -1187,9 +1187,14 @@
   "paused": false,
   "balance": 1768.3600000000006,
   "today_pnl": 15.72,
-  "price": 3630.030029,
+  "price": 3632.320068,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-24 17:01:01",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-24 16:46:00",
     "decision": "NO TRADE",
@@ -1212,11 +1217,6 @@
    },
    {
     "ts": "2026-12-24 15:46:00",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-24 15:31:01",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1311,7 +1311,7 @@
    1768.3600000000013
   ],
   "last": {
-   "ts": "2026-12-24 16:46:00",
+   "ts": "2026-12-24 17:01:01",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1332,7 +1332,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3630.79 di bawah tengah band (3628.1–3647.8) · RSI 39 · Stoch 7 · MACD -0.83 · H1 sideways"
+    "note": "M15 3632.09 di bawah tengah band (3627.6–3647.6) · RSI 41 · Stoch 11 · MACD -0.66 · H1 sideways"
    }
   },
   "fund": {
@@ -1364,53 +1364,53 @@
    "M10": {
     "bias": "bearish",
     "score": -3,
-    "price": 3630.91,
-    "ema20": 3637.82,
-    "ema50": 3640.53,
-    "rsi": 38,
+    "price": 3631.93,
+    "ema20": 3637.26,
+    "ema50": 3640.19,
+    "rsi": 39.8,
     "n": 299,
-    "slot": 2996885,
-    "at": 1798131060645
+    "slot": 2996886,
+    "at": 1798131660847
    },
    "M15": {
     "bias": "bearish",
     "score": -3,
-    "price": 3629.74,
-    "ema20": 3638.81,
-    "ema50": 3639.08,
-    "rsi": 37.9,
+    "price": 3631.93,
+    "ema20": 3638.15,
+    "ema50": 3638.8,
+    "rsi": 41,
     "n": 299,
-    "slot": 1997923,
-    "at": 1798130760695
+    "slot": 1997924,
+    "at": 1798131660858
    },
    "M30": {
     "bias": "sideways",
     "score": -1,
-    "price": 3634.34,
-    "ema20": 3639.96,
-    "ema50": 3631.37,
-    "rsi": 45.9,
+    "price": 3631.93,
+    "ema20": 3639.2,
+    "ema50": 3631.4,
+    "rsi": 43.9,
     "n": 299,
-    "slot": 998961,
-    "at": 1798129860776
+    "slot": 998962,
+    "at": 1798131660866
    },
    "H1": {
-    "bias": "bullish",
-    "score": 3,
-    "price": 3635.08,
-    "ema20": 3633.91,
-    "ema50": 3623.92,
-    "rsi": 53.6,
+    "bias": "sideways",
+    "score": 1,
+    "price": 3631.93,
+    "ema20": 3633.72,
+    "ema50": 3624.23,
+    "rsi": 51.4,
     "n": 299,
-    "slot": 499480,
-    "at": 1798128060648
+    "slot": 499481,
+    "at": 1798131660878
    }
   },
   "currency": "USC",
   "usd_idr": 18456.351461
  },
  "trading_ea": {
-  "at": 1798131442,
+  "at": 1798132042,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2953,7 +2953,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-24T16:58:32.205Z",
+  "at": "2026-12-24T17:08:32.187Z",
   "videos": [
    {
     "id": 365,
@@ -2990,9 +2990,9 @@
     "key": "esports",
     "title": "Peta Jalan Tim FF ke Global Finals 2027: Dari Kota ke Dunia",
     "posted_at": "2026-12-23T05:33:52.000Z",
-    "yt": 533,
-    "tt": 176,
-    "total": 709,
+    "yt": 541,
+    "tt": 177,
+    "total": 718,
     "likeRate": 1.7,
     "apv": null,
     "v24": 589,
@@ -3050,9 +3050,9 @@
     "key": "esports",
     "title": "Kenapa MLBB Bisa Kalahin LoL? Bedah Angka Penonton Esports 2026",
     "posted_at": "2026-12-23T04:56:03.000Z",
-    "yt": 778,
+    "yt": 779,
     "tt": 127,
-    "total": 905,
+    "total": 906,
     "likeRate": 1.9,
     "apv": null,
     "v24": 893,
