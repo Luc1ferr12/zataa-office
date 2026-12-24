@@ -163,9 +163,13 @@ function voice(D, brand) {
       if (q.left < need + 200) { log(`kredit ElevenLabs sisa ${q.left} < ${need} → pakai VoxCPM`); engine = 'voxcpm'; }
     } catch (e) { log(`cek kuota ElevenLabs gagal (${e.message.slice(0, 80)}), tetap coba ElevenLabs`); }
   }
+  let tk = null;
+  if (engine === 'eleven') {   // take gagal (kredit habis/langganan mati/API error) → VoxCPM, jangan gagalkan render
+    try { tk = JSON.parse(run(process.execPath, [join(ROOT, 'scripts', 'eleven.mjs'), 'take', join(D, 'lines.json'), join(vo, 'take.wav'), `--brand=${brand}`], { stdio: ['ignore', 'pipe', 'inherit'] }).trim().split('\n').pop()); }
+    catch (e) { log(`ElevenLabs take gagal (${e.message.slice(0, 120)}) → pakai VoxCPM`); engine = 'voxcpm'; }
+  }
   if (engine === 'eleven') {
     // satu take seluruh naskah → dipotong per baris (whisper + titik sunyi)
-    const tk = JSON.parse(run(process.execPath, [join(ROOT, 'scripts', 'eleven.mjs'), 'take', join(D, 'lines.json'), join(vo, 'take.wav'), `--brand=${brand}`], { stdio: ['ignore', 'pipe', 'inherit'] }).trim().split('\n').pop());
     // take sama & sudah pernah dipotong → jangan potong ulang (baris yang diperbaiki manual, mis. `eleven.mjs say … L8`, tetap dipakai)
     if (!(tk.cached && existsSync(join(vo, 'dur.json')) && existsSync(join(vo, 'l1.wav'))))
       run(LIBPY, [join(ROOT, 'scripts/film/split.py'), join(vo, 'take.wav'), join(D, 'lines.json'), vo], { env: { ...process.env, PYTHONIOENCODING: 'utf-8' } });
