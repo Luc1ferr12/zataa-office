@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T21:08:31.824Z",
+ "generated_at": "2026-12-24T21:18:31.811Z",
  "today": "2026-12-25",
  "week_start": "2026-12-21",
  "campaign": null,
@@ -98,15 +98,15 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-24 21:01:01"
+   "updated_at": "2026-12-24 21:16:01"
   },
   {
    "id": "tresearch",
    "name": "Davina",
    "title": "Research & Fundamental",
    "status": "done",
-   "current_task": "Fundamental: Berita 24 jam terakhir tak terverifikasi (hasil pencarian basi, belum ada data Des 2026 yg jelas). Bias netral, cek ulang sebelum entry.",
-   "updated_at": "2026-12-24 21:01:01"
+   "current_task": "Fundamental: netral (belum ada ringkasan hari ini)",
+   "updated_at": "2026-12-24 21:16:01"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-24 21:01:01"
+   "updated_at": "2026-12-24 21:16:01"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu",
-   "updated_at": "2026-12-24 21:01:01"
+   "updated_at": "2026-12-24 21:16:01"
   },
   {
    "id": "texec",
@@ -1191,6 +1191,11 @@
   "open": [],
   "signals": [
    {
+    "ts": "2026-12-24 21:16:01",
+    "decision": "NO TRADE",
+    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
+   },
+   {
     "ts": "2026-12-24 21:01:01",
     "decision": "NO TRADE",
     "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
@@ -1214,11 +1219,6 @@
     "ts": "2026-12-24 20:01:01",
     "decision": "NO TRADE",
     "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
-   },
-   {
-    "ts": "2026-12-24 19:46:00",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
   ],
   "trades": [
@@ -1311,7 +1311,7 @@
    1768.3600000000013
   ],
   "last": {
-   "ts": "2026-12-24 21:01:01",
+   "ts": "2026-12-24 21:16:01",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1323,7 +1323,7 @@
    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu",
    "fund": {
     "bias": 0,
-    "note": "Berita 24 jam terakhir tak terverifikasi (hasil pencarian basi, belum ada data Des 2026 yg jelas). Bias netral, cek ulang sebelum entry.",
+    "note": "netral (belum ada ringkasan hari ini)",
     "danger": null,
     "blackout": null
    },
@@ -1332,7 +1332,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3636.99 di atas tengah band (3629.1–3641.1) · RSI 50 · Stoch 74 · MACD +0.52 · H1 sideways"
+    "note": "M15 3636.99 di atas tengah band (3629.2–3641.3) · RSI 50 · Stoch 74 · MACD +0.47 · H1 sideways"
    }
   },
   "fund": null,
@@ -1362,23 +1362,23 @@
     "bias": "sideways",
     "score": 0,
     "price": 3636.99,
-    "ema20": 3636.56,
-    "ema50": 3637.6,
+    "ema20": 3636.6,
+    "ema50": 3637.58,
     "rsi": 51.7,
     "n": 299,
-    "slot": 2996910,
-    "at": 1798146060775
+    "slot": 2996911,
+    "at": 1798146660767
    },
    "M15": {
     "bias": "sideways",
     "score": 0,
     "price": 3636.99,
-    "ema20": 3636.65,
-    "ema50": 3637.42,
+    "ema20": 3636.68,
+    "ema50": 3637.41,
     "rsi": 49.7,
     "n": 299,
-    "slot": 1997940,
-    "at": 1798146060785
+    "slot": 1997941,
+    "at": 1798146960770
    },
    "M30": {
     "bias": "sideways",
@@ -1407,7 +1407,7 @@
   "usd_idr": 18456.351461
  },
  "trading_ea": {
-  "at": 1798146502,
+  "at": 1798147042,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2950,7 +2950,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-24T21:08:32.247Z",
+  "at": "2026-12-24T21:18:32.200Z",
   "videos": [
    {
     "id": 365,
