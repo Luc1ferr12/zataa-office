@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T08:08:31.798Z",
+ "generated_at": "2026-12-24T08:18:31.792Z",
  "today": "2026-12-24",
  "week_start": "2026-12-21",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-24 08:01:01"
+   "updated_at": "2026-12-24 08:16:01"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Emas ~$3.600 turun 3 hari: yield 10Y >5%, Brent ~$94, pasar 85% yakin Fed hike Januari. Tak ada kejadian darurat. Bias bearish.",
-   "updated_at": "2026-12-24 08:01:01"
+   "updated_at": "2026-12-24 08:16:01"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-24 08:01:01"
+   "updated_at": "2026-12-24 08:16:01"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: masih ada posisi terbuka",
-   "updated_at": "2026-12-24 08:01:01"
+   "updated_at": "2026-12-24 08:16:01"
   },
   {
    "id": "texec",
@@ -650,7 +650,7 @@
    "game": "sejarah",
    "pillar": "hidden_history",
    "title": "Julius Caesar Pernah Bikin Setahun Jadi 445 Hari",
-   "status": "pending_approval",
+   "status": "approved",
    "asset_url": null,
    "scheduled_at": null,
    "posted_at": null,
@@ -660,6 +660,16 @@
  "clip_jobs": [],
  "today_tasks": [],
  "activity": [
+  {
+   "ts": "2026-12-24 08:13:04",
+   "agent_id": "owner",
+   "message": "Approve Shorts #365 ✅"
+  },
+  {
+   "ts": "2026-12-24 08:13:00",
+   "agent_id": "owner",
+   "message": "Keputusan dari web: Diteruskan ke bot Zaa History (±5 dtk)"
+  },
   {
    "ts": "2026-12-24 08:02:01",
    "agent_id": "dir",
@@ -774,16 +784,6 @@
    "ts": "2026-12-24 01:51:00",
    "agent_id": "ttech",
    "message": "M10 berubah arah: sideways → bullish"
-  },
-  {
-   "ts": "2026-12-24 01:46:00",
-   "agent_id": "ttech",
-   "message": "M15 berubah arah: sideways → bullish"
-  },
-  {
-   "ts": "2026-12-24 01:31:00",
-   "agent_id": "ttech",
-   "message": "M30 berubah arah: bullish → sideways"
   }
  ],
  "chats": [
@@ -1073,12 +1073,12 @@
    "week": "2026-12-21",
    "total": 19,
    "posted": 15,
-   "pending": 1,
-   "scheduled": 0,
+   "pending": 0,
+   "scheduled": 1,
    "yt_total": 16,
    "yt_posted": 12,
-   "yt_pending": 1,
-   "yt_scheduled": 0,
+   "yt_pending": 0,
+   "yt_scheduled": 1,
    "views": 5057,
    "likes": 72,
    "comments": 2,
@@ -1187,7 +1187,7 @@
   "paused": false,
   "balance": 1752.6400000000003,
   "today_pnl": 0,
-  "price": 3653.75,
+  "price": 3653.030029,
   "open": [
    {
     "side": "sell",
@@ -1199,6 +1199,11 @@
    }
   ],
   "signals": [
+   {
+    "ts": "2026-12-24 08:16:01",
+    "decision": "NO TRADE",
+    "reason": "masih ada posisi terbuka"
+   },
    {
     "ts": "2026-12-24 08:01:01",
     "decision": "NO TRADE",
@@ -1223,11 +1228,6 @@
     "ts": "2026-12-24 07:01:01",
     "decision": "NO TRADE",
     "reason": "masih ada posisi terbuka"
-   },
-   {
-    "ts": "2026-12-24 06:46:01",
-    "decision": "SELL",
-    "reason": "pantulan band atas BB M15, konfirmasi RSI+Stokastik+MACD · sesi Asia risiko 1% · SL 8.96 · TP tengah band RR 1:1.8 · fundamental: Emas ~$3.600 turun 3 hari: yield 10Y >5%, Brent ~$94, pasar 85% yakin Fed hike Januari. Tak ada kejadian darurat. Bias bearish."
    }
   ],
   "trades": [
@@ -1319,7 +1319,7 @@
    1752.6400000000008
   ],
   "last": {
-   "ts": "2026-12-24 08:01:01",
+   "ts": "2026-12-24 08:16:01",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1340,7 +1340,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3657.18 di atas tengah band (3626.5–3666.2) · RSI 71 · Stoch 81 · MACD -0.06 · H1 sideways"
+    "note": "M15 3652.67 di atas tengah band (3629.7–3664.9) · RSI 63 · Stoch 71 · MACD -0.62 · H1 sideways"
    }
   },
   "fund": {
@@ -1372,24 +1372,24 @@
    "M10": {
     "bias": "bullish",
     "score": 3,
-    "price": 3656.77,
-    "ema20": 3649.49,
-    "ema50": 3637.92,
-    "rsi": 67.7,
+    "price": 3654.24,
+    "ema20": 3649.94,
+    "ema50": 3638.56,
+    "rsi": 62.3,
     "n": 299,
-    "slot": 2996832,
-    "at": 1798099260405
+    "slot": 2996833,
+    "at": 1798099860422
    },
    "M15": {
     "bias": "bullish",
     "score": 3,
-    "price": 3656.77,
-    "ema20": 3645.36,
-    "ema50": 3631.15,
-    "rsi": 70.4,
+    "price": 3653.17,
+    "ema20": 3646.1,
+    "ema50": 3632.02,
+    "rsi": 64.3,
     "n": 299,
-    "slot": 1997888,
-    "at": 1798099260416
+    "slot": 1997889,
+    "at": 1798100160585
    },
    "M30": {
     "bias": "bullish",
@@ -1418,7 +1418,7 @@
   "usd_idr": 18456.351461
  },
  "trading_ea": {
-  "at": 1798099642,
+  "at": 1798100242,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2961,7 +2961,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-24T08:08:32.181Z",
+  "at": "2026-12-24T08:18:32.169Z",
   "videos": [
    {
     "id": 359,
@@ -3354,12 +3354,6 @@
     "level": "bad",
     "key": "marvel",
     "text": "Marvel Talk: render gagal di laptop — #364 SPOILER Doomsday: Pasukan Hulk Merah Naik Dinosaurus"
-   },
-   {
-    "level": "warn",
-    "key": "history",
-    "text": "Zaa History: nunggu ✅ Bos 5 jam — #365 Julius Caesar Pernah Bikin Setahun Jadi 445 Hari",
-    "link": "#approval"
    }
   ],
   "ctl": {
