@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T12:18:31.794Z",
+ "generated_at": "2026-12-24T12:28:31.795Z",
  "today": "2026-12-24",
  "week_start": "2026-12-21",
  "campaign": null,
@@ -661,6 +661,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-24 12:19:30",
+   "agent_id": "texec",
+   "message": "Posisi #10 ditutup (TP) +15,72 USC"
+  },
+  {
    "ts": "2026-12-24 12:01:00",
    "agent_id": "ttech",
    "message": "M30 berubah arah: bullish → sideways"
@@ -779,14 +784,23 @@
    "ts": "2026-12-24 04:31:01",
    "agent_id": "trisk",
    "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-  },
-  {
-   "ts": "2026-12-24 04:01:14",
-   "agent_id": "dir",
-   "message": "Sesi siang 24 Des: tidak ada berita hangat lolos 2 sumber, pilih 0 (tidak dipaksa)."
   }
  ],
  "chats": [
+  {
+   "ts": "2026-12-24 12:19:30",
+   "agent_id": "teval",
+   "to_id": "treport",
+   "kind": "oper",
+   "message": "Profit sesuai rencana (TP, 333 menit). Setup sideways jalan, pertahankan."
+  },
+  {
+   "ts": "2026-12-24 12:19:30",
+   "agent_id": "texec",
+   "to_id": "teval",
+   "kind": "oper",
+   "message": "#10 kena TP, +15,72 USC. Evaluasi ya Jihan"
+  },
   {
    "ts": "2026-12-24 12:00:58",
    "agent_id": "researcher",
@@ -1052,20 +1066,6 @@
    "to_id": "copywriter",
    "kind": "oper",
    "message": "Riset \"Cek angka penonton esports 2026 (Esports Charts)\" beres, udah dicek 2 sumber. Tiara, lanjut ya~"
-  },
-  {
-   "ts": "2026-12-23 03:52:12",
-   "agent_id": "dir",
-   "to_id": null,
-   "kind": "oper",
-   "message": "Bos ACC 1 ide tambahan! \"Kenapa MLBB Bisa Kalahin LoL? Bedah Angka Penonton Esports 2026\" 🎉"
-  },
-  {
-   "ts": "2026-12-22 23:18:24",
-   "agent_id": "vvisual",
-   "to_id": "yvisual",
-   "kind": "santai",
-   "message": "Doom-ku pakai jubah polos lagi, aman dari copyright. Apollo-mu masih pinjem badan Kadmos ya?"
   }
  ],
  "stats": {
@@ -1185,19 +1185,10 @@
  "trading": {
   "mode": "paper",
   "paused": false,
-  "balance": 1752.6400000000003,
-  "today_pnl": 0,
-  "price": 3639.870117,
-  "open": [
-   {
-    "side": "sell",
-    "lot": 0.01,
-    "entry": 3655.21,
-    "sl": 3664.17,
-    "tp": 3639.49,
-    "open_ts": "2026-12-24 06:46:01"
-   }
-  ],
+  "balance": 1768.3600000000006,
+  "today_pnl": 15.72,
+  "price": 3639.100098,
+  "open": [],
   "signals": [
    {
     "ts": "2026-12-24 12:16:00",
@@ -1231,6 +1222,16 @@
    }
   ],
   "trades": [
+   {
+    "side": "sell",
+    "lot": 0.01,
+    "entry": 3655.21,
+    "exit": 3639.49,
+    "pnl": 15.720000000000256,
+    "r": 1.7544642857143071,
+    "close_ts": "2026-12-24 12:19:30",
+    "reason_close": "TP"
+   },
    {
     "side": "sell",
     "lot": 0.01,
@@ -1280,43 +1281,34 @@
     "r": 1.9986357435198139,
     "close_ts": "2026-11-19 01:37:21",
     "reason_close": "TP"
-   },
-   {
-    "side": "sell",
-    "lot": 0.01,
-    "entry": 3908.95,
-    "exit": 3920.96,
-    "pnl": -12.010000000000218,
-    "r": -1,
-    "close_ts": "2026-11-13 03:11:27",
-    "reason_close": "SL"
    }
   ],
   "stats": {
-   "n": 9,
-   "wins": 5,
+   "n": 10,
+   "wins": 6,
    "losses": 4,
-   "pnl": 76.04,
-   "week_pnl": 0,
-   "gross_win": 122.07,
+   "pnl": 91.76,
+   "week_pnl": 15.72,
+   "gross_win": 137.79,
    "gross_loss": -46.03,
    "max_loss": -16.720000000000255,
-   "avg_r": 0.61,
-   "today_n": 0,
+   "avg_r": 0.72,
+   "today_n": 1,
    "consec_loss": 0
   },
   "peak": 1778.4500000000003,
   "curve": [
-   1676.6000000000004,
-   1687.5100000000002,
-   1716.0100000000002,
-   1740.1900000000005,
-   1728.1800000000003,
-   1757.4800000000005,
-   1749.2700000000004,
-   1778.4500000000007,
-   1761.7300000000005,
-   1752.6400000000008
+   1676.6000000000006,
+   1687.5100000000004,
+   1716.0100000000004,
+   1740.1900000000007,
+   1728.1800000000005,
+   1757.4800000000007,
+   1749.2700000000007,
+   1778.450000000001,
+   1761.7300000000007,
+   1752.640000000001,
+   1768.3600000000013
   ],
   "last": {
    "ts": "2026-12-24 12:16:00",
@@ -1372,13 +1364,13 @@
    "M10": {
     "bias": "sideways",
     "score": -1,
-    "price": 3642.79,
-    "ema20": 3648.55,
-    "ema50": 3645.7,
-    "rsi": 37.5,
+    "price": 3639.57,
+    "ema20": 3647.69,
+    "ema50": 3645.46,
+    "rsi": 33.1,
     "n": 299,
-    "slot": 2996857,
-    "at": 1798114260510
+    "slot": 2996858,
+    "at": 1798114860510
    },
    "M15": {
     "bias": "sideways",
@@ -1418,7 +1410,7 @@
   "usd_idr": 18456.351461
  },
  "trading_ea": {
-  "at": 1798114642,
+  "at": 1798115242,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2961,7 +2953,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-24T12:18:32.192Z",
+  "at": "2026-12-24T12:28:32.187Z",
   "videos": [
    {
     "id": 365,
