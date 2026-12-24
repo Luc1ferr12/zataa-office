@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T06:58:31.794Z",
+ "generated_at": "2026-12-24T07:08:31.791Z",
  "today": "2026-12-24",
  "week_start": "2026-12-21",
  "campaign": null,
@@ -97,8 +97,8 @@
    "name": "Mahendra",
    "title": "Trading Director",
    "status": "done",
-   "current_task": "Siklus beres: SELL",
-   "updated_at": "2026-12-24 06:46:02"
+   "current_task": "Siklus beres: NO TRADE",
+   "updated_at": "2026-12-24 07:01:01"
   },
   {
    "id": "tresearch",
@@ -106,23 +106,23 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Emas ~$3.600 turun 3 hari: yield 10Y >5%, Brent ~$94, pasar 85% yakin Fed hike Januari. Tak ada kejadian darurat. Bias bearish.",
-   "updated_at": "2026-12-24 06:46:01"
+   "updated_at": "2026-12-24 07:01:01"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Setup SELL di band (RSI+Stokastik+MACD)",
-   "updated_at": "2026-12-24 06:46:01"
+   "current_task": "Belum ada pantulan band · H1 sideways",
+   "updated_at": "2026-12-24 07:01:01"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "SELL 0.01 lot, RR 1:1.76",
-   "updated_at": "2026-12-24 06:46:01"
+   "current_task": "NO TRADE: masih ada posisi terbuka",
+   "updated_at": "2026-12-24 07:01:01"
   },
   {
    "id": "texec",
@@ -1187,7 +1187,7 @@
   "paused": false,
   "balance": 1752.6400000000003,
   "today_pnl": 0,
-  "price": 3655.5,
+  "price": 3654.189941,
   "open": [
    {
     "side": "sell",
@@ -1199,6 +1199,11 @@
    }
   ],
   "signals": [
+   {
+    "ts": "2026-12-24 07:01:01",
+    "decision": "NO TRADE",
+    "reason": "masih ada posisi terbuka"
+   },
    {
     "ts": "2026-12-24 06:46:01",
     "decision": "SELL",
@@ -1221,11 +1226,6 @@
    },
    {
     "ts": "2026-12-24 05:46:00",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-   },
-   {
-    "ts": "2026-12-24 05:31:01",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
    }
@@ -1319,16 +1319,16 @@
    1752.6400000000008
   ],
   "last": {
-   "ts": "2026-12-24 06:46:01",
-   "decision": "SELL",
-   "side": "sell",
-   "entry": 3655.21,
-   "sl": 3664.17,
-   "tp": 3639.49,
-   "lot": 0.01,
-   "rr": 1.76,
-   "risk_usd": 8.96,
-   "reason": "pantulan band atas BB M15, konfirmasi RSI+Stokastik+MACD · sesi Asia risiko 1% · SL 8.96 · TP tengah band RR 1:1.8 · fundamental: Emas ~$3.600 turun 3 hari: yield 10Y >5%, Brent ~$94, pasar 85% yakin Fed hike Januari. Tak ada kejadian darurat. Bias bearish.",
+   "ts": "2026-12-24 07:01:01",
+   "decision": "NO TRADE",
+   "side": null,
+   "entry": null,
+   "sl": null,
+   "tp": null,
+   "lot": null,
+   "rr": null,
+   "risk_usd": null,
+   "reason": "masih ada posisi terbuka",
    "fund": {
     "bias": -0.5,
     "note": "Emas ~$3.600 turun 3 hari: yield 10Y >5%, Brent ~$94, pasar 85% yakin Fed hike Januari. Tak ada kejadian darurat. Bias bearish.",
@@ -1337,14 +1337,10 @@
    },
    "tech": {
     "bias": "sideways",
-    "score": 3,
-    "trigger": "sell",
-    "confirm": [
-     "RSI",
-     "Stokastik",
-     "MACD"
-    ],
-    "note": "M15 3655.36 di atas tengah band (3615.2–3663.8) · RSI 75 · Stoch 89 · MACD +1.38 · H1 sideways · setup SELL (RSI+Stokastik+MACD)"
+    "score": 0,
+    "trigger": null,
+    "confirm": [],
+    "note": "M15 3653.89 di atas tengah band (3617.5–3664.4) · RSI 72 · Stoch 83 · MACD +0.88 · H1 sideways"
    }
   },
   "fund": {
@@ -1376,53 +1372,53 @@
    "M10": {
     "bias": "bullish",
     "score": 3,
-    "price": 3657.25,
-    "ema20": 3645.04,
-    "ema50": 3632.79,
-    "rsi": 76.4,
+    "price": 3653.7,
+    "ema20": 3645.87,
+    "ema50": 3633.61,
+    "rsi": 68.3,
     "n": 299,
-    "slot": 2996825,
-    "at": 1798095060352
+    "slot": 2996826,
+    "at": 1798095660383
    },
    "M15": {
     "bias": "bullish",
     "score": 3,
-    "price": 3657.49,
-    "ema20": 3639.91,
-    "ema50": 3626.18,
-    "rsi": 79.8,
+    "price": 3653.7,
+    "ema20": 3641.22,
+    "ema50": 3627.26,
+    "rsi": 72.3,
     "n": 299,
-    "slot": 1997883,
-    "at": 1798094760390
+    "slot": 1997884,
+    "at": 1798095660394
    },
    "M30": {
     "bias": "bullish",
     "score": 3,
-    "price": 3658.09,
-    "ema20": 3628.87,
-    "ema50": 3615.86,
-    "rsi": 75.9,
+    "price": 3653.7,
+    "ema20": 3631.24,
+    "ema50": 3617.34,
+    "rsi": 71.1,
     "n": 299,
-    "slot": 998941,
-    "at": 1798093860392
+    "slot": 998942,
+    "at": 1798095660403
    },
    "H1": {
     "bias": "bullish",
     "score": 3,
-    "price": 3647.06,
-    "ema20": 3617.27,
-    "ema50": 3613.61,
-    "rsi": 68.4,
+    "price": 3653.7,
+    "ema20": 3620.74,
+    "ema50": 3615.18,
+    "rsi": 70.6,
     "n": 299,
-    "slot": 499470,
-    "at": 1798092060401
+    "slot": 499471,
+    "at": 1798095660423
    }
   },
   "currency": "USC",
   "usd_idr": 18456.351461
  },
  "trading_ea": {
-  "at": 1798095502,
+  "at": 1798096042,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2965,7 +2961,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-24T06:58:32.178Z",
+  "at": "2026-12-24T07:08:32.179Z",
   "videos": [
    {
     "id": 359,
