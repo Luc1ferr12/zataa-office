@@ -1,8 +1,8 @@
 {
- "at": "2026-12-24T22:58:32.614Z",
+ "at": "2026-12-24T23:08:48.960Z",
  "today": "2026-12-25",
  "laptop": {
-  "at": "2026-12-24T22:51:40.087Z",
+  "at": "2026-12-24T23:01:40.062Z",
   "renderFrom": "09:45"
  },
  "queue": [
@@ -12,7 +12,11 @@
    "title": "Kenapa Jalan Bisa Macet Padahal Nggak Ada Kecelakaan?",
    "style": "isometric-picture-book",
    "estMin": 3,
-   "state": "gagal"
+   "pos": 1,
+   "state": "antre",
+   "startAt": "2026-12-25T01:45:00.000Z",
+   "etaAt": "2026-12-25T01:48:00.000Z",
+   "waitingWindow": true
   },
   {
    "id": 363,
@@ -20,7 +24,11 @@
    "title": "Satu Pulau Ini Sengaja Pura-pura Kosong (Nyepi Bali)",
    "style": "shadow-puppet",
    "estMin": 4,
-   "state": "gagal"
+   "pos": 2,
+   "state": "antre",
+   "startAt": "2026-12-25T01:48:00.000Z",
+   "etaAt": "2026-12-25T01:52:00.000Z",
+   "waitingWindow": true
   },
   {
    "id": 364,
@@ -28,7 +36,23 @@
    "title": "SPOILER Doomsday: Pasukan Hulk Merah Naik Dinosaurus",
    "style": "halftone-dossier",
    "estMin": 9,
-   "state": "gagal"
+   "pos": 3,
+   "state": "antre",
+   "startAt": "2026-12-25T01:52:00.000Z",
+   "etaAt": "2026-12-25T02:01:00.000Z",
+   "waitingWindow": true
+  },
+  {
+   "id": 366,
+   "channel": "cowo",
+   "title": "Kenapa Mur Selalu Segi Enam? | Kenapa Didesain Begitu #1",
+   "style": "brick-toy",
+   "estMin": 20,
+   "pos": 4,
+   "state": "antre",
+   "startAt": "2026-12-25T02:01:00.000Z",
+   "etaAt": "2026-12-25T02:21:00.000Z",
+   "waitingWindow": true
   }
  ],
  "divisions": [
@@ -37,14 +61,14 @@
    "name": "About Esports",
    "working": null,
    "items": [],
-   "nextSession": "hari ini 07:00"
+   "nextSession": "hari ini 12:00"
   },
   {
    "key": "history",
    "name": "Zaa History",
    "working": null,
    "items": [],
-   "nextSession": "hari ini 07:00"
+   "nextSession": "besok 07:00"
   },
   {
    "key": "story",
@@ -57,12 +81,23 @@
      "title": "Satu Pulau Ini Sengaja Pura-pura Kosong (Nyepi Bali)",
      "revisions": 0,
      "airAt": "2026-12-24T12:00:00.000Z",
-     "stage": "render",
-     "bad": true,
-     "note": "Render gagal, nunggu dibenerin tim"
+     "stage": "antre",
+     "render": {
+      "id": 363,
+      "channel": "story",
+      "title": "Satu Pulau Ini Sengaja Pura-pura Kosong (Nyepi Bali)",
+      "style": "shadow-puppet",
+      "estMin": 4,
+      "pos": 2,
+      "state": "antre",
+      "startAt": "2026-12-25T01:48:00.000Z",
+      "etaAt": "2026-12-25T01:52:00.000Z",
+      "waitingWindow": true
+     },
+     "note": ""
     }
    ],
-   "nextSession": "hari ini 07:00"
+   "nextSession": "besok 07:00"
   },
   {
    "key": "marvel",
@@ -75,12 +110,23 @@
      "title": "SPOILER Doomsday: Pasukan Hulk Merah Naik Dinosaurus",
      "revisions": 0,
      "airAt": "2026-12-24T12:00:00.000Z",
-     "stage": "render",
-     "bad": true,
-     "note": "Render gagal, nunggu dibenerin tim"
+     "stage": "antre",
+     "render": {
+      "id": 364,
+      "channel": "marvel",
+      "title": "SPOILER Doomsday: Pasukan Hulk Merah Naik Dinosaurus",
+      "style": "halftone-dossier",
+      "estMin": 9,
+      "pos": 3,
+      "state": "antre",
+      "startAt": "2026-12-25T01:52:00.000Z",
+      "etaAt": "2026-12-25T02:01:00.000Z",
+      "waitingWindow": true
+     },
+     "note": ""
     }
    ],
-   "nextSession": "hari ini 07:00"
+   "nextSession": "besok 07:00"
   },
   {
    "key": "cowo",
@@ -93,12 +139,44 @@
      "title": "Kenapa Jalan Bisa Macet Padahal Nggak Ada Kecelakaan?",
      "revisions": 0,
      "airAt": "2026-12-24T05:00:00.000Z",
-     "stage": "render",
-     "bad": true,
-     "note": "Render gagal, nunggu dibenerin tim"
+     "stage": "antre",
+     "render": {
+      "id": 362,
+      "channel": "cowo",
+      "title": "Kenapa Jalan Bisa Macet Padahal Nggak Ada Kecelakaan?",
+      "style": "isometric-picture-book",
+      "estMin": 3,
+      "pos": 1,
+      "state": "antre",
+      "startAt": "2026-12-25T01:45:00.000Z",
+      "etaAt": "2026-12-25T01:48:00.000Z",
+      "waitingWindow": true
+     },
+     "note": ""
+    },
+    {
+     "id": 366,
+     "day": "2026-12-25",
+     "title": "Kenapa Mur Selalu Segi Enam? | Kenapa Didesain Begitu #1",
+     "revisions": 0,
+     "airAt": "2026-12-25T05:00:00.000Z",
+     "stage": "antre",
+     "render": {
+      "id": 366,
+      "channel": "cowo",
+      "title": "Kenapa Mur Selalu Segi Enam? | Kenapa Didesain Begitu #1",
+      "style": "brick-toy",
+      "estMin": 20,
+      "pos": 4,
+      "state": "antre",
+      "startAt": "2026-12-25T02:01:00.000Z",
+      "etaAt": "2026-12-25T02:21:00.000Z",
+      "waitingWindow": true
+     },
+     "note": ""
     }
    ],
-   "nextSession": "hari ini 07:00"
+   "nextSession": "besok 07:00"
   }
  ]
 }
