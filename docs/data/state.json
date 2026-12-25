@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T08:28:49.174Z",
+ "generated_at": "2026-12-25T08:38:49.172Z",
  "today": "2026-12-25",
  "week_start": "2026-12-21",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-25 08:15:47"
+   "updated_at": "2026-12-25 08:30:49"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: DXY tembus 21-bulan tertinggi (>106), emas ~US$3.650 turun 2% sepekan; Fed naik bunga Des. Berita 24 jam tak terverifikasi.",
-   "updated_at": "2026-12-25 08:15:47"
+   "updated_at": "2026-12-25 08:30:49"
   },
   {
    "id": "ttech",
@@ -114,15 +114,15 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-25 08:15:47"
+   "updated_at": "2026-12-25 08:30:49"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-25 08:15:47"
+   "current_task": "NO TRADE: ada candle spike di M15 (kemungkinan berita dadakan), tunggu tenang",
+   "updated_at": "2026-12-25 08:30:49"
   },
   {
    "id": "texec",
@@ -717,6 +717,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-25 08:30:49",
+   "agent_id": "trisk",
+   "message": "NO TRADE · ada candle spike di M15 (kemungkinan berita dadakan), tunggu tenang"
+  },
+  {
    "ts": "2026-12-25 08:01:29",
    "agent_id": "researcher",
    "message": "Nemu 1 topik baru"
@@ -835,11 +840,6 @@
    "ts": "2026-12-24 23:18:24",
    "agent_id": "yvideo",
    "message": "Shorts #369 \"Filsuf Ini Sengaja Tinggal di Dalam Guci\" masuk antrean render laptop (film lemo-opuscar films/history-diogenes-guci)"
-  },
-  {
-   "ts": "2026-12-24 23:15:36",
-   "agent_id": "vvideo",
-   "message": "Shorts #368 \"Doomsday Pecahin Rekor, Tapi Fans Malah Terbelah\" masuk antrean render laptop (film lemo-opuscar films/marvel-doomsday-boxoffice)"
   }
  ],
  "chats": [
@@ -1247,6 +1247,11 @@
   "open": [],
   "signals": [
    {
+    "ts": "2026-12-25 08:30:49",
+    "decision": "NO TRADE",
+    "reason": "ada candle spike di M15 (kemungkinan berita dadakan), tunggu tenang"
+   },
+   {
     "ts": "2026-12-25 08:15:47",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
@@ -1268,11 +1273,6 @@
    },
    {
     "ts": "2026-12-25 07:15:47",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-25 07:00:49",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1367,7 +1367,7 @@
    1768.3600000000013
   ],
   "last": {
-   "ts": "2026-12-25 08:15:47",
+   "ts": "2026-12-25 08:30:49",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1376,7 +1376,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
+   "reason": "ada candle spike di M15 (kemungkinan berita dadakan), tunggu tenang",
    "fund": {
     "bias": -0.3,
     "note": "DXY tembus 21-bulan tertinggi (>106), emas ~US$3.650 turun 2% sepekan; Fed naik bunga Des. Berita 24 jam tak terverifikasi.",
@@ -1388,7 +1388,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3636.99 di bawah tengah band (3637.0–3637.0) · RSI 50 · Stoch 50 · MACD +0.00 · H1 sideways"
+    "note": "M15 3638.10 di atas band atas (3636.5–3637.6) · RSI 78 · Stoch 50 · MACD +0.07 · H1 sideways"
    }
   },
   "fund": {
@@ -1425,8 +1425,8 @@
     "ema50": 3637.04,
     "rsi": 51.7,
     "n": 299,
-    "slot": 2996978,
-    "at": 1798186847715
+    "slot": 2996979,
+    "at": 1798187447722
    },
    "M15": {
     "bias": "sideways",
@@ -1436,19 +1436,19 @@
     "ema50": 3637.07,
     "rsi": 49.7,
     "n": 299,
-    "slot": 1997985,
-    "at": 1798186547712
+    "slot": 1997986,
+    "at": 1798187447733
    },
    "M30": {
     "bias": "sideways",
     "score": -1,
     "price": 3636.99,
     "ema20": 3637.06,
-    "ema50": 3635.04,
+    "ema50": 3635.12,
     "rsi": 49.8,
     "n": 299,
-    "slot": 998992,
-    "at": 1798185647907
+    "slot": 998993,
+    "at": 1798187447741
    },
    "H1": {
     "bias": "bullish",
@@ -1466,7 +1466,7 @@
   "usd_idr": 18456.351461
  },
  "trading_ea": {
-  "at": 1798187302,
+  "at": 1798187842,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -3009,7 +3009,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-25T08:28:49.581Z",
+  "at": "2026-12-25T08:38:49.574Z",
   "videos": [
    {
     "id": 365,
