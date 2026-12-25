@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T23:58:49.103Z",
+ "generated_at": "2026-12-25T00:08:49.102Z",
  "today": "2026-12-25",
  "week_start": "2026-12-21",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-24 23:45:48"
+   "updated_at": "2026-12-25 00:00:50"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: DXY tembus 21-bulan tertinggi (>106), emas ~US$3.650 turun 2% sepekan; Fed naik bunga Des. Berita 24 jam tak terverifikasi.",
-   "updated_at": "2026-12-24 23:45:48"
+   "updated_at": "2026-12-25 00:00:50"
   },
   {
    "id": "ttech",
@@ -114,15 +114,15 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-24 23:45:48"
+   "updated_at": "2026-12-25 00:00:50"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu",
-   "updated_at": "2026-12-24 23:45:48"
+   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (sesi Asia)",
+   "updated_at": "2026-12-25 00:00:50"
   },
   {
    "id": "texec",
@@ -1135,7 +1135,7 @@
    "yt_posted": 13,
    "yt_pending": 0,
    "yt_scheduled": 0,
-   "views": 5781,
+   "views": 5783,
    "likes": 90,
    "comments": 2,
    "shares": 0,
@@ -1242,10 +1242,15 @@
   "mode": "paper",
   "paused": false,
   "balance": 1768.3600000000006,
-  "today_pnl": 15.72,
+  "today_pnl": 0,
   "price": 3636.98999,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-25 00:00:50",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+   },
    {
     "ts": "2026-12-24 23:45:48",
     "decision": "NO TRADE",
@@ -1268,11 +1273,6 @@
    },
    {
     "ts": "2026-12-24 21:46:00",
-    "decision": "NO TRADE",
-    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
-   },
-   {
-    "ts": "2026-12-24 21:31:01",
     "decision": "NO TRADE",
     "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
    }
@@ -1349,7 +1349,7 @@
    "gross_loss": -46.03,
    "max_loss": -16.720000000000255,
    "avg_r": 0.72,
-   "today_n": 1,
+   "today_n": 0,
    "consec_loss": 0
   },
   "peak": 1778.4500000000003,
@@ -1367,7 +1367,7 @@
    1768.3600000000013
   ],
   "last": {
-   "ts": "2026-12-24 23:45:48",
+   "ts": "2026-12-25 00:00:50",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1376,7 +1376,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu",
+   "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)",
    "fund": {
     "bias": -0.3,
     "note": "DXY tembus 21-bulan tertinggi (>106), emas ~US$3.650 turun 2% sepekan; Fed naik bunga Des. Berita 24 jam tak terverifikasi.",
@@ -1388,7 +1388,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3636.99 di atas tengah band (3634.3–3639.4) · RSI 50 · Stoch 33 · MACD +0.22 · H1 sideways"
+    "note": "M15 3636.99 di bawah tengah band (3636.3–3638.0) · RSI 50 · Stoch 50 · MACD +0.19 · H1 sideways"
    }
   },
   "fund": {
@@ -1421,52 +1421,52 @@
     "bias": "sideways",
     "score": 0,
     "price": 3636.99,
-    "ema20": 3636.85,
-    "ema50": 3637.39,
+    "ema20": 3636.86,
+    "ema50": 3637.37,
     "rsi": 51.7,
     "n": 299,
-    "slot": 2996927,
-    "at": 1798156247487
+    "slot": 2996928,
+    "at": 1798156849512
    },
    "M15": {
     "bias": "sideways",
     "score": 0,
     "price": 3636.99,
-    "ema20": 3636.82,
-    "ema50": 3637.32,
+    "ema20": 3636.84,
+    "ema50": 3637.3,
     "rsi": 49.7,
     "n": 299,
-    "slot": 1997951,
-    "at": 1798155947490
+    "slot": 1997952,
+    "at": 1798156849523
    },
    "M30": {
     "bias": "sideways",
     "score": -1,
     "price": 3636.99,
-    "ema20": 3637.38,
-    "ema50": 3633.14,
+    "ema20": 3637.35,
+    "ema50": 3633.29,
     "rsi": 49.8,
     "n": 299,
-    "slot": 998975,
-    "at": 1798155047504
+    "slot": 998976,
+    "at": 1798156849532
    },
    "H1": {
     "bias": "bullish",
     "score": 2,
     "price": 3636.99,
-    "ema20": 3634.56,
-    "ema50": 3626.31,
+    "ema20": 3634.79,
+    "ema50": 3626.73,
     "rsi": 54.7,
     "n": 299,
-    "slot": 499487,
-    "at": 1798153260845
+    "slot": 499488,
+    "at": 1798156849543
    }
   },
   "currency": "USC",
   "usd_idr": 18456.351461
  },
  "trading_ea": {
-  "at": 1798156642,
+  "at": 1798157242,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -3009,7 +3009,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-24T23:58:49.493Z",
+  "at": "2026-12-25T00:08:49.512Z",
   "videos": [
    {
     "id": 365,
@@ -3046,9 +3046,9 @@
     "key": "esports",
     "title": "Peta Jalan Tim FF ke Global Finals 2027: Dari Kota ke Dunia",
     "posted_at": "2026-12-23T05:33:52.000Z",
-    "yt": 583,
+    "yt": 585,
     "tt": 182,
-    "total": 765,
+    "total": 767,
     "likeRate": 1.7,
     "apv": null,
     "v24": 589,
