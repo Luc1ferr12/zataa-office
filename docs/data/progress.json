@@ -1,8 +1,8 @@
 {
- "at": "2026-12-25T22:58:50.424Z",
+ "at": "2026-12-25T23:08:50.453Z",
  "today": "2026-12-26",
  "laptop": {
-  "at": "2026-12-25T17:31:39.072Z",
+  "at": "2026-12-25T23:01:41.693Z",
   "renderFrom": "09:45"
  },
  "queue": [
@@ -12,7 +12,11 @@
    "title": "Kenapa Jalan Bisa Macet Padahal Nggak Ada Kecelakaan?",
    "style": "isometric-picture-book",
    "estMin": 3,
-   "state": "gagal"
+   "pos": 1,
+   "state": "antre",
+   "startAt": "2026-12-26T01:45:00.000Z",
+   "etaAt": "2026-12-26T01:48:00.000Z",
+   "waitingWindow": true
   },
   {
    "id": 363,
@@ -20,7 +24,11 @@
    "title": "Satu Pulau Ini Sengaja Pura-pura Kosong (Nyepi Bali)",
    "style": "shadow-puppet",
    "estMin": 4,
-   "state": "gagal"
+   "pos": 2,
+   "state": "antre",
+   "startAt": "2026-12-26T01:48:00.000Z",
+   "etaAt": "2026-12-26T01:52:00.000Z",
+   "waitingWindow": true
   },
   {
    "id": 364,
@@ -28,7 +36,11 @@
    "title": "SPOILER Doomsday: Pasukan Hulk Merah Naik Dinosaurus",
    "style": "halftone-dossier",
    "estMin": 9,
-   "state": "gagal"
+   "pos": 3,
+   "state": "antre",
+   "startAt": "2026-12-26T01:52:00.000Z",
+   "etaAt": "2026-12-26T02:01:00.000Z",
+   "waitingWindow": true
   },
   {
    "id": 366,
@@ -36,7 +48,11 @@
    "title": "Kenapa Mur Selalu Segi Enam? | Kenapa Didesain Begitu #1",
    "style": "brick-toy",
    "estMin": 20,
-   "state": "gagal"
+   "pos": 4,
+   "state": "antre",
+   "startAt": "2026-12-26T02:01:00.000Z",
+   "etaAt": "2026-12-26T02:21:00.000Z",
+   "waitingWindow": true
   },
   {
    "id": 367,
@@ -44,7 +60,11 @@
    "title": "Pulang Haji, Mereka Ditahan Dulu di Pulau Ini",
    "style": "archive-lighttable",
    "estMin": 10,
-   "state": "gagal"
+   "pos": 5,
+   "state": "antre",
+   "startAt": "2026-12-26T02:21:00.000Z",
+   "etaAt": "2026-12-26T02:31:00.000Z",
+   "waitingWindow": true
   },
   {
    "id": 368,
@@ -52,7 +72,23 @@
    "title": "Doomsday Pecahin Rekor, Tapi Fans Malah Terbelah",
    "style": "halftone-dossier",
    "estMin": 9,
-   "state": "gagal"
+   "pos": 6,
+   "state": "antre",
+   "startAt": "2026-12-26T02:31:00.000Z",
+   "etaAt": "2026-12-26T02:40:00.000Z",
+   "waitingWindow": true
+  },
+  {
+   "id": 370,
+   "channel": "cowo",
+   "title": "Kenapa Lampu Merah Selalu di Paling Atas?",
+   "style": "isometric-picture-book",
+   "estMin": 3,
+   "pos": 7,
+   "state": "antre",
+   "startAt": "2026-12-26T02:40:00.000Z",
+   "etaAt": "2026-12-26T02:43:00.000Z",
+   "waitingWindow": true
   }
  ],
  "divisions": [
@@ -61,14 +97,14 @@
    "name": "About Esports",
    "working": null,
    "items": [],
-   "nextSession": "hari ini 07:00"
+   "nextSession": "hari ini 12:00"
   },
   {
    "key": "history",
    "name": "Zaa History",
    "working": null,
    "items": [],
-   "nextSession": "hari ini 07:00"
+   "nextSession": "besok 07:00"
   },
   {
    "key": "story",
@@ -81,9 +117,20 @@
      "title": "Satu Pulau Ini Sengaja Pura-pura Kosong (Nyepi Bali)",
      "revisions": 0,
      "airAt": "2026-12-24T12:00:00.000Z",
-     "stage": "render",
-     "bad": true,
-     "note": "Render gagal, nunggu dibenerin tim"
+     "stage": "antre",
+     "render": {
+      "id": 363,
+      "channel": "story",
+      "title": "Satu Pulau Ini Sengaja Pura-pura Kosong (Nyepi Bali)",
+      "style": "shadow-puppet",
+      "estMin": 4,
+      "pos": 2,
+      "state": "antre",
+      "startAt": "2026-12-26T01:48:00.000Z",
+      "etaAt": "2026-12-26T01:52:00.000Z",
+      "waitingWindow": true
+     },
+     "note": ""
     },
     {
      "id": 367,
@@ -91,12 +138,23 @@
      "title": "Pulang Haji, Mereka Ditahan Dulu di Pulau Ini",
      "revisions": 0,
      "airAt": "2026-12-25T05:00:00.000Z",
-     "stage": "render",
-     "bad": true,
-     "note": "Render gagal, nunggu dibenerin tim"
+     "stage": "antre",
+     "render": {
+      "id": 367,
+      "channel": "story",
+      "title": "Pulang Haji, Mereka Ditahan Dulu di Pulau Ini",
+      "style": "archive-lighttable",
+      "estMin": 10,
+      "pos": 5,
+      "state": "antre",
+      "startAt": "2026-12-26T02:21:00.000Z",
+      "etaAt": "2026-12-26T02:31:00.000Z",
+      "waitingWindow": true
+     },
+     "note": ""
     }
    ],
-   "nextSession": "hari ini 07:00"
+   "nextSession": "besok 07:00"
   },
   {
    "key": "marvel",
@@ -109,9 +167,20 @@
      "title": "SPOILER Doomsday: Pasukan Hulk Merah Naik Dinosaurus",
      "revisions": 0,
      "airAt": "2026-12-24T12:00:00.000Z",
-     "stage": "render",
-     "bad": true,
-     "note": "Render gagal, nunggu dibenerin tim"
+     "stage": "antre",
+     "render": {
+      "id": 364,
+      "channel": "marvel",
+      "title": "SPOILER Doomsday: Pasukan Hulk Merah Naik Dinosaurus",
+      "style": "halftone-dossier",
+      "estMin": 9,
+      "pos": 3,
+      "state": "antre",
+      "startAt": "2026-12-26T01:52:00.000Z",
+      "etaAt": "2026-12-26T02:01:00.000Z",
+      "waitingWindow": true
+     },
+     "note": ""
     },
     {
      "id": 368,
@@ -119,12 +188,23 @@
      "title": "Doomsday Pecahin Rekor, Tapi Fans Malah Terbelah",
      "revisions": 0,
      "airAt": "2026-12-25T05:00:00.000Z",
-     "stage": "render",
-     "bad": true,
-     "note": "Render gagal, nunggu dibenerin tim"
+     "stage": "antre",
+     "render": {
+      "id": 368,
+      "channel": "marvel",
+      "title": "Doomsday Pecahin Rekor, Tapi Fans Malah Terbelah",
+      "style": "halftone-dossier",
+      "estMin": 9,
+      "pos": 6,
+      "state": "antre",
+      "startAt": "2026-12-26T02:31:00.000Z",
+      "etaAt": "2026-12-26T02:40:00.000Z",
+      "waitingWindow": true
+     },
+     "note": ""
     }
    ],
-   "nextSession": "hari ini 07:00"
+   "nextSession": "besok 07:00"
   },
   {
    "key": "cowo",
@@ -137,9 +217,20 @@
      "title": "Kenapa Jalan Bisa Macet Padahal Nggak Ada Kecelakaan?",
      "revisions": 0,
      "airAt": "2026-12-24T05:00:00.000Z",
-     "stage": "render",
-     "bad": true,
-     "note": "Render gagal, nunggu dibenerin tim"
+     "stage": "antre",
+     "render": {
+      "id": 362,
+      "channel": "cowo",
+      "title": "Kenapa Jalan Bisa Macet Padahal Nggak Ada Kecelakaan?",
+      "style": "isometric-picture-book",
+      "estMin": 3,
+      "pos": 1,
+      "state": "antre",
+      "startAt": "2026-12-26T01:45:00.000Z",
+      "etaAt": "2026-12-26T01:48:00.000Z",
+      "waitingWindow": true
+     },
+     "note": ""
     },
     {
      "id": 366,
@@ -147,12 +238,44 @@
      "title": "Kenapa Mur Selalu Segi Enam? | Kenapa Didesain Begitu #1",
      "revisions": 0,
      "airAt": "2026-12-25T05:00:00.000Z",
-     "stage": "render",
-     "bad": true,
-     "note": "Render gagal, nunggu dibenerin tim"
+     "stage": "antre",
+     "render": {
+      "id": 366,
+      "channel": "cowo",
+      "title": "Kenapa Mur Selalu Segi Enam? | Kenapa Didesain Begitu #1",
+      "style": "brick-toy",
+      "estMin": 20,
+      "pos": 4,
+      "state": "antre",
+      "startAt": "2026-12-26T02:01:00.000Z",
+      "etaAt": "2026-12-26T02:21:00.000Z",
+      "waitingWindow": true
+     },
+     "note": ""
+    },
+    {
+     "id": 370,
+     "day": "2026-12-26",
+     "title": "Kenapa Lampu Merah Selalu di Paling Atas?",
+     "revisions": 0,
+     "airAt": "2026-12-26T05:00:00.000Z",
+     "stage": "antre",
+     "render": {
+      "id": 370,
+      "channel": "cowo",
+      "title": "Kenapa Lampu Merah Selalu di Paling Atas?",
+      "style": "isometric-picture-book",
+      "estMin": 3,
+      "pos": 7,
+      "state": "antre",
+      "startAt": "2026-12-26T02:40:00.000Z",
+      "etaAt": "2026-12-26T02:43:00.000Z",
+      "waitingWindow": true
+     },
+     "note": ""
     }
    ],
-   "nextSession": "hari ini 07:00"
+   "nextSession": "besok 07:00"
   }
  ]
 }
