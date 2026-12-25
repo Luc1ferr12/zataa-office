@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T11:28:49.185Z",
+ "generated_at": "2026-12-25T11:38:49.196Z",
  "today": "2026-12-25",
  "week_start": "2026-12-21",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-25 11:15:49"
+   "updated_at": "2026-12-25 11:30:49"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed condong hawkish (kenaikan 4,00-4,25% 9 Des, pasar pangkas harapan cut); geopolitik Iran menopang. Data & spot belum terkonfirmasi.",
-   "updated_at": "2026-12-25 11:15:49"
+   "updated_at": "2026-12-25 11:30:49"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-25 11:15:49"
+   "updated_at": "2026-12-25 11:30:49"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-25 11:15:49"
+   "updated_at": "2026-12-25 11:30:49"
   },
   {
    "id": "texec",
@@ -717,6 +717,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-25 11:30:49",
+   "agent_id": "trisk",
+   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+  },
+  {
    "ts": "2026-12-25 10:30:49",
    "agent_id": "trisk",
    "message": "NO TRADE · ada candle spike di M15 (kemungkinan berita dadakan), tunggu tenang"
@@ -835,11 +840,6 @@
    "ts": "2026-12-25 01:52:26",
    "agent_id": "yvideo",
    "message": "Render laptop Shorts #366 gagal, cek logs/laptop-worker.log di laptop"
-  },
-  {
-   "ts": "2026-12-25 01:52:18",
-   "agent_id": "yvideo",
-   "message": "Render laptop Shorts #364 gagal, cek logs/laptop-worker.log di laptop"
   }
  ],
  "chats": [
@@ -1247,6 +1247,11 @@
   "open": [],
   "signals": [
    {
+    "ts": "2026-12-25 11:30:49",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
+   {
     "ts": "2026-12-25 11:15:49",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
@@ -1270,11 +1275,6 @@
     "ts": "2026-12-25 10:15:47",
     "decision": "NO TRADE",
     "reason": "ada candle spike di M15 (kemungkinan berita dadakan), tunggu tenang"
-   },
-   {
-    "ts": "2026-12-25 10:00:49",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
   ],
   "trades": [
@@ -1367,7 +1367,7 @@
    1768.3600000000013
   ],
   "last": {
-   "ts": "2026-12-25 11:15:49",
+   "ts": "2026-12-25 11:30:49",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1425,30 +1425,30 @@
     "ema50": 3637.06,
     "rsi": 46.5,
     "n": 299,
-    "slot": 2996996,
-    "at": 1798197647985
+    "slot": 2996997,
+    "at": 1798198247997
    },
    "M15": {
     "bias": "bearish",
     "score": -2,
     "price": 3636.99,
-    "ema20": 3637.03,
+    "ema20": 3637.02,
     "ema50": 3637.07,
     "rsi": 48.6,
     "n": 299,
-    "slot": 1997997,
-    "at": 1798197347989
+    "slot": 1997998,
+    "at": 1798198248009
    },
    "M30": {
     "bias": "sideways",
     "score": -1,
     "price": 3636.99,
     "ema20": 3637.03,
-    "ema50": 3635.46,
+    "ema50": 3635.52,
     "rsi": 49.8,
     "n": 299,
-    "slot": 998998,
-    "at": 1798196447821
+    "slot": 998999,
+    "at": 1798198248018
    },
    "H1": {
     "bias": "bullish",
@@ -1466,7 +1466,7 @@
   "usd_idr": 18456.351461
  },
  "trading_ea": {
-  "at": 1798198042,
+  "at": 1798198702,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -3009,7 +3009,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-25T11:28:49.586Z",
+  "at": "2026-12-25T11:38:49.607Z",
   "videos": [
    {
     "id": 365,
