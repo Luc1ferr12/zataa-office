@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T12:08:49.194Z",
+ "generated_at": "2026-12-25T12:18:49.193Z",
  "today": "2026-12-25",
  "week_start": "2026-12-21",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-25 12:00:49"
+   "updated_at": "2026-12-25 12:15:47"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed condong hawkish (kenaikan 4,00-4,25% 9 Des, pasar pangkas harapan cut); geopolitik Iran menopang. Data & spot belum terkonfirmasi.",
-   "updated_at": "2026-12-25 12:00:49"
+   "updated_at": "2026-12-25 12:15:47"
   },
   {
    "id": "ttech",
@@ -114,15 +114,15 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-25 12:00:49"
+   "updated_at": "2026-12-25 12:15:47"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: ada candle spike di M15 (kemungkinan berita dadakan), tunggu tenang",
-   "updated_at": "2026-12-25 12:00:49"
+   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
+   "updated_at": "2026-12-25 12:15:47"
   },
   {
    "id": "texec",
@@ -1243,9 +1243,14 @@
   "paused": false,
   "balance": 1768.3600000000006,
   "today_pnl": 0,
-  "price": 3636.98999,
+  "price": 3638.100098,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-25 12:15:47",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-25 12:00:49",
     "decision": "NO TRADE",
@@ -1268,11 +1273,6 @@
    },
    {
     "ts": "2026-12-25 11:01:07",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-25 10:45:49",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1367,7 +1367,7 @@
    1768.3600000000013
   ],
   "last": {
-   "ts": "2026-12-25 12:00:49",
+   "ts": "2026-12-25 12:15:47",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1376,7 +1376,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "ada candle spike di M15 (kemungkinan berita dadakan), tunggu tenang",
+   "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
    "fund": {
     "bias": -0.2,
     "note": "Fed condong hawkish (kenaikan 4,00-4,25% 9 Des, pasar pangkas harapan cut); geopolitik Iran menopang. Data & spot belum terkonfirmasi.",
@@ -1388,7 +1388,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3638.10 di atas band atas (3636.3–3638.0) · RSI 73 · Stoch 67 · MACD +0.10 · H1 sideways"
+    "note": "M15 3638.10 di atas tengah band (3636.2–3638.2) · RSI 73 · Stoch 100 · MACD +0.12 · H1 sideways"
    }
   },
   "fund": {
@@ -1421,23 +1421,23 @@
     "bias": "bullish",
     "score": 2,
     "price": 3638.1,
-    "ema20": 3637.13,
-    "ema50": 3637.09,
+    "ema20": 3637.22,
+    "ema50": 3637.13,
     "rsi": 81.9,
     "n": 299,
-    "slot": 2997000,
-    "at": 1798200047839
+    "slot": 2997001,
+    "at": 1798200648016
    },
    "M15": {
     "bias": "bullish",
     "score": 2,
     "price": 3638.1,
-    "ema20": 3637.12,
-    "ema50": 3637.11,
+    "ema20": 3637.22,
+    "ema50": 3637.14,
     "rsi": 73.3,
     "n": 299,
-    "slot": 1998000,
-    "at": 1798200047852
+    "slot": 1998001,
+    "at": 1798200947847
    },
    "M30": {
     "bias": "sideways",
@@ -1466,7 +1466,7 @@
   "usd_idr": 18456.351461
  },
  "trading_ea": {
-  "at": 1798200502,
+  "at": 1798201042,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -3009,7 +3009,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-25T12:08:49.598Z",
+  "at": "2026-12-25T12:18:49.617Z",
   "videos": [
    {
     "id": 365,
