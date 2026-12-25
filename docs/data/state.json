@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T10:58:49.190Z",
+ "generated_at": "2026-12-25T11:08:49.190Z",
  "today": "2026-12-25",
  "week_start": "2026-12-21",
  "campaign": null,
@@ -98,15 +98,15 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-25 10:45:49"
+   "updated_at": "2026-12-25 11:01:07"
   },
   {
    "id": "tresearch",
    "name": "Davina",
    "title": "Research & Fundamental",
    "status": "done",
-   "current_task": "Fundamental: netral (belum ada ringkasan hari ini)",
-   "updated_at": "2026-12-25 10:45:49"
+   "current_task": "Fundamental: Fed condong hawkish (kenaikan 4,00-4,25% 9 Des, pasar pangkas harapan cut); geopolitik Iran menopang. Data & spot belum terkonfirmasi.",
+   "updated_at": "2026-12-25 11:01:07"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-25 10:45:49"
+   "updated_at": "2026-12-25 11:01:07"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-25 10:45:49"
+   "updated_at": "2026-12-25 11:01:07"
   },
   {
    "id": "texec",
@@ -844,6 +844,13 @@
  ],
  "chats": [
   {
+   "ts": "2026-12-25 11:00:55",
+   "agent_id": "analyst",
+   "to_id": "dir",
+   "kind": "oper",
+   "message": "Laporan harian marketing udah aku kirim ke Bos, 0 konten tayang hari ini 📊"
+  },
+  {
    "ts": "2026-12-25 04:01:17",
    "agent_id": "dir",
    "to_id": "researcher",
@@ -1115,13 +1122,6 @@
    "to_id": "owner",
    "kind": "santai",
    "message": "Angka MLBB 5,68 juta vs LoL 4,02 juta udah aku cek di data Esports Charts Bos, MLBB pertama kali #1 setelah LoL 4 tahun di puncak!"
-  },
-  {
-   "ts": "2026-12-23 03:56:37",
-   "agent_id": "researcher",
-   "to_id": "designer",
-   "kind": "santai",
-   "message": "Free Fire naik 87% tahun ini lho Van, kapan-kapan film FF juga yuk"
   }
  ],
  "stats": {
@@ -1247,6 +1247,11 @@
   "open": [],
   "signals": [
    {
+    "ts": "2026-12-25 11:01:07",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
+   {
     "ts": "2026-12-25 10:45:49",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
@@ -1268,11 +1273,6 @@
    },
    {
     "ts": "2026-12-25 09:45:47",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-25 09:30:49",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1367,7 +1367,7 @@
    1768.3600000000013
   ],
   "last": {
-   "ts": "2026-12-25 10:45:49",
+   "ts": "2026-12-25 11:01:07",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1378,8 +1378,8 @@
    "risk_usd": null,
    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
    "fund": {
-    "bias": 0,
-    "note": "netral (belum ada ringkasan hari ini)",
+    "bias": -0.2,
+    "note": "Fed condong hawkish (kenaikan 4,00-4,25% 9 Des, pasar pangkas harapan cut); geopolitik Iran menopang. Data & spot belum terkonfirmasi.",
     "danger": null,
     "blackout": null
    },
@@ -1388,10 +1388,13 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3636.99 di bawah tengah band (3636.5–3637.6) · RSI 49 · Stoch 0 · MACD -0.02 · H1 sideways"
+    "note": "M15 3636.99 di bawah tengah band (3636.5–3637.6) · RSI 49 · Stoch 0 · MACD -0.01 · H1 sideways"
    }
   },
-  "fund": null,
+  "fund": {
+   "bias": -0.2,
+   "note": "Fed condong hawkish (kenaikan 4,00-4,25% 9 Des, pasar pangkas harapan cut); geopolitik Iran menopang. Data & spot belum terkonfirmasi."
+  },
   "calendar": [],
   "ea": {
    "connected": false,
@@ -1418,52 +1421,52 @@
     "bias": "bearish",
     "score": -2,
     "price": 3636.99,
-    "ema20": 3637.05,
+    "ema20": 3637.04,
     "ema50": 3637.07,
     "rsi": 46.5,
     "n": 299,
-    "slot": 2996993,
-    "at": 1798195847799
+    "slot": 2996994,
+    "at": 1798196447802
    },
    "M15": {
     "bias": "bearish",
     "score": -2,
     "price": 3636.99,
-    "ema20": 3637.04,
-    "ema50": 3637.08,
+    "ema20": 3637.03,
+    "ema50": 3637.07,
     "rsi": 48.6,
     "n": 299,
-    "slot": 1997995,
-    "at": 1798195547968
+    "slot": 1997996,
+    "at": 1798196447813
    },
    "M30": {
     "bias": "sideways",
     "score": -1,
     "price": 3636.99,
     "ema20": 3637.03,
-    "ema50": 3635.39,
+    "ema50": 3635.46,
     "rsi": 49.8,
     "n": 299,
-    "slot": 998997,
-    "at": 1798194647804
+    "slot": 998998,
+    "at": 1798196447821
    },
    "H1": {
     "bias": "bullish",
     "score": 2,
     "price": 3636.99,
-    "ema20": 3636.18,
-    "ema50": 3630.11,
+    "ema20": 3636.26,
+    "ema50": 3630.38,
     "rsi": 54.7,
     "n": 299,
-    "slot": 499498,
-    "at": 1798192847812
+    "slot": 499499,
+    "at": 1798196447833
    }
   },
   "currency": "USC",
   "usd_idr": 18456.351461
  },
  "trading_ea": {
-  "at": 1798196242,
+  "at": 1798196842,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -3006,7 +3009,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-25T10:58:49.608Z",
+  "at": "2026-12-25T11:08:49.600Z",
   "videos": [
    {
     "id": 365,
