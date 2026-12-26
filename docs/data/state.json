@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T11:58:49.558Z",
+ "generated_at": "2026-12-26T12:08:49.560Z",
  "today": "2026-12-26",
  "week_start": "2026-12-21",
  "campaign": null,
@@ -17,16 +17,16 @@
    "name": "Andre",
    "title": "Marketing Director",
    "status": "done",
-   "current_task": "Review sesi sore: 0 ide",
-   "updated_at": "2026-12-26 08:00:58"
+   "current_task": "Pilih ide sesi malam (0 ide)",
+   "updated_at": "2026-12-26 12:01:45"
   },
   {
    "id": "researcher",
    "name": "Salsa",
    "title": "Researcher",
    "status": "done",
-   "current_task": "Riset sesi sore: sepi, 0 berita layak",
-   "updated_at": "2026-12-26 08:00:57"
+   "current_task": "Riset berita malam",
+   "updated_at": "2026-12-26 12:01:45"
   },
   {
    "id": "copywriter",
@@ -773,6 +773,21 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-26 12:01:45",
+   "agent_id": "dir",
+   "message": "Sesi malam: pilih 0 ide, tidak ada berita hangat dengan 2 sumber"
+  },
+  {
+   "ts": "2026-12-26 12:01:45",
+   "agent_id": "researcher",
+   "message": "Sesi malam: feed & 3 pencarian, nihil berita hangat terverifikasi"
+  },
+  {
+   "ts": "2026-12-26 12:01:45",
+   "agent_id": "researcher",
+   "message": "Nemu 1 topik baru"
+  },
+  {
    "ts": "2026-12-26 08:00:57",
    "agent_id": "dir",
    "message": "Sesi sore 26 Des: pilih 0 ide (tidak ada berita hangat dengan 2 sumber, libur Natal)"
@@ -881,24 +896,23 @@
    "ts": "2026-12-25 23:02:39",
    "agent_id": "teval",
    "message": "Evaluasi + backtest mingguan selesai"
-  },
-  {
-   "ts": "2026-12-25 23:02:23",
-   "agent_id": "bvideo",
-   "message": "Antre ulang 6 render gagal 25 Des (#362-364, #366-368): error ElevenLabs take, laptop masih kode lama; sekarang fallback VoxCPM"
-  },
-  {
-   "ts": "2026-12-25 23:01:12",
-   "agent_id": "dir",
-   "message": "Sesi pagi 26 Des: nol ide (rumor Aran ke ONIC cuma 1 sumber, KIC baru mulai hari ini)"
-  },
-  {
-   "ts": "2026-12-25 23:01:12",
-   "agent_id": "researcher",
-   "message": "Nemu 1 topik baru"
   }
  ],
  "chats": [
+  {
+   "ts": "2026-12-26 12:01:45",
+   "agent_id": "dir",
+   "to_id": "researcher",
+   "kind": "oper",
+   "message": "Brief \"Pilih ide sesi malam (0 ide)\" udah jadi. Salsa, gas riset ya!"
+  },
+  {
+   "ts": "2026-12-26 12:01:45",
+   "agent_id": "researcher",
+   "to_id": "copywriter",
+   "kind": "oper",
+   "message": "Riset \"Riset berita malam\" beres, udah dicek 2 sumber. Tiara, lanjut ya~"
+  },
   {
    "ts": "2026-12-26 11:00:52",
    "agent_id": "analyst",
@@ -1164,20 +1178,6 @@
    "to_id": "publisher",
    "kind": "oper",
    "message": "Visual \"Adegan telestrator peta jalan FF 2027\" kelar! Fikri, cek typo-nya sekalian ya 🙏"
-  },
-  {
-   "ts": "2026-12-23 04:36:52",
-   "agent_id": "copywriter",
-   "to_id": "designer",
-   "kind": "oper",
-   "message": "Vania, copy \"Naskah film jalur FF ke Global Finals 2027\" udah masuk. Headline-nya jangan dikecilin ya 😆"
-  },
-  {
-   "ts": "2026-12-23 04:34:59",
-   "agent_id": "researcher",
-   "to_id": "copywriter",
-   "kind": "oper",
-   "message": "Tiara, bahan buat \"Riset jalur FF 2027 (ide 422)\" udah aku rangkum + sumbernya. Tinggal kamu racik captionnya ✍️"
   }
  ],
  "stats": {
@@ -1519,7 +1519,7 @@
   "usd_idr": 18428.689482
  },
  "trading_ea": {
-  "at": 1798286302,
+  "at": 1798286842,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -3062,7 +3062,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-26T11:58:49.958Z",
+  "at": "2026-12-26T12:08:49.996Z",
   "videos": [
    {
     "id": 369,
@@ -3135,7 +3135,7 @@
     "likeRate": 1.1,
     "apv": 50.06,
     "v24": 1366,
-    "median": 695.5,
+    "median": 749,
     "flag": "hot",
     "url": "https://youtube.com/shorts/3ngl_zQk67g"
    },
@@ -3165,7 +3165,7 @@
     "likeRate": 1,
     "apv": 40.92,
     "v24": 1128,
-    "median": 1128,
+    "median": 1116.5,
     "flag": null,
     "url": "https://youtube.com/shorts/QvhBiqy9I1s"
    },
@@ -3210,7 +3210,7 @@
     "likeRate": 1,
     "apv": 62.25999999999999,
     "v24": 95,
-    "median": 1128,
+    "median": 1116.5,
     "flag": "flop",
     "url": "https://youtube.com/shorts/nRWsg_KC42A"
    },
@@ -3225,7 +3225,7 @@
     "likeRate": 1,
     "apv": 50.73,
     "v24": 1599,
-    "median": 695.5,
+    "median": 749,
     "flag": "hot",
     "url": "https://youtube.com/shorts/WWllJ8yWUw4"
    },
@@ -3270,7 +3270,7 @@
     "likeRate": 0.9,
     "apv": 49.54,
     "v24": 1175,
-    "median": 695.5,
+    "median": 749,
     "flag": "hot",
     "url": "https://youtube.com/shorts/kdCU0uAd_nU"
    },
@@ -3285,7 +3285,7 @@
     "likeRate": 1.4,
     "apv": 35.63,
     "v24": 121,
-    "median": 1128,
+    "median": 1116.5,
     "flag": "flop",
     "url": "https://youtube.com/shorts/l5Fg38E9bdc"
    },
