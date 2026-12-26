@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T22:58:49.567Z",
+ "generated_at": "2026-12-26T23:08:49.568Z",
  "today": "2026-12-27",
  "week_start": "2026-12-21",
  "campaign": null,
@@ -25,8 +25,8 @@
    "name": "Salsa",
    "title": "Researcher",
    "status": "done",
-   "current_task": "Riset berita malam",
-   "updated_at": "2026-12-26 12:01:45"
+   "current_task": "riset pagi: sepi, nol berita layak",
+   "updated_at": "2026-12-26 23:00:55"
   },
   {
    "id": "copywriter",
@@ -168,9 +168,9 @@
    "id": "yresearch",
    "name": "Nadhira",
    "title": "Riset Sejarah & Tren",
-   "status": "done",
-   "current_task": "Sesi pagi 26 Des",
-   "updated_at": "2026-12-25 23:19:22"
+   "status": "working",
+   "current_task": "riset Rongorongo (usulan 46)",
+   "updated_at": "2026-12-26 23:03:43"
   },
   {
    "id": "yscript",
@@ -773,6 +773,21 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-26 23:00:55",
+   "agent_id": "dir",
+   "message": "Sesi pagi 27 Des: pilih 0 ide (tak ada berita hangat 2 sumber)"
+  },
+  {
+   "ts": "2026-12-26 23:00:55",
+   "agent_id": "researcher",
+   "message": "Pagi 27 Des: hasil KIC belum terindeks, rumor Geek Fam 1 sumber"
+  },
+  {
+   "ts": "2026-12-26 23:00:55",
+   "agent_id": "researcher",
+   "message": "Nemu 1 topik baru"
+  },
+  {
    "ts": "2026-12-26 12:01:45",
    "agent_id": "dir",
    "message": "Sesi malam: pilih 0 ide, tidak ada berita hangat dengan 2 sumber"
@@ -881,24 +896,16 @@
    "ts": "2026-12-25 23:13:09",
    "agent_id": "svideo",
    "message": "Shorts #371 \"Di Toraja, Orang Meninggal Dianggap Masih Sakit\" masuk antrean render laptop (film lemo-opuscar films/story-rambu-solo)"
-  },
-  {
-   "ts": "2026-12-25 23:08:35",
-   "agent_id": "bdir",
-   "message": "26 Des: #370 CB-004 lampu lalu lintas (isometric usulan gaya 38, hook klaim, panjang, 12:00); antre ulang #362 & #366 yang gagal render"
-  },
-  {
-   "ts": "2026-12-25 23:08:30",
-   "agent_id": "bvideo",
-   "message": "Shorts #370 \"Kenapa Lampu Merah Selalu di Paling Atas?\" masuk antrean render laptop (film lemo-opuscar films/cowo-lampu-lalu-lintas)"
-  },
-  {
-   "ts": "2026-12-25 23:02:39",
-   "agent_id": "teval",
-   "message": "Evaluasi + backtest mingguan selesai"
   }
  ],
  "chats": [
+  {
+   "ts": "2026-12-26 23:00:55",
+   "agent_id": "researcher",
+   "to_id": "copywriter",
+   "kind": "oper",
+   "message": "Riset \"riset pagi: sepi, nol berita layak\" beres, udah dicek 2 sumber. Tiara, lanjut ya~"
+  },
   {
    "ts": "2026-12-26 12:01:45",
    "agent_id": "dir",
@@ -1171,13 +1178,6 @@
    "to_id": "publisher",
    "kind": "oper",
    "message": "Render \"Antre render film jalur FF 2027 (#361)\" selesai, Fikri. Cek cover-nya ya"
-  },
-  {
-   "ts": "2026-12-23 04:40:08",
-   "agent_id": "designer",
-   "to_id": "publisher",
-   "kind": "oper",
-   "message": "Visual \"Adegan telestrator peta jalan FF 2027\" kelar! Fikri, cek typo-nya sekalian ya 🙏"
   }
  ],
  "stats": {
@@ -1519,7 +1519,7 @@
   "usd_idr": 18428.689482
  },
  "trading_ea": {
-  "at": 1798325842,
+  "at": 1798326442,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -3062,7 +3062,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-26T22:58:49.982Z",
+  "at": "2026-12-26T23:08:49.990Z",
   "videos": [
    {
     "id": 369,
@@ -3350,21 +3350,6 @@
     "level": "bad",
     "key": "marvel",
     "text": "Marvel Talk: render gagal di laptop — #368 Doomsday Pecahin Rekor, Tapi Fans Malah Terbelah"
-   },
-   {
-    "level": "bad",
-    "key": "cowo",
-    "text": "Cowo Bingung: render gagal di laptop — #370 Kenapa Lampu Merah Selalu di Paling Atas?"
-   },
-   {
-    "level": "bad",
-    "key": "story",
-    "text": "Zaa Story: render gagal di laptop — #371 Di Toraja, Orang Meninggal Dianggap Masih Sakit"
-   },
-   {
-    "level": "bad",
-    "key": "marvel",
-    "text": "Marvel Talk: render gagal di laptop — #372 SPOILER Doomsday: Mister Fantastic Jadi Juru Bicara Doom"
    },
    {
     "level": "warn",
