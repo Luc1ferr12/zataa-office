@@ -1,11 +1,59 @@
 {
- "at": "2026-12-27T22:58:50.601Z",
+ "at": "2026-12-27T23:08:50.592Z",
  "today": "2026-12-28",
  "laptop": {
-  "at": "2026-12-27T22:51:37.999Z",
+  "at": "2026-12-27T23:01:38.007Z",
   "renderFrom": "09:45"
  },
  "queue": [
+  {
+   "id": 370,
+   "channel": "cowo",
+   "title": "Kenapa Lampu Merah Selalu di Paling Atas?",
+   "style": "isometric-picture-book",
+   "estMin": 3,
+   "pos": 1,
+   "state": "antre",
+   "startAt": "2026-12-28T01:45:00.000Z",
+   "etaAt": "2026-12-28T01:48:00.000Z",
+   "waitingWindow": true
+  },
+  {
+   "id": 371,
+   "channel": "story",
+   "title": "Di Toraja, Orang Meninggal Dianggap Masih Sakit",
+   "style": "shadow-puppet",
+   "estMin": 4,
+   "pos": 2,
+   "state": "antre",
+   "startAt": "2026-12-28T01:48:00.000Z",
+   "etaAt": "2026-12-28T01:52:00.000Z",
+   "waitingWindow": true
+  },
+  {
+   "id": 372,
+   "channel": "marvel",
+   "title": "SPOILER Doomsday: Mister Fantastic Jadi Juru Bicara Doom",
+   "style": "halftone-dossier",
+   "estMin": 9,
+   "pos": 3,
+   "state": "antre",
+   "startAt": "2026-12-28T01:52:00.000Z",
+   "etaAt": "2026-12-28T02:01:00.000Z",
+   "waitingWindow": true
+  },
+  {
+   "id": 375,
+   "channel": "youtube",
+   "title": "Raja Ini Takut Sama Pria Bersandal Sebelah",
+   "style": "stained-glass",
+   "estMin": 29,
+   "pos": 4,
+   "state": "antre",
+   "startAt": "2026-12-28T02:01:00.000Z",
+   "etaAt": "2026-12-28T02:30:00.000Z",
+   "waitingWindow": true
+  },
   {
    "id": 366,
    "channel": "cowo",
@@ -29,30 +77,6 @@
    "style": "halftone-dossier",
    "estMin": 9,
    "state": "gagal"
-  },
-  {
-   "id": 370,
-   "channel": "cowo",
-   "title": "Kenapa Lampu Merah Selalu di Paling Atas?",
-   "style": "isometric-picture-book",
-   "estMin": 3,
-   "state": "gagal"
-  },
-  {
-   "id": 371,
-   "channel": "story",
-   "title": "Di Toraja, Orang Meninggal Dianggap Masih Sakit",
-   "style": "shadow-puppet",
-   "estMin": 4,
-   "state": "gagal"
-  },
-  {
-   "id": 372,
-   "channel": "marvel",
-   "title": "SPOILER Doomsday: Mister Fantastic Jadi Juru Bicara Doom",
-   "style": "halftone-dossier",
-   "estMin": 9,
-   "state": "gagal"
   }
  ],
  "divisions": [
@@ -61,7 +85,7 @@
    "name": "About Esports",
    "working": null,
    "items": [],
-   "nextSession": "hari ini 07:00"
+   "nextSession": "hari ini 12:00"
   },
   {
    "key": "history",
@@ -76,9 +100,30 @@
      "airAt": "2026-12-27T11:00:00.000Z",
      "stage": "approval",
      "note": "Nunggu ✅ Bos"
+    },
+    {
+     "id": 375,
+     "day": "2026-12-28",
+     "title": "Raja Ini Takut Sama Pria Bersandal Sebelah",
+     "revisions": 0,
+     "airAt": "2026-12-28T11:00:00.000Z",
+     "stage": "antre",
+     "render": {
+      "id": 375,
+      "channel": "youtube",
+      "title": "Raja Ini Takut Sama Pria Bersandal Sebelah",
+      "style": "stained-glass",
+      "estMin": 29,
+      "pos": 4,
+      "state": "antre",
+      "startAt": "2026-12-28T02:01:00.000Z",
+      "etaAt": "2026-12-28T02:30:00.000Z",
+      "waitingWindow": true
+     },
+     "note": ""
     }
    ],
-   "nextSession": "hari ini 07:00"
+   "nextSession": "besok 07:00"
   },
   {
    "key": "story",
@@ -87,16 +132,27 @@
    "items": [
     {
      "id": 371,
-     "day": "2026-12-26",
+     "day": "2026-12-28",
      "title": "Di Toraja, Orang Meninggal Dianggap Masih Sakit",
      "revisions": 0,
-     "airAt": "2026-12-26T12:00:00.000Z",
-     "stage": "render",
-     "bad": true,
-     "note": "Render gagal, nunggu dibenerin tim"
+     "airAt": "2026-12-28T12:00:00.000Z",
+     "stage": "antre",
+     "render": {
+      "id": 371,
+      "channel": "story",
+      "title": "Di Toraja, Orang Meninggal Dianggap Masih Sakit",
+      "style": "shadow-puppet",
+      "estMin": 4,
+      "pos": 2,
+      "state": "antre",
+      "startAt": "2026-12-28T01:48:00.000Z",
+      "etaAt": "2026-12-28T01:52:00.000Z",
+      "waitingWindow": true
+     },
+     "note": ""
     }
    ],
-   "nextSession": "hari ini 07:00"
+   "nextSession": "besok 07:00"
   },
   {
    "key": "marvel",
@@ -105,16 +161,27 @@
    "items": [
     {
      "id": 372,
-     "day": "2026-12-26",
+     "day": "2026-12-28",
      "title": "SPOILER Doomsday: Mister Fantastic Jadi Juru Bicara Doom",
      "revisions": 0,
-     "airAt": "2026-12-26T12:00:00.000Z",
-     "stage": "render",
-     "bad": true,
-     "note": "Render gagal, nunggu dibenerin tim"
+     "airAt": "2026-12-28T12:00:00.000Z",
+     "stage": "antre",
+     "render": {
+      "id": 372,
+      "channel": "marvel",
+      "title": "SPOILER Doomsday: Mister Fantastic Jadi Juru Bicara Doom",
+      "style": "halftone-dossier",
+      "estMin": 9,
+      "pos": 3,
+      "state": "antre",
+      "startAt": "2026-12-28T01:52:00.000Z",
+      "etaAt": "2026-12-28T02:01:00.000Z",
+      "waitingWindow": true
+     },
+     "note": ""
     }
    ],
-   "nextSession": "hari ini 07:00"
+   "nextSession": "besok 07:00"
   },
   {
    "key": "cowo",
@@ -123,16 +190,27 @@
    "items": [
     {
      "id": 370,
-     "day": "2026-12-26",
+     "day": "2026-12-28",
      "title": "Kenapa Lampu Merah Selalu di Paling Atas?",
      "revisions": 0,
-     "airAt": "2026-12-26T05:00:00.000Z",
-     "stage": "render",
-     "bad": true,
-     "note": "Render gagal, nunggu dibenerin tim"
+     "airAt": "2026-12-28T05:00:00.000Z",
+     "stage": "antre",
+     "render": {
+      "id": 370,
+      "channel": "cowo",
+      "title": "Kenapa Lampu Merah Selalu di Paling Atas?",
+      "style": "isometric-picture-book",
+      "estMin": 3,
+      "pos": 1,
+      "state": "antre",
+      "startAt": "2026-12-28T01:45:00.000Z",
+      "etaAt": "2026-12-28T01:48:00.000Z",
+      "waitingWindow": true
+     },
+     "note": ""
     }
    ],
-   "nextSession": "hari ini 07:00"
+   "nextSession": "besok 07:00"
   }
  ]
 }
