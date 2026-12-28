@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T10:58:49.771Z",
+ "generated_at": "2026-12-28T11:08:49.776Z",
  "today": "2026-12-28",
  "week_start": "2026-12-28",
  "campaign": null,
@@ -98,15 +98,15 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-28 10:45:42"
+   "updated_at": "2026-12-28 11:01:00"
   },
   {
    "id": "tresearch",
    "name": "Davina",
    "title": "Research & Fundamental",
    "status": "done",
-   "current_task": "Fundamental: netral (belum ada ringkasan hari ini)",
-   "updated_at": "2026-12-28 10:45:41"
+   "current_task": "Fundamental: Fed hike 0,25% ke 4–4,25% (9 Des), sinyal hike lanjut & USD kuat; geopolitik Iran menahan. Berita 24 jam belum terverifikasi.",
+   "updated_at": "2026-12-28 11:01:00"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bearish",
-   "updated_at": "2026-12-28 10:45:42"
+   "updated_at": "2026-12-28 11:01:00"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-28 10:45:42"
+   "updated_at": "2026-12-28 11:01:00"
   },
   {
    "id": "texec",
@@ -578,6 +578,13 @@
  ],
  "chats": [
   {
+   "ts": "2026-12-28 11:00:52",
+   "agent_id": "analyst",
+   "to_id": "dir",
+   "kind": "oper",
+   "message": "Laporan harian marketing udah aku kirim ke Bos, 0 konten tayang hari ini 📊"
+  },
+  {
    "ts": "2026-12-27 23:08:35",
    "agent_id": "bvideo",
    "to_id": null,
@@ -849,13 +856,6 @@
    "to_id": "copywriter",
    "kind": "oper",
    "message": "Riset \"Riset sesi malam: sepi, nol berita hangat baru\" beres, udah dicek 2 sumber. Tiara, lanjut ya~"
-  },
-  {
-   "ts": "2026-12-23 11:00:35",
-   "agent_id": "analyst",
-   "to_id": "dir",
-   "kind": "oper",
-   "message": "Laporan harian marketing udah aku kirim ke Bos, 2 konten tayang hari ini 📊"
   }
  ],
  "stats": {
@@ -958,9 +958,14 @@
   "paused": false,
   "balance": 1768.3600000000006,
   "today_pnl": 0,
-  "price": 3599.820068,
+  "price": 3600.060059,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-28 11:01:00",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-28 10:45:42",
     "decision": "NO TRADE",
@@ -983,11 +988,6 @@
    },
    {
     "ts": "2026-12-28 09:45:41",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-28 09:30:43",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1082,7 +1082,7 @@
    1768.3600000000013
   ],
   "last": {
-   "ts": "2026-12-28 10:45:42",
+   "ts": "2026-12-28 11:01:00",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1093,8 +1093,8 @@
    "risk_usd": null,
    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
    "fund": {
-    "bias": 0,
-    "note": "netral (belum ada ringkasan hari ini)",
+    "bias": -0.3,
+    "note": "Fed hike 0,25% ke 4–4,25% (9 Des), sinyal hike lanjut & USD kuat; geopolitik Iran menahan. Berita 24 jam belum terverifikasi.",
     "danger": null,
     "blackout": null
    },
@@ -1103,10 +1103,13 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3597.59 di bawah tengah band (3594.2–3608.1) · RSI 42 · Stoch 59 · MACD +0.42 · H1 bearish"
+    "note": "M15 3601.08 di atas tengah band (3594.8–3607.3) · RSI 47 · Stoch 69 · MACD +0.60 · H1 bearish"
    }
   },
-  "fund": null,
+  "fund": {
+   "bias": -0.3,
+   "note": "Fed hike 0,25% ke 4–4,25% (9 Des), sinyal hike lanjut & USD kuat; geopolitik Iran menahan. Berita 24 jam belum terverifikasi."
+  },
   "calendar": [
    {
     "title": "FOMC Meeting Minutes",
@@ -1141,54 +1144,54 @@
   "tf": {
    "M10": {
     "bias": "bearish",
-    "score": -2,
-    "price": 3599.04,
-    "ema20": 3601.33,
-    "ema50": 3605.21,
-    "rsi": 45.2,
+    "score": -3,
+    "price": 3600.28,
+    "ema20": 3601.23,
+    "ema50": 3605.02,
+    "rsi": 47.4,
     "n": 299,
-    "slot": 2997425,
-    "at": 1798455042115
+    "slot": 2997426,
+    "at": 1798455642129
    },
    "M15": {
     "bias": "bearish",
     "score": -3,
-    "price": 3599.3,
-    "ema20": 3602.12,
-    "ema50": 3609.22,
-    "rsi": 43.9,
+    "price": 3600.28,
+    "ema20": 3601.95,
+    "ema50": 3608.87,
+    "rsi": 45.4,
     "n": 299,
-    "slot": 1998283,
-    "at": 1798454741950
+    "slot": 1998284,
+    "at": 1798455642140
    },
    "M30": {
     "bias": "bearish",
     "score": -2,
-    "price": 3600.86,
-    "ema20": 3607.18,
-    "ema50": 3617.99,
-    "rsi": 40.1,
+    "price": 3600.28,
+    "ema20": 3606.52,
+    "ema50": 3617.29,
+    "rsi": 39.6,
     "n": 299,
-    "slot": 999141,
-    "at": 1798453841960
+    "slot": 999142,
+    "at": 1798455642147
    },
    "H1": {
     "bias": "bearish",
     "score": -2,
-    "price": 3605.18,
-    "ema20": 3615.98,
-    "ema50": 3623.48,
-    "rsi": 40.2,
+    "price": 3600.28,
+    "ema20": 3614.48,
+    "ema50": 3622.57,
+    "rsi": 37.6,
     "n": 299,
-    "slot": 499570,
-    "at": 1798452042168
+    "slot": 499571,
+    "at": 1798455642158
    }
   },
   "currency": "USC",
   "usd_idr": 18428.689482
  },
  "trading_ea": {
-  "at": 1798455502,
+  "at": 1798456102,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2731,7 +2734,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-28T10:58:50.201Z",
+  "at": "2026-12-28T11:08:50.213Z",
   "videos": [
    {
     "id": 369,
@@ -2804,7 +2807,7 @@
     "likeRate": 1.1,
     "apv": 50.06,
     "v24": 1366,
-    "median": 695.5,
+    "median": 642,
     "flag": "hot",
     "url": "https://youtube.com/shorts/3ngl_zQk67g"
    },
@@ -2834,7 +2837,7 @@
     "likeRate": 1,
     "apv": 40.92,
     "v24": 1128,
-    "median": 1128,
+    "median": 1116.5,
     "flag": null,
     "url": "https://youtube.com/shorts/QvhBiqy9I1s"
    },
@@ -2879,7 +2882,7 @@
     "likeRate": 1,
     "apv": 62.25999999999999,
     "v24": 95,
-    "median": 1128,
+    "median": 1116.5,
     "flag": "flop",
     "url": "https://youtube.com/shorts/nRWsg_KC42A"
    },
@@ -2894,7 +2897,7 @@
     "likeRate": 1,
     "apv": 50.73,
     "v24": 1599,
-    "median": 695.5,
+    "median": 642,
     "flag": "hot",
     "url": "https://youtube.com/shorts/WWllJ8yWUw4"
    },
@@ -2912,21 +2915,6 @@
     "median": 1300,
     "flag": null,
     "url": "https://youtube.com/shorts/yD8l_Xtuz4k"
-   },
-   {
-    "id": 350,
-    "key": "history",
-    "title": "Piringan 3.700 Tahun Ini Belum Bisa Dibaca Siapa Pun",
-    "posted_at": "2026-12-21T11:01:04.000Z",
-    "yt": 535,
-    "tt": null,
-    "total": 535,
-    "likeRate": 0.7,
-    "apv": 40.52,
-    "v24": 523,
-    "median": 517,
-    "flag": null,
-    "url": "https://youtube.com/shorts/4lS7Tx2fQBQ"
    }
   ],
   "alarms": [
