@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T23:38:50.271Z",
+ "generated_at": "2026-12-28T23:48:50.268Z",
  "today": "2026-12-29",
  "week_start": "2026-12-28",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-28 23:30:43"
+   "updated_at": "2026-12-28 23:45:43"
   },
   {
    "id": "tresearch",
@@ -106,15 +106,15 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Berita 24 jam tak terverifikasi (terbaru 8 Des 2026). Fed hawkish & USD kuat condong bearish; Iran tetap risiko. Bias ringan negatif.",
-   "updated_at": "2026-12-28 23:30:43"
+   "updated_at": "2026-12-28 23:45:43"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Belum ada pantulan band · H1 bearish",
-   "updated_at": "2026-12-28 23:30:43"
+   "current_task": "Setup SELL di band (RSI)",
+   "updated_at": "2026-12-28 23:45:43"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu",
-   "updated_at": "2026-12-28 23:30:43"
+   "updated_at": "2026-12-28 23:45:43"
   },
   {
    "id": "texec",
@@ -958,9 +958,14 @@
   "paused": false,
   "balance": 1768.3600000000006,
   "today_pnl": 0,
-  "price": 3603.350098,
+  "price": 3607.060059,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-28 23:45:43",
+    "decision": "NO TRADE",
+    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
+   },
    {
     "ts": "2026-12-28 23:30:43",
     "decision": "NO TRADE",
@@ -983,11 +988,6 @@
    },
    {
     "ts": "2026-12-28 21:30:43",
-    "decision": "NO TRADE",
-    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
-   },
-   {
-    "ts": "2026-12-28 21:15:42",
     "decision": "NO TRADE",
     "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
    }
@@ -1082,7 +1082,7 @@
    1768.3600000000013
   ],
   "last": {
-   "ts": "2026-12-28 23:30:43",
+   "ts": "2026-12-28 23:45:43",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1100,10 +1100,12 @@
    },
    "tech": {
     "bias": "bearish",
-    "score": 0,
-    "trigger": null,
-    "confirm": [],
-    "note": "M15 3602.48 di atas band atas (3583.6–3600.0) · RSI 67 · Stoch 83 · MACD +1.16 · H1 bearish"
+    "score": 1,
+    "trigger": "sell",
+    "confirm": [
+     "RSI"
+    ],
+    "note": "M15 3603.65 di atas tengah band (3581.7–3603.9) · RSI 65 · Stoch 81 · MACD +1.58 · H1 bearish · setup SELL (RSI)"
    }
   },
   "fund": {
@@ -1145,24 +1147,24 @@
    "M10": {
     "bias": "bullish",
     "score": 3,
-    "price": 3596.36,
-    "ema20": 3592.94,
-    "ema50": 3592.63,
-    "rsi": 60.4,
+    "price": 3603.13,
+    "ema20": 3593.91,
+    "ema50": 3593.04,
+    "rsi": 71,
     "n": 299,
-    "slot": 2997501,
-    "at": 1798500642491
+    "slot": 2997502,
+    "at": 1798501242314
    },
    "M15": {
     "bias": "sideways",
     "score": 1,
-    "price": 3596.36,
-    "ema20": 3592.44,
-    "ema50": 3594.49,
-    "rsi": 58.4,
+    "price": 3606.94,
+    "ema20": 3593.82,
+    "ema50": 3594.98,
+    "rsi": 71.3,
     "n": 299,
-    "slot": 1998334,
-    "at": 1798500642502
+    "slot": 1998335,
+    "at": 1798501542324
    },
    "M30": {
     "bias": "sideways",
@@ -1191,7 +1193,7 @@
   "usd_idr": 18428.689482
  },
  "trading_ea": {
-  "at": 1798501102,
+  "at": 1798501642,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2734,7 +2736,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-28T23:38:50.739Z",
+  "at": "2026-12-28T23:48:50.713Z",
   "videos": [
    {
     "id": 369,
