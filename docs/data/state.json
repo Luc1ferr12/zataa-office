@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T06:28:49.758Z",
+ "generated_at": "2026-12-28T06:38:49.757Z",
  "today": "2026-12-28",
  "week_start": "2026-12-28",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-28 06:15:41"
+   "updated_at": "2026-12-28 06:30:43"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed naik 12-0 (9 Des) ke 4,00–4,25%, pasar harap hike lagi awal 2027 (PCE inti 3,3%): bias turun. Data 24 jam tak terverifikasi.",
-   "updated_at": "2026-12-28 06:15:41"
+   "updated_at": "2026-12-28 06:30:43"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bearish",
-   "updated_at": "2026-12-28 06:15:41"
+   "updated_at": "2026-12-28 06:30:43"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (sesi Asia)",
-   "updated_at": "2026-12-28 06:15:41"
+   "updated_at": "2026-12-28 06:30:43"
   },
   {
    "id": "texec",
@@ -451,6 +451,16 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-28 06:30:43",
+   "agent_id": "trisk",
+   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+  },
+  {
+   "ts": "2026-12-28 06:30:41",
+   "agent_id": "ttech",
+   "message": "M10 berubah arah: sideways → bearish"
+  },
+  {
    "ts": "2026-12-28 06:10:41",
    "agent_id": "ttech",
    "message": "M10 berubah arah: bearish → sideways"
@@ -564,16 +574,6 @@
    "ts": "2026-12-28 01:15:41",
    "agent_id": "ttech",
    "message": "M15 berubah arah: bearish → sideways"
-  },
-  {
-   "ts": "2026-12-28 01:00:41",
-   "agent_id": "ttech",
-   "message": "M10 berubah arah: bearish → sideways"
-  },
-  {
-   "ts": "2026-12-28 00:15:41",
-   "agent_id": "trisk",
-   "message": "NO TRADE · ada candle spike di M15 (kemungkinan berita dadakan), tunggu tenang"
   }
  ],
  "chats": [
@@ -958,9 +958,14 @@
   "paused": false,
   "balance": 1768.3600000000006,
   "today_pnl": 0,
-  "price": 3607.149902,
+  "price": 3605.320068,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-28 06:30:43",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+   },
    {
     "ts": "2026-12-28 06:15:41",
     "decision": "NO TRADE",
@@ -983,11 +988,6 @@
    },
    {
     "ts": "2026-12-28 05:15:43",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-   },
-   {
-    "ts": "2026-12-28 05:00:43",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
    }
@@ -1082,7 +1082,7 @@
    1768.3600000000013
   ],
   "last": {
-   "ts": "2026-12-28 06:15:41",
+   "ts": "2026-12-28 06:30:43",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1103,7 +1103,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3605.77 di atas tengah band (3585.0–3623.2) · RSI 45 · Stoch 63 · MACD +1.69 · H1 bearish"
+    "note": "M15 3607.78 di atas tengah band (3586.3–3620.6) · RSI 47 · Stoch 65 · MACD +1.75 · H1 bearish"
    }
   },
   "fund": {
@@ -1143,37 +1143,37 @@
   "proposals": [],
   "tf": {
    "M10": {
-    "bias": "sideways",
-    "score": 0,
-    "price": 3607.87,
-    "ema20": 3606.66,
-    "ema50": 3613.15,
-    "rsi": 50.1,
+    "bias": "bearish",
+    "score": -2,
+    "price": 3606.15,
+    "ema20": 3606.61,
+    "ema50": 3612.88,
+    "rsi": 48.2,
     "n": 299,
-    "slot": 2997398,
-    "at": 1798438841996
+    "slot": 2997399,
+    "at": 1798439441991
    },
    "M15": {
     "bias": "bearish",
     "score": -2,
-    "price": 3606.1,
-    "ema20": 3608.18,
-    "ema50": 3617.89,
-    "rsi": 45.2,
+    "price": 3606.15,
+    "ema20": 3607.99,
+    "ema50": 3617.43,
+    "rsi": 45.3,
     "n": 299,
-    "slot": 1998265,
-    "at": 1798438541809
+    "slot": 1998266,
+    "at": 1798439442004
    },
    "M30": {
     "bias": "bearish",
-    "score": -2,
-    "price": 3606.19,
-    "ema20": 3615.25,
-    "ema50": 3625.05,
+    "score": -3,
+    "price": 3606.15,
+    "ema20": 3614.38,
+    "ema50": 3624.3,
     "rsi": 39.8,
     "n": 299,
-    "slot": 999132,
-    "at": 1798437642009
+    "slot": 999133,
+    "at": 1798439442012
    },
    "H1": {
     "bias": "sideways",
@@ -1191,7 +1191,7 @@
   "usd_idr": 18428.689482
  },
  "trading_ea": {
-  "at": 1798439242,
+  "at": 1798439902,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2734,7 +2734,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-28T06:28:50.233Z",
+  "at": "2026-12-28T06:38:50.195Z",
   "videos": [
    {
     "id": 369,
@@ -2996,7 +2996,7 @@
    {
     "level": "warn",
     "key": "history",
-    "text": "Zaa History: nunggu ✅ Bos 51 jam — #373 Gelombang Sirup Setinggi Rumah Pernah Menyapu Boston",
+    "text": "Zaa History: nunggu ✅ Bos 52 jam — #373 Gelombang Sirup Setinggi Rumah Pernah Menyapu Boston",
     "link": "#approval"
    },
    {
