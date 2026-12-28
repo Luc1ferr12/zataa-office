@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T02:38:49.755Z",
+ "generated_at": "2026-12-28T02:48:49.736Z",
  "today": "2026-12-28",
  "week_start": "2026-12-28",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-28 02:30:43"
+   "updated_at": "2026-12-28 02:45:41"
   },
   {
    "id": "tresearch",
@@ -106,15 +106,15 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed naik 12-0 (9 Des) ke 4,00–4,25%, pasar harap hike lagi awal 2027 (PCE inti 3,3%): bias turun. Data 24 jam tak terverifikasi.",
-   "updated_at": "2026-12-28 02:30:43"
+   "updated_at": "2026-12-28 02:45:41"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Setup BUY di band (RSI+divergensi)",
-   "updated_at": "2026-12-28 02:30:43"
+   "current_task": "Setup BUY di band (tanpa konfirmasi)",
+   "updated_at": "2026-12-28 02:45:41"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: Bollinger Band melebar kencang (breakout), pantulan berisiko",
-   "updated_at": "2026-12-28 02:30:43"
+   "updated_at": "2026-12-28 02:45:41"
   },
   {
    "id": "texec",
@@ -958,9 +958,14 @@
   "paused": false,
   "balance": 1768.3600000000006,
   "today_pnl": 0,
-  "price": 3603.399902,
+  "price": 3602.02002,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-28 02:45:41",
+    "decision": "NO TRADE",
+    "reason": "Bollinger Band melebar kencang (breakout), pantulan berisiko"
+   },
    {
     "ts": "2026-12-28 02:30:43",
     "decision": "NO TRADE",
@@ -983,11 +988,6 @@
    },
    {
     "ts": "2026-12-28 01:30:42",
-    "decision": "NO TRADE",
-    "reason": "ada candle spike di M15 (kemungkinan berita dadakan), tunggu tenang"
-   },
-   {
-    "ts": "2026-12-28 01:15:42",
     "decision": "NO TRADE",
     "reason": "ada candle spike di M15 (kemungkinan berita dadakan), tunggu tenang"
    }
@@ -1082,7 +1082,7 @@
    1768.3600000000013
   ],
   "last": {
-   "ts": "2026-12-28 02:30:43",
+   "ts": "2026-12-28 02:45:41",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1100,13 +1100,10 @@
    },
    "tech": {
     "bias": "sideways",
-    "score": 2,
+    "score": 0,
     "trigger": "buy",
-    "confirm": [
-     "RSI",
-     "divergensi"
-    ],
-    "note": "M15 3609.01 di bawah tengah band (3603.6–3648.3) · RSI 30 · Stoch 5 · MACD -2.03 · H1 sideways · setup BUY (RSI+divergensi)"
+    "confirm": [],
+    "note": "M15 3604.90 di bawah tengah band (3599.7–3648.6) · RSI 27 · Stoch 7 · MACD -2.29 · H1 sideways · setup BUY (tanpa konfirmasi)"
    }
   },
   "fund": {
@@ -1148,24 +1145,24 @@
    "M10": {
     "bias": "sideways",
     "score": -1,
-    "price": 3608.1,
-    "ema20": 3621.47,
-    "ema50": 3628.11,
-    "rsi": 32.3,
+    "price": 3609.49,
+    "ema20": 3620.33,
+    "ema50": 3627.38,
+    "rsi": 34.4,
     "n": 299,
-    "slot": 2997375,
-    "at": 1798425041899
+    "slot": 2997376,
+    "at": 1798425641908
    },
    "M15": {
     "bias": "sideways",
     "score": -1,
-    "price": 3608.1,
-    "ema20": 3624.77,
-    "ema50": 3630.69,
-    "rsi": 28.8,
+    "price": 3605.29,
+    "ema20": 3622.92,
+    "ema50": 3629.7,
+    "rsi": 27.1,
     "n": 299,
-    "slot": 1998250,
-    "at": 1798425041923
+    "slot": 1998251,
+    "at": 1798425941720
    },
    "M30": {
     "bias": "bearish",
@@ -1194,7 +1191,7 @@
   "usd_idr": 18428.689482
  },
  "trading_ea": {
-  "at": 1798425442,
+  "at": 1798426102,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2737,7 +2734,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-28T02:38:50.227Z",
+  "at": "2026-12-28T02:48:50.169Z",
   "videos": [
    {
     "id": 369,
