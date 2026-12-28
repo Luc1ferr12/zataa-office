@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T23:58:49.734Z",
+ "generated_at": "2026-12-28T00:08:49.737Z",
  "today": "2026-12-28",
  "week_start": "2026-12-28",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-27 23:45:42"
+   "updated_at": "2026-12-28 00:00:42"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed naik 12-0 (9 Des) ke 4,00–4,25%, pasar harap hike lagi awal 2027 (PCE inti 3,3%): bias turun. Data 24 jam tak terverifikasi.",
-   "updated_at": "2026-12-27 23:45:42"
+   "updated_at": "2026-12-28 00:00:42"
   },
   {
    "id": "ttech",
@@ -114,15 +114,15 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-27 23:45:42"
+   "updated_at": "2026-12-28 00:00:42"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu",
-   "updated_at": "2026-12-27 23:45:42"
+   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (sesi Asia)",
+   "updated_at": "2026-12-28 00:00:42"
   },
   {
    "id": "texec",
@@ -451,6 +451,16 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-28 00:00:41",
+   "agent_id": "ttech",
+   "message": "M60 berubah arah: bullish → sideways"
+  },
+  {
+   "ts": "2026-12-28 00:00:41",
+   "agent_id": "ttech",
+   "message": "M30 berubah arah: sideways → bearish"
+  },
+  {
    "ts": "2026-12-27 23:08:35",
    "agent_id": "yvideo",
    "message": "#375 Jason & naga antre laptop, VoxCPM, render ≥09:45"
@@ -564,16 +574,6 @@
    "ts": "2026-12-27 01:51:58",
    "agent_id": "yvideo",
    "message": "Render laptop Shorts #370 gagal, cek logs/laptop-worker.log di laptop"
-  },
-  {
-   "ts": "2026-12-26 23:11:03",
-   "agent_id": "ydir",
-   "message": "27 Des: HM-009 Roanoke #374 (usulan 46, 1/3), HM-008 Rongorongo dibatalkan (sudah tayang 26 Nov)"
-  },
-  {
-   "ts": "2026-12-26 23:10:56",
-   "agent_id": "yvideo",
-   "message": "Shorts #374 \"115 Orang Lenyap, Cuma Tersisa Kata CROATOAN\" masuk antrean render laptop (film lemo-opuscar films/history-roanoke)"
   }
  ],
  "chats": [
@@ -958,9 +958,14 @@
   "paused": false,
   "balance": 1768.3600000000006,
   "today_pnl": 0,
-  "price": 3625.659912,
+  "price": 3620.580078,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-28 00:00:42",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+   },
    {
     "ts": "2026-12-27 23:45:42",
     "decision": "NO TRADE",
@@ -983,11 +988,6 @@
    },
    {
     "ts": "2026-12-25 21:45:49",
-    "decision": "NO TRADE",
-    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
-   },
-   {
-    "ts": "2026-12-25 21:30:49",
     "decision": "NO TRADE",
     "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
    }
@@ -1082,7 +1082,7 @@
    1768.3600000000013
   ],
   "last": {
-   "ts": "2026-12-27 23:45:42",
+   "ts": "2026-12-28 00:00:42",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1091,7 +1091,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu",
+   "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)",
    "fund": {
     "bias": -0.3,
     "note": "Fed naik 12-0 (9 Des) ke 4,00–4,25%, pasar harap hike lagi awal 2027 (PCE inti 3,3%): bias turun. Data 24 jam tak terverifikasi.",
@@ -1103,7 +1103,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3623.95 di bawah band bawah (3627.7–3643.4) · RSI 1 · Stoch 18 · MACD -1.28 · H1 sideways"
+    "note": "M15 3625.54 di bawah band bawah (3626.4–3643.7) · RSI 1 · Stoch 16 · MACD -1.33 · H1 sideways"
    }
   },
   "fund": {
@@ -1145,53 +1145,53 @@
    "M10": {
     "bias": "bearish",
     "score": -3,
-    "price": 3624.78,
-    "ema20": 3633.67,
-    "ema50": 3635.53,
-    "rsi": 18.7,
+    "price": 3625.66,
+    "ema20": 3632.91,
+    "ema50": 3635.14,
+    "rsi": 23.1,
     "n": 299,
-    "slot": 2997359,
-    "at": 1798415441805
+    "slot": 2997360,
+    "at": 1798416041818
    },
    "M15": {
     "bias": "bearish",
     "score": -3,
-    "price": 3626.96,
-    "ema20": 3635.53,
-    "ema50": 3636.4,
-    "rsi": 0.7,
+    "price": 3625.66,
+    "ema20": 3634.59,
+    "ema50": 3635.98,
+    "rsi": 0.6,
     "n": 299,
-    "slot": 1998239,
-    "at": 1798415141646
+    "slot": 1998240,
+    "at": 1798416041832
    },
    "M30": {
-    "bias": "sideways",
-    "score": -1,
-    "price": 3632.13,
-    "ema20": 3636.54,
-    "ema50": 3636.21,
-    "rsi": 11.8,
+    "bias": "bearish",
+    "score": -3,
+    "price": 3625.66,
+    "ema20": 3635.51,
+    "ema50": 3635.79,
+    "rsi": 5.6,
     "n": 299,
-    "slot": 999119,
-    "at": 1798414241644
+    "slot": 999120,
+    "at": 1798416041842
    },
    "H1": {
-    "bias": "bullish",
-    "score": 2,
-    "price": 3636.99,
-    "ema20": 3636.79,
-    "ema50": 3632.76,
-    "rsi": 54.1,
+    "bias": "sideways",
+    "score": 0,
+    "price": 3625.66,
+    "ema20": 3635.73,
+    "ema50": 3632.48,
+    "rsi": 26.8,
     "n": 299,
-    "slot": 499559,
-    "at": 1798412441803
+    "slot": 499560,
+    "at": 1798416041856
    }
   },
   "currency": "USC",
   "usd_idr": 18428.689482
  },
  "trading_ea": {
-  "at": 1798415842,
+  "at": 1798416442,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2734,7 +2734,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-27T23:58:50.165Z",
+  "at": "2026-12-28T00:08:50.188Z",
   "videos": [
    {
     "id": 369,
@@ -2993,21 +2993,6 @@
    }
   ],
   "alarms": [
-   {
-    "level": "bad",
-    "key": "cowo",
-    "text": "Cowo Bingung: render gagal di laptop — #362 Kenapa Jalan Bisa Macet Padahal Nggak Ada Kecelakaan?"
-   },
-   {
-    "level": "bad",
-    "key": "story",
-    "text": "Zaa Story: render gagal di laptop — #363 Satu Pulau Ini Sengaja Pura-pura Kosong (Nyepi Bali)"
-   },
-   {
-    "level": "bad",
-    "key": "marvel",
-    "text": "Marvel Talk: render gagal di laptop — #364 SPOILER Doomsday: Pasukan Hulk Merah Naik Dinosaurus"
-   },
    {
     "level": "bad",
     "key": "cowo",
