@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T04:58:50.281Z",
+ "generated_at": "2026-12-29T05:08:50.289Z",
  "today": "2026-12-29",
  "week_start": "2026-12-28",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-29 04:45:42"
+   "updated_at": "2026-12-29 05:00:43"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Berita 24 jam tak terverifikasi (terbaru 8 Des 2026). Fed hawkish & USD kuat condong bearish; Iran tetap risiko. Bias ringan negatif.",
-   "updated_at": "2026-12-29 04:45:42"
+   "updated_at": "2026-12-29 05:00:43"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bearish",
-   "updated_at": "2026-12-29 04:45:42"
+   "updated_at": "2026-12-29 05:00:43"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (sesi Asia)",
-   "updated_at": "2026-12-29 04:45:42"
+   "updated_at": "2026-12-29 05:00:43"
   },
   {
    "id": "texec",
@@ -451,6 +451,16 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-29 05:00:42",
+   "agent_id": "ttech",
+   "message": "M15 berubah arah: bullish → sideways"
+  },
+  {
+   "ts": "2026-12-29 05:00:42",
+   "agent_id": "ttech",
+   "message": "M10 berubah arah: bullish → sideways"
+  },
+  {
    "ts": "2026-12-29 04:30:43",
    "agent_id": "trisk",
    "message": "NO TRADE · tengah band terlalu dekat buat target (RR 0.2 < 1.2)"
@@ -564,16 +574,6 @@
    "ts": "2026-12-28 23:01:33",
    "agent_id": "dir",
    "message": "Kirim 1 ide briefing ke Owner"
-  },
-  {
-   "ts": "2026-12-28 23:01:33",
-   "agent_id": "dir",
-   "message": "Pilih 1 berita hangat dari sesi riset pagi"
-  },
-  {
-   "ts": "2026-12-28 23:01:28",
-   "agent_id": "researcher",
-   "message": "Nemu 1 topik baru"
   }
  ],
  "chats": [
@@ -958,9 +958,14 @@
   "paused": false,
   "balance": 1768.3600000000006,
   "today_pnl": 0,
-  "price": 3605.139893,
+  "price": 3606.360107,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-29 05:00:43",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+   },
    {
     "ts": "2026-12-29 04:45:42",
     "decision": "NO TRADE",
@@ -983,11 +988,6 @@
    },
    {
     "ts": "2026-12-29 03:45:43",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-   },
-   {
-    "ts": "2026-12-29 03:30:43",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
    }
@@ -1082,7 +1082,7 @@
    1768.3600000000013
   ],
   "last": {
-   "ts": "2026-12-29 04:45:42",
+   "ts": "2026-12-29 05:00:43",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1103,7 +1103,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3607.35 di atas tengah band (3597.7–3615.7) · RSI 54 · Stoch 64 · MACD -0.26 · H1 bearish"
+    "note": "M15 3605.50 di bawah tengah band (3598.1–3615.5) · RSI 51 · Stoch 53 · MACD -0.62 · H1 bearish"
    }
   },
   "fund": {
@@ -1143,55 +1143,55 @@
   "proposals": [],
   "tf": {
    "M10": {
-    "bias": "bullish",
-    "score": 3,
-    "price": 3607.92,
-    "ema20": 3607.84,
-    "ema50": 3603.37,
-    "rsi": 51.7,
+    "bias": "sideways",
+    "score": 1,
+    "price": 3605.78,
+    "ema20": 3607.65,
+    "ema50": 3603.46,
+    "rsi": 48.9,
     "n": 299,
-    "slot": 2997533,
-    "at": 1798519842639
+    "slot": 2997534,
+    "at": 1798520442650
    },
    "M15": {
-    "bias": "bullish",
-    "score": 3,
-    "price": 3608.36,
-    "ema20": 3605.92,
-    "ema50": 3601.61,
-    "rsi": 55.4,
+    "bias": "sideways",
+    "score": 1,
+    "price": 3605.78,
+    "ema20": 3605.91,
+    "ema50": 3601.77,
+    "rsi": 51.8,
     "n": 299,
-    "slot": 1998355,
-    "at": 1798519542456
+    "slot": 1998356,
+    "at": 1798520442665
    },
    "M30": {
     "bias": "sideways",
     "score": 1,
-    "price": 3610.76,
-    "ema20": 3602.4,
-    "ema50": 3603.65,
-    "rsi": 62.1,
+    "price": 3605.78,
+    "ema20": 3602.72,
+    "ema50": 3603.73,
+    "rsi": 54.9,
     "n": 299,
-    "slot": 999177,
-    "at": 1798518642468
+    "slot": 999178,
+    "at": 1798520442674
    },
    "H1": {
     "bias": "sideways",
     "score": 0,
-    "price": 3611.24,
-    "ema20": 3601.85,
-    "ema50": 3610.44,
-    "rsi": 56.8,
+    "price": 3605.78,
+    "ema20": 3602.22,
+    "ema50": 3610.25,
+    "rsi": 51.5,
     "n": 299,
-    "slot": 499588,
-    "at": 1798516842690
+    "slot": 499589,
+    "at": 1798520442687
    }
   },
   "currency": "USC",
   "usd_idr": 18428.689482
  },
  "trading_ea": {
-  "at": 1798520242,
+  "at": 1798520842,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2734,7 +2734,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-29T04:58:50.765Z",
+  "at": "2026-12-29T05:08:50.784Z",
   "videos": [
    {
     "id": 369,
@@ -2900,21 +2900,6 @@
     "median": 642,
     "flag": "hot",
     "url": "https://youtube.com/shorts/WWllJ8yWUw4"
-   },
-   {
-    "id": 352,
-    "key": "cowo",
-    "title": "Kenapa Kembang Api Bisa Warna-warni?",
-    "posted_at": "2026-12-22T05:00:38.000Z",
-    "yt": 1083,
-    "tt": null,
-    "total": 1083,
-    "likeRate": 0.4,
-    "apv": 38.45,
-    "v24": 935,
-    "median": 1300,
-    "flag": null,
-    "url": "https://youtube.com/shorts/yD8l_Xtuz4k"
    }
   ],
   "alarms": [
