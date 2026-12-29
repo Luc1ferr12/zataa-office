@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T21:08:50.314Z",
+ "generated_at": "2026-12-29T21:18:50.309Z",
  "today": "2026-12-30",
  "week_start": "2026-12-28",
  "campaign": null,
@@ -98,15 +98,15 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-29 21:00:44"
+   "updated_at": "2026-12-29 21:15:44"
   },
   {
    "id": "tresearch",
    "name": "Davina",
    "title": "Research & Fundamental",
    "status": "done",
-   "current_task": "Fundamental: DXY dekat 21 bulan tertinggi (~106), core PCE 3,4%, Fed hawkish (hike sempat dipasang). Tak ada eskalasi baru; harga emas data simpang.",
-   "updated_at": "2026-12-29 21:00:44"
+   "current_task": "Fundamental: netral (belum ada ringkasan hari ini)",
+   "updated_at": "2026-12-29 21:15:44"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bearish",
-   "updated_at": "2026-12-29 21:00:44"
+   "updated_at": "2026-12-29 21:15:44"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu",
-   "updated_at": "2026-12-29 21:00:44"
+   "updated_at": "2026-12-29 21:15:44"
   },
   {
    "id": "texec",
@@ -958,9 +958,14 @@
   "paused": false,
   "balance": 1768.3600000000006,
   "today_pnl": 0,
-  "price": 3541.01001,
+  "price": 3540.530029,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-29 21:15:44",
+    "decision": "NO TRADE",
+    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
+   },
    {
     "ts": "2026-12-29 21:00:44",
     "decision": "NO TRADE",
@@ -985,11 +990,6 @@
     "ts": "2026-12-29 20:00:44",
     "decision": "NO TRADE",
     "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
-   },
-   {
-    "ts": "2026-12-29 19:45:44",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
   ],
   "trades": [
@@ -1082,7 +1082,7 @@
    1768.3600000000013
   ],
   "last": {
-   "ts": "2026-12-29 21:00:44",
+   "ts": "2026-12-29 21:15:44",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1093,8 +1093,8 @@
    "risk_usd": null,
    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu",
    "fund": {
-    "bias": -0.3,
-    "note": "DXY dekat 21 bulan tertinggi (~106), core PCE 3,4%, Fed hawkish (hike sempat dipasang). Tak ada eskalasi baru; harga emas data simpang.",
+    "bias": 0,
+    "note": "netral (belum ada ringkasan hari ini)",
     "danger": null,
     "blackout": null
    },
@@ -1103,7 +1103,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3541.95 di bawah tengah band (3533.4–3563.9) · RSI 31 · Stoch 27 · MACD +1.09 · H1 bearish"
+    "note": "M15 3540.29 di bawah tengah band (3533.3–3561.6) · RSI 28 · Stoch 16 · MACD +1.03 · H1 bearish"
    }
   },
   "fund": null,
@@ -1141,25 +1141,25 @@
   "tf": {
    "M10": {
     "bias": "bearish",
-    "score": -3,
-    "price": 3540.99,
-    "ema20": 3546.69,
-    "ema50": 3560.23,
-    "rsi": 32.4,
+    "score": -2,
+    "price": 3540.49,
+    "ema20": 3546.1,
+    "ema50": 3559.45,
+    "rsi": 31.7,
     "n": 299,
-    "slot": 2997630,
-    "at": 1798578043125
+    "slot": 2997631,
+    "at": 1798578642950
    },
    "M15": {
     "bias": "bearish",
     "score": -3,
-    "price": 3540.99,
-    "ema20": 3551.2,
-    "ema50": 3568.5,
-    "rsi": 28.6,
+    "price": 3540.15,
+    "ema20": 3550.15,
+    "ema50": 3567.38,
+    "rsi": 28,
     "n": 299,
-    "slot": 1998420,
-    "at": 1798578043145
+    "slot": 1998421,
+    "at": 1798578942959
    },
    "M30": {
     "bias": "bearish",
@@ -1188,7 +1188,7 @@
   "usd_idr": 18428.689482
  },
  "trading_ea": {
-  "at": 1798578442,
+  "at": 1798579042,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2731,7 +2731,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-29T21:08:50.776Z",
+  "at": "2026-12-29T21:18:50.774Z",
   "videos": [
    {
     "id": 369,
