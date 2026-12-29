@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T23:58:50.270Z",
+ "generated_at": "2026-12-29T00:08:50.273Z",
  "today": "2026-12-29",
  "week_start": "2026-12-28",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-28 23:45:43"
+   "updated_at": "2026-12-29 00:00:43"
   },
   {
    "id": "tresearch",
@@ -106,23 +106,23 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Berita 24 jam tak terverifikasi (terbaru 8 Des 2026). Fed hawkish & USD kuat condong bearish; Iran tetap risiko. Bias ringan negatif.",
-   "updated_at": "2026-12-28 23:45:43"
+   "updated_at": "2026-12-29 00:00:43"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Setup SELL di band (RSI)",
-   "updated_at": "2026-12-28 23:45:43"
+   "current_task": "Belum ada pantulan band · H1 bearish",
+   "updated_at": "2026-12-29 00:00:43"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu",
-   "updated_at": "2026-12-28 23:45:43"
+   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (sesi Asia)",
+   "updated_at": "2026-12-29 00:00:43"
   },
   {
    "id": "texec",
@@ -451,6 +451,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-29 00:00:42",
+   "agent_id": "ttech",
+   "message": "M60 berubah arah: bearish → sideways"
+  },
+  {
    "ts": "2026-12-28 23:20:42",
    "agent_id": "ttech",
    "message": "M10 berubah arah: sideways → bullish"
@@ -569,11 +574,6 @@
    "ts": "2026-12-28 16:10:42",
    "agent_id": "ttech",
    "message": "M10 berubah arah: bearish → sideways"
-  },
-  {
-   "ts": "2026-12-28 16:00:42",
-   "agent_id": "ttech",
-   "message": "M15 berubah arah: sideways → bearish"
   }
  ],
  "chats": [
@@ -958,9 +958,14 @@
   "paused": false,
   "balance": 1768.3600000000006,
   "today_pnl": 0,
-  "price": 3602.01001,
+  "price": 3605.550049,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-29 00:00:43",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+   },
    {
     "ts": "2026-12-28 23:45:43",
     "decision": "NO TRADE",
@@ -983,11 +988,6 @@
    },
    {
     "ts": "2026-12-28 21:45:43",
-    "decision": "NO TRADE",
-    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
-   },
-   {
-    "ts": "2026-12-28 21:30:43",
     "decision": "NO TRADE",
     "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
    }
@@ -1082,7 +1082,7 @@
    1768.3600000000013
   ],
   "last": {
-   "ts": "2026-12-28 23:45:43",
+   "ts": "2026-12-29 00:00:43",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1091,7 +1091,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu",
+   "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)",
    "fund": {
     "bias": -0.25,
     "note": "Berita 24 jam tak terverifikasi (terbaru 8 Des 2026). Fed hawkish & USD kuat condong bearish; Iran tetap risiko. Bias ringan negatif.",
@@ -1100,12 +1100,10 @@
    },
    "tech": {
     "bias": "bearish",
-    "score": 1,
-    "trigger": "sell",
-    "confirm": [
-     "RSI"
-    ],
-    "note": "M15 3603.65 di atas tengah band (3581.7–3603.9) · RSI 65 · Stoch 81 · MACD +1.58 · H1 bearish · setup SELL (RSI)"
+    "score": 0,
+    "trigger": null,
+    "confirm": [],
+    "note": "M15 3604.47 di atas tengah band (3581.6–3605.4) · RSI 65 · Stoch 83 · MACD +1.59 · H1 bearish"
    }
   },
   "fund": {
@@ -1147,53 +1145,53 @@
    "M10": {
     "bias": "bullish",
     "score": 3,
-    "price": 3605.81,
-    "ema20": 3595.05,
-    "ema50": 3593.54,
-    "rsi": 74,
+    "price": 3602.46,
+    "ema20": 3595.75,
+    "ema50": 3593.89,
+    "rsi": 65,
     "n": 299,
-    "slot": 2997503,
-    "at": 1798501842506
+    "slot": 2997504,
+    "at": 1798502442376
    },
    "M15": {
     "bias": "sideways",
     "score": 1,
-    "price": 3606.94,
-    "ema20": 3593.82,
-    "ema50": 3594.98,
-    "rsi": 71.3,
+    "price": 3602.46,
+    "ema20": 3594.64,
+    "ema50": 3595.28,
+    "rsi": 62.5,
     "n": 299,
-    "slot": 1998335,
-    "at": 1798501542324
+    "slot": 1998336,
+    "at": 1798502442387
    },
    "M30": {
     "bias": "sideways",
     "score": -1,
-    "price": 3596.36,
-    "ema20": 3593.4,
-    "ema50": 3601.92,
-    "rsi": 52,
+    "price": 3602.46,
+    "ema20": 3594.27,
+    "ema50": 3601.94,
+    "rsi": 59.7,
     "n": 299,
-    "slot": 999167,
-    "at": 1798500642509
+    "slot": 999168,
+    "at": 1798502442394
    },
    "H1": {
-    "bias": "bearish",
-    "score": -2,
-    "price": 3594.28,
-    "ema20": 3598.89,
-    "ema50": 3611.4,
-    "rsi": 41.9,
+    "bias": "sideways",
+    "score": 0,
+    "price": 3602.46,
+    "ema20": 3599.23,
+    "ema50": 3611.05,
+    "rsi": 49.6,
     "n": 299,
-    "slot": 499583,
-    "at": 1798498842337
+    "slot": 499584,
+    "at": 1798502442406
    }
   },
   "currency": "USC",
   "usd_idr": 18428.689482
  },
  "trading_ea": {
-  "at": 1798502242,
+  "at": 1798502902,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2736,7 +2734,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-28T23:58:50.725Z",
+  "at": "2026-12-29T00:08:50.727Z",
   "videos": [
    {
     "id": 369,
@@ -2920,21 +2918,6 @@
    }
   ],
   "alarms": [
-   {
-    "level": "bad",
-    "key": "cowo",
-    "text": "Cowo Bingung: render gagal di laptop — #366 Kenapa Mur Selalu Segi Enam? | Kenapa Didesain Begitu #1"
-   },
-   {
-    "level": "bad",
-    "key": "story",
-    "text": "Zaa Story: render gagal di laptop — #367 Pulang Haji, Mereka Ditahan Dulu di Pulau Ini"
-   },
-   {
-    "level": "bad",
-    "key": "marvel",
-    "text": "Marvel Talk: render gagal di laptop — #368 Doomsday Pecahin Rekor, Tapi Fans Malah Terbelah"
-   },
    {
     "level": "warn",
     "key": "history",
