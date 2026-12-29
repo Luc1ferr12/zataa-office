@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T10:58:50.294Z",
+ "generated_at": "2026-12-29T11:08:50.293Z",
  "today": "2026-12-29",
  "week_start": "2026-12-28",
  "campaign": null,
@@ -98,15 +98,15 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-29 10:45:42"
+   "updated_at": "2026-12-29 11:01:03"
   },
   {
    "id": "tresearch",
    "name": "Davina",
    "title": "Research & Fundamental",
    "status": "done",
-   "current_task": "Fundamental: netral (belum ada ringkasan hari ini)",
-   "updated_at": "2026-12-29 10:45:42"
+   "current_task": "Fundamental: DXY dekat 21 bulan tertinggi (~106), core PCE 3,4%, Fed hawkish (hike sempat dipasang). Tak ada eskalasi baru; harga emas data simpang.",
+   "updated_at": "2026-12-29 11:01:03"
   },
   {
    "id": "ttech",
@@ -114,15 +114,15 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bearish",
-   "updated_at": "2026-12-29 10:45:42"
+   "updated_at": "2026-12-29 11:01:03"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: ada candle spike di M15 (kemungkinan berita dadakan), tunggu tenang",
-   "updated_at": "2026-12-29 10:45:42"
+   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
+   "updated_at": "2026-12-29 11:01:03"
   },
   {
    "id": "texec",
@@ -578,6 +578,13 @@
  ],
  "chats": [
   {
+   "ts": "2026-12-29 11:00:53",
+   "agent_id": "analyst",
+   "to_id": "dir",
+   "kind": "oper",
+   "message": "Laporan harian marketing udah aku kirim ke Bos, 0 konten tayang hari ini 📊"
+  },
+  {
    "ts": "2026-12-29 08:01:31",
    "agent_id": "dir",
    "to_id": "researcher",
@@ -849,13 +856,6 @@
    "to_id": "dir",
    "kind": "oper",
    "message": "Laporan harian marketing udah aku kirim ke Bos, 0 konten tayang hari ini 📊"
-  },
-  {
-   "ts": "2026-12-24 08:02:01",
-   "agent_id": "researcher",
-   "to_id": "copywriter",
-   "kind": "oper",
-   "message": "Tiara, bahan buat \"Riset sore: Singapura absen M8\" udah aku rangkum + sumbernya. Tinggal kamu racik captionnya ✍️"
   }
  ],
  "stats": {
@@ -958,9 +958,14 @@
   "paused": false,
   "balance": 1768.3600000000006,
   "today_pnl": 0,
-  "price": 3593.5,
+  "price": 3594.300049,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-29 11:01:03",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-29 10:45:42",
     "decision": "NO TRADE",
@@ -983,11 +988,6 @@
    },
    {
     "ts": "2026-12-29 09:45:43",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-29 09:30:43",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1082,7 +1082,7 @@
    1768.3600000000013
   ],
   "last": {
-   "ts": "2026-12-29 10:45:42",
+   "ts": "2026-12-29 11:01:03",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1091,10 +1091,10 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "ada candle spike di M15 (kemungkinan berita dadakan), tunggu tenang",
+   "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
    "fund": {
-    "bias": 0,
-    "note": "netral (belum ada ringkasan hari ini)",
+    "bias": -0.3,
+    "note": "DXY dekat 21 bulan tertinggi (~106), core PCE 3,4%, Fed hawkish (hike sempat dipasang). Tak ada eskalasi baru; harga emas data simpang.",
     "danger": null,
     "blackout": null
    },
@@ -1103,10 +1103,13 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3590.06 di bawah band bawah (3594.2–3630.8) · RSI 30 · Stoch 15 · MACD -3.31 · H1 bearish"
+    "note": "M15 3594.17 di bawah tengah band (3592.1–3631.1) · RSI 36 · Stoch 20 · MACD -3.15 · H1 bearish"
    }
   },
-  "fund": null,
+  "fund": {
+   "bias": -0.3,
+   "note": "DXY dekat 21 bulan tertinggi (~106), core PCE 3,4%, Fed hawkish (hike sempat dipasang). Tak ada eskalasi baru; harga emas data simpang."
+  },
   "calendar": [
    {
     "title": "FOMC Meeting Minutes",
@@ -1142,53 +1145,53 @@
    "M10": {
     "bias": "bearish",
     "score": -3,
-    "price": 3591.34,
-    "ema20": 3608.37,
-    "ema50": 3609.13,
-    "rsi": 26.2,
+    "price": 3593.27,
+    "ema20": 3606.93,
+    "ema50": 3608.51,
+    "rsi": 29.8,
     "n": 299,
-    "slot": 2997569,
-    "at": 1798541442822
+    "slot": 2997570,
+    "at": 1798542042663
    },
    "M15": {
     "bias": "sideways",
     "score": 1,
-    "price": 3589.93,
-    "ema20": 3610.49,
-    "ema50": 3608.04,
-    "rsi": 30.1,
+    "price": 3593.27,
+    "ema20": 3608.85,
+    "ema50": 3607.46,
+    "rsi": 34.4,
     "n": 299,
-    "slot": 1998379,
-    "at": 1798541142654
+    "slot": 1998380,
+    "at": 1798542042675
    },
    "M30": {
     "bias": "sideways",
     "score": 1,
-    "price": 3606.17,
-    "ema20": 3609.59,
-    "ema50": 3607.06,
-    "rsi": 48,
+    "price": 3593.27,
+    "ema20": 3608.03,
+    "ema50": 3606.52,
+    "rsi": 37.8,
     "n": 299,
-    "slot": 999189,
-    "at": 1798540242680
+    "slot": 999190,
+    "at": 1798542042682
    },
    "H1": {
     "bias": "sideways",
-    "score": 0,
-    "price": 3610.6,
-    "ema20": 3606.49,
-    "ema50": 3610.77,
-    "rsi": 53.3,
+    "score": -1,
+    "price": 3593.27,
+    "ema20": 3605.23,
+    "ema50": 3610.08,
+    "rsi": 40.7,
     "n": 299,
-    "slot": 499594,
-    "at": 1798538442866
+    "slot": 499595,
+    "at": 1798542042694
    }
   },
   "currency": "USC",
   "usd_idr": 18428.689482
  },
  "trading_ea": {
-  "at": 1798541842,
+  "at": 1798542442,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2731,7 +2734,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-29T10:58:50.769Z",
+  "at": "2026-12-29T11:08:50.743Z",
   "videos": [
    {
     "id": 369,
@@ -2804,7 +2807,7 @@
     "likeRate": 1.1,
     "apv": 50.06,
     "v24": 1366,
-    "median": 642,
+    "median": 695.5,
     "flag": "hot",
     "url": "https://youtube.com/shorts/3ngl_zQk67g"
    },
@@ -2894,7 +2897,7 @@
     "likeRate": 1,
     "apv": 50.73,
     "v24": 1599,
-    "median": 642,
+    "median": 695.5,
     "flag": "hot",
     "url": "https://youtube.com/shorts/WWllJ8yWUw4"
    }
