@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T07:58:50.295Z",
+ "generated_at": "2026-12-29T08:08:50.292Z",
  "today": "2026-12-29",
  "week_start": "2026-12-28",
  "campaign": null,
@@ -17,16 +17,16 @@
    "name": "Andre",
    "title": "Marketing Director",
    "status": "done",
-   "current_task": "Ide sesi siang dikirim ke Owner",
-   "updated_at": "2026-12-29 04:01:47"
+   "current_task": "Sesi sore: nol ide, catatan disimpan",
+   "updated_at": "2026-12-29 08:01:31"
   },
   {
    "id": "researcher",
    "name": "Salsa",
    "title": "Researcher",
    "status": "done",
-   "current_task": "Riset sesi siang: FFWS Indonesia 2027",
-   "updated_at": "2026-12-29 04:01:46"
+   "current_task": "Riset sore: sepi, nol berita hangat baru",
+   "updated_at": "2026-12-29 08:01:31"
   },
   {
    "id": "copywriter",
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-29 07:45:43"
+   "updated_at": "2026-12-29 08:00:43"
   },
   {
    "id": "tresearch",
@@ -106,23 +106,23 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Berita 24 jam tak terverifikasi (terbaru 8 Des 2026). Fed hawkish & USD kuat condong bearish; Iran tetap risiko. Bias ringan negatif.",
-   "updated_at": "2026-12-29 07:45:43"
+   "updated_at": "2026-12-29 08:00:43"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Setup SELL di band (RSI+Stokastik+MACD)",
-   "updated_at": "2026-12-29 07:45:43"
+   "current_task": "Belum ada pantulan band · H1 sideways",
+   "updated_at": "2026-12-29 08:00:43"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: tengah band terlalu dekat buat target (RR 0.3 < 1.2)",
-   "updated_at": "2026-12-29 07:45:43"
+   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
+   "updated_at": "2026-12-29 08:00:43"
   },
   {
    "id": "texec",
@@ -451,6 +451,21 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-29 08:01:31",
+   "agent_id": "dir",
+   "message": "Sesi sore 29 Des: nol ide (feed cuma dobel 419/427/414 + panduan VCT Kickoff). Ide 427 & 428 masih nunggu Owner."
+  },
+  {
+   "ts": "2026-12-29 08:01:31",
+   "agent_id": "researcher",
+   "message": "Nemu 1 topik baru"
+  },
+  {
+   "ts": "2026-12-29 08:00:42",
+   "agent_id": "ttech",
+   "message": "M10 berubah arah: bullish → sideways"
+  },
+  {
    "ts": "2026-12-29 07:30:43",
    "agent_id": "trisk",
    "message": "NO TRADE · setup SELL di band, konfirmasi baru 2/3 (RSI+MACD) · London–NY (mode aman)"
@@ -559,24 +574,23 @@
    "ts": "2026-12-29 02:15:43",
    "agent_id": "trisk",
    "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-  },
-  {
-   "ts": "2026-12-29 02:15:42",
-   "agent_id": "ttech",
-   "message": "M15 berubah arah: bullish → sideways"
-  },
-  {
-   "ts": "2026-12-29 02:00:42",
-   "agent_id": "ttech",
-   "message": "M10 berubah arah: bullish → sideways"
-  },
-  {
-   "ts": "2026-12-29 01:15:43",
-   "agent_id": "trisk",
-   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (sesi Asia)"
   }
  ],
  "chats": [
+  {
+   "ts": "2026-12-29 08:01:31",
+   "agent_id": "dir",
+   "to_id": "researcher",
+   "kind": "oper",
+   "message": "Brief \"Sesi sore: nol ide, catatan disimpan\" udah jadi. Salsa, gas riset ya!"
+  },
+  {
+   "ts": "2026-12-29 08:01:31",
+   "agent_id": "researcher",
+   "to_id": "copywriter",
+   "kind": "oper",
+   "message": "Tiara, bahan buat \"Riset sore: sepi, nol berita hangat baru\" udah aku rangkum + sumbernya. Tinggal kamu racik captionnya ✍️"
+  },
   {
    "ts": "2026-12-29 04:01:47",
    "agent_id": "dir",
@@ -842,20 +856,6 @@
    "to_id": "copywriter",
    "kind": "oper",
    "message": "Tiara, bahan buat \"Riset sore: Singapura absen M8\" udah aku rangkum + sumbernya. Tinggal kamu racik captionnya ✍️"
-  },
-  {
-   "ts": "2026-12-24 06:46:02",
-   "agent_id": "trisk",
-   "to_id": "texec",
-   "kind": "oper",
-   "message": "Keputusan SELL 0.01 lot, SL 3664.17, TP 3639.49. Eksekusi ya Wir!"
-  },
-  {
-   "ts": "2026-12-24 06:46:01",
-   "agent_id": "texec",
-   "to_id": "treport",
-   "kind": "oper",
-   "message": "Order SELL #10 ke-fill di 3655.21, SL TP kepasang 👍"
   }
  ],
  "stats": {
@@ -958,9 +958,14 @@
   "paused": false,
   "balance": 1768.3600000000006,
   "today_pnl": 0,
-  "price": 3616.030029,
+  "price": 3613.070068,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-29 08:00:43",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-29 07:45:43",
     "decision": "NO TRADE",
@@ -983,11 +988,6 @@
    },
    {
     "ts": "2026-12-29 06:45:43",
-    "decision": "NO TRADE",
-    "reason": "setup SELL di band, konfirmasi baru 0/2 (-) · sesi Asia"
-   },
-   {
-    "ts": "2026-12-29 06:30:43",
     "decision": "NO TRADE",
     "reason": "setup SELL di band, konfirmasi baru 0/2 (-) · sesi Asia"
    }
@@ -1082,7 +1082,7 @@
    1768.3600000000013
   ],
   "last": {
-   "ts": "2026-12-29 07:45:43",
+   "ts": "2026-12-29 08:00:43",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1091,7 +1091,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "tengah band terlalu dekat buat target (RR 0.3 < 1.2)",
+   "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
    "fund": {
     "bias": -0.25,
     "note": "Berita 24 jam tak terverifikasi (terbaru 8 Des 2026). Fed hawkish & USD kuat condong bearish; Iran tetap risiko. Bias ringan negatif.",
@@ -1100,14 +1100,10 @@
    },
    "tech": {
     "bias": "sideways",
-    "score": 3,
-    "trigger": "sell",
-    "confirm": [
-     "RSI",
-     "Stokastik",
-     "MACD"
-    ],
-    "note": "M15 3614.44 di atas tengah band (3602.0–3621.2) · RSI 56 · Stoch 75 · MACD +0.11 · H1 sideways · setup SELL (RSI+Stokastik+MACD)"
+    "score": 0,
+    "trigger": null,
+    "confirm": [],
+    "note": "M15 3612.47 di atas tengah band (3602.5–3621.0) · RSI 53 · Stoch 57 · MACD -0.31 · H1 sideways"
    }
   },
   "fund": {
@@ -1147,55 +1143,55 @@
   "proposals": [],
   "tf": {
    "M10": {
-    "bias": "bullish",
-    "score": 3,
-    "price": 3615.43,
-    "ema20": 3613.51,
-    "ema50": 3608.55,
-    "rsi": 55.8,
+    "bias": "sideways",
+    "score": 1,
+    "price": 3612.25,
+    "ema20": 3613.39,
+    "ema50": 3608.7,
+    "rsi": 50.1,
     "n": 299,
-    "slot": 2997551,
-    "at": 1798530642730
+    "slot": 2997552,
+    "at": 1798531242753
    },
    "M15": {
     "bias": "bullish",
     "score": 3,
-    "price": 3614.9,
-    "ema20": 3611.6,
-    "ema50": 3606.03,
-    "rsi": 57,
+    "price": 3612.25,
+    "ema20": 3611.67,
+    "ema50": 3606.27,
+    "rsi": 53.1,
     "n": 299,
-    "slot": 1998367,
-    "at": 1798530342565
+    "slot": 1998368,
+    "at": 1798531242766
    },
    "M30": {
     "bias": "bullish",
     "score": 3,
-    "price": 3619.76,
-    "ema20": 3607.01,
-    "ema50": 3605.45,
-    "rsi": 67.4,
+    "price": 3612.25,
+    "ema20": 3607.51,
+    "ema50": 3605.71,
+    "rsi": 57,
     "n": 299,
-    "slot": 999183,
-    "at": 1798529442745
+    "slot": 999184,
+    "at": 1798531242775
    },
    "H1": {
     "bias": "sideways",
     "score": 0,
-    "price": 3615.86,
-    "ema20": 3604.25,
-    "ema50": 3610.49,
-    "rsi": 59.3,
+    "price": 3612.25,
+    "ema20": 3605.01,
+    "ema50": 3610.56,
+    "rsi": 55.7,
     "n": 299,
-    "slot": 499591,
-    "at": 1798527642736
+    "slot": 499592,
+    "at": 1798531242786
    }
   },
   "currency": "USC",
   "usd_idr": 18428.689482
  },
  "trading_ea": {
-  "at": 1798531042,
+  "at": 1798531642,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2738,7 +2734,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-29T07:58:50.766Z",
+  "at": "2026-12-29T08:08:50.747Z",
   "videos": [
    {
     "id": 369,
