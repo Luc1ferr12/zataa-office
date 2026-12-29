@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-29T15:58:50.305Z",
- "today": "2026-12-29",
+ "generated_at": "2026-12-29T16:08:50.300Z",
+ "today": "2026-12-30",
  "week_start": "2026-12-28",
  "campaign": null,
  "agents": [
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-29 15:45:44"
+   "updated_at": "2026-12-29 16:00:43"
   },
   {
    "id": "tresearch",
@@ -106,23 +106,23 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: DXY dekat 21 bulan tertinggi (~106), core PCE 3,4%, Fed hawkish (hike sempat dipasang). Tak ada eskalasi baru; harga emas data simpang.",
-   "updated_at": "2026-12-29 15:45:43"
+   "updated_at": "2026-12-29 16:00:43"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Setup BUY di band (RSI)",
-   "updated_at": "2026-12-29 15:45:44"
+   "current_task": "Belum ada pantulan band · H1 bearish",
+   "updated_at": "2026-12-29 16:00:43"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: setup BUY di band, konfirmasi baru 1/3 (RSI) · London–NY (mode aman)",
-   "updated_at": "2026-12-29 15:45:44"
+   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
+   "updated_at": "2026-12-29 16:00:43"
   },
   {
    "id": "texec",
@@ -937,20 +937,20 @@
  },
  "kpi_retention": {
   "cowo": {
-   "apv": 59.3,
-   "n": 7
+   "apv": 57.4,
+   "n": 6
   },
   "history": {
    "apv": 45.5,
-   "n": 9
+   "n": 8
   },
   "marvel": {
-   "apv": 52,
-   "n": 7
+   "apv": 50.3,
+   "n": 6
   },
   "story": {
-   "apv": 47,
-   "n": 7
+   "apv": 46.8,
+   "n": 6
   }
  },
  "trading": {
@@ -958,9 +958,14 @@
   "paused": false,
   "balance": 1768.3600000000006,
   "today_pnl": 0,
-  "price": 3565.679932,
+  "price": 3563.629883,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-29 16:00:43",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-29 15:45:44",
     "decision": "NO TRADE",
@@ -983,11 +988,6 @@
    },
    {
     "ts": "2026-12-29 14:45:42",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-29 14:30:43",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1082,7 +1082,7 @@
    1768.3600000000013
   ],
   "last": {
-   "ts": "2026-12-29 15:45:44",
+   "ts": "2026-12-29 16:00:43",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1091,7 +1091,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "setup BUY di band, konfirmasi baru 1/3 (RSI) · London–NY (mode aman)",
+   "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
    "fund": {
     "bias": -0.3,
     "note": "DXY dekat 21 bulan tertinggi (~106), core PCE 3,4%, Fed hawkish (hike sempat dipasang). Tak ada eskalasi baru; harga emas data simpang.",
@@ -1100,12 +1100,10 @@
    },
    "tech": {
     "bias": "bearish",
-    "score": 1,
-    "trigger": "buy",
-    "confirm": [
-     "RSI"
-    ],
-    "note": "M15 3563.05 di bawah tengah band (3561.4–3606.6) · RSI 22 · Stoch 5 · MACD -2.30 · H1 bearish · setup BUY (RSI)"
+    "score": 0,
+    "trigger": null,
+    "confirm": [],
+    "note": "M15 3563.20 di bawah tengah band (3558.3–3606.6) · RSI 22 · Stoch 7 · MACD -2.13 · H1 bearish"
    }
   },
   "fund": {
@@ -1147,53 +1145,53 @@
    "M10": {
     "bias": "bearish",
     "score": -2,
-    "price": 3562.5,
-    "ema20": 3579.87,
-    "ema50": 3590.7,
-    "rsi": 23.6,
+    "price": 3562.69,
+    "ema20": 3578.24,
+    "ema50": 3589.6,
+    "rsi": 24,
     "n": 299,
-    "slot": 2997599,
-    "at": 1798559442794
+    "slot": 2997600,
+    "at": 1798560042804
    },
    "M15": {
     "bias": "bearish",
     "score": -2,
-    "price": 3562.92,
-    "ema20": 3584.9,
-    "ema50": 3594.66,
-    "rsi": 21.6,
+    "price": 3562.69,
+    "ema20": 3582.79,
+    "ema50": 3593.41,
+    "rsi": 21.5,
     "n": 299,
-    "slot": 1998399,
-    "at": 1798559142987
+    "slot": 1998400,
+    "at": 1798560042818
    },
    "M30": {
     "bias": "bearish",
     "score": -3,
-    "price": 3561,
-    "ema20": 3593.34,
-    "ema50": 3599.86,
-    "rsi": 22.8,
+    "price": 3562.69,
+    "ema20": 3590.42,
+    "ema50": 3598.4,
+    "rsi": 24.8,
     "n": 299,
-    "slot": 999199,
-    "at": 1798558242998
+    "slot": 999200,
+    "at": 1798560042825
    },
    "H1": {
     "bias": "bearish",
-    "score": -2,
-    "price": 3577.47,
-    "ema20": 3598.71,
-    "ema50": 3606.48,
-    "rsi": 31.9,
+    "score": -3,
+    "price": 3562.69,
+    "ema20": 3595.28,
+    "ema50": 3604.77,
+    "rsi": 26,
     "n": 299,
-    "slot": 499599,
-    "at": 1798556442995
+    "slot": 499600,
+    "at": 1798560042842
    }
   },
   "currency": "USC",
   "usd_idr": 18428.689482
  },
  "trading_ea": {
-  "at": 1798559842,
+  "at": 1798560502,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2736,7 +2734,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-29T15:58:50.784Z",
+  "at": "2026-12-29T16:08:50.771Z",
   "videos": [
    {
     "id": 369,
@@ -2891,26 +2889,6 @@
     "level": "bad",
     "key": "history",
     "text": "Zaa History: render gagal di laptop — #375 Raja Ini Takut Sama Pria Bersandal Sebelah"
-   },
-   {
-    "level": "warn",
-    "key": "history",
-    "text": "Zaa History: belum ada Shorts buat hari ini"
-   },
-   {
-    "level": "warn",
-    "key": "story",
-    "text": "Zaa Story: belum ada Shorts buat hari ini"
-   },
-   {
-    "level": "warn",
-    "key": "marvel",
-    "text": "Marvel Talk: belum ada Shorts buat hari ini"
-   },
-   {
-    "level": "warn",
-    "key": "cowo",
-    "text": "Cowo Bingung: belum ada Shorts buat hari ini"
    }
   ],
   "ctl": {
