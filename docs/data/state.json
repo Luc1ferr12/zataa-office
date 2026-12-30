@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T00:58:50.316Z",
+ "generated_at": "2026-12-30T01:08:50.324Z",
  "today": "2026-12-30",
  "week_start": "2026-12-28",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-30 00:45:44"
+   "updated_at": "2026-12-30 01:00:44"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Berita 24 jam tidak ketemu. Emas ~US$3.760 (awal Des, turun dari high). Bank sentral (China 25 bulan) masih beli. Fed 3,5–3,75%, data terbaru kurang.",
-   "updated_at": "2026-12-30 00:45:44"
+   "updated_at": "2026-12-30 01:00:44"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bearish",
-   "updated_at": "2026-12-30 00:45:44"
+   "updated_at": "2026-12-30 01:00:44"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (sesi Asia)",
-   "updated_at": "2026-12-30 00:45:44"
+   "updated_at": "2026-12-30 01:00:44"
   },
   {
    "id": "texec",
@@ -958,9 +958,14 @@
   "paused": false,
   "balance": 1768.3600000000006,
   "today_pnl": 0,
-  "price": 3549.570068,
+  "price": 3537.050049,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-30 01:00:44",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+   },
    {
     "ts": "2026-12-30 00:45:44",
     "decision": "NO TRADE",
@@ -983,11 +988,6 @@
    },
    {
     "ts": "2026-12-29 23:45:44",
-    "decision": "NO TRADE",
-    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
-   },
-   {
-    "ts": "2026-12-29 23:30:44",
     "decision": "NO TRADE",
     "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
    }
@@ -1082,7 +1082,7 @@
    1768.3600000000013
   ],
   "last": {
-   "ts": "2026-12-30 00:45:44",
+   "ts": "2026-12-30 01:00:44",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1103,7 +1103,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3544.26 di atas tengah band (3538.3–3546.8) · RSI 43 · Stoch 61 · MACD +1.74 · H1 bearish"
+    "note": "M15 3548.52 di atas tengah band (3537.4–3548.5) · RSI 50 · Stoch 79 · MACD +2.12 · H1 bearish"
    }
   },
   "fund": {
@@ -1145,53 +1145,53 @@
    "M10": {
     "bias": "sideways",
     "score": 0,
-    "price": 3545.13,
-    "ema20": 3543.89,
-    "ema50": 3551.73,
-    "rsi": 50.2,
+    "price": 3548.2,
+    "ema20": 3544.3,
+    "ema50": 3551.59,
+    "rsi": 56.6,
     "n": 299,
-    "slot": 2997653,
-    "at": 1798591843228
+    "slot": 2997654,
+    "at": 1798592443067
    },
    "M15": {
     "bias": "sideways",
     "score": 1,
-    "price": 3545.68,
-    "ema20": 3545.48,
-    "ema50": 3559.23,
-    "rsi": 45.3,
+    "price": 3548.2,
+    "ema20": 3545.74,
+    "ema50": 3558.8,
+    "rsi": 49.5,
     "n": 299,
-    "slot": 1998435,
-    "at": 1798591543062
+    "slot": 1998436,
+    "at": 1798592443079
    },
    "M30": {
     "bias": "sideways",
     "score": -1,
-    "price": 3543.53,
-    "ema20": 3555.05,
-    "ema50": 3574.75,
-    "rsi": 29.7,
+    "price": 3548.2,
+    "ema20": 3554.4,
+    "ema50": 3573.71,
+    "rsi": 36.5,
     "n": 299,
-    "slot": 999217,
-    "at": 1798590643077
+    "slot": 999218,
+    "at": 1798592443087
    },
    "H1": {
     "bias": "bearish",
     "score": -3,
-    "price": 3541.84,
-    "ema20": 3569.72,
-    "ema50": 3590.16,
-    "rsi": 20.8,
+    "price": 3548.2,
+    "ema20": 3567.67,
+    "ema50": 3588.52,
+    "rsi": 28.5,
     "n": 299,
-    "slot": 499608,
-    "at": 1798588843079
+    "slot": 499609,
+    "at": 1798592443099
    }
   },
   "currency": "USC",
   "usd_idr": 18428.689482
  },
  "trading_ea": {
-  "at": 1798592302,
+  "at": 1798592902,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2734,16 +2734,16 @@
   ]
  },
  "control": {
-  "at": "2026-12-30T00:58:50.778Z",
+  "at": "2026-12-30T01:08:50.798Z",
   "videos": [
    {
     "id": 369,
     "key": "history",
     "title": "Filsuf Ini Sengaja Tinggal di Dalam Guci",
     "posted_at": "2026-12-25T13:25:39.000Z",
-    "yt": 206,
+    "yt": 207,
     "tt": null,
-    "total": 206,
+    "total": 207,
     "likeRate": 0,
     "apv": 39.59,
     "v24": 171,
