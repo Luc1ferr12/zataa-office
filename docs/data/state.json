@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T08:58:50.333Z",
+ "generated_at": "2026-12-30T09:08:50.326Z",
  "today": "2026-12-30",
  "week_start": "2026-12-28",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-30 08:45:44"
+   "updated_at": "2026-12-30 09:00:44"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Berita 24 jam tidak ketemu. Emas ~US$3.760 (awal Des, turun dari high). Bank sentral (China 25 bulan) masih beli. Fed 3,5–3,75%, data terbaru kurang.",
-   "updated_at": "2026-12-30 08:45:44"
+   "updated_at": "2026-12-30 09:00:44"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bearish",
-   "updated_at": "2026-12-30 08:45:44"
+   "updated_at": "2026-12-30 09:00:44"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-30 08:45:44"
+   "updated_at": "2026-12-30 09:00:44"
   },
   {
    "id": "texec",
@@ -958,9 +958,14 @@
   "paused": false,
   "balance": 1768.3600000000006,
   "today_pnl": 0,
-  "price": 3554.97998,
+  "price": 3555.959961,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-30 09:00:44",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-30 08:45:44",
     "decision": "NO TRADE",
@@ -983,11 +988,6 @@
    },
    {
     "ts": "2026-12-30 07:45:44",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-30 07:30:44",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1082,7 +1082,7 @@
    1768.3600000000013
   ],
   "last": {
-   "ts": "2026-12-30 08:45:44",
+   "ts": "2026-12-30 09:00:44",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1103,13 +1103,10 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3556.76 di bawah tengah band (3546.1–3574.0) · RSI 48 · Stoch 11 · MACD -1.23 · H1 bearish"
+    "note": "M15 3553.43 di bawah tengah band (3546.8–3573.5) · RSI 43 · Stoch 0 · MACD -1.59 · H1 bearish"
    }
   },
-  "fund": {
-   "bias": 0.1,
-   "note": "Berita 24 jam tidak ketemu. Emas ~US$3.760 (awal Des, turun dari high). Bank sentral (China 25 bulan) masih beli. Fed 3,5–3,75%, data terbaru kurang."
-  },
+  "fund": null,
   "calendar": [
    {
     "title": "FOMC Meeting Minutes",
@@ -1145,53 +1142,53 @@
    "M10": {
     "bias": "sideways",
     "score": 0,
-    "price": 3556.23,
-    "ema20": 3560.56,
-    "ema50": 3557.82,
-    "rsi": 43.9,
+    "price": 3553.78,
+    "ema20": 3559.91,
+    "ema50": 3557.67,
+    "rsi": 40.5,
     "n": 299,
-    "slot": 2997701,
-    "at": 1798620643290
+    "slot": 2997702,
+    "at": 1798621243477
    },
    "M15": {
     "bias": "sideways",
     "score": 0,
-    "price": 3555.87,
-    "ema20": 3559.06,
-    "ema50": 3558.14,
-    "rsi": 46.7,
+    "price": 3553.78,
+    "ema20": 3558.56,
+    "ema50": 3557.97,
+    "rsi": 43.9,
     "n": 299,
-    "slot": 1998467,
-    "at": 1798620343469
+    "slot": 1998468,
+    "at": 1798621243488
    },
    "M30": {
     "bias": "sideways",
-    "score": 1,
-    "price": 3558.95,
-    "ema20": 3557.89,
-    "ema50": 3566.43,
-    "rsi": 50,
+    "score": -1,
+    "price": 3553.78,
+    "ema20": 3557.5,
+    "ema50": 3565.94,
+    "rsi": 45.5,
     "n": 299,
-    "slot": 999233,
-    "at": 1798619443304
+    "slot": 999234,
+    "at": 1798621243495
    },
    "H1": {
     "bias": "bearish",
-    "score": -3,
-    "price": 3559.73,
-    "ema20": 3563.27,
-    "ema50": 3581.17,
-    "rsi": 43.5,
+    "score": -2,
+    "price": 3553.78,
+    "ema20": 3562.37,
+    "ema50": 3580.1,
+    "rsi": 39.8,
     "n": 299,
-    "slot": 499616,
-    "at": 1798617643535
+    "slot": 499617,
+    "at": 1798621243506
    }
   },
   "currency": "USC",
   "usd_idr": 18428.689482
  },
  "trading_ea": {
-  "at": 1798621042,
+  "at": 1798621702,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2734,7 +2731,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-30T08:58:50.805Z",
+  "at": "2026-12-30T09:08:50.800Z",
   "videos": [
    {
     "id": 369,
