@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T20:58:50.344Z",
+ "generated_at": "2026-12-30T21:08:50.339Z",
  "today": "2026-12-31",
  "week_start": "2026-12-28",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-30 20:45:43"
+   "updated_at": "2026-12-30 21:00:44"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: USD dekat 21 bulan tinggi (DXY ~106), core PCE 3,4% & bet kenaikan Fed bikin emas tertekan. Berita 24 jam terakhir belum terkonfirmasi, data gold terbatas.",
-   "updated_at": "2026-12-30 20:45:43"
+   "updated_at": "2026-12-30 21:00:44"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bearish",
-   "updated_at": "2026-12-30 20:45:43"
+   "updated_at": "2026-12-30 21:00:44"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu",
-   "updated_at": "2026-12-30 20:45:43"
+   "updated_at": "2026-12-30 21:00:44"
   },
   {
    "id": "texec",
@@ -451,6 +451,16 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-30 21:00:43",
+   "agent_id": "ttech",
+   "message": "M15 berubah arah: sideways → bearish"
+  },
+  {
+   "ts": "2026-12-30 21:00:43",
+   "agent_id": "ttech",
+   "message": "M10 berubah arah: sideways → bearish"
+  },
+  {
    "ts": "2026-12-30 20:45:43",
    "agent_id": "ttech",
    "message": "M15 berubah arah: bearish → sideways"
@@ -564,16 +574,6 @@
    "ts": "2026-12-30 13:30:44",
    "agent_id": "trisk",
    "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-  },
-  {
-   "ts": "2026-12-30 12:30:44",
-   "agent_id": "trisk",
-   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-  },
-  {
-   "ts": "2026-12-30 12:01:16",
-   "agent_id": "researcher",
-   "message": "Nemu 1 topik baru"
   }
  ],
  "chats": [
@@ -958,9 +958,14 @@
   "paused": false,
   "balance": 1768.3600000000006,
   "today_pnl": 0,
-  "price": 3523.340088,
+  "price": 3522.840088,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-30 21:00:44",
+    "decision": "NO TRADE",
+    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
+   },
    {
     "ts": "2026-12-30 20:45:43",
     "decision": "NO TRADE",
@@ -983,11 +988,6 @@
    },
    {
     "ts": "2026-12-30 19:45:44",
-    "decision": "NO TRADE",
-    "reason": "berita berdampak tinggi: FOMC Meeting Minutes (03.00 WITA)"
-   },
-   {
-    "ts": "2026-12-30 19:30:44",
     "decision": "NO TRADE",
     "reason": "berita berdampak tinggi: FOMC Meeting Minutes (03.00 WITA)"
    }
@@ -1082,7 +1082,7 @@
    1768.3600000000013
   ],
   "last": {
-   "ts": "2026-12-30 20:45:43",
+   "ts": "2026-12-30 21:00:44",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1103,13 +1103,10 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3529.21 di atas tengah band (3513.6–3534.8) · RSI 50 · Stoch 58 · MACD +1.15 · H1 bearish"
+    "note": "M15 3522.62 di bawah tengah band (3513.4–3533.6) · RSI 44 · Stoch 46 · MACD +0.59 · H1 bearish"
    }
   },
-  "fund": {
-   "bias": -0.3,
-   "note": "USD dekat 21 bulan tinggi (DXY ~106), core PCE 3,4% & bet kenaikan Fed bikin emas tertekan. Berita 24 jam terakhir belum terkonfirmasi, data gold terbatas."
-  },
+  "fund": null,
   "calendar": [
    {
     "title": "FOMC Meeting Minutes",
@@ -1143,55 +1140,55 @@
   "proposals": [],
   "tf": {
    "M10": {
-    "bias": "sideways",
-    "score": 0,
-    "price": 3529.15,
-    "ema20": 3525.24,
-    "ema50": 3530.33,
-    "rsi": 54.2,
+    "bias": "bearish",
+    "score": -2,
+    "price": 3521.85,
+    "ema20": 3524.92,
+    "ema50": 3529.99,
+    "rsi": 44.9,
     "n": 299,
-    "slot": 2997773,
-    "at": 1798663843820
+    "slot": 2997774,
+    "at": 1798664443848
    },
    "M15": {
-    "bias": "sideways",
-    "score": -1,
-    "price": 3529.45,
-    "ema20": 3527.27,
-    "ema50": 3534.88,
-    "rsi": 50.3,
+    "bias": "bearish",
+    "score": -2,
+    "price": 3521.85,
+    "ema20": 3526.75,
+    "ema50": 3534.37,
+    "rsi": 43.7,
     "n": 299,
-    "slot": 1998515,
-    "at": 1798663543619
+    "slot": 1998516,
+    "at": 1798664443863
    },
    "M30": {
     "bias": "bearish",
     "score": -3,
-    "price": 3522.89,
-    "ema20": 3532.2,
-    "ema50": 3545.6,
-    "rsi": 40.9,
+    "price": 3521.85,
+    "ema20": 3531.21,
+    "ema50": 3544.67,
+    "rsi": 40.3,
     "n": 299,
-    "slot": 999257,
-    "at": 1798662643656
+    "slot": 999258,
+    "at": 1798664443872
    },
    "H1": {
     "bias": "bearish",
     "score": -3,
-    "price": 3522.34,
-    "ema20": 3541.92,
-    "ema50": 3563.4,
-    "rsi": 37.1,
+    "price": 3521.85,
+    "ema20": 3540.01,
+    "ema50": 3561.77,
+    "rsi": 36.9,
     "n": 299,
-    "slot": 499628,
-    "at": 1798660843630
+    "slot": 499629,
+    "at": 1798664443885
    }
   },
   "currency": "USC",
   "usd_idr": 18428.689482
  },
  "trading_ea": {
-  "at": 1798664242,
+  "at": 1798664902,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2734,7 +2731,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-30T20:58:50.840Z",
+  "at": "2026-12-30T21:08:50.812Z",
   "videos": [
    {
     "id": 369,
