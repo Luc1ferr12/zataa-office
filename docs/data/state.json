@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-30T15:58:50.345Z",
- "today": "2026-12-30",
+ "generated_at": "2026-12-30T16:08:50.331Z",
+ "today": "2026-12-31",
  "week_start": "2026-12-28",
  "campaign": null,
  "agents": [
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-30 15:45:44"
+   "updated_at": "2026-12-30 16:00:44"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: USD dekat 21 bulan tinggi (DXY ~106), core PCE 3,4% & bet kenaikan Fed bikin emas tertekan. Berita 24 jam terakhir belum terkonfirmasi, data gold terbatas.",
-   "updated_at": "2026-12-30 15:45:44"
+   "updated_at": "2026-12-30 16:00:44"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bearish",
-   "updated_at": "2026-12-30 15:45:44"
+   "updated_at": "2026-12-30 16:00:44"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-30 15:45:44"
+   "updated_at": "2026-12-30 16:00:44"
   },
   {
    "id": "texec",
@@ -451,6 +451,16 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-30 16:00:43",
+   "agent_id": "ttech",
+   "message": "M60 berubah arah: sideways → bearish"
+  },
+  {
+   "ts": "2026-12-30 16:00:43",
+   "agent_id": "ttech",
+   "message": "M30 berubah arah: sideways → bearish"
+  },
+  {
    "ts": "2026-12-30 15:45:43",
    "agent_id": "ttech",
    "message": "M15 berubah arah: sideways → bearish"
@@ -564,16 +574,6 @@
    "ts": "2026-12-30 08:00:43",
    "agent_id": "ttech",
    "message": "M60 berubah arah: sideways → bearish"
-  },
-  {
-   "ts": "2026-12-30 08:00:43",
-   "agent_id": "ttech",
-   "message": "M15 berubah arah: sideways → bullish"
-  },
-  {
-   "ts": "2026-12-30 07:45:43",
-   "agent_id": "ttech",
-   "message": "M15 berubah arah: bullish → sideways"
   }
  ],
  "chats": [
@@ -937,20 +937,20 @@
  },
  "kpi_retention": {
   "cowo": {
-   "apv": 57.4,
-   "n": 6
+   "apv": 53.7,
+   "n": 5
   },
   "history": {
    "apv": 45.5,
-   "n": 8
+   "n": 7
   },
   "marvel": {
-   "apv": 50.3,
-   "n": 6
+   "apv": 52,
+   "n": 5
   },
   "story": {
-   "apv": 46.8,
-   "n": 6
+   "apv": 47,
+   "n": 5
   }
  },
  "trading": {
@@ -958,9 +958,14 @@
   "paused": false,
   "balance": 1768.3600000000006,
   "today_pnl": 0,
-  "price": 3536.189941,
+  "price": 3532.27002,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-30 16:00:44",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-30 15:45:44",
     "decision": "NO TRADE",
@@ -983,11 +988,6 @@
    },
    {
     "ts": "2026-12-30 14:45:44",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-30 14:30:44",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1082,7 +1082,7 @@
    1768.3600000000013
   ],
   "last": {
-   "ts": "2026-12-30 15:45:44",
+   "ts": "2026-12-30 16:00:44",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1103,7 +1103,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3543.66 di atas tengah band (3519.7–3559.1) · RSI 49 · Stoch 63 · MACD +1.64 · H1 bearish"
+    "note": "M15 3537.81 di bawah tengah band (3519.5–3558.6) · RSI 44 · Stoch 51 · MACD +0.84 · H1 bearish"
    }
   },
   "fund": {
@@ -1145,53 +1145,53 @@
    "M10": {
     "bias": "sideways",
     "score": -1,
-    "price": 3541.79,
-    "ema20": 3543.11,
-    "ema50": 3544.87,
-    "rsi": 48.4,
+    "price": 3540.9,
+    "ema20": 3542.9,
+    "ema50": 3544.71,
+    "rsi": 47.3,
     "n": 299,
-    "slot": 2997743,
-    "at": 1798645843669
+    "slot": 2997744,
+    "at": 1798646443505
    },
    "M15": {
     "bias": "bearish",
     "score": -2,
-    "price": 3541.53,
-    "ema20": 3543.55,
-    "ema50": 3547.38,
-    "rsi": 47.4,
+    "price": 3540.9,
+    "ema20": 3543.3,
+    "ema50": 3547.13,
+    "rsi": 46.8,
     "n": 299,
-    "slot": 1998495,
-    "at": 1798645543675
+    "slot": 1998496,
+    "at": 1798646443517
    },
    "M30": {
-    "bias": "sideways",
-    "score": 0,
-    "price": 3548.64,
-    "ema20": 3545.85,
-    "ema50": 3555.98,
-    "rsi": 50.5,
+    "bias": "bearish",
+    "score": -2,
+    "price": 3540.9,
+    "ema20": 3545.38,
+    "ema50": 3555.39,
+    "rsi": 45.3,
     "n": 299,
-    "slot": 999247,
-    "at": 1798644643508
+    "slot": 999248,
+    "at": 1798646443524
    },
    "H1": {
-    "bias": "sideways",
-    "score": 0,
-    "price": 3553.85,
-    "ema20": 3552.78,
-    "ema50": 3571.77,
-    "rsi": 47.7,
+    "bias": "bearish",
+    "score": -2,
+    "price": 3540.9,
+    "ema20": 3551.65,
+    "ema50": 3570.56,
+    "rsi": 41.4,
     "n": 299,
-    "slot": 499623,
-    "at": 1798642843695
+    "slot": 499624,
+    "at": 1798646443539
    }
   },
   "currency": "USC",
   "usd_idr": 18428.689482
  },
  "trading_ea": {
-  "at": 1798646302,
+  "at": 1798646902,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2734,7 +2734,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-30T15:58:50.822Z",
+  "at": "2026-12-30T16:08:50.795Z",
   "videos": [
    {
     "id": 369,
@@ -2793,26 +2793,6 @@
     "level": "bad",
     "key": "history",
     "text": "Zaa History: render gagal di laptop — #375 Raja Ini Takut Sama Pria Bersandal Sebelah"
-   },
-   {
-    "level": "warn",
-    "key": "history",
-    "text": "Zaa History: belum ada Shorts buat hari ini"
-   },
-   {
-    "level": "warn",
-    "key": "story",
-    "text": "Zaa Story: belum ada Shorts buat hari ini"
-   },
-   {
-    "level": "warn",
-    "key": "marvel",
-    "text": "Marvel Talk: belum ada Shorts buat hari ini"
-   },
-   {
-    "level": "warn",
-    "key": "cowo",
-    "text": "Cowo Bingung: belum ada Shorts buat hari ini"
    }
   ],
   "ctl": {
