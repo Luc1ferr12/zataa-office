@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T16:58:50.333Z",
+ "generated_at": "2026-12-30T17:08:50.335Z",
  "today": "2026-12-31",
  "week_start": "2026-12-28",
  "campaign": null,
@@ -98,15 +98,15 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-30 16:45:44"
+   "updated_at": "2026-12-30 17:00:44"
   },
   {
    "id": "tresearch",
    "name": "Davina",
    "title": "Research & Fundamental",
    "status": "done",
-   "current_task": "Fundamental: USD dekat 21 bulan tinggi (DXY ~106), core PCE 3,4% & bet kenaikan Fed bikin emas tertekan. Berita 24 jam terakhir belum terkonfirmasi, data gold terbatas.",
-   "updated_at": "2026-12-30 16:45:44"
+   "current_task": "Waspada rilis FOMC Meeting Minutes (03.00 WITA)",
+   "updated_at": "2026-12-30 17:00:44"
   },
   {
    "id": "ttech",
@@ -114,15 +114,15 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bearish",
-   "updated_at": "2026-12-30 16:45:44"
+   "updated_at": "2026-12-30 17:00:44"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-30 16:45:44"
+   "current_task": "NO TRADE: berita berdampak tinggi: FOMC Meeting Minutes (03.00 WITA)",
+   "updated_at": "2026-12-30 17:00:44"
   },
   {
    "id": "texec",
@@ -451,6 +451,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-30 17:00:43",
+   "agent_id": "ttech",
+   "message": "M15 berubah arah: bearish → sideways"
+  },
+  {
    "ts": "2026-12-30 16:50:43",
    "agent_id": "ttech",
    "message": "M10 berubah arah: sideways → bearish"
@@ -569,11 +574,6 @@
    "ts": "2026-12-30 08:10:43",
    "agent_id": "ttech",
    "message": "M10 berubah arah: sideways → bullish"
-  },
-  {
-   "ts": "2026-12-30 08:01:22",
-   "agent_id": "dir",
-   "message": "Sesi sore 30 Des: 0 ide dipilih, rumor farewell EVOS dipantau sesi malam"
   }
  ],
  "chats": [
@@ -958,9 +958,14 @@
   "paused": false,
   "balance": 1768.3600000000006,
   "today_pnl": 0,
-  "price": 3523.840088,
+  "price": 3519.659912,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-30 17:00:44",
+    "decision": "NO TRADE",
+    "reason": "berita berdampak tinggi: FOMC Meeting Minutes (03.00 WITA)"
+   },
    {
     "ts": "2026-12-30 16:45:44",
     "decision": "NO TRADE",
@@ -983,11 +988,6 @@
    },
    {
     "ts": "2026-12-30 15:45:44",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-30 15:30:44",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1082,7 +1082,7 @@
    1768.3600000000013
   ],
   "last": {
-   "ts": "2026-12-30 16:45:44",
+   "ts": "2026-12-30 17:00:44",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1091,19 +1091,19 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
+   "reason": "berita berdampak tinggi: FOMC Meeting Minutes (03.00 WITA)",
    "fund": {
     "bias": -0.3,
     "note": "USD dekat 21 bulan tinggi (DXY ~106), core PCE 3,4% & bet kenaikan Fed bikin emas tertekan. Berita 24 jam terakhir belum terkonfirmasi, data gold terbatas.",
     "danger": null,
-    "blackout": null
+    "blackout": "FOMC Meeting Minutes (03.00 WITA)"
    },
    "tech": {
     "bias": "bearish",
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3526.58 di bawah tengah band (3514.7–3558.7) · RSI 37 · Stoch 12 · MACD -1.38 · H1 bearish"
+    "note": "M15 3521.64 di bawah tengah band (3512.5–3559.1) · RSI 34 · Stoch 8 · MACD -1.80 · H1 bearish"
    }
   },
   "fund": {
@@ -1145,53 +1145,53 @@
    "M10": {
     "bias": "bearish",
     "score": -2,
-    "price": 3525.86,
-    "ema20": 3536.64,
-    "ema50": 3541.52,
-    "rsi": 35.2,
+    "price": 3524.89,
+    "ema20": 3535.52,
+    "ema50": 3540.87,
+    "rsi": 34.4,
     "n": 299,
-    "slot": 2997749,
-    "at": 1798649443693
+    "slot": 2997750,
+    "at": 1798650043544
    },
    "M15": {
-    "bias": "bearish",
-    "score": -2,
-    "price": 3527.37,
-    "ema20": 3539.04,
-    "ema50": 3544.84,
-    "rsi": 37.8,
+    "bias": "sideways",
+    "score": -1,
+    "price": 3524.89,
+    "ema20": 3537.69,
+    "ema50": 3544.06,
+    "rsi": 36.1,
     "n": 299,
-    "slot": 1998499,
-    "at": 1798649143712
+    "slot": 1998500,
+    "at": 1798650043555
    },
    "M30": {
     "bias": "bearish",
     "score": -3,
-    "price": 3524.79,
-    "ema20": 3543.42,
-    "ema50": 3554.19,
-    "rsi": 36.8,
+    "price": 3524.89,
+    "ema20": 3541.65,
+    "ema50": 3553.04,
+    "rsi": 36.9,
     "n": 299,
-    "slot": 999249,
-    "at": 1798648243796
+    "slot": 999250,
+    "at": 1798650043564
    },
    "H1": {
     "bias": "bearish",
     "score": -2,
-    "price": 3540.9,
-    "ema20": 3551.65,
-    "ema50": 3570.56,
-    "rsi": 41.4,
+    "price": 3524.89,
+    "ema20": 3549.1,
+    "ema50": 3568.77,
+    "rsi": 35.1,
     "n": 299,
-    "slot": 499624,
-    "at": 1798646443539
+    "slot": 499625,
+    "at": 1798650043576
    }
   },
   "currency": "USC",
   "usd_idr": 18428.689482
  },
  "trading_ea": {
-  "at": 1798649902,
+  "at": 1798650502,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2734,7 +2734,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-30T16:58:50.812Z",
+  "at": "2026-12-30T17:08:50.809Z",
   "videos": [
    {
     "id": 369,
