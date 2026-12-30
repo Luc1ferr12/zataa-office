@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T01:58:50.317Z",
+ "generated_at": "2026-12-30T02:08:50.326Z",
  "today": "2026-12-30",
  "week_start": "2026-12-28",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-30 01:45:43"
+   "updated_at": "2026-12-30 02:00:44"
   },
   {
    "id": "tresearch",
@@ -106,23 +106,23 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Berita 24 jam tidak ketemu. Emas ~US$3.760 (awal Des, turun dari high). Bank sentral (China 25 bulan) masih beli. Fed 3,5–3,75%, data terbaru kurang.",
-   "updated_at": "2026-12-30 01:45:43"
+   "updated_at": "2026-12-30 02:00:44"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Setup BUY di band (divergensi)",
-   "updated_at": "2026-12-30 01:45:43"
+   "current_task": "Belum ada pantulan band · H1 bearish",
+   "updated_at": "2026-12-30 02:00:44"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: setup BUY di band, konfirmasi baru 1/2 (divergensi) · sesi Asia",
-   "updated_at": "2026-12-30 01:45:43"
+   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (sesi Asia)",
+   "updated_at": "2026-12-30 02:00:44"
   },
   {
    "id": "texec",
@@ -897,7 +897,7 @@
    "yt_posted": 14,
    "yt_pending": 2,
    "yt_scheduled": 0,
-   "views": 6633,
+   "views": 6634,
    "likes": 94,
    "comments": 2,
    "shares": 0,
@@ -908,7 +908,7 @@
      "title": "Peta Jalan Tim FF ke Global Finals 2027: Dari Kota ke Dunia",
      "format": "video",
      "pillar": "news",
-     "views": 1296
+     "views": 1297
     },
     {
      "title": "Danau Toba Lahir dari Kutukan atau Letusan Raksasa?",
@@ -958,9 +958,14 @@
   "paused": false,
   "balance": 1768.3600000000006,
   "today_pnl": 0,
-  "price": 3556.300049,
+  "price": 3549.530029,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-30 02:00:44",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+   },
    {
     "ts": "2026-12-30 01:45:43",
     "decision": "NO TRADE",
@@ -983,11 +988,6 @@
    },
    {
     "ts": "2026-12-30 00:45:44",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-   },
-   {
-    "ts": "2026-12-30 00:30:44",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
    }
@@ -1082,7 +1082,7 @@
    1768.3600000000013
   ],
   "last": {
-   "ts": "2026-12-30 01:45:43",
+   "ts": "2026-12-30 02:00:44",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1091,7 +1091,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "setup BUY di band, konfirmasi baru 1/2 (divergensi) · sesi Asia",
+   "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)",
    "fund": {
     "bias": 0.1,
     "note": "Berita 24 jam tidak ketemu. Emas ~US$3.760 (awal Des, turun dari high). Bank sentral (China 25 bulan) masih beli. Fed 3,5–3,75%, data terbaru kurang.",
@@ -1100,12 +1100,10 @@
    },
    "tech": {
     "bias": "bearish",
-    "score": 1,
-    "trigger": "buy",
-    "confirm": [
-     "divergensi"
-    ],
-    "note": "M15 3549.62 di atas tengah band (3534.6–3551.3) · RSI 52 · Stoch 67 · MACD +1.91 · H1 bearish · setup BUY (divergensi)"
+    "score": 0,
+    "trigger": null,
+    "confirm": [],
+    "note": "M15 3556.04 di atas band atas (3532.7–3555.2) · RSI 58 · Stoch 96 · MACD +2.60 · H1 bearish"
    }
   },
   "fund": {
@@ -1147,53 +1145,53 @@
    "M10": {
     "bias": "sideways",
     "score": 0,
-    "price": 3551.33,
-    "ema20": 3543.02,
-    "ema50": 3549.62,
-    "rsi": 59.8,
+    "price": 3554.42,
+    "ema20": 3544.1,
+    "ema50": 3549.81,
+    "rsi": 62.9,
     "n": 299,
-    "slot": 2997659,
-    "at": 1798595443112
+    "slot": 2997660,
+    "at": 1798596043100
    },
    "M15": {
     "bias": "sideways",
-    "score": 1,
-    "price": 3551.55,
-    "ema20": 3544.8,
-    "ema50": 3556.88,
-    "rsi": 54.5,
+    "score": 0,
+    "price": 3554.42,
+    "ema20": 3545.72,
+    "ema50": 3556.78,
+    "rsi": 57.1,
     "n": 299,
-    "slot": 1998439,
-    "at": 1798595143092
+    "slot": 1998440,
+    "at": 1798596043111
    },
    "M30": {
     "bias": "sideways",
-    "score": -1,
-    "price": 3537.06,
-    "ema20": 3552.75,
-    "ema50": 3572.27,
-    "rsi": 29.2,
+    "score": 1,
+    "price": 3554.42,
+    "ema20": 3552.91,
+    "ema50": 3571.57,
+    "rsi": 47,
     "n": 299,
-    "slot": 999219,
-    "at": 1798594243105
+    "slot": 999220,
+    "at": 1798596043119
    },
    "H1": {
     "bias": "bearish",
     "score": -3,
-    "price": 3548.2,
-    "ema20": 3567.67,
-    "ema50": 3588.52,
-    "rsi": 28.5,
+    "price": 3554.42,
+    "ema20": 3566.4,
+    "ema50": 3587.18,
+    "rsi": 35.1,
     "n": 299,
-    "slot": 499609,
-    "at": 1798592443099
+    "slot": 499610,
+    "at": 1798596043131
    }
   },
   "currency": "USC",
   "usd_idr": 18428.689482
  },
  "trading_ea": {
-  "at": 1798595902,
+  "at": 1798596442,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2736,7 +2734,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-30T01:58:50.793Z",
+  "at": "2026-12-30T02:08:50.793Z",
   "videos": [
    {
     "id": 369,
@@ -2788,9 +2786,9 @@
     "key": "esports",
     "title": "Peta Jalan Tim FF ke Global Finals 2027: Dari Kota ke Dunia",
     "posted_at": "2026-12-23T05:33:52.000Z",
-    "yt": 702,
+    "yt": 703,
     "tt": 594,
-    "total": 1296,
+    "total": 1297,
     "likeRate": 1.3,
     "apv": null,
     "v24": 589,
@@ -2885,6 +2883,26 @@
     "level": "bad",
     "key": "history",
     "text": "Zaa History: render gagal di laptop — #375 Raja Ini Takut Sama Pria Bersandal Sebelah"
+   },
+   {
+    "level": "warn",
+    "key": "history",
+    "text": "Zaa History: belum ada Shorts buat hari ini"
+   },
+   {
+    "level": "warn",
+    "key": "story",
+    "text": "Zaa Story: belum ada Shorts buat hari ini"
+   },
+   {
+    "level": "warn",
+    "key": "marvel",
+    "text": "Marvel Talk: belum ada Shorts buat hari ini"
+   },
+   {
+    "level": "warn",
+    "key": "cowo",
+    "text": "Cowo Bingung: belum ada Shorts buat hari ini"
    }
   ],
   "ctl": {
