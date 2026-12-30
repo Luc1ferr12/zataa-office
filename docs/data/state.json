@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T22:58:50.344Z",
+ "generated_at": "2026-12-30T23:08:50.346Z",
  "today": "2026-12-31",
  "week_start": "2026-12-28",
  "campaign": null,
@@ -17,16 +17,16 @@
    "name": "Andre",
    "title": "Marketing Director",
    "status": "done",
-   "current_task": "Pilih ide sesi malam",
-   "updated_at": "2026-12-30 12:01:09"
+   "current_task": "Sesi pagi 31 Des: pilih 0, preview M8 1-2 Jan",
+   "updated_at": "2026-12-30 23:01:19"
   },
   {
    "id": "researcher",
    "name": "Salsa",
    "title": "Researcher",
    "status": "done",
-   "current_task": "Riset berita hangat sesi malam",
-   "updated_at": "2026-12-30 12:01:09"
+   "current_task": "Riset sesi pagi 31 Des (sepi, 0 ide layak)",
+   "updated_at": "2026-12-30 23:01:19"
   },
   {
    "id": "copywriter",
@@ -98,15 +98,15 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-30 21:45:43"
+   "updated_at": "2026-12-30 23:01:02"
   },
   {
    "id": "tresearch",
    "name": "Davina",
    "title": "Research & Fundamental",
    "status": "done",
-   "current_task": "Fundamental: netral (belum ada ringkasan hari ini)",
-   "updated_at": "2026-12-30 21:45:43"
+   "current_task": "Fundamental: Fed hike 25bps ke 4–4,25% (9 Des), sinyal hike lanjut = bearish emas. Berita 24 jam terakhir tak ketemu; geopolitik & DXY belum terverifikasi.",
+   "updated_at": "2026-12-30 23:01:02"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bearish",
-   "updated_at": "2026-12-30 21:45:43"
+   "updated_at": "2026-12-30 23:01:02"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu",
-   "updated_at": "2026-12-30 21:45:43"
+   "updated_at": "2026-12-30 23:01:02"
   },
   {
    "id": "texec",
@@ -451,6 +451,26 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-30 23:02:29",
+   "agent_id": "bdir",
+   "message": "31 Des: Shorts baru ditahan lagi (hari ke-6), suara laptop gagal: ElevenLabs sisa 6% (2.120 karakter, reset 23 Des nggak jalan), VoxCPM vox.py error."
+  },
+  {
+   "ts": "2026-12-30 23:01:19",
+   "agent_id": "researcher",
+   "message": "Nemu 1 topik baru"
+  },
+  {
+   "ts": "2026-12-30 23:01:02",
+   "agent_id": "trisk",
+   "message": "NO TRADE · jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
+  },
+  {
+   "ts": "2026-12-30 23:00:43",
+   "agent_id": "ttech",
+   "message": "M15 berubah arah: bearish → sideways"
+  },
+  {
    "ts": "2026-12-30 21:50:43",
    "agent_id": "ttech",
    "message": "M10 berubah arah: bearish → sideways"
@@ -554,29 +574,23 @@
    "ts": "2026-12-30 15:45:43",
    "agent_id": "ttech",
    "message": "M15 berubah arah: sideways → bearish"
-  },
-  {
-   "ts": "2026-12-30 15:30:44",
-   "agent_id": "trisk",
-   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-  },
-  {
-   "ts": "2026-12-30 15:00:43",
-   "agent_id": "ttech",
-   "message": "M60 berubah arah: bearish → sideways"
-  },
-  {
-   "ts": "2026-12-30 14:30:44",
-   "agent_id": "trisk",
-   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-  },
-  {
-   "ts": "2026-12-30 14:15:43",
-   "agent_id": "ttech",
-   "message": "M15 berubah arah: bearish → sideways"
   }
  ],
  "chats": [
+  {
+   "ts": "2026-12-30 23:02:29",
+   "agent_id": "dir",
+   "to_id": null,
+   "kind": "santai",
+   "message": "Malam tahun baru pada ke mana? Kantor tetap nyala ya, siapa tahu ada transfer dadakan."
+  },
+  {
+   "ts": "2026-12-30 23:01:19",
+   "agent_id": "researcher",
+   "to_id": "copywriter",
+   "kind": "oper",
+   "message": "Tiara, bahan buat \"Riset sesi pagi 31 Des (sepi, 0 ide layak)\" udah aku rangkum + sumbernya. Tinggal kamu racik captionnya ✍️"
+  },
   {
    "ts": "2026-12-30 12:01:09",
    "agent_id": "dir",
@@ -842,20 +856,6 @@
    "to_id": "dir",
    "kind": "oper",
    "message": "Laporan harian marketing udah aku kirim ke Bos, 0 konten tayang hari ini 📊"
-  },
-  {
-   "ts": "2026-12-25 04:01:17",
-   "agent_id": "dir",
-   "to_id": "researcher",
-   "kind": "oper",
-   "message": "Salsa, plan minggu ini udah aku taruh ya. Fokus \"Ide KIC 2026 dikirim ke Owner\". Tolong cariin bahan beritanya 🙏"
-  },
-  {
-   "ts": "2026-12-25 04:01:16",
-   "agent_id": "researcher",
-   "to_id": "copywriter",
-   "kind": "oper",
-   "message": "Riset \"Riset siang 25 Des: KIC 2026 HoK\" beres, udah dicek 2 sumber. Tiara, lanjut ya~"
   }
  ],
  "stats": {
@@ -958,9 +958,14 @@
   "paused": false,
   "balance": 1768.3600000000006,
   "today_pnl": 0,
-  "price": 3526.47998,
+  "price": 3524,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-30 23:01:02",
+    "decision": "NO TRADE",
+    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
+   },
    {
     "ts": "2026-12-30 21:45:43",
     "decision": "NO TRADE",
@@ -983,11 +988,6 @@
    },
    {
     "ts": "2026-12-30 20:45:43",
-    "decision": "NO TRADE",
-    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
-   },
-   {
-    "ts": "2026-12-30 20:30:44",
     "decision": "NO TRADE",
     "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
    }
@@ -1082,7 +1082,7 @@
    1768.3600000000013
   ],
   "last": {
-   "ts": "2026-12-30 21:45:43",
+   "ts": "2026-12-30 23:01:02",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1093,8 +1093,8 @@
    "risk_usd": null,
    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu",
    "fund": {
-    "bias": 0,
-    "note": "netral (belum ada ringkasan hari ini)",
+    "bias": -0.4,
+    "note": "Fed hike 25bps ke 4–4,25% (9 Des), sinyal hike lanjut = bearish emas. Berita 24 jam terakhir tak ketemu; geopolitik & DXY belum terverifikasi.",
     "danger": null,
     "blackout": null
    },
@@ -1103,10 +1103,13 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3523.25 di atas tengah band (3513.3–3533.0) · RSI 45 · Stoch 27 · MACD +0.56 · H1 bearish"
+    "note": "M15 3526.33 di atas tengah band (3513.6–3533.6) · RSI 49 · Stoch 37 · MACD +0.88 · H1 bearish"
    }
   },
-  "fund": null,
+  "fund": {
+   "bias": -0.4,
+   "note": "Fed hike 25bps ke 4–4,25% (9 Des), sinyal hike lanjut = bearish emas. Berita 24 jam terakhir tak ketemu; geopolitik & DXY belum terverifikasi."
+  },
   "calendar": [],
   "ea": {
    "connected": false,
@@ -1132,53 +1135,53 @@
    "M10": {
     "bias": "sideways",
     "score": 0,
-    "price": 3525.49,
-    "ema20": 3524.18,
-    "ema50": 3528.72,
-    "rsi": 50.8,
+    "price": 3526.48,
+    "ema20": 3524.4,
+    "ema50": 3528.63,
+    "rsi": 52.2,
     "n": 299,
-    "slot": 2997779,
-    "at": 1798667443828
+    "slot": 2997786,
+    "at": 1798671643866
    },
    "M15": {
-    "bias": "bearish",
-    "score": -2,
-    "price": 3523.16,
-    "ema20": 3525.8,
-    "ema50": 3533.09,
-    "rsi": 45.4,
+    "bias": "sideways",
+    "score": 0,
+    "price": 3526.48,
+    "ema20": 3525.86,
+    "ema50": 3532.84,
+    "rsi": 49,
     "n": 299,
-    "slot": 1998519,
-    "at": 1798667143661
+    "slot": 1998524,
+    "at": 1798671643879
    },
    "M30": {
     "bias": "bearish",
     "score": -2,
-    "price": 3522.22,
-    "ema20": 3530.35,
-    "ema50": 3543.79,
-    "rsi": 40.6,
+    "price": 3526.48,
+    "ema20": 3529.98,
+    "ema50": 3543.11,
+    "rsi": 44.5,
     "n": 299,
-    "slot": 999259,
-    "at": 1798666243837
+    "slot": 999262,
+    "at": 1798671643888
    },
    "H1": {
     "bias": "bearish",
     "score": -3,
-    "price": 3521.85,
-    "ema20": 3540.01,
-    "ema50": 3561.77,
-    "rsi": 36.9,
+    "price": 3526.48,
+    "ema20": 3538.72,
+    "ema50": 3560.39,
+    "rsi": 39.9,
     "n": 299,
-    "slot": 499629,
-    "at": 1798664443885
+    "slot": 499631,
+    "at": 1798671643910
    }
   },
   "currency": "USC",
   "usd_idr": 18428.689482
  },
  "trading_ea": {
-  "at": 1798671502,
+  "at": 1798672102,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2721,7 +2724,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-30T22:58:50.840Z",
+  "at": "2026-12-30T23:08:50.830Z",
   "videos": [
    {
     "id": 369,
