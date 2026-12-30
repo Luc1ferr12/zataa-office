@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T17:28:50.341Z",
+ "generated_at": "2026-12-30T17:38:50.335Z",
  "today": "2026-12-31",
  "week_start": "2026-12-28",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-30 17:15:44"
+   "updated_at": "2026-12-30 17:30:44"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Waspada rilis FOMC Meeting Minutes (03.00 WITA)",
-   "updated_at": "2026-12-30 17:15:44"
+   "updated_at": "2026-12-30 17:30:44"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 bearish",
-   "updated_at": "2026-12-30 17:15:44"
+   "updated_at": "2026-12-30 17:30:44"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: berita berdampak tinggi: FOMC Meeting Minutes (03.00 WITA)",
-   "updated_at": "2026-12-30 17:15:44"
+   "updated_at": "2026-12-30 17:30:44"
   },
   {
    "id": "texec",
@@ -451,6 +451,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-30 17:30:44",
+   "agent_id": "trisk",
+   "message": "NO TRADE · berita berdampak tinggi: FOMC Meeting Minutes (03.00 WITA)"
+  },
+  {
    "ts": "2026-12-30 17:00:43",
    "agent_id": "ttech",
    "message": "M15 berubah arah: bearish → sideways"
@@ -569,11 +574,6 @@
    "ts": "2026-12-30 08:20:43",
    "agent_id": "ttech",
    "message": "M10 berubah arah: bullish → sideways"
-  },
-  {
-   "ts": "2026-12-30 08:10:43",
-   "agent_id": "ttech",
-   "message": "M10 berubah arah: sideways → bullish"
   }
  ],
  "chats": [
@@ -958,9 +958,14 @@
   "paused": false,
   "balance": 1768.3600000000006,
   "today_pnl": 0,
-  "price": 3517.949951,
+  "price": 3517.300049,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-30 17:30:44",
+    "decision": "NO TRADE",
+    "reason": "berita berdampak tinggi: FOMC Meeting Minutes (03.00 WITA)"
+   },
    {
     "ts": "2026-12-30 17:15:44",
     "decision": "NO TRADE",
@@ -983,11 +988,6 @@
    },
    {
     "ts": "2026-12-30 16:15:44",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-30 16:00:44",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1082,7 +1082,7 @@
    1768.3600000000013
   ],
   "last": {
-   "ts": "2026-12-30 17:15:44",
+   "ts": "2026-12-30 17:30:44",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1103,7 +1103,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3520.75 di bawah tengah band (3510.6–3559.6) · RSI 33 · Stoch 10 · MACD -1.95 · H1 bearish"
+    "note": "M15 3518.00 di bawah tengah band (3508.1–3560.5) · RSI 32 · Stoch 6 · MACD -2.18 · H1 bearish"
    }
   },
   "fund": {
@@ -1145,35 +1145,35 @@
    "M10": {
     "bias": "bearish",
     "score": -2,
-    "price": 3519.28,
-    "ema20": 3532.71,
-    "ema50": 3539.27,
-    "rsi": 30,
+    "price": 3517.39,
+    "ema20": 3531.25,
+    "ema50": 3538.41,
+    "rsi": 28.6,
     "n": 299,
-    "slot": 2997752,
-    "at": 1798651243721
+    "slot": 2997753,
+    "at": 1798651843721
    },
    "M15": {
     "bias": "sideways",
     "score": -1,
-    "price": 3520.94,
-    "ema20": 3536.1,
-    "ema50": 3543.15,
-    "rsi": 33.6,
+    "price": 3517.39,
+    "ema20": 3534.32,
+    "ema50": 3542.14,
+    "rsi": 31.5,
     "n": 299,
-    "slot": 1998501,
-    "at": 1798650943702
+    "slot": 1998502,
+    "at": 1798651843732
    },
    "M30": {
     "bias": "bearish",
     "score": -3,
-    "price": 3524.89,
-    "ema20": 3541.65,
-    "ema50": 3553.04,
-    "rsi": 36.9,
+    "price": 3517.39,
+    "ema20": 3539.34,
+    "ema50": 3551.64,
+    "rsi": 33.5,
     "n": 299,
-    "slot": 999250,
-    "at": 1798650043564
+    "slot": 999251,
+    "at": 1798651843740
    },
    "H1": {
     "bias": "bearish",
@@ -1191,7 +1191,7 @@
   "usd_idr": 18428.689482
  },
  "trading_ea": {
-  "at": 1798651642,
+  "at": 1798652242,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2734,7 +2734,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-30T17:28:50.849Z",
+  "at": "2026-12-30T17:38:50.800Z",
   "videos": [
    {
     "id": 369,
