@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T10:58:50.402Z",
+ "generated_at": "2026-12-31T11:08:50.398Z",
  "today": "2026-12-31",
  "week_start": "2026-12-28",
  "campaign": null,
@@ -98,31 +98,31 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-31 10:45:45"
+   "updated_at": "2026-12-31 11:01:02"
   },
   {
    "id": "tresearch",
    "name": "Davina",
    "title": "Research & Fundamental",
    "status": "done",
-   "current_task": "Fundamental: netral (belum ada ringkasan hari ini)",
-   "updated_at": "2026-12-31 10:45:45"
+   "current_task": "Fundamental: Fed naik 25bp ke 4,00-4,25% (9 Des), PCE inti 3,4% hawkish. Berita 24 jam tak terverifikasi, data emas terakhir Okt 2026.",
+   "updated_at": "2026-12-31 11:01:02"
   },
   {
    "id": "ttech",
    "name": "Keira",
    "title": "Technical Analysis",
    "status": "done",
-   "current_task": "Setup BUY di band (tanpa konfirmasi)",
-   "updated_at": "2026-12-31 10:45:45"
+   "current_task": "Belum ada pantulan band · H1 bearish",
+   "updated_at": "2026-12-31 11:01:02"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: setup BUY di band, konfirmasi baru 0/3 (-) · London–NY (mode aman)",
-   "updated_at": "2026-12-31 10:45:45"
+   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
+   "updated_at": "2026-12-31 11:01:02"
   },
   {
    "id": "texec",
@@ -578,6 +578,13 @@
  ],
  "chats": [
   {
+   "ts": "2026-12-31 11:00:52",
+   "agent_id": "analyst",
+   "to_id": "dir",
+   "kind": "oper",
+   "message": "Laporan harian marketing udah aku kirim ke Bos, 0 konten tayang hari ini 📊"
+  },
+  {
    "ts": "2026-12-31 08:01:18",
    "agent_id": "researcher",
    "to_id": "copywriter",
@@ -849,13 +856,6 @@
    "to_id": "copywriter",
    "kind": "oper",
    "message": "Tiara, bahan buat \"Riset pagi: sepi, nol berita layak\" udah aku rangkum + sumbernya. Tinggal kamu racik captionnya ✍️"
-  },
-  {
-   "ts": "2026-12-25 23:00:18",
-   "agent_id": "treport",
-   "to_id": "tdir",
-   "kind": "oper",
-   "message": "Paper belum lolos syarat live, udah kulaporin ke Bos"
   }
  ],
  "stats": {
@@ -958,9 +958,14 @@
   "paused": false,
   "balance": 1768.3600000000006,
   "today_pnl": 0,
-  "price": 3550.100098,
+  "price": 3555.409912,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-31 11:01:02",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-31 10:45:45",
     "decision": "NO TRADE",
@@ -983,11 +988,6 @@
    },
    {
     "ts": "2026-12-31 09:45:45",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-31 09:30:45",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1082,7 +1082,7 @@
    1768.3600000000013
   ],
   "last": {
-   "ts": "2026-12-31 10:45:45",
+   "ts": "2026-12-31 11:01:02",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1091,22 +1091,25 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "setup BUY di band, konfirmasi baru 0/3 (-) · London–NY (mode aman)",
+   "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
    "fund": {
-    "bias": 0,
-    "note": "netral (belum ada ringkasan hari ini)",
+    "bias": -0.3,
+    "note": "Fed naik 25bp ke 4,00-4,25% (9 Des), PCE inti 3,4% hawkish. Berita 24 jam tak terverifikasi, data emas terakhir Okt 2026.",
     "danger": null,
     "blackout": null
    },
    "tech": {
     "bias": "bearish",
     "score": 0,
-    "trigger": "buy",
+    "trigger": null,
     "confirm": [],
-    "note": "M15 3553.30 di bawah tengah band (3550.6–3575.7) · RSI 43 · Stoch 7 · MACD -2.46 · H1 bearish · setup BUY (tanpa konfirmasi)"
+    "note": "M15 3550.74 di bawah tengah band (3547.6–3576.5) · RSI 41 · Stoch 5 · MACD -2.70 · H1 bearish"
    }
   },
-  "fund": null,
+  "fund": {
+   "bias": -0.3,
+   "note": "Fed naik 25bp ke 4,00-4,25% (9 Des), PCE inti 3,4% hawkish. Berita 24 jam tak terverifikasi, data emas terakhir Okt 2026."
+  },
   "calendar": [],
   "ea": {
    "connected": false,
@@ -1132,53 +1135,53 @@
    "M10": {
     "bias": "sideways",
     "score": 1,
-    "price": 3553.65,
-    "ema20": 3560.93,
-    "ema50": 3558.78,
-    "rsi": 40,
+    "price": 3549.04,
+    "ema20": 3559.8,
+    "ema50": 3558.39,
+    "rsi": 35.8,
     "n": 299,
-    "slot": 2997857,
-    "at": 1798714244043
+    "slot": 2997858,
+    "at": 1798714844064
    },
    "M15": {
     "bias": "sideways",
     "score": 1,
-    "price": 3551.32,
-    "ema20": 3561.54,
-    "ema50": 3555.22,
-    "rsi": 41.2,
+    "price": 3549.04,
+    "ema20": 3560.35,
+    "ema50": 3554.98,
+    "rsi": 39.4,
     "n": 299,
-    "slot": 1998571,
-    "at": 1798713944237
+    "slot": 1998572,
+    "at": 1798714844077
    },
    "M30": {
     "bias": "sideways",
-    "score": 0,
-    "price": 3551.62,
-    "ema20": 3557.54,
-    "ema50": 3551.63,
-    "rsi": 48.1,
+    "score": 1,
+    "price": 3549.04,
+    "ema20": 3556.73,
+    "ema50": 3551.53,
+    "rsi": 46.6,
     "n": 299,
-    "slot": 999285,
-    "at": 1798713044234
+    "slot": 999286,
+    "at": 1798714844085
    },
    "H1": {
     "bias": "sideways",
-    "score": 1,
-    "price": 3565.49,
-    "ema20": 3552.05,
-    "ema50": 3559.02,
-    "rsi": 56.8,
+    "score": -1,
+    "price": 3549.04,
+    "ema20": 3551.76,
+    "ema50": 3558.63,
+    "rsi": 48.8,
     "n": 299,
-    "slot": 499642,
-    "at": 1798711244051
+    "slot": 499643,
+    "at": 1798714844125
    }
   },
   "currency": "USC",
   "usd_idr": 18428.689482
  },
  "trading_ea": {
-  "at": 1798714702,
+  "at": 1798715302,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2721,7 +2724,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-31T10:58:50.892Z",
+  "at": "2026-12-31T11:08:50.901Z",
   "videos": [
    {
     "id": 369,
@@ -2734,24 +2737,9 @@
     "likeRate": 0,
     "apv": 39.59,
     "v24": 171,
-    "median": 445,
+    "median": 441.5,
     "flag": "flop",
     "url": "https://youtube.com/shorts/VBhwsszD6Vs"
-   },
-   {
-    "id": 365,
-    "key": "history",
-    "title": "Julius Caesar Pernah Bikin Setahun Jadi 445 Hari",
-    "posted_at": "2026-12-24T11:01:08.000Z",
-    "yt": 4,
-    "tt": null,
-    "total": 4,
-    "likeRate": 0,
-    "apv": 0,
-    "v24": 1,
-    "median": 445,
-    "flag": "flop",
-    "url": "https://youtube.com/shorts/NwAh6ohh8aQ"
    }
   ],
   "alarms": [
