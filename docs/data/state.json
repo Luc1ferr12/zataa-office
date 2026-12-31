@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T07:58:50.344Z",
+ "generated_at": "2026-12-31T08:08:50.352Z",
  "today": "2026-12-31",
  "week_start": "2026-12-28",
  "campaign": null,
@@ -17,16 +17,16 @@
    "name": "Andre",
    "title": "Marketing Director",
    "status": "done",
-   "current_task": "Sesi riset siang: pilih 0",
-   "updated_at": "2026-12-31 04:01:21"
+   "current_task": "Sesi sore: tak ada berita lolos 2 sumber, pilih 0",
+   "updated_at": "2026-12-31 08:01:18"
   },
   {
    "id": "researcher",
    "name": "Salsa",
    "title": "Researcher",
    "status": "done",
-   "current_task": "Riset sesi siang: sepi, 0 berita layak",
-   "updated_at": "2026-12-31 04:01:18"
+   "current_task": "Riset sesi sore 31 Des (pilih 0)",
+   "updated_at": "2026-12-31 08:01:18"
   },
   {
    "id": "copywriter",
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-31 07:45:45"
+   "updated_at": "2026-12-31 08:00:45"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed hike 25bps ke 4–4,25% (9 Des), sinyal hike lanjut = bearish emas. Berita 24 jam terakhir tak ketemu; geopolitik & DXY belum terverifikasi.",
-   "updated_at": "2026-12-31 07:45:45"
+   "updated_at": "2026-12-31 08:00:45"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-31 07:45:45"
+   "updated_at": "2026-12-31 08:00:45"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-31 07:45:45"
+   "updated_at": "2026-12-31 08:00:45"
   },
   {
    "id": "texec",
@@ -451,6 +451,16 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-31 08:01:18",
+   "agent_id": "dir",
+   "message": "Sesi sore 31 Des: pilih 0 (AIMGOD/KOCEEL-EVOS baru 1 sumber, cek malam)"
+  },
+  {
+   "ts": "2026-12-31 08:01:18",
+   "agent_id": "researcher",
+   "message": "Nemu 1 topik baru"
+  },
+  {
    "ts": "2026-12-31 07:45:44",
    "agent_id": "ttech",
    "message": "M15 berubah arah: bullish → sideways"
@@ -564,19 +574,16 @@
    "ts": "2026-12-31 01:10:43",
    "agent_id": "ttech",
    "message": "M10 berubah arah: sideways → bearish"
-  },
-  {
-   "ts": "2026-12-31 00:40:43",
-   "agent_id": "ttech",
-   "message": "M10 berubah arah: bearish → sideways"
-  },
-  {
-   "ts": "2026-12-31 00:15:45",
-   "agent_id": "trisk",
-   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (sesi Asia)"
   }
  ],
  "chats": [
+  {
+   "ts": "2026-12-31 08:01:18",
+   "agent_id": "researcher",
+   "to_id": "copywriter",
+   "kind": "oper",
+   "message": "Tiara, bahan buat \"Riset sesi sore 31 Des (pilih 0)\" udah aku rangkum + sumbernya. Tinggal kamu racik captionnya ✍️"
+  },
   {
    "ts": "2026-12-30 23:02:29",
    "agent_id": "dir",
@@ -849,13 +856,6 @@
    "to_id": "tdir",
    "kind": "oper",
    "message": "Paper belum lolos syarat live, udah kulaporin ke Bos"
-  },
-  {
-   "ts": "2026-12-25 11:00:55",
-   "agent_id": "analyst",
-   "to_id": "dir",
-   "kind": "oper",
-   "message": "Laporan harian marketing udah aku kirim ke Bos, 0 konten tayang hari ini 📊"
   }
  ],
  "stats": {
@@ -958,9 +958,14 @@
   "paused": false,
   "balance": 1768.3600000000006,
   "today_pnl": 0,
-  "price": 3561.399902,
+  "price": 3561.780029,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-31 08:00:45",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-31 07:45:45",
     "decision": "NO TRADE",
@@ -983,11 +988,6 @@
    },
    {
     "ts": "2026-12-31 06:45:45",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-   },
-   {
-    "ts": "2026-12-31 06:30:45",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
    }
@@ -1082,7 +1082,7 @@
    1768.3600000000013
   ],
   "last": {
-   "ts": "2026-12-31 07:45:45",
+   "ts": "2026-12-31 08:00:45",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1103,7 +1103,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3560.31 di bawah tengah band (3558.1–3579.8) · RSI 51 · Stoch 19 · MACD -2.58 · H1 sideways"
+    "note": "M15 3563.30 di bawah tengah band (3558.1–3579.7) · RSI 54 · Stoch 18 · MACD -2.43 · H1 sideways"
    }
   },
   "fund": {
@@ -1135,53 +1135,53 @@
    "M10": {
     "bias": "sideways",
     "score": 1,
-    "price": 3561.3,
-    "ema20": 3565.51,
-    "ema50": 3556.32,
-    "rsi": 46.9,
+    "price": 3561.72,
+    "ema20": 3565.15,
+    "ema50": 3556.53,
+    "rsi": 47.5,
     "n": 299,
-    "slot": 2997839,
-    "at": 1798703443950
+    "slot": 2997840,
+    "at": 1798704044148
    },
    "M15": {
     "bias": "sideways",
     "score": 0,
-    "price": 3561,
-    "ema20": 3562.4,
-    "ema50": 3551.19,
-    "rsi": 52,
+    "price": 3561.72,
+    "ema20": 3562.34,
+    "ema50": 3551.6,
+    "rsi": 52.7,
     "n": 299,
-    "slot": 1998559,
-    "at": 1798703144138
+    "slot": 1998560,
+    "at": 1798704044160
    },
    "M30": {
     "bias": "bullish",
     "score": 3,
-    "price": 3565.49,
-    "ema20": 3554.06,
-    "ema50": 3548.81,
-    "rsi": 61.7,
+    "price": 3561.72,
+    "ema20": 3554.79,
+    "ema50": 3549.32,
+    "rsi": 58.2,
     "n": 299,
-    "slot": 999279,
-    "at": 1798702243994
+    "slot": 999280,
+    "at": 1798704044169
    },
    "H1": {
     "bias": "sideways",
-    "score": -1,
-    "price": 3569.88,
-    "ema20": 3548.66,
-    "ema50": 3558.69,
-    "rsi": 60,
+    "score": 1,
+    "price": 3561.72,
+    "ema20": 3549.91,
+    "ema50": 3558.8,
+    "rsi": 55.5,
     "n": 299,
-    "slot": 499639,
-    "at": 1798700443967
+    "slot": 499640,
+    "at": 1798704044198
    }
   },
   "currency": "USC",
   "usd_idr": 18428.689482
  },
  "trading_ea": {
-  "at": 1798703842,
+  "at": 1798704442,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2724,7 +2724,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-31T07:58:50.819Z",
+  "at": "2026-12-31T08:08:50.842Z",
   "videos": [
    {
     "id": 369,
