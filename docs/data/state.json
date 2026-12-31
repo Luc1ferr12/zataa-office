@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T11:58:50.398Z",
+ "generated_at": "2026-12-31T12:00:55.273Z",
  "today": "2026-12-31",
  "week_start": "2026-12-28",
  "campaign": null,
@@ -17,16 +17,16 @@
    "name": "Andre",
    "title": "Marketing Director",
    "status": "done",
-   "current_task": "Sesi sore: tak ada berita lolos 2 sumber, pilih 0",
-   "updated_at": "2026-12-31 08:01:18"
+   "current_task": "Sesi malam: pilih 0, tak ada berita hangat 2 sumber",
+   "updated_at": "2026-12-31 12:00:52"
   },
   {
    "id": "researcher",
    "name": "Salsa",
    "title": "Researcher",
    "status": "done",
-   "current_task": "Riset sesi sore 31 Des (pilih 0)",
-   "updated_at": "2026-12-31 08:01:18"
+   "current_task": "Riset sesi malam: sepi, 0 berita layak",
+   "updated_at": "2026-12-31 12:00:51"
   },
   {
    "id": "copywriter",
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-31 11:45:44"
+   "updated_at": "2026-12-31 12:00:45"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed naik 25bp ke 4,00-4,25% (9 Des), PCE inti 3,4% hawkish. Berita 24 jam tak terverifikasi, data emas terakhir Okt 2026.",
-   "updated_at": "2026-12-31 11:45:44"
+   "updated_at": "2026-12-31 12:00:45"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-31 11:45:44"
+   "updated_at": "2026-12-31 12:00:45"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-31 11:45:44"
+   "updated_at": "2026-12-31 12:00:45"
   },
   {
    "id": "texec",
@@ -451,6 +451,21 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-31 12:00:52",
+   "agent_id": "dir",
+   "message": "Sesi malam 31 Des: 0 ide (AIMGOD/KOCEEL masih 1 sumber); preview M8 disiapkan 1-2 Jan"
+  },
+  {
+   "ts": "2026-12-31 12:00:51",
+   "agent_id": "researcher",
+   "message": "Nemu 1 topik baru"
+  },
+  {
+   "ts": "2026-12-31 12:00:44",
+   "agent_id": "ttech",
+   "message": "M30 berubah arah: sideways → bullish"
+  },
+  {
    "ts": "2026-12-31 11:45:44",
    "agent_id": "ttech",
    "message": "M15 berubah arah: sideways → bullish"
@@ -559,21 +574,6 @@
    "ts": "2026-12-31 07:15:45",
    "agent_id": "trisk",
    "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-  },
-  {
-   "ts": "2026-12-31 06:50:43",
-   "agent_id": "ttech",
-   "message": "M10 berubah arah: sideways → bullish"
-  },
-  {
-   "ts": "2026-12-31 06:40:43",
-   "agent_id": "ttech",
-   "message": "M10 berubah arah: bullish → sideways"
-  },
-  {
-   "ts": "2026-12-31 06:30:43",
-   "agent_id": "ttech",
-   "message": "M30 berubah arah: sideways → bullish"
   }
  ],
  "chats": [
@@ -958,9 +958,14 @@
   "paused": false,
   "balance": 1768.3600000000006,
   "today_pnl": 0,
-  "price": 3560.620117,
+  "price": 3561.709961,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-31 12:00:45",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-31 11:45:44",
     "decision": "NO TRADE",
@@ -985,11 +990,6 @@
     "ts": "2026-12-31 10:45:45",
     "decision": "NO TRADE",
     "reason": "setup BUY di band, konfirmasi baru 0/3 (-) · London–NY (mode aman)"
-   },
-   {
-    "ts": "2026-12-31 10:30:45",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
   ],
   "trades": [
@@ -1082,7 +1082,7 @@
    1768.3600000000013
   ],
   "last": {
-   "ts": "2026-12-31 11:45:44",
+   "ts": "2026-12-31 12:00:45",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1103,7 +1103,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3559.43 di bawah tengah band (3547.6–3573.8) · RSI 50 · Stoch 41 · MACD -1.04 · H1 sideways"
+    "note": "M15 3561.71 di atas tengah band (3547.8–3573.6) · RSI 53 · Stoch 53 · MACD -0.50 · H1 sideways"
    }
   },
   "fund": {
@@ -1135,53 +1135,53 @@
    "M10": {
     "bias": "bullish",
     "score": 2,
-    "price": 3562.49,
-    "ema20": 3559.05,
-    "ema50": 3558.25,
-    "rsi": 53.7,
+    "price": 3562,
+    "ema20": 3559.33,
+    "ema50": 3558.4,
+    "rsi": 53.1,
     "n": 299,
-    "slot": 2997863,
-    "at": 1798717844081
+    "slot": 2997864,
+    "at": 1798718444262
    },
    "M15": {
     "bias": "bullish",
     "score": 2,
-    "price": 3561.6,
-    "ema20": 3559.45,
-    "ema50": 3555.17,
-    "rsi": 52.5,
+    "price": 3562,
+    "ema20": 3559.69,
+    "ema50": 3555.44,
+    "rsi": 52.9,
     "n": 299,
-    "slot": 1998575,
-    "at": 1798717544070
+    "slot": 1998576,
+    "at": 1798718444273
    },
    "M30": {
-    "bias": "sideways",
-    "score": 1,
-    "price": 3555.5,
-    "ema20": 3556.61,
-    "ema50": 3551.68,
-    "rsi": 50.7,
+    "bias": "bullish",
+    "score": 2,
+    "price": 3562,
+    "ema20": 3557.12,
+    "ema50": 3552.09,
+    "rsi": 54.6,
     "n": 299,
-    "slot": 999287,
-    "at": 1798716644095
+    "slot": 999288,
+    "at": 1798718444281
    },
    "H1": {
     "bias": "sideways",
-    "score": -1,
-    "price": 3549.04,
-    "ema20": 3551.76,
-    "ema50": 3558.63,
-    "rsi": 48.8,
+    "score": 0,
+    "price": 3562,
+    "ema20": 3552.74,
+    "ema50": 3558.76,
+    "rsi": 54.3,
     "n": 299,
-    "slot": 499643,
-    "at": 1798714844125
+    "slot": 499644,
+    "at": 1798718444295
    }
   },
   "currency": "USC",
   "usd_idr": 18428.689482
  },
  "trading_ea": {
-  "at": 1798718302,
+  "at": 1798718422,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2724,7 +2724,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-31T11:58:50.888Z",
+  "at": "2026-12-31T12:00:55.931Z",
   "videos": [
    {
     "id": 369,
