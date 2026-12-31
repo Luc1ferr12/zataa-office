@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T19:28:50.467Z",
+ "generated_at": "2026-12-31T19:38:50.468Z",
  "today": "2027-01-01",
  "week_start": "2026-12-28",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2026-12-31 19:15:45"
+   "updated_at": "2026-12-31 19:30:45"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed naik 25bp ke 4,00-4,25% (9 Des), PCE inti 3,4% hawkish. Berita 24 jam tak terverifikasi, data emas terakhir Okt 2026.",
-   "updated_at": "2026-12-31 19:15:45"
+   "updated_at": "2026-12-31 19:30:45"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2026-12-31 19:15:45"
+   "updated_at": "2026-12-31 19:30:45"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2026-12-31 19:15:45"
+   "updated_at": "2026-12-31 19:30:45"
   },
   {
    "id": "texec",
@@ -451,6 +451,16 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2026-12-31 19:30:45",
+   "agent_id": "trisk",
+   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+  },
+  {
+   "ts": "2026-12-31 19:30:44",
+   "agent_id": "ttech",
+   "message": "M10 berubah arah: bullish → sideways"
+  },
+  {
    "ts": "2026-12-31 19:00:44",
    "agent_id": "ttech",
    "message": "M60 berubah arah: sideways → bullish"
@@ -564,16 +574,6 @@
    "ts": "2026-12-31 12:37:45",
    "agent_id": "owner",
    "message": "Kontrol dari web: Cowo Bingung ⏸️ dijeda (nggak bikin konten baru)"
-  },
-  {
-   "ts": "2026-12-31 12:37:43",
-   "agent_id": "owner",
-   "message": "Kontrol dari web: Marvel Talk ⏸️ dijeda (nggak bikin konten baru)"
-  },
-  {
-   "ts": "2026-12-31 12:37:41",
-   "agent_id": "owner",
-   "message": "Kontrol dari web: Zaa Story ⏸️ dijeda (nggak bikin konten baru)"
   }
  ],
  "chats": [
@@ -958,9 +958,14 @@
   "paused": false,
   "balance": 1768.3600000000006,
   "today_pnl": 0,
-  "price": 3577.290039,
+  "price": 3578.379883,
   "open": [],
   "signals": [
+   {
+    "ts": "2026-12-31 19:30:45",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
    {
     "ts": "2026-12-31 19:15:45",
     "decision": "NO TRADE",
@@ -983,11 +988,6 @@
    },
    {
     "ts": "2026-12-31 18:15:45",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2026-12-31 18:00:45",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1082,7 +1082,7 @@
    1768.3600000000013
   ],
   "last": {
-   "ts": "2026-12-31 19:15:45",
+   "ts": "2026-12-31 19:30:45",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1103,7 +1103,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3581.78 di atas tengah band (3567.7–3588.1) · RSI 57 · Stoch 62 · MACD -0.03 · H1 sideways"
+    "note": "M15 3578.39 di atas tengah band (3567.7–3587.5) · RSI 53 · Stoch 53 · MACD -0.46 · H1 sideways"
    }
   },
   "fund": {
@@ -1133,37 +1133,37 @@
   "proposals": [],
   "tf": {
    "M10": {
-    "bias": "bullish",
-    "score": 3,
-    "price": 3581.24,
-    "ema20": 3578.07,
-    "ema50": 3572.88,
-    "rsi": 55.7,
+    "bias": "sideways",
+    "score": 1,
+    "price": 3576.81,
+    "ema20": 3577.95,
+    "ema50": 3573.04,
+    "rsi": 50,
     "n": 299,
-    "slot": 2997908,
-    "at": 1798744844303
+    "slot": 2997909,
+    "at": 1798745444473
    },
    "M15": {
     "bias": "bullish",
     "score": 3,
-    "price": 3581.08,
-    "ema20": 3576.2,
-    "ema50": 3568.85,
-    "rsi": 56.3,
+    "price": 3576.81,
+    "ema20": 3576.26,
+    "ema50": 3569.17,
+    "rsi": 52.1,
     "n": 299,
-    "slot": 1998605,
-    "at": 1798744544302
+    "slot": 1998606,
+    "at": 1798745444491
    },
    "M30": {
     "bias": "bullish",
     "score": 3,
-    "price": 3578.72,
-    "ema20": 3570.51,
-    "ema50": 3561.34,
-    "rsi": 56.4,
+    "price": 3576.81,
+    "ema20": 3571.11,
+    "ema50": 3561.95,
+    "rsi": 55.2,
     "n": 299,
-    "slot": 999302,
-    "at": 1798743644315
+    "slot": 999303,
+    "at": 1798745444499
    },
    "H1": {
     "bias": "bullish",
@@ -1181,7 +1181,7 @@
   "usd_idr": 18428.689482
  },
  "trading_ea": {
-  "at": 1798745302,
+  "at": 1798745902,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2724,7 +2724,7 @@
   ]
  },
  "control": {
-  "at": "2026-12-31T19:28:50.938Z",
+  "at": "2026-12-31T19:38:50.951Z",
   "videos": [
    {
     "id": 369,
