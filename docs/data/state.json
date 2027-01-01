@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T02:08:50.504Z",
+ "generated_at": "2027-01-01T02:18:50.502Z",
  "today": "2027-01-01",
  "week_start": "2026-12-28",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2027-01-01 02:00:45"
+   "updated_at": "2027-01-01 02:15:45"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Tak ada berita 24 jam terbaru (hasil terbaru Okt-Nov 2026). Fed condong hawkish, opsi hike, PCE tinggi: tekanan emas. Bias ringan negatif, keyakinan rendah.",
-   "updated_at": "2027-01-01 02:00:45"
+   "updated_at": "2027-01-01 02:15:45"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2027-01-01 02:00:45"
+   "updated_at": "2027-01-01 02:15:45"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (sesi Asia)",
-   "updated_at": "2027-01-01 02:00:45"
+   "updated_at": "2027-01-01 02:15:45"
   },
   {
    "id": "texec",
@@ -451,6 +451,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2027-01-01 02:15:45",
+   "agent_id": "trisk",
+   "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+  },
+  {
    "ts": "2027-01-01 01:15:45",
    "agent_id": "trisk",
    "message": "NO TRADE · belum ada pantulan di Bollinger Band M15 (sesi Asia)"
@@ -569,11 +574,6 @@
    "ts": "2026-12-31 18:10:44",
    "agent_id": "ttech",
    "message": "M10 berubah arah: sideways → bullish"
-  },
-  {
-   "ts": "2026-12-31 17:50:44",
-   "agent_id": "ttech",
-   "message": "M10 berubah arah: bullish → sideways"
   }
  ],
  "chats": [
@@ -962,6 +962,11 @@
   "open": [],
   "signals": [
    {
+    "ts": "2027-01-01 02:15:45",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
+   },
+   {
     "ts": "2027-01-01 02:00:45",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
@@ -983,11 +988,6 @@
    },
    {
     "ts": "2027-01-01 01:00:45",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
-   },
-   {
-    "ts": "2027-01-01 00:45:45",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (sesi Asia)"
    }
@@ -1082,7 +1082,7 @@
    1768.3600000000013
   ],
   "last": {
-   "ts": "2027-01-01 02:00:45",
+   "ts": "2027-01-01 02:15:45",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1103,7 +1103,7 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3577.63 di atas tengah band (3572.5–3581.1) · RSI 53 · Stoch 47 · MACD -0.15 · H1 sideways"
+    "note": "M15 3577.63 di atas tengah band (3572.5–3581.0) · RSI 53 · Stoch 47 · MACD -0.15 · H1 sideways"
    }
   },
   "fund": {
@@ -1136,23 +1136,23 @@
     "bias": "bullish",
     "score": 2,
     "price": 3577.63,
-    "ema20": 3577.46,
-    "ema50": 3576.08,
+    "ema20": 3577.48,
+    "ema50": 3576.14,
     "rsi": 52,
     "n": 299,
-    "slot": 2997948,
-    "at": 1798768844472
+    "slot": 2997949,
+    "at": 1798769444468
    },
    "M15": {
     "bias": "bullish",
     "score": 2,
     "price": 3577.63,
-    "ema20": 3577.09,
-    "ema50": 3573.69,
+    "ema20": 3577.14,
+    "ema50": 3573.85,
     "rsi": 53,
     "n": 299,
-    "slot": 1998632,
-    "at": 1798768844483
+    "slot": 1998633,
+    "at": 1798769744687
    },
    "M30": {
     "bias": "sideways",
@@ -1181,7 +1181,7 @@
   "usd_idr": 18428.689482
  },
  "trading_ea": {
-  "at": 1798769242,
+  "at": 1798769902,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2724,7 +2724,7 @@
   ]
  },
  "control": {
-  "at": "2027-01-01T02:08:50.981Z",
+  "at": "2027-01-01T02:18:51.009Z",
   "videos": [
    {
     "id": 369,
