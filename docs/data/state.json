@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T10:58:50.560Z",
+ "generated_at": "2027-01-01T11:08:50.564Z",
  "today": "2027-01-01",
  "week_start": "2026-12-28",
  "campaign": null,
@@ -98,15 +98,15 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2027-01-01 10:45:45"
+   "updated_at": "2027-01-01 11:01:11"
   },
   {
    "id": "tresearch",
    "name": "Davina",
    "title": "Research & Fundamental",
    "status": "done",
-   "current_task": "Fundamental: netral (belum ada ringkasan hari ini)",
-   "updated_at": "2027-01-01 10:45:45"
+   "current_task": "Fundamental: Fed naik 2x di 2026 (4,00–4,25%), pasar ~83% yakin hike Jan 2027. Emas turun ke ~$3.525, geopolitik belum mengangkat. Bias bearish.",
+   "updated_at": "2027-01-01 11:01:11"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2027-01-01 10:45:45"
+   "updated_at": "2027-01-01 11:01:11"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2027-01-01 10:45:45"
+   "updated_at": "2027-01-01 11:01:11"
   },
   {
    "id": "texec",
@@ -578,6 +578,13 @@
  ],
  "chats": [
   {
+   "ts": "2027-01-01 11:00:53",
+   "agent_id": "analyst",
+   "to_id": "dir",
+   "kind": "oper",
+   "message": "Laporan harian marketing udah aku kirim ke Bos, 0 konten tayang hari ini 📊"
+  },
+  {
    "ts": "2026-12-31 11:00:52",
    "agent_id": "analyst",
    "to_id": "dir",
@@ -849,13 +856,6 @@
    "to_id": "sdir",
    "kind": "santai",
    "message": "Rambu Solo jadi seri baru ya? Lampu merahku isometric. Semoga laptop kuat render 10 film hari ini 😅"
-  },
-  {
-   "ts": "2026-12-25 23:01:12",
-   "agent_id": "researcher",
-   "to_id": "copywriter",
-   "kind": "oper",
-   "message": "Tiara, bahan buat \"Riset pagi: sepi, nol berita layak\" udah aku rangkum + sumbernya. Tinggal kamu racik captionnya ✍️"
   }
  ],
  "stats": {
@@ -962,6 +962,11 @@
   "open": [],
   "signals": [
    {
+    "ts": "2027-01-01 11:01:11",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
+   {
     "ts": "2027-01-01 10:45:45",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
@@ -983,11 +988,6 @@
    },
    {
     "ts": "2027-01-01 09:45:45",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2027-01-01 09:30:45",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1082,7 +1082,7 @@
    1768.3600000000013
   ],
   "last": {
-   "ts": "2027-01-01 10:45:45",
+   "ts": "2027-01-01 11:01:11",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1093,8 +1093,8 @@
    "risk_usd": null,
    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
    "fund": {
-    "bias": 0,
-    "note": "netral (belum ada ringkasan hari ini)",
+    "bias": -0.5,
+    "note": "Fed naik 2x di 2026 (4,00–4,25%), pasar ~83% yakin hike Jan 2027. Emas turun ke ~$3.525, geopolitik belum mengangkat. Bias bearish.",
     "danger": null,
     "blackout": null
    },
@@ -1106,7 +1106,10 @@
     "note": "M15 3577.63 di bawah tengah band (3577.6–3577.6) · RSI 53 · Stoch 50 · MACD -0.03 · H1 sideways"
    }
   },
-  "fund": null,
+  "fund": {
+   "bias": -0.5,
+   "note": "Fed naik 2x di 2026 (4,00–4,25%), pasar ~83% yakin hike Jan 2027. Emas turun ke ~$3.525, geopolitik belum mengangkat. Bias bearish."
+  },
   "calendar": [],
   "ea": {
    "connected": false,
@@ -1134,51 +1137,51 @@
     "score": 2,
     "price": 3577.63,
     "ema20": 3577.63,
-    "ema50": 3577.44,
+    "ema50": 3577.45,
     "rsi": 52,
     "n": 299,
-    "slot": 2998001,
-    "at": 1798800644702
+    "slot": 2998002,
+    "at": 1798801244718
    },
    "M15": {
     "bias": "bullish",
     "score": 2,
     "price": 3577.63,
-    "ema20": 3577.61,
-    "ema50": 3576.66,
+    "ema20": 3577.62,
+    "ema50": 3576.7,
     "rsi": 53,
     "n": 299,
-    "slot": 1998667,
-    "at": 1798800344702
+    "slot": 1998668,
+    "at": 1798801244730
    },
    "M30": {
     "bias": "sideways",
     "score": 1,
     "price": 3577.63,
-    "ema20": 3577.16,
-    "ema50": 3572.38,
+    "ema20": 3577.2,
+    "ema50": 3572.58,
     "rsi": 54.8,
     "n": 299,
-    "slot": 999333,
-    "at": 1798799444717
+    "slot": 999334,
+    "at": 1798801244738
    },
    "H1": {
     "bias": "bullish",
     "score": 2,
     "price": 3577.63,
-    "ema20": 3573.73,
-    "ema50": 3568.5,
+    "ema20": 3574.1,
+    "ema50": 3568.86,
     "rsi": 57.2,
     "n": 299,
-    "slot": 499666,
-    "at": 1798797644726
+    "slot": 499667,
+    "at": 1798801244751
    }
   },
   "currency": "USC",
   "usd_idr": 18428.689482
  },
  "trading_ea": {
-  "at": 1798801042,
+  "at": 1798801702,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2721,7 +2724,7 @@
   ]
  },
  "control": {
-  "at": "2027-01-01T10:58:51.051Z",
+  "at": "2027-01-01T11:08:51.067Z",
   "videos": [
    {
     "id": 369,
@@ -2734,7 +2737,7 @@
     "likeRate": 0,
     "apv": 39.59,
     "v24": 171,
-    "median": 441.5,
+    "median": 445,
     "flag": "flop",
     "url": "https://youtube.com/shorts/VBhwsszD6Vs"
    }
