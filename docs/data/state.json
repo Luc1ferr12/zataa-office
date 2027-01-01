@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T21:28:50.877Z",
+ "generated_at": "2027-01-01T21:38:50.879Z",
  "today": "2027-01-02",
  "week_start": "2026-12-28",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2027-01-01 21:15:46"
+   "updated_at": "2027-01-01 21:30:46"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: netral (belum ada ringkasan hari ini)",
-   "updated_at": "2027-01-01 21:15:46"
+   "updated_at": "2027-01-01 21:30:46"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2027-01-01 21:15:46"
+   "updated_at": "2027-01-01 21:30:46"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu",
-   "updated_at": "2027-01-01 21:15:46"
+   "updated_at": "2027-01-01 21:30:46"
   },
   {
    "id": "texec",
@@ -451,6 +451,11 @@
  "today_tasks": [],
  "activity": [
   {
+   "ts": "2027-01-01 21:30:46",
+   "agent_id": "trisk",
+   "message": "NO TRADE · jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
+  },
+  {
    "ts": "2027-01-01 20:30:46",
    "agent_id": "trisk",
    "message": "NO TRADE · jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
@@ -569,11 +574,6 @@
    "ts": "2026-12-31 23:01:04",
    "agent_id": "trisk",
    "message": "NO TRADE · jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
-  },
-  {
-   "ts": "2026-12-31 23:00:44",
-   "agent_id": "ttech",
-   "message": "M30 berubah arah: bullish → sideways"
   }
  ],
  "chats": [
@@ -962,6 +962,11 @@
   "open": [],
   "signals": [
    {
+    "ts": "2027-01-01 21:30:46",
+    "decision": "NO TRADE",
+    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
+   },
+   {
     "ts": "2027-01-01 21:15:46",
     "decision": "NO TRADE",
     "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
@@ -983,11 +988,6 @@
    },
    {
     "ts": "2027-01-01 20:15:46",
-    "decision": "NO TRADE",
-    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
-   },
-   {
-    "ts": "2027-01-01 20:00:46",
     "decision": "NO TRADE",
     "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
    }
@@ -1082,7 +1082,7 @@
    1768.3600000000013
   ],
   "last": {
-   "ts": "2027-01-01 21:15:46",
+   "ts": "2027-01-01 21:30:46",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1134,33 +1134,33 @@
     "score": 2,
     "price": 3577.63,
     "ema20": 3577.63,
-    "ema50": 3577.61,
+    "ema50": 3577.62,
     "rsi": 52,
     "n": 299,
-    "slot": 2998064,
-    "at": 1798838445182
+    "slot": 2998065,
+    "at": 1798839045189
    },
    "M15": {
     "bias": "bullish",
     "score": 2,
     "price": 3577.63,
     "ema20": 3577.63,
-    "ema50": 3577.45,
+    "ema50": 3577.46,
     "rsi": 53,
     "n": 299,
-    "slot": 1998709,
-    "at": 1798838145029
+    "slot": 1998710,
+    "at": 1798839045200
    },
    "M30": {
     "bias": "sideways",
     "score": 1,
     "price": 3577.63,
-    "ema20": 3577.57,
-    "ema50": 3575.36,
+    "ema20": 3577.58,
+    "ema50": 3575.45,
     "rsi": 54.8,
     "n": 299,
-    "slot": 999354,
-    "at": 1798837246184
+    "slot": 999355,
+    "at": 1798839045209
    },
    "H1": {
     "bias": "bullish",
@@ -1178,7 +1178,7 @@
   "usd_idr": 18428.689482
  },
  "trading_ea": {
-  "at": 1798838842,
+  "at": 1798839502,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2721,7 +2721,7 @@
   ]
  },
  "control": {
-  "at": "2027-01-01T21:28:51.445Z",
+  "at": "2027-01-01T21:38:51.414Z",
   "videos": [],
   "alarms": [],
   "ctl": {
