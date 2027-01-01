@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T08:58:50.556Z",
+ "generated_at": "2027-01-01T09:08:50.567Z",
  "today": "2027-01-01",
  "week_start": "2026-12-28",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2027-01-01 08:45:44"
+   "updated_at": "2027-01-01 09:00:45"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Tak ada berita 24 jam terbaru (hasil terbaru Okt-Nov 2026). Fed condong hawkish, opsi hike, PCE tinggi: tekanan emas. Bias ringan negatif, keyakinan rendah.",
-   "updated_at": "2027-01-01 08:45:44"
+   "updated_at": "2027-01-01 09:00:45"
   },
   {
    "id": "ttech",
@@ -114,7 +114,7 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2027-01-01 08:45:44"
+   "updated_at": "2027-01-01 09:00:45"
   },
   {
    "id": "trisk",
@@ -122,7 +122,7 @@
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
    "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2027-01-01 08:45:44"
+   "updated_at": "2027-01-01 09:00:45"
   },
   {
    "id": "texec",
@@ -962,6 +962,11 @@
   "open": [],
   "signals": [
    {
+    "ts": "2027-01-01 09:00:45",
+    "decision": "NO TRADE",
+    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
+   },
+   {
     "ts": "2027-01-01 08:45:44",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
@@ -983,11 +988,6 @@
    },
    {
     "ts": "2027-01-01 07:45:44",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2027-01-01 07:30:45",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1082,7 +1082,7 @@
    1768.3600000000013
   ],
   "last": {
-   "ts": "2027-01-01 08:45:44",
+   "ts": "2027-01-01 09:00:45",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1103,13 +1103,10 @@
     "score": 0,
     "trigger": null,
     "confirm": [],
-    "note": "M15 3577.63 di bawah tengah band (3577.6–3577.6) · RSI 53 · Stoch 50 · MACD -0.05 · H1 sideways"
+    "note": "M15 3577.63 di bawah tengah band (3577.6–3577.6) · RSI 53 · Stoch 50 · MACD -0.04 · H1 sideways"
    }
   },
-  "fund": {
-   "bias": -0.1,
-   "note": "Tak ada berita 24 jam terbaru (hasil terbaru Okt-Nov 2026). Fed condong hawkish, opsi hike, PCE tinggi: tekanan emas. Bias ringan negatif, keyakinan rendah."
-  },
+  "fund": null,
   "calendar": [],
   "ea": {
    "connected": false,
@@ -1137,51 +1134,51 @@
     "score": 2,
     "price": 3577.63,
     "ema20": 3577.63,
-    "ema50": 3577.33,
+    "ema50": 3577.34,
     "rsi": 52,
     "n": 299,
-    "slot": 2997989,
-    "at": 1798793444657
+    "slot": 2997990,
+    "at": 1798794044827
    },
    "M15": {
     "bias": "bullish",
     "score": 2,
     "price": 3577.63,
-    "ema20": 3577.59,
-    "ema50": 3576.29,
+    "ema20": 3577.6,
+    "ema50": 3576.35,
     "rsi": 53,
     "n": 299,
-    "slot": 1998659,
-    "at": 1798793144661
+    "slot": 1998660,
+    "at": 1798794044853
    },
    "M30": {
     "bias": "sideways",
     "score": 1,
     "price": 3577.63,
-    "ema20": 3576.93,
-    "ema50": 3571.46,
+    "ema20": 3576.99,
+    "ema50": 3571.71,
     "rsi": 54.8,
     "n": 299,
-    "slot": 999329,
-    "at": 1798792244675
+    "slot": 999330,
+    "at": 1798794044863
    },
    "H1": {
     "bias": "bullish",
     "score": 2,
     "price": 3577.63,
-    "ema20": 3572.87,
-    "ema50": 3567.74,
+    "ema20": 3573.32,
+    "ema50": 3568.13,
     "rsi": 57.2,
     "n": 299,
-    "slot": 499664,
-    "at": 1798790444688
+    "slot": 499665,
+    "at": 1798794044876
    }
   },
   "currency": "USC",
   "usd_idr": 18428.689482
  },
  "trading_ea": {
-  "at": 1798793842,
+  "at": 1798794442,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2724,7 +2721,7 @@
   ]
  },
  "control": {
-  "at": "2027-01-01T08:58:51.045Z",
+  "at": "2027-01-01T09:08:51.094Z",
   "videos": [
    {
     "id": 369,
