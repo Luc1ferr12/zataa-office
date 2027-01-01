@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T19:58:50.819Z",
+ "generated_at": "2027-01-01T20:08:50.824Z",
  "today": "2027-01-02",
  "week_start": "2026-12-28",
  "campaign": null,
@@ -98,7 +98,7 @@
    "title": "Trading Director",
    "status": "done",
    "current_task": "Siklus beres: NO TRADE",
-   "updated_at": "2027-01-01 19:45:46"
+   "updated_at": "2027-01-01 20:00:46"
   },
   {
    "id": "tresearch",
@@ -106,7 +106,7 @@
    "title": "Research & Fundamental",
    "status": "done",
    "current_task": "Fundamental: Fed naik 2x di 2026 (4,00–4,25%), pasar ~83% yakin hike Jan 2027. Emas turun ke ~$3.525, geopolitik belum mengangkat. Bias bearish.",
-   "updated_at": "2027-01-01 19:45:46"
+   "updated_at": "2027-01-01 20:00:46"
   },
   {
    "id": "ttech",
@@ -114,15 +114,15 @@
    "title": "Technical Analysis",
    "status": "done",
    "current_task": "Belum ada pantulan band · H1 sideways",
-   "updated_at": "2027-01-01 19:45:46"
+   "updated_at": "2027-01-01 20:00:46"
   },
   {
    "id": "trisk",
    "name": "Aryaputra",
    "title": "Decision & Risk · MQL Developer",
    "status": "done",
-   "current_task": "NO TRADE: belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
-   "updated_at": "2027-01-01 19:45:46"
+   "current_task": "NO TRADE: jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu",
+   "updated_at": "2027-01-01 20:00:46"
   },
   {
    "id": "texec",
@@ -962,6 +962,11 @@
   "open": [],
   "signals": [
    {
+    "ts": "2027-01-01 20:00:46",
+    "decision": "NO TRADE",
+    "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu"
+   },
+   {
     "ts": "2027-01-01 19:45:46",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
@@ -983,11 +988,6 @@
    },
    {
     "ts": "2027-01-01 18:45:46",
-    "decision": "NO TRADE",
-    "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
-   },
-   {
-    "ts": "2027-01-01 18:30:46",
     "decision": "NO TRADE",
     "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))"
    }
@@ -1082,7 +1082,7 @@
    1768.3600000000013
   ],
   "last": {
-   "ts": "2027-01-01 19:45:46",
+   "ts": "2027-01-01 20:00:46",
    "decision": "NO TRADE",
    "side": null,
    "entry": null,
@@ -1091,7 +1091,7 @@
    "lot": null,
    "rr": null,
    "risk_usd": null,
-   "reason": "belum ada pantulan di Bollinger Band M15 (London–NY (mode aman))",
+   "reason": "jam rollover/pasar sepi (04:00–08:00 WITA), libur dulu",
    "fund": {
     "bias": -0.5,
     "note": "Fed naik 2x di 2026 (4,00–4,25%), pasar ~83% yakin hike Jan 2027. Emas turun ke ~$3.525, geopolitik belum mengangkat. Bias bearish.",
@@ -1140,48 +1140,48 @@
     "ema50": 3577.61,
     "rsi": 52,
     "n": 299,
-    "slot": 2998055,
-    "at": 1798833045154
+    "slot": 2998056,
+    "at": 1798833644975
    },
    "M15": {
     "bias": "bullish",
     "score": 2,
     "price": 3577.63,
     "ema20": 3577.63,
-    "ema50": 3577.4,
+    "ema50": 3577.41,
     "rsi": 53,
     "n": 299,
-    "slot": 1998703,
-    "at": 1798832744980
+    "slot": 1998704,
+    "at": 1798833644989
    },
    "M30": {
     "bias": "sideways",
     "score": 1,
     "price": 3577.63,
-    "ema20": 3577.55,
-    "ema50": 3575.07,
+    "ema20": 3577.56,
+    "ema50": 3575.17,
     "rsi": 54.8,
     "n": 299,
-    "slot": 999351,
-    "at": 1798831845164
+    "slot": 999352,
+    "at": 1798833644998
    },
    "H1": {
     "bias": "bullish",
     "score": 2,
     "price": 3577.63,
-    "ema20": 3576.05,
-    "ema50": 3571.26,
+    "ema20": 3576.2,
+    "ema50": 3571.51,
     "rsi": 57.2,
     "n": 299,
-    "slot": 499675,
-    "at": 1798830044989
+    "slot": 499676,
+    "at": 1798833645016
    }
   },
   "currency": "USC",
   "usd_idr": 18428.689482
  },
  "trading_ea": {
-  "at": 1798833502,
+  "at": 1798834042,
   "server_offset": 0,
   "login": 147435458,
   "server": "Exness-MT5Real18",
@@ -2724,7 +2724,7 @@
   ]
  },
  "control": {
-  "at": "2027-01-01T19:58:51.374Z",
+  "at": "2027-01-01T20:08:51.353Z",
   "videos": [],
   "alarms": [],
   "ctl": {
